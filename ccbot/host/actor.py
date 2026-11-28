@@ -194,10 +194,12 @@ class SessionActor:
         self.stderr: deque[str] = deque(maxlen=_STDERR_KEEP)
         self.info: dict[str, Any] = {}
         self.limits: dict[str, Any] = {}
-        # Why the API refused this turn (`errorCode` of a rejected rate-limit
-        # event, e.g. "credits_required"); handed over with the turn's end.
+        # The account's rejected rate limit, kept until the CLI reports it
+        # lifted: the CLI sends a rate-limit event only when the status
+        # changes, so a second refused turn brings none (2026-11-28: its
+        # continue was never planned). `errorCode` (e.g. "credits_required"),
+        # when it lifts (`resetsAt`, unix seconds) and which limit it is.
         self.limit_code = ""
-        # When that limit lifts (`resetsAt`, unix seconds) and which one it is.
         self.limit_resets_at = 0
         self.limit_type = ""
         self.last_event = time.monotonic()
@@ -513,9 +515,9 @@ class SessionActor:
                     self.host.emit(self.name, "tool", {"id": block.id, "name": block.name,
                                                       "input": _cut(block.input, 2000)})
             if msg.error:
-                self.host.emit(self.name, "notice", {"kind": "assistant_error",
-                                                    "error": msg.error,
-                                                    "code": self.limit_code})
+                self.host.emit(self.name, "notice", {
+                    "kind": "assistant_error", "error": msg.error,
+                    "code": self.limit_code if msg.error == "rate_limit" else ""})
             return
         if isinstance(msg, ResultMessage):
             self._follow_sid(msg.session_id, strong=True)
@@ -526,6 +528,8 @@ class SessionActor:
                 self.info["cost"] = msg.total_cost_usd
             usage = msg.model_usage or {}
             window = max((int(v.get("contextWindow") or 0) for v in usage.values()), default=0)
+            # Only a turn the rate limit refused carries the limit.
+            limited = bool(msg.is_error) and msg.api_error_status == 429
             self.host.emit(self.name, "turn_end", {
                 "subtype": msg.subtype, "is_error": msg.is_error,
                 "result": _cut(msg.result or "", _TEXT_LIMIT),
@@ -533,9 +537,10 @@ class SessionActor:
                 "api_error_status": msg.api_error_status, "errors": msg.errors,
                 "cost": msg.total_cost_usd, "duration_ms": msg.duration_ms,
                 "denials": len(msg.permission_denials or []), "context_window": window,
-                "queued": len(self.prompts), "limit_code": self.limit_code,
-                "limit_resets_at": self.limit_resets_at, "limit_type": self.limit_type})
-            self.limit_code, self.limit_resets_at, self.limit_type = "", 0, ""
+                "queued": len(self.prompts),
+                "limit_code": self.limit_code if limited else "",
+                "limit_resets_at": self.limit_resets_at if limited else 0,
+                "limit_type": self.limit_type if limited else ""})
             self._update_state()
             task = asyncio.create_task(self._metrics())
             self.tasks.add(task)
@@ -551,6 +556,8 @@ class SessionActor:
                 except (TypeError, ValueError):
                     self.limit_resets_at = 0
                 self.limit_type = str(raw.get("rateLimitType") or "")
+            else:
+                self.limit_code, self.limit_resets_at, self.limit_type = "", 0, ""
             self.host.emit(self.name, "metrics", {"limits": self.limits,
                                                  "status": msg.rate_limit_info.status},
                            journal=False)

@@ -778,7 +778,8 @@ class SdkBridge:
     async def _limit_wait(self, name: str, d: dict[str, Any]) -> None:
         """A turn the account limit stopped: continue it once the limit lifts."""
         at = int(d.get("limit_resets_at") or 0)
-        if (not d.get("is_error") or not at or d.get("queued")
+        if (not d.get("is_error") or d.get("api_error_status") != 429 or not at
+                or d.get("queued")
                 or d.get("limit_code") == _MODEL_REFUSED or at < time.time() - _RESUME_STALE):
             return
         mgd = self.store.by_name(name)
