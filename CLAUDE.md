@@ -88,6 +88,11 @@ is restarted after a schema change.
   system-prompt preset** — the SDK passes `--system-prompt ""` otherwise.
   Sessions ran without Claude Code's prompt until 3c1accb (142 vs 3352 tokens);
   the `/btw` fork (`cmd_side`) too.
+- 🔴 **The model and effort on a card are what the CLI applies**
+  (`applied_model_effort`: the private `get_settings` control request, read at
+  start, after `/model` and after every turn), never resolved from settings in
+  the bot — `modelSettings`, caps and per-session levels decide it
+  (2026-11-29). Re-check it on an upgrade, like `cancel_async_message`.
 - 🔴 **An event is acked only once it reached the chat**: buffered text keeps
   its `seq`, the ack is the lowest buffered seq − 1, already-delivered seqs are
   skipped on replay, and a card already sent is found in `request_cards`. A

@@ -238,8 +238,13 @@ class SdkBridge:
 
     # -- commands for bot.py ---------------------------------------------
     async def create(self, mgd: Managed, resume: bool) -> dict[str, Any]:
-        return await self.link.call("create", timeout=150, name=mgd.name, cwd=mgd.cwd,
-                                    sid=mgd.session_id, resume=resume)
+        reply = await self.link.call("create", timeout=150, name=mgd.name, cwd=mgd.cwd,
+                                     sid=mgd.session_id, resume=resume) or {}
+        # The launch card is drawn right after this: it names the model and
+        # effort the host read at the start, not waiting for `session_up`.
+        info = reply.get("info") or {}
+        self._rt(mgd.name).info.update({k: info[k] for k in ("model", "effort") if k in info})
+        return reply
 
     async def send(self, mgd: Managed, text: str, guard: bool = False) -> dict[str, Any]:
         """A prompt; HostError("request_open") when a question is open and *guard*.
@@ -643,6 +648,8 @@ class SdkBridge:
             rt.metrics_at = time.time()
             if d.get("model") and d["model"] != SYNTHETIC_MODEL:
                 rt.info["model"] = d["model"]
+            if "effort" in d:
+                rt.info["effort"] = d["effort"]
             if self._holding(name):
                 rt.usage_due = True     # announced once the card is answered
             else:
@@ -652,7 +659,11 @@ class SdkBridge:
         elif ev == "mode":
             rt.info["mode"] = d.get("mode") or rt.info.get("mode")
         elif ev == "effort":
-            rt.info["effort"] = d.get("effort") or rt.info.get("effort")
+            # None is news too: the model picked takes no effort level.
+            if "effort" in d:
+                rt.info["effort"] = d["effort"]
+            if d.get("model"):
+                rt.info["model"] = d["model"]
 
     def _title_from(self, name: str, prompt: str) -> None:
         """A session with no name but its launch one is called by its first task.

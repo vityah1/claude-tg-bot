@@ -35,6 +35,7 @@ from .actor import (
     MAX_MESSAGE_BYTES,
     SessionActor,
     StartError,
+    applied_model_effort,
     claude_bin,
     decode_inflight,
 )
@@ -209,8 +210,8 @@ class Host:
         try:
             await actor.start(resume, model or chosen.get("model"), chosen.get("mode"),
                               chosen.get("effort"))
-            if chosen.get("effort"):
-                actor.info["effort"] = chosen["effort"]
+            if chosen.get("effort") and "effort" not in actor.info:
+                actor.info["effort"] = chosen["effort"]   # the CLI did not say
         except StartError as exc:
             if self.actors.get(name) is actor:
                 del self.actors[name]
@@ -284,7 +285,17 @@ class Host:
         actor = await self._actor(c["name"])
         await actor.call(lambda cl: cl.set_model(c.get("model")), timeout=20)
         actor.info.setdefault("chosen", {})["model"] = c.get("model")
+        # Another model may take another effort, or none (a per-model
+        # `modelSettings` level, a model without effort): the card follows.
+        try:
+            applied = await actor.call(applied_model_effort, timeout=20)
+        except Exception as exc:
+            log.debug("applied settings of %s unavailable: %s", actor.name, exc)
+            applied = {}
+        actor.info.update(applied)
         self.store.set_session(actor.name, info=actor.info)
+        if applied:
+            self.emit(actor.name, "effort", applied)
         return {}
 
     async def cmd_set_effort(self, c: dict[str, Any]) -> dict[str, Any]:

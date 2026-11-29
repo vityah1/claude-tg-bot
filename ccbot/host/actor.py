@@ -168,6 +168,29 @@ async def _cancel_async(client: ClaudeSDKClient, uid: str) -> dict[str, Any]:
     return await send({"subtype": "cancel_async_message", "message_uuid": uid}, 15.0)
 
 
+async def applied_model_effort(client: ClaudeSDKClient,
+                               timeout: float = 15.0) -> dict[str, Any]:
+    """The model and reasoning effort the CLI applies now: {"model", "effort"}.
+
+    Neither the server info nor the init message names the effort, and the
+    model comes only with the first turn — so a new session's card showed
+    neither (2026-11-29). `get_settings` answers at once with what the CLI
+    resolved from the flags, `modelSettings` and `effortLevel`; the effort is
+    None for a model that takes none. A private control request, like
+    `_cancel_async` — re-check it on an SDK or CLI upgrade.
+    """
+    query = getattr(client, "_query", None)
+    send = getattr(query, "_send_control_request", None)
+    if send is None:
+        return {}
+    reply = await send({"subtype": "get_settings"}, timeout)
+    applied = reply.get("applied") if isinstance(reply, dict) else None
+    if not isinstance(applied, dict) or not applied.get("model"):
+        return {}
+    return {"model": str(applied["model"]),
+            "effort": str(applied["effort"]) if applied.get("effort") else None}
+
+
 class SessionActor:
     def __init__(self, host: Host, name: str, sid: str, cwd: str):
         self.host = host
@@ -260,6 +283,11 @@ class SessionActor:
                         "mode": server.get("current_permission_mode"),
                         "account": (server.get("account") or {}).get("email"),
                     })
+                try:
+                    # Short: the session is not ready until this returns.
+                    self.info.update(await applied_model_effort(client, 5.0))
+                except Exception as exc:
+                    log.debug("[%s] applied settings unavailable: %s", self.name, exc)
                 self.state = "idle"
                 self.ready.set()
                 self.host.emit(self.name, "session_up",
@@ -587,9 +615,18 @@ class SessionActor:
             return
         ctx = {k: cu.get(k) for k in ("totalTokens", "maxTokens", "percentage")}
         self.info["context"] = ctx
+        # The effort follows the turn: an `/effort` sent from the chat is a
+        # queued prompt, so a model picked before it ran read the old level.
+        # The model stays the one the answers name (a fallback shows there).
+        with contextlib.suppress(Exception):
+            applied = await self.call(applied_model_effort, timeout=20)
+            if applied:
+                self.info["effort"] = applied["effort"]
         self.host.store.set_session(self.name, info=self.info)
         self.host.emit(self.name, "metrics", {"context": ctx, "limits": self.limits,
-                                             "model": self.info.get("model")}, journal=False)
+                                             "model": self.info.get("model"),
+                                             "effort": self.info.get("effort")},
+                       journal=False)
 
     # -- questions and permissions ---------------------------------------
     async def _can_use_tool(self, tool: str, input_: dict[str, Any],

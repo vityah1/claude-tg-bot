@@ -1766,7 +1766,9 @@ class CCBot:
                 f"<b>{html.escape(str(m.get('displayName') or m.get('value')))}</b> — "
                 f"{html.escape(str(m.get('description') or ''))}" for m in models]
         else:
-            here = next((m for m in models if m.get("resolvedModel") == current), None) \
+            # "claude-opus-5-5[1m]" is the same model as its resolvedModel.
+            base = current.partition("[")[0]
+            here = next((m for m in models if m.get("resolvedModel") == base), None) \
                 or (models[0] if models else {})
             levels = [str(x) for x in here.get("supportedEffortLevels") or []]
             kb = sdk_effort_kb(mgd.session_id, levels, str(info.get("effort") or ""))
