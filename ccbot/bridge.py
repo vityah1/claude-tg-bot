@@ -102,11 +102,6 @@ class _Rt:
     # Metrics arrived while a card held the session: checked once it is free.
     usage_due: bool = False
 
-    @property
-    def account(self) -> str:
-        """The account the host reports for the session, for the limit alerts."""
-        return str(self.info.get("account") or "")
-
 
 @dataclass
 class _Req:

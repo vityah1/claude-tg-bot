@@ -201,9 +201,9 @@ class Watcher:
                 icon = "🔴" if reached >= 90 else ("🟠" if reached >= 75 else "🟡")
                 who = ""
                 if key != "ctx":
-                    # The host knows the session's account; the transcript
-                    # is the fallback.
-                    email = getattr(rt, "account", "") or await account.email_for(
+                    # The transcript, never what the host read at start: a
+                    # /login moves a running session to the new account.
+                    email = await account.email_for(
                         session_id, since=await sess.started_at(session_id))
                     who = f" · {email}" if email else ""
                 await self._say(f"{icon} {name}: {note} — {pct}%{who}",
