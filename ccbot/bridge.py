@@ -33,7 +33,7 @@ from aiogram import Bot
 from aiogram.types import CallbackQuery, InlineKeyboardButton, InlineKeyboardMarkup, Message
 from aiogram.utils.keyboard import InlineKeyboardBuilder
 
-from . import rich
+from . import account, rich
 from .host.protocol import SYNTHETIC_MODEL
 from .hostlink import HostError, HostLink
 from .i18n import _, ngettext
@@ -186,15 +186,17 @@ class SdkBridge:
         self.again_next = int(store.meta_get("sdk_again_next") or 0) or \
             (max(self.again, default=0) + 1)
         # Sessions stopped by the account limit, continued once it lifts
-        # (launch name -> {"at": resetsAt}); `fired` keeps the limit last
-        # continued after, so a session refused again is not looped on.
+        # (launch name -> {"at": resetsAt, "login": the account it hit the
+        # limit on}); `fired` keeps the limit last continued after, so a
+        # session refused again is not looped on.
         self.resume_due: dict[str, dict[str, Any]] = {}
         self.resume_fired: dict[str, int] = {}
         try:
             saved = json.loads(store.meta_get("limit_resume") or "{}")
             self.resume_due = {str(k): {"at": int(v["at"]), "type": str(v.get("type") or ""),
                                         "msg": int(v.get("msg") or 0),
-                                        "text": str(v.get("text") or "")}
+                                        "text": str(v.get("text") or ""),
+                                        "login": str(v.get("login") or "")}
                                for k, v in (saved.get("due") or {}).items()}
             self.resume_fired = {str(k): int(v) for k, v in (saved.get("fired") or {}).items()}
         except (ValueError, TypeError, KeyError, AttributeError):
@@ -796,7 +798,8 @@ class SdkBridge:
             return
         if (self.resume_due.get(name) or {}).get("at") == at:
             return                      # a replayed turn end
-        entry: dict[str, Any] = {"at": at, "type": str(d.get("limit_type") or "")}
+        entry: dict[str, Any] = {"at": at, "type": str(d.get("limit_type") or ""),
+                                 "login": account.login_key()}
         self.resume_due[name] = entry
         self._save_resume()
         log.info("limit resume scheduled: %s at %s", name, at)
@@ -811,18 +814,23 @@ class SdkBridge:
             self._save_resume()
 
     async def _resume_due(self, now: float) -> None:
+        login = account.login_key() if self.resume_due else ""
         for name, entry in list(self.resume_due.items()):
             at = int(entry.get("at") or 0)
-            if at + _RESUME_SLACK > now:
+            # A login to another account lifts the limit for every session
+            # of the profile at once: they take the new credentials with
+            # their next request (`account.py`), no need to wait for `at`.
+            moved = bool(login and entry.get("login") and entry["login"] != login)
+            if at + _RESUME_SLACK > now and not moved:
                 continue
             try:
-                await self._resume_one(name, at, now)
+                await self._resume_one(name, at, now, moved=moved)
             except Exception as exc:
                 # One session's failure must not hold up the others.
                 log.exception("limit resume of %s failed", name)
                 await self._report_failure(exc)
 
-    async def _resume_one(self, name: str, at: int, now: float) -> None:
+    async def _resume_one(self, name: str, at: int, now: float, *, moved: bool = False) -> None:
         mgd = self.store.by_name(name)
         if mgd is None:
             self._drop_resume(name, "closed")
@@ -838,8 +846,11 @@ class SdkBridge:
             self._drop_resume(name, "taken" if state == "busy" else "waiting")
             return
         # The intent is written before the call: a crash never sends it twice.
-        self.resume_due.pop(name, None)
-        self.resume_fired[name] = at
+        entry = self.resume_due.pop(name, None) or {}
+        if not moved:
+            # After a login the limit has not lifted for the old account: a
+            # refusal on the new one schedules afresh, keyed by its login.
+            self.resume_fired[name] = at
         self._save_resume()
         try:
             # TRANSLATORS: the prompt sent to Claude when a limit lifts, an imperative.
@@ -848,7 +859,14 @@ class SdkBridge:
             log.warning("limit resume of %s refused: %s", name, exc)
             await self._resume_failed(mgd)
             return
-        log.info("limit resume sent: %s", name)
+        log.info("limit resume sent: %s%s", name, " (another login)" if moved else "")
+        if moved:
+            if entry.get("msg") and entry.get("text"):
+                await self._settle_resume(int(entry["msg"]), str(entry["text"]) + "\n\n"
+                    + _("▶️ Continued earlier: you logged in to another account."))
+            await self._say(_("▶️ <b>{name}: another account — continuing</b>").format(
+                name=html.escape(mgd.full_label)), mgd.session_id, parse_mode="HTML")
+            return
         await self._say(_("▶️ <b>{name}: limit reset — continuing</b>").format(
             name=html.escape(mgd.full_label)), mgd.session_id, parse_mode="HTML")
 

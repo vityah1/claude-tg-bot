@@ -144,7 +144,9 @@ is restarted after a schema change.
   no cancel button — he is asleep): the host hands `limit_resets_at` with
   `turn_end`, the bridge keeps `meta.limit_resume` and sends «Continue.»
   `_RESUME_SLACK` (60 s) after it; any send or `turn_start` drops the entry,
-  `fired` stops a loop on the same limit. `credits_required` is not a wait
+  `fired` stops a loop on the same limit. A `/login` to another account
+  (`account.login_key()` differs from the entry's `login`) continues it at
+  once, without `fired` (2026-12-07). `credits_required` is not a wait
   but «🧠 Change model» (`_model_refused`).
 - 🔴 **«💬 Discuss» answers nothing**: it denies with "ask what to clarify",
   so the next message is the reply to that.

@@ -84,7 +84,7 @@ class _Entry:
 
 
 _cache: dict[str, _Entry] = {}
-_login_cache: tuple[float, str] = (0.0, "")
+_login_cache: tuple[float, str, str] = (0.0, "", "")
 # Organisation id -> the address last seen with it.
 # Organisation id -> every address seen with it. An organisation can hold
 # several accounts (a team), and then the id alone names none of them. Kept on
@@ -399,14 +399,28 @@ def note_login(session_id: str, email: str) -> None:
 
 def current_login() -> str:
     """The account of the last `/login` (default profile) — never per session."""
+    return _read_login()[0]
+
+
+def login_key() -> str:
+    """What tells one login from another: organisation and address.
+
+    A token refresh rewrites the credentials but keeps both, so only a login
+    to another account (or organisation) changes it. "" when unknown.
+    """
+    email, org = _read_login()
+    return f"{org}:{email}" if email or org else ""
+
+
+def _read_login() -> tuple[str, str]:
     global _login_cache
     path = _claude_json()
     try:
         mtime = path.stat().st_mtime
     except OSError:
-        return ""
+        return "", ""
     if mtime == _login_cache[0]:
-        return _login_cache[1]
+        return _login_cache[1], _login_cache[2]
     try:
         data = json.loads(path.read_text())
         acct = data.get("oauthAccount") or {}
@@ -415,7 +429,8 @@ def current_login() -> str:
     except (OSError, ValueError, AttributeError):
         email, org = "", ""
     email = email if isinstance(email, str) else ""
-    if isinstance(org, str):
+    org = org if isinstance(org, str) else ""
+    if org:
         _learn(org, email)
-    _login_cache = (mtime, email)
-    return _login_cache[1]
+    _login_cache = (mtime, email, org)
+    return email, org
