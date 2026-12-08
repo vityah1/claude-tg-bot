@@ -145,8 +145,13 @@ is restarted after a schema change.
   `turn_end`, the bridge keeps `meta.limit_resume` and sends «Continue.»
   `_RESUME_SLACK` (60 s) after it; any send or `turn_start` drops the entry,
   `fired` stops a loop on the same limit. A `/login` to another account
-  (`account.login_key()` differs from the entry's `login`) continues it at
-  once, without `fired` (2026-12-07). `credits_required` is not a wait
+  (`account.login_key()` differs from the entry's `login`) continues it
+  without `fired` (2026-12-07), but only once the new account lets it
+  through (2026-12-08): a reset already seen on that login
+  (`meta.limit_resume.logins`) moves every entry to it (`_move_to`); else
+  one session goes first (`resume_probe`) and the rest follow its first
+  tool call or clean turn end (`probe_passed`), or take its refusal's
+  reset. `credits_required` is not a wait
   but «🧠 Change model» (`_model_refused`).
 - 🔴 **«💬 Discuss» answers nothing**: it denies with "ask what to clarify",
   so the next message is the reply to that.

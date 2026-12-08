@@ -57,6 +57,10 @@ _MODEL_REFUSED = "credits_required"
 _RESUME_SLACK = 60
 # How long past that an offline host is waited for before giving up.
 _RESUME_GIVEUP = 3600
+# After a login to another account one stopped session goes first: the rest
+# follow once it gets going, or wait for the new account's own reset if it is
+# refused too. Past this the probe is given up on and the rest go anyway.
+_PROBE_WAIT = 600
 # A limit that lifted longer ago than this (a journal replayed after a long
 # outage) is history, not a reason to continue.
 _RESUME_STALE = 6 * 3600
@@ -191,6 +195,13 @@ class SdkBridge:
         # session refused again is not looped on.
         self.resume_due: dict[str, dict[str, Any]] = {}
         self.resume_fired: dict[str, int] = {}
+        # When each login's limit lifts, as its last refusal said (login key ->
+        # resetsAt): logging back in to a limited account waits for it.
+        self.login_limits: dict[str, int] = {}
+        # The session sent first after a login ({"name", "login", "sent"}),
+        # and the login it went through on.
+        self.resume_probe: dict[str, Any] = {}
+        self.login_ok, self.login_ok_at = "", 0.0
         try:
             saved = json.loads(store.meta_get("limit_resume") or "{}")
             self.resume_due = {str(k): {"at": int(v["at"]), "type": str(v.get("type") or ""),
@@ -199,8 +210,18 @@ class SdkBridge:
                                         "login": str(v.get("login") or "")}
                                for k, v in (saved.get("due") or {}).items()}
             self.resume_fired = {str(k): int(v) for k, v in (saved.get("fired") or {}).items()}
+            self.login_limits = {str(k): int(v) for k, v in (saved.get("logins") or {}).items()}
+            probe = saved.get("probe") or {}
+            if probe.get("name"):
+                self.resume_probe = {"name": str(probe["name"]),
+                                     "login": str(probe.get("login") or ""),
+                                     "sent": float(probe.get("sent") or 0)}
+            self.login_ok = str(saved.get("login_ok") or "")
+            self.login_ok_at = float(saved.get("login_ok_at") or 0)
         except (ValueError, TypeError, KeyError, AttributeError):
             self.resume_due, self.resume_fired = {}, {}
+            self.login_limits, self.resume_probe = {}, {}
+            self.login_ok, self.login_ok_at = "", 0.0
         # Sessions to wake after a host restart cut their background tasks
         # (launch name -> {"epoch", "tasks", "at"}); `done` keeps the last wake
         # per session, so a replay or a crash loop never wakes it twice.
@@ -603,6 +624,7 @@ class SdkBridge:
             self._buffer(rt, d.get("text") or "", seq)
             rt.turn_texts += 1
         elif ev == "tool":
+            self.probe_passed(name)     # only a model let through calls tools
             if d.get("name") not in _CARD_TOOLS:
                 self._buffer(rt, "🔧 " + _summarise_tool(d), seq)
         elif ev == "prompt_taken":
@@ -620,6 +642,11 @@ class SdkBridge:
             self._title_from(name, d.get("text") or "")
         elif ev == "turn_end":
             await self._turn_end(name, rt, d, seq)
+            if not d.get("is_error") and d.get("terminal_reason") not in (
+                    "aborted_streaming", "aborted_tools"):
+                self.probe_passed(name)
+            elif not (d.get("api_error_status") == 429 and d.get("limit_resets_at")):
+                self.probe_failed(name)     # says nothing of the limit: try another
         elif ev == "session_state":
             rt.state = d.get("state") or rt.state
             if rt.state in ("idle", "dormant", "closed"):
@@ -640,6 +667,8 @@ class SdkBridge:
         elif ev == "notice":
             await self._notice(name, rt, d, seq)
         elif ev == "metrics":
+            if d.get("status") in ("allowed", "allowed_warning"):
+                self.probe_passed(name)
             rt.limits = d.get("limits") or rt.limits
             rt.context = d.get("context") or rt.context
             rt.metrics_at = time.time()
@@ -745,6 +774,7 @@ class SdkBridge:
         if not self._holding(name):
             await self._flush(name)
         if refused:
+            self.probe_failed(name)     # the model, not the account limit
             await self._model_refused(name)
         else:
             await self._limit_wait(name, d)
@@ -753,8 +783,11 @@ class SdkBridge:
     def _save_resume(self) -> None:
         old = time.time() - 86400
         self.resume_fired = {k: v for k, v in self.resume_fired.items() if v > old}
+        self.login_limits = {k: v for k, v in self.login_limits.items() if v > old}
         self.store.meta_set("limit_resume", json.dumps(
-            {"due": self.resume_due, "fired": self.resume_fired}))
+            {"due": self.resume_due, "fired": self.resume_fired, "logins": self.login_limits,
+             "probe": self.resume_probe, "login_ok": self.login_ok,
+             "login_ok_at": self.login_ok_at}))
 
     def _drop_resume(self, name: str, why: str = "taken") -> None:
         """Forget a planned continue; its announcement says why, or it would
@@ -790,16 +823,29 @@ class SdkBridge:
                 or d.get("queued")
                 or d.get("limit_code") == _MODEL_REFUSED or at < time.time() - _RESUME_STALE):
             return
+        old = self.resume_due.get(name) or {}
+        if old.get("at") == at:
+            return                      # a replayed turn end
+        # The account that refused: a session not continued since the login
+        # changed was still refused on the one it stopped on.
+        login = str(old.get("login") or "") or account.login_key()
+        if login and self.login_limits.get(login) != at:
+            self.login_limits[login] = at
+            if self.login_ok == login:
+                self.login_ok = ""      # it went through before, not now
+            self._save_resume()
+        if self.resume_probe.get("name") == name:
+            log.info("limit resume probe %s refused: %s waits too", name, login)
+            self.resume_probe = {}
+            self._save_resume()
         mgd = self.store.by_name(name)
         if mgd is None:
             return
         if self.resume_fired.get(name) == at:
             log.info("limit resume: %s refused again before %s, not looping", name, at)
             return
-        if (self.resume_due.get(name) or {}).get("at") == at:
-            return                      # a replayed turn end
         entry: dict[str, Any] = {"at": at, "type": str(d.get("limit_type") or ""),
-                                 "login": account.login_key()}
+                                 "login": login}
         self.resume_due[name] = entry
         self._save_resume()
         log.info("limit resume scheduled: %s at %s", name, at)
@@ -815,60 +861,167 @@ class SdkBridge:
 
     async def _resume_due(self, now: float) -> None:
         login = account.login_key() if self.resume_due else ""
+        moved = [n for n, e in self.resume_due.items()
+                 if login and e.get("login") and e["login"] != login]
+        if moved:
+            moved = await self._after_login(moved, login, now)
         for name, entry in list(self.resume_due.items()):
             at = int(entry.get("at") or 0)
             # A login to another account lifts the limit for every session
             # of the profile at once: they take the new credentials with
-            # their next request (`account.py`), no need to wait for `at`.
-            moved = bool(login and entry.get("login") and entry["login"] != login)
-            if at + _RESUME_SLACK > now and not moved:
+            # their next request (`account.py`) — once the new account is
+            # known to let them through (`_after_login`).
+            go = name in moved
+            if at + _RESUME_SLACK > now and not go:
                 continue
+            if not go and login and entry.get("login") and entry["login"] != login:
+                continue            # waits for the probe of the new login
             try:
-                await self._resume_one(name, at, now, moved=moved)
+                await self._resume_one(name, at, now, moved=go)
             except Exception as exc:
                 # One session's failure must not hold up the others.
                 log.exception("limit resume of %s failed", name)
                 await self._report_failure(exc)
 
-    async def _resume_one(self, name: str, at: int, now: float, *, moved: bool = False) -> None:
+    async def _after_login(self, moved: list[str], login: str, now: float) -> list[str]:
+        """Which sessions stopped on another account may go now.
+
+        The new account may be at its limit too (2026-12-08: he logged in to
+        one with 20 minutes left and every session got «Continue.» only to be
+        refused). A limit already seen on it moves them to its reset; else one
+        session goes first and the rest follow once it gets going.
+        """
+        known = self.login_limits.get(login, 0)
+        if known + _RESUME_SLACK > now:
+            await self._move_to(moved, login, known)
+            return []
+        if self.login_ok == login and now - self.login_ok_at < _PROBE_WAIT:
+            return moved
+        probe = self.resume_probe
+        if probe and probe.get("login") != login:
+            self.resume_probe = probe = {}      # a login since left
+            self._save_resume()
+        if probe:
+            if now - float(probe.get("sent") or 0) < _PROBE_WAIT:
+                return []
+            log.info("limit resume probe %s silent, continuing the rest", probe.get("name"))
+            self.resume_probe, self.login_ok, self.login_ok_at = {}, login, now
+            self._save_resume()
+            return moved
+        for name in moved:
+            entry = self.resume_due.get(name)
+            if entry is None:
+                continue                # dropped while an earlier one was sent
+            try:
+                if await self._resume_one(name, int(entry.get("at") or 0), now,
+                                          moved=True, probe=login):
+                    return []
+            except Exception as exc:
+                log.exception("limit resume probe of %s failed", name)
+                self.resume_probe = {}
+                self._save_resume()
+                await self._report_failure(exc)
+        return []
+
+    def probe_passed(self, name: str) -> None:
+        """The session sent first after a login got going: the rest may follow."""
+        probe = self.resume_probe
+        if probe.get("name") != name:
+            return
+        log.info("limit resume probe %s went through on %s", name, probe.get("login"))
+        self.resume_probe = {}
+        self.login_ok, self.login_ok_at = str(probe.get("login") or ""), time.time()
+        self._save_resume()
+
+    def probe_failed(self, name: str) -> None:
+        """The session sent first ended in a way that tells nothing of the
+        limit (an interrupt, an overload): another one goes first instead."""
+        if self.resume_probe.get("name") != name:
+            return
+        log.info("limit resume probe %s inconclusive", name)
+        self.resume_probe = {}
+        self._save_resume()
+
+    async def _move_to(self, names: list[str], login: str, at: int) -> None:
+        """The new account is at its limit too: these wait for its reset."""
+        labels = []
+        when, resume = Limit("", 0, at).reset_text, Limit("", 0, at + _RESUME_SLACK).reset_text
+        note = _("⏸ The new account is at its limit too. "
+                 "I will continue it myself: {resume}.").format(resume=resume)
+        for name in names:
+            entry = self.resume_due.get(name)
+            if entry is None:
+                continue                # dropped during an earlier edit
+            entry.update(at=at, login=login)
+            mgd = self.store.by_name(name)
+            if mgd is not None:
+                labels.append(html.escape(mgd.full_label))
+            if entry.get("msg") and entry.get("text"):
+                entry["text"] = str(entry["text"]) + "\n\n" + note
+                await self._settle_resume(int(entry["msg"]), entry["text"])
+        self._save_resume()
+        log.info("limit resume moved to %s's reset %s: %s", login, at, ", ".join(names))
+        if labels:
+            await self._say(
+                _("⏸ <b>The new account is at its limit too</b>") + "\n\n"
+                + _("It lifts: {when}.\nI will continue them myself: {resume}.").format(
+                    when=when, resume=resume)
+                + "\n" + "\n".join("• " + label for label in labels),
+                parse_mode="HTML")
+
+    async def _resume_one(self, name: str, at: int, now: float, *, moved: bool = False,
+                          probe: str = "") -> bool:
+        """Send «Continue.»; True once sent. `probe`: the login it tests."""
         mgd = self.store.by_name(name)
         if mgd is None:
             self._drop_resume(name, "closed")
-            return
+            return False
         state = self.state(mgd)
         if state == "offline":
             if now - at > _RESUME_GIVEUP:
                 self._drop_resume(name, "failed")   # said by its own message
                 await self._resume_failed(mgd)
-            return
+            return False
         if state in ("busy", "waiting"):
             # Already moving, or asking him something.
             self._drop_resume(name, "taken" if state == "busy" else "waiting")
-            return
+            return False
         # The intent is written before the call: a crash never sends it twice.
         entry = self.resume_due.pop(name, None) or {}
         if not moved:
             # After a login the limit has not lifted for the old account: a
             # refusal on the new one schedules afresh, keyed by its login.
             self.resume_fired[name] = at
+        if probe:
+            self.resume_probe = {"name": name, "login": probe, "sent": now}
         self._save_resume()
         try:
             # TRANSLATORS: the prompt sent to Claude when a limit lifts, an imperative.
             await self.send(mgd, _("Continue."), guard=True)
         except HostError as exc:
             log.warning("limit resume of %s refused: %s", name, exc)
+            if probe:
+                self.resume_probe = {}
+                self._save_resume()
             await self._resume_failed(mgd)
-            return
-        log.info("limit resume sent: %s%s", name, " (another login)" if moved else "")
+            return False
+        log.info("limit resume sent: %s%s", name,
+                 " (probe of another login)" if probe else " (another login)" if moved else "")
         if moved:
             if entry.get("msg") and entry.get("text"):
                 await self._settle_resume(int(entry["msg"]), str(entry["text"]) + "\n\n"
                     + _("▶️ Continued earlier: you logged in to another account."))
-            await self._say(_("▶️ <b>{name}: another account — continuing</b>").format(
-                name=html.escape(mgd.full_label)), mgd.session_id, parse_mode="HTML")
-            return
+            text = _("▶️ <b>{name}: another account — continuing</b>").format(
+                name=html.escape(mgd.full_label))
+            if probe and any(e.get("login") and e["login"] != probe
+                             for e in self.resume_due.values()):
+                text += "\n\n" + _("It goes first: the other stopped sessions follow "
+                                     "once the new account lets it through.")
+            await self._say(text, mgd.session_id, parse_mode="HTML")
+            return True
         await self._say(_("▶️ <b>{name}: limit reset — continuing</b>").format(
             name=html.escape(mgd.full_label)), mgd.session_id, parse_mode="HTML")
+        return True
 
     async def _resume_failed(self, mgd: Managed) -> None:
         await self._say(

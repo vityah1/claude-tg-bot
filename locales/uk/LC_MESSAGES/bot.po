@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: claude-tg-bot 1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/\n"
-"POT-Creation-Date: 2026-12-07 20:52+0000\n"
+"POT-Creation-Date: 2026-12-08 18:54+0000\n"
 "PO-Revision-Date: 2026-08-24 20:08+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: uk\n"
@@ -841,11 +841,11 @@ msgstr "Модель: {value}"
 msgid "Effort: {value}"
 msgstr "Роздуми: {value}"
 
-#: ccbot/bot.py:1814 ccbot/bridge.py:1266
+#: ccbot/bot.py:1814 ccbot/bridge.py:1384
 msgid "This question is no longer open"
 msgstr "Це питання вже закрите"
 
-#: ccbot/bot.py:1817 ccbot/bridge.py:1315
+#: ccbot/bot.py:1817 ccbot/bridge.py:1433
 msgid "The card was out of date — it is shown again"
 msgstr "Картка застаріла — показую її заново"
 
@@ -1816,40 +1816,40 @@ msgstr ""
 "\n"
 "Задай шлях у .env: <code>CCBOT_CLAUDE_BIN=/шлях/до/claude</code>"
 
-#: ccbot/bridge.py:275
+#: ccbot/bridge.py:294
 #, python-brace-format
 msgid "⚠️ The side question to <b>{name}</b> got no answer: <code>{error}</code>"
 msgstr ""
 "⚠️ Бічне питання до <b>{name}</b> лишилося без відповіді: "
 "<code>{error}</code>"
 
-#: ccbot/bridge.py:287
+#: ccbot/bridge.py:306
 #, python-brace-format
 msgid "🗨 Side question (/btw): {question}"
 msgstr "🗨 Бічне питання (/btw): {question}"
 
-#: ccbot/bridge.py:289
+#: ccbot/bridge.py:308
 msgid "(no answer)"
 msgstr "(без відповіді)"
 
-#: ccbot/bridge.py:324
+#: ccbot/bridge.py:343
 msgid "⏹ Closed to send a message"
 msgstr "⏹ Закрито, щоб надіслати повідомлення"
 
-#: ccbot/bridge.py:427 ccbot/bridge.py:556 ccbot/bridge.py:635
-#: ccbot/bridge.py:1270 ccbot/bridge.py:1433
+#: ccbot/bridge.py:446 ccbot/bridge.py:575 ccbot/bridge.py:657
+#: ccbot/bridge.py:1388 ccbot/bridge.py:1551
 msgid "⏹ Question closed"
 msgstr "⏹ Питання закрито"
 
-#: ccbot/bridge.py:432
+#: ccbot/bridge.py:451
 msgid "⬇️ Shown again below"
 msgstr "⬇️ Показано ще раз нижче"
 
-#: ccbot/bridge.py:453
+#: ccbot/bridge.py:472
 msgid "✅ The session host is back — SDK sessions are reachable again."
 msgstr "✅ Хост сесій знову на зв'язку — SDK-сесії знову доступні."
 
-#: ccbot/bridge.py:466
+#: ccbot/bridge.py:485
 msgid ""
 "⚠️ <b>The session host is not answering.</b>\n"
 "\n"
@@ -1862,7 +1862,7 @@ msgstr ""
 "сам — якщо це триває, дивіться <code>journalctl --user -u claude-tg-"
 "host</code>."
 
-#: ccbot/bridge.py:477
+#: ccbot/bridge.py:496
 #, python-brace-format
 msgid ""
 "⚠️ <b>The SDK session bridge has crashed</b>\n"
@@ -1875,7 +1875,7 @@ msgstr ""
 "\n"
 "Подробиці в /log."
 
-#: ccbot/bridge.py:493
+#: ccbot/bridge.py:512
 #, python-brace-format
 msgid ""
 "⏳ <b>{name}</b>\n"
@@ -1884,7 +1884,7 @@ msgstr ""
 "⏳ <b>{name}</b>\n"
 "працює вже {minutes} хв"
 
-#: ccbot/bridge.py:567
+#: ccbot/bridge.py:586
 msgid ""
 "⚠️ The bot was away longer than the session host keeps its journal: some "
 "SDK output may be missing from the chat."
@@ -1892,33 +1892,33 @@ msgstr ""
 "⚠️ Бота не було довше, ніж хост сесій зберігає журнал: частини відповідей"
 " SDK-сесій у чаті може бракувати."
 
-#: ccbot/bridge.py:730
+#: ccbot/bridge.py:754
 msgid "⏹ Interrupted."
 msgstr "⏹ Перервано."
 
-#: ccbot/bridge.py:736
+#: ccbot/bridge.py:760
 #, python-brace-format
 msgid "⚠️ The turn ended with an error{status}: {detail}"
 msgstr "⚠️ Хід завершився з помилкою{status}: {detail}"
 
-#: ccbot/bridge.py:768
+#: ccbot/bridge.py:794
 msgid "✔️ Not needed: the session got a message before that."
 msgstr "✔️ Не знадобилось: сесія раніше отримала повідомлення."
 
-#: ccbot/bridge.py:769
+#: ccbot/bridge.py:795
 msgid "⏹ Not continued: the session was closed."
 msgstr "⏹ Не продовжено: сесію закрито."
 
-#: ccbot/bridge.py:770
+#: ccbot/bridge.py:796
 msgid "⏸ Not continued: the session is waiting for your answer."
 msgstr "⏸ Не продовжено: сесія чекає вашої відповіді."
 
-#: ccbot/bridge.py:806
+#: ccbot/bridge.py:842
 #, python-brace-format
 msgid "⏸ <b>{name}: the account limit is reached</b>"
 msgstr "⏸ <b>{name}: ліміт акаунта вичерпано</b>"
 
-#: ccbot/bridge.py:808
+#: ccbot/bridge.py:844
 #, python-brace-format
 msgid ""
 "It lifts: {when}.\n"
@@ -1927,44 +1927,72 @@ msgstr ""
 "Відновиться: {when}.\n"
 "Продовжу сесію сам: {resume}."
 
+#: ccbot/bridge.py:917
+#, python-brace-format
+msgid ""
+"⏸ The new account is at its limit too. I will continue it myself: "
+"{resume}."
+msgstr "⏸ Новий акаунт теж на ліміті. Продовжу сесію сам: {resume}."
+
+#: ccbot/bridge.py:932
+msgid "⏸ <b>The new account is at its limit too</b>"
+msgstr "⏸ <b>Новий акаунт теж на ліміті</b>"
+
+#: ccbot/bridge.py:933
+#, python-brace-format
+msgid ""
+"It lifts: {when}.\n"
+"I will continue them myself: {resume}."
+msgstr ""
+"Відновиться: {when}.\n"
+"Продовжу ці сесії сам: {resume}."
+
 #. TRANSLATORS: the prompt sent to Claude when a limit lifts, an imperative.
-#: ccbot/bridge.py:857
+#: ccbot/bridge.py:966
 msgid "Continue."
 msgstr "Продовжуй"
 
-#: ccbot/bridge.py:866
+#: ccbot/bridge.py:979
 msgid "▶️ Continued earlier: you logged in to another account."
 msgstr "▶️ Продовжено раніше: ви увійшли в інший акаунт."
 
-#: ccbot/bridge.py:867
+#: ccbot/bridge.py:980
 #, python-brace-format
 msgid "▶️ <b>{name}: another account — continuing</b>"
 msgstr "▶️ <b>{name}: інший акаунт — продовжую</b>"
 
-#: ccbot/bridge.py:870
+#: ccbot/bridge.py:983
+msgid ""
+"It goes first: the other stopped sessions follow once the new account "
+"lets it through."
+msgstr ""
+"Вона йде першою: решта зупинених сесій піде, щойно новий акаунт її "
+"пропустить."
+
+#: ccbot/bridge.py:987
 #, python-brace-format
 msgid "▶️ <b>{name}: limit reset — continuing</b>"
 msgstr "▶️ <b>{name}: ліміт відновився — продовжую</b>"
 
-#: ccbot/bridge.py:875
+#: ccbot/bridge.py:993
 #, python-brace-format
 msgid "⚠️ <b>{name}: could not continue after the limit</b>"
 msgstr "⚠️ <b>{name}: не вдалося продовжити після ліміту</b>"
 
-#: ccbot/bridge.py:877 ccbot/bridge.py:1048
+#: ccbot/bridge.py:995 ccbot/bridge.py:1166
 msgid "Send it a message yourself to carry on."
 msgstr "Щоб продовжити, напишіть у сесію самі."
 
-#: ccbot/bridge.py:886
+#: ccbot/bridge.py:1004
 #, python-brace-format
 msgid "⛔ <b>{name}: this model is not available on this account</b>"
 msgstr "⛔ <b>{name}: модель недоступна на цьому акаунті</b>"
 
-#: ccbot/bridge.py:888
+#: ccbot/bridge.py:1006
 msgid "The message was not carried out. Pick another model and send it again."
 msgstr "Повідомлення не виконане. Оберіть іншу модель і надішліть його знову."
 
-#: ccbot/bridge.py:902
+#: ccbot/bridge.py:1020
 #, python-brace-format
 msgid ""
 "🧹 <b>{name}</b>: context cleared — the session was given a new id, and I "
@@ -1973,42 +2001,42 @@ msgstr ""
 "🧹 <b>{name}</b>: контекст очищено — сесія отримала новий id, стежу далі "
 "за нею."
 
-#: ccbot/bridge.py:914
+#: ccbot/bridge.py:1032
 #, python-brace-format
 msgid "⚠️ <b>{name}</b>: the Claude process has ended."
 msgstr "⚠️ <b>{name}</b>: процес Claude завершився."
 
-#: ccbot/bridge.py:917
+#: ccbot/bridge.py:1035
 msgid "The session is resting: your next message resumes it with its context."
 msgstr "Сесія спить: ваше наступне повідомлення продовжить її з усім контекстом."
 
-#: ccbot/bridge.py:919
+#: ccbot/bridge.py:1037
 msgid "Cut off with it:"
 msgstr "Разом із ним обірвано:"
 
-#: ccbot/bridge.py:927
+#: ccbot/bridge.py:1045
 msgid "🗜 Context compacted."
 msgstr "🗜 Контекст стиснуто."
 
-#: ccbot/bridge.py:931
+#: ccbot/bridge.py:1049
 #, python-brace-format
 msgid "⚠️ Claude reported an error: {error}"
 msgstr "⚠️ Claude повідомив про помилку: {error}"
 
-#: ccbot/bridge.py:940
+#: ccbot/bridge.py:1058
 msgid "🔌 <b>The session host was restarted.</b>"
 msgstr "🔌 <b>Хост сесій перезапустився.</b>"
 
-#: ccbot/bridge.py:941
+#: ccbot/bridge.py:1059
 msgid "SDK sessions are resting and wake up with your next message."
 msgstr "SDK-сесії сплять і прокинуться з вашим наступним повідомленням."
 
-#: ccbot/bridge.py:945
+#: ccbot/bridge.py:1063
 #, python-brace-format
 msgid "✂️ <b>{name}</b> was cut off in the middle of:"
 msgstr "✂️ <b>{name}</b> обірвано посеред:"
 
-#: ccbot/bridge.py:957
+#: ccbot/bridge.py:1075
 #, python-brace-format
 msgid "⏳ <b>{name}</b>: a background task was cut off:"
 msgid_plural "⏳ <b>{name}</b>: background tasks were cut off:"
@@ -2016,11 +2044,11 @@ msgstr[0] "⏳ <b>{name}</b>: обірвалась фонова задача:"
 msgstr[1] "⏳ <b>{name}</b>: обірвались фонові задачі:"
 msgstr[2] "⏳ <b>{name}</b>: обірвались фонові задачі:"
 
-#: ccbot/bridge.py:972
+#: ccbot/bridge.py:1090
 msgid "▶️ I will wake it myself to check on them."
 msgstr "▶️ Розбуджу її сам, щоб перевірила."
 
-#: ccbot/bridge.py:974
+#: ccbot/bridge.py:1092
 #, python-brace-format
 msgid "❓ {count} open question was closed with it."
 msgid_plural "❓ {count} open questions were closed with it."
@@ -2029,7 +2057,7 @@ msgstr[1] "❓ Разом із ним закрито {count} відкриті п
 msgstr[2] "❓ Разом із ним закрито {count} відкритих питань."
 
 #. TRANSLATORS: a prompt sent to Claude itself, not a chat text.
-#: ccbot/bridge.py:1028
+#: ccbot/bridge.py:1146
 #, python-brace-format
 msgid ""
 "Continue. The session host restarted and your background task was cut "
@@ -2058,161 +2086,161 @@ msgstr[2] ""
 "Перевір, що вони встигли зробити, доведи до кінця решту і виконай те, що "
 "обіцяв."
 
-#: ccbot/bridge.py:1041
+#: ccbot/bridge.py:1159
 #, python-brace-format
 msgid "⏳ <b>{name}</b>: waking it after the restart"
 msgstr "⏳ <b>{name}</b>: буджу її після перезапуску"
 
-#: ccbot/bridge.py:1046
+#: ccbot/bridge.py:1164
 #, python-brace-format
 msgid "⚠️ <b>{name}: could not wake it after the host restart</b>"
 msgstr "⚠️ <b>{name}: не вдалося розбудити її після перезапуску хоста</b>"
 
-#: ccbot/bridge.py:1062
+#: ccbot/bridge.py:1180
 #, python-brace-format
 msgid "🔁 Send again: {text}"
 msgstr "🔁 Надіслати знову: {text}"
 
-#: ccbot/bridge.py:1137
+#: ccbot/bridge.py:1255
 #, python-brace-format
 msgid "**📋 {name}: a plan for your approval**"
 msgstr "**📋 {name}: план на погодження**"
 
-#: ccbot/bridge.py:1139
+#: ccbot/bridge.py:1257
 msgid "✅ Approve"
 msgstr "✅ Погодити"
 
-#: ccbot/bridge.py:1140
+#: ccbot/bridge.py:1258
 msgid "✅ Approve, accept edits"
 msgstr "✅ Погодити й приймати правки"
 
-#: ccbot/bridge.py:1142
+#: ccbot/bridge.py:1260
 msgid "✏️ Revise"
 msgstr "✏️ Переробити"
 
-#: ccbot/bridge.py:1143 ccbot/bridge.py:1288
+#: ccbot/bridge.py:1261 ccbot/bridge.py:1406
 msgid "❌ Keep planning"
 msgstr "❌ Ще планувати"
 
-#: ccbot/bridge.py:1147
+#: ccbot/bridge.py:1265
 #, python-brace-format
 msgid "Claude wants to use {tool}"
 msgstr "Claude хоче використати {tool}"
 
-#: ccbot/bridge.py:1164 ccbot/bridge.py:1183
+#: ccbot/bridge.py:1282 ccbot/bridge.py:1301
 msgid "✅ Allow"
 msgstr "✅ Дозволити"
 
-#: ccbot/bridge.py:1165 ccbot/bridge.py:1184
+#: ccbot/bridge.py:1283 ccbot/bridge.py:1302
 msgid "❌ Deny"
 msgstr "❌ Відхилити"
 
-#: ccbot/bridge.py:1166
+#: ccbot/bridge.py:1284
 msgid "✏️ Deny with a reason"
 msgstr "✏️ Відхилити з причиною"
 
-#: ccbot/bridge.py:1172
+#: ccbot/bridge.py:1290
 #, python-brace-format
 msgid "✅ Always: {rule}"
 msgstr "✅ Завжди: {rule}"
 
-#: ccbot/bridge.py:1181 ccbot/bridge.py:1193 ccbot/bridge.py:1232
+#: ccbot/bridge.py:1299 ccbot/bridge.py:1311 ccbot/bridge.py:1350
 msgid "🚫 Don't answer"
 msgstr "🚫 Не відповідати"
 
-#: ccbot/bridge.py:1195
+#: ccbot/bridge.py:1313
 #, python-brace-format
 msgid "**❓ {name}** asks a question this bot cannot read."
 msgstr "**❓ {name}** ставить питання, яке бот не вміє прочитати."
 
-#: ccbot/bridge.py:1212
+#: ccbot/bridge.py:1330
 #, python-brace-format
 msgid "_Several can be ticked; then press {button}._"
 msgstr "_Можна позначити кілька, потім натисніть {button}._"
 
-#: ccbot/bridge.py:1213 ccbot/bridge.py:1225
+#: ccbot/bridge.py:1331 ccbot/bridge.py:1343
 msgid "✅ Next"
 msgstr "✅ Далі"
 
-#: ccbot/bridge.py:1213 ccbot/bridge.py:1225
+#: ccbot/bridge.py:1331 ccbot/bridge.py:1343
 msgid "✅ Send"
 msgstr "✅ Надіслати"
 
-#: ccbot/bridge.py:1221 ccbot/keyboards.py:100 ccbot/keyboards.py:159
+#: ccbot/bridge.py:1339 ccbot/keyboards.py:100 ccbot/keyboards.py:159
 #: ccbot/keyboards.py:208 ccbot/keyboards.py:266 ccbot/keyboards.py:277
 msgid "⬅️ Back"
 msgstr "⬅️ Назад"
 
-#: ccbot/bridge.py:1229
+#: ccbot/bridge.py:1347
 msgid "✏️ Own answer"
 msgstr "✏️ Своя відповідь"
 
-#: ccbot/bridge.py:1231
+#: ccbot/bridge.py:1349
 msgid "💬 Discuss"
 msgstr "💬 Обговорити"
 
-#: ccbot/bridge.py:1277
+#: ccbot/bridge.py:1395
 msgid "✅ Allowed"
 msgstr "✅ Дозволено"
 
-#: ccbot/bridge.py:1278
+#: ccbot/bridge.py:1396
 msgid "✅ Plan approved"
 msgstr "✅ План погоджено"
 
-#: ccbot/bridge.py:1281
+#: ccbot/bridge.py:1399
 msgid "✅ Approved, edits accepted"
 msgstr "✅ Погоджено, правки приймаються"
 
-#: ccbot/bridge.py:1284
+#: ccbot/bridge.py:1402
 msgid "✅ Always allowed"
 msgstr "✅ Дозволено назавжди"
 
-#: ccbot/bridge.py:1291
+#: ccbot/bridge.py:1409
 msgid "🚫 Not answered"
 msgstr "🚫 Без відповіді"
 
-#: ccbot/bridge.py:1298
+#: ccbot/bridge.py:1416
 msgid "💬 To be discussed — your next message goes there"
 msgstr "💬 Обговорити — ваше наступне повідомлення піде туди"
 
-#: ccbot/bridge.py:1301
+#: ccbot/bridge.py:1419
 msgid "❌ Denied"
 msgstr "❌ Відхилено"
 
-#: ccbot/bridge.py:1303 ccbot/bridge.py:1346 ccbot/bridge.py:1408
-#: ccbot/bridge.py:1419
+#: ccbot/bridge.py:1421 ccbot/bridge.py:1464 ccbot/bridge.py:1526
+#: ccbot/bridge.py:1537
 msgid "Could not pass the answer on — see /log"
 msgstr "Не вдалося передати відповідь — дивіться /log"
 
-#: ccbot/bridge.py:1346
+#: ccbot/bridge.py:1464
 msgid "Answered"
 msgstr "Відповідь передано"
 
-#: ccbot/bridge.py:1395
+#: ccbot/bridge.py:1513
 msgid "This question is no longer open."
 msgstr "Це питання вже закрите."
 
-#: ccbot/bridge.py:1401
+#: ccbot/bridge.py:1519
 msgid "The question has moved on — its card is shown again."
 msgstr "Питання вже змінилося — показую його картку заново."
 
-#: ccbot/bridge.py:1406
+#: ccbot/bridge.py:1524
 msgid "✏️ Answer taken — the next part is on the card."
 msgstr "✏️ Відповідь прийнято — наступна частина на картці."
 
-#: ccbot/bridge.py:1407
+#: ccbot/bridge.py:1525
 msgid "✏️ Answered."
 msgstr "✏️ Відповідь передано."
 
-#: ccbot/bridge.py:1413
+#: ccbot/bridge.py:1531
 msgid "✏️ Sent back with changes"
 msgstr "✏️ Повернуто на доробку"
 
-#: ccbot/bridge.py:1416
+#: ccbot/bridge.py:1534
 msgid "❌ Denied with a reason"
 msgstr "❌ Відхилено з причиною"
 
-#: ccbot/bridge.py:1434
+#: ccbot/bridge.py:1552
 msgid "✅ Already answered"
 msgstr "✅ Уже відповіли"
 
