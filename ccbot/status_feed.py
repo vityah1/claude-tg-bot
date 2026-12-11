@@ -66,6 +66,25 @@ def _fmt_reset(epoch: float | None) -> str:
                                         time=f"{dt:%H:%M}")
 
 
+def fmt_moment(epoch: float) -> str:
+    """A past moment to the second, in the bot's clock: "today 14:05:33"."""
+    if not epoch:
+        return ""
+    try:
+        dt = datetime.fromtimestamp(float(epoch), TZ)
+    except (OSError, ValueError, TypeError):
+        return ""
+    now = datetime.now(TZ)
+    time_ = f"{dt:%H:%M:%S}"
+    delta_days = (now.date() - dt.date()).days
+    if delta_days == 0:
+        return _("today {time}").format(time=time_)
+    if delta_days == 1:
+        return _("yesterday {time}").format(time=time_)
+    # TRANSLATORS: strftime format — an earlier date, plus the time to the second.
+    return dt.strftime(_("%d.%m.%Y %H:%M:%S"))
+
+
 @dataclass
 class Limit:
     key: str

@@ -1951,7 +1951,10 @@ class CCBot:
             parts.append(_("**🔧 Last steps:**") + "\n\n" + "\n".join(
                 f"- {rich.md_escape(x)}" for x in rc.steps))
         if rc.answer:
-            parts.append(_("**💬 Last answer:**") + "\n\n" + rc.answer)
+            when = status_feed.fmt_moment(rc.answer_at)
+            head = (_("**💬 Last answer · {when}:**").format(when=when) if when
+                    else _("**💬 Last answer:**"))
+            parts.append(head + "\n\n" + rc.answer)
         if not (rc.prompt or rc.steps or rc.answer):
             parts.append(_("The transcript has nothing yet."))
         doc = "\n\n".join(parts)

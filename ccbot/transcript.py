@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import re
 from dataclasses import dataclass, field
+from datetime import datetime
 from pathlib import Path
 
 PROJECTS_DIR = Path.home() / ".claude" / "projects"
@@ -147,6 +148,16 @@ class Recap:
     prompt: str = ""                 # the last thing the user asked
     steps: list[str] = field(default_factory=list)   # tool lines since, newest last
     answer: str = ""                 # Claude's last words since that prompt
+    answer_at: float = 0.0           # when they were written (epoch), 0 if unknown
+
+
+def _record_time(raw: str) -> float:
+    """The epoch of a record's ISO "timestamp" ("2026-12-11T10:45:33.457Z"), 0 if none."""
+    try:
+        stamp = json.loads(raw).get("timestamp")
+        return datetime.fromisoformat(stamp.replace("Z", "+00:00")).timestamp()
+    except (ValueError, TypeError, AttributeError):
+        return 0.0
 
 
 def recap(session_id: str, steps: int = 8, span: int = 800 * 1024) -> Recap:
@@ -174,13 +185,13 @@ def recap(session_id: str, steps: int = 8, span: int = 800 * 1024) -> Recap:
     for raw in lines:
         typed = prompt_text(raw)
         if typed:
-            out.prompt, tools, out.answer = typed, [], ""
+            out.prompt, tools, out.answer, out.answer_at = typed, [], "", 0.0
             continue
         for ev in parse_line(raw):
             if ev.kind == "tool":
                 tools.append(ev.text)
             elif ev.kind == "text":
-                out.answer = ev.text
+                out.answer, out.answer_at = ev.text, _record_time(raw)
     out.steps = tools[-steps:]
     return out
 
