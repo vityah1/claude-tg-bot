@@ -753,7 +753,7 @@ class CCBot:
             if not self._ok(m):
                 return
             # The standard way back when the client lost the menu button.
-            await self._publish_menu()
+            await self._publish_menu(reset_button=True)
             await m.answer(help_text(), parse_mode="HTML")
             await self._show_sessions(m)
 
@@ -4229,8 +4229,15 @@ class CCBot:
         ("help", N_("Help")),
     ]
 
-    async def _publish_menu(self) -> None:
+    async def _publish_menu(self, *, reset_button: bool = False) -> None:
         """Register the command list and make the "/" menu button appear.
+
+        Idempotent: what Telegram already holds is read first and left alone,
+        so a restart pushes nothing to the clients. It used to flip every
+        chat's button default -> commands on each start, and a client that
+        applied the two updates out of order kept the wrong one — the button
+        vanished and only typed commands were left (2026-12-12). Only
+        *reset_button* (the user's own /start) does that detour.
 
         Two separate things: set_my_commands fills the list, set_chat_menu_button
         decides whether the button beside the input box shows it. A chat left on
@@ -4256,12 +4263,19 @@ class CCBot:
                 await self._push_menu(locale, locale)
         for chat_id in sorted(self.cfg.allowed):
             try:
-                # Setting the value the button already has pushes nothing to
-                # the clients, so one that lost the button keeps it lost
-                # (2026-11-28). A detour through "default" makes it a change.
-                await self.bot.set_chat_menu_button(
-                    chat_id=chat_id, menu_button=MenuButtonDefault(),
-                )
+                current = await self.bot.get_chat_menu_button(chat_id=chat_id)
+                has = isinstance(current, MenuButtonCommands)
+                if has and not reset_button:
+                    continue
+                if has:
+                    # Setting the value the button already has pushes nothing
+                    # to the clients, so one that lost the button keeps it
+                    # lost (2026-11-28). A detour through "default" makes it
+                    # a change; the pause keeps the two updates in order.
+                    await self.bot.set_chat_menu_button(
+                        chat_id=chat_id, menu_button=MenuButtonDefault(),
+                    )
+                    await asyncio.sleep(2)
                 await self.bot.set_chat_menu_button(
                     chat_id=chat_id, menu_button=MenuButtonCommands(),
                 )
@@ -4274,6 +4288,11 @@ class CCBot:
             cmds = [BotCommand(command=c, description=_(d)) for c, d in self.MENU]
         for scope in (None, BotCommandScopeAllPrivateChats()):
             try:
+                have = await self.bot.get_my_commands(scope=scope,
+                                                      language_code=code)
+                if [(b.command, b.description) for b in have] == [
+                        (b.command, b.description) for b in cmds]:
+                    continue
                 await self.bot.set_my_commands(cmds, scope=scope,
                                                language_code=code)
             except Exception:
@@ -4283,6 +4302,9 @@ class CCBot:
         """Forget a language-tagged list, so the untagged one is served again."""
         for scope in (None, BotCommandScopeAllPrivateChats()):
             try:
+                if not await self.bot.get_my_commands(scope=scope,
+                                                      language_code=code):
+                    continue
                 await self.bot.delete_my_commands(scope=scope, language_code=code)
             except Exception:
                 log.exception("delete_my_commands failed for %s", code)
