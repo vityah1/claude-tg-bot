@@ -170,6 +170,12 @@ is restarted after a schema change.
 - 🔴 **A launch ends on the session's own card** (`_create` → `_launch_card`:
   the picked name, «🟢 Text now goes to …», the previous active session named),
   card and settled picker both registered (2026-10-03).
+- 🔴 **The "/" menu button is lost on the phone client, not on Telegram's
+  side** (`getChatMenuButton` still says `commands`), and the bot cannot see
+  it. Only a default → commands detour brings it back (`_publish_menu
+  (reset_button=True)`): `/start` and «🔧 Restore the menu» under
+  /sessions. Never on every start or command — and a fix that leaves the
+  only way back in a command the user doesn't send is no fix (2026-12-12).
 - **A new `/command` means four places**: `_register()`, `OWN_COMMANDS`,
   `CCBot.MENU`, `help_text()` (missing from `OWN_COMMANDS` it travels to Claude
   as text). 🔴 A command acting on a session also gets a session-card button

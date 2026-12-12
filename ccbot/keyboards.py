@@ -88,7 +88,12 @@ def sessions_kb(managed: list[SessionView],
         InlineKeyboardButton(text=_("➕ New session"), callback_data="new"),
         InlineKeyboardButton(text=_("🕘 Recent"), callback_data="hist"),
     )
-    kb.row(InlineKeyboardButton(text=_("🔄 Refresh"), callback_data="ls"))
+    # The phone client loses the "/" button beside the input box now and
+    # then, and the bot cannot see it; re-pushing it needs a tap (2026-12-12).
+    kb.row(
+        InlineKeyboardButton(text=_("🔄 Refresh"), callback_data="ls"),
+        InlineKeyboardButton(text=_("🔧 Restore the menu"), callback_data="menufix"),
+    )
     return kb.as_markup()
 
 

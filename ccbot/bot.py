@@ -3487,6 +3487,12 @@ class CCBot:
             await self._show_sessions(c)
             return
 
+        if data == "menufix":
+            await self._publish_menu(reset_button=True)
+            await c.answer(_("Menu button sent again. Still not there — close "
+                             "the chat and open it again."), show_alert=True)
+            return
+
         if data.startswith("x:"):
             await self._cancel_outgoing(c, msg, data[2:])
             return
