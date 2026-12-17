@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-12 17:49+0000\n"
+"POT-Creation-Date: 2026-12-17 22:28+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1433,62 +1433,50 @@ msgid "Controls of the session you are talking to"
 msgstr ""
 
 #: ccbot/bot.py:4222
-msgid "New session in a chosen directory"
-msgstr ""
-
-#: ccbot/bot.py:4223
-msgid "Quota and context, without asking Claude"
-msgstr ""
-
-#: ccbot/bot.py:4224
-msgid "Where the session stopped"
-msgstr ""
-
-#: ccbot/bot.py:4225
 msgid "Interrupt what Claude is doing"
 msgstr ""
 
-#: ccbot/bot.py:4226
-msgid "Clear the active session's context"
-msgstr ""
-
-#: ccbot/bot.py:4227
-msgid "Give a session your own name"
-msgstr ""
-
-#: ccbot/bot.py:4228
-msgid "End the active session cleanly"
-msgstr ""
-
-#: ccbot/bot.py:4229
-msgid "Project directories for new sessions"
-msgstr ""
-
-#: ccbot/bot.py:4230
-msgid "Interface language"
-msgstr ""
-
-#: ccbot/bot.py:4231
-msgid "Last entries from the bot's journal"
-msgstr ""
-
-#: ccbot/bot.py:4232
-msgid "Claude Code version and session restarts"
-msgstr ""
-
-#: ccbot/bot.py:4233
+#: ccbot/bot.py:4223
 msgid "Log Claude in to another account"
 msgstr ""
 
-#: ccbot/bot.py:4234
+#: ccbot/bot.py:4224
+msgid "Quota and context, without asking Claude"
+msgstr ""
+
+#: ccbot/bot.py:4225
+msgid "Where the session stopped"
+msgstr ""
+
+#: ccbot/bot.py:4226
+msgid "End the active session cleanly"
+msgstr ""
+
+#: ccbot/bot.py:4227
+msgid "Project directories for new sessions"
+msgstr ""
+
+#: ccbot/bot.py:4228
+msgid "Interface language"
+msgstr ""
+
+#: ccbot/bot.py:4229
+msgid "Last entries from the bot's journal"
+msgstr ""
+
+#: ccbot/bot.py:4230
+msgid "Claude Code version and session restarts"
+msgstr ""
+
+#: ccbot/bot.py:4231
 msgid "Bot state: uptime, version, restart"
 msgstr ""
 
-#: ccbot/bot.py:4235
+#: ccbot/bot.py:4232
 msgid "Help"
 msgstr ""
 
-#: ccbot/bot.py:4331
+#: ccbot/bot.py:4328
 #, python-brace-format
 msgid ""
 "<b>✅ The bot is back — the restart took {duration}.</b>\n"
@@ -1496,7 +1484,7 @@ msgid ""
 "Code: <code>{version}</code>"
 msgstr ""
 
-#: ccbot/bot.py:4341
+#: ccbot/bot.py:4338
 msgid ""
 "<b>⚠️ I could not find the claude executable</b>\n"
 "\n"

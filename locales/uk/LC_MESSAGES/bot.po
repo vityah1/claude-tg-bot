@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: claude-tg-bot 1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/\n"
-"POT-Creation-Date: 2026-12-12 17:49+0000\n"
+"POT-Creation-Date: 2026-12-17 22:28+0000\n"
 "PO-Revision-Date: 2026-08-24 20:08+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: uk\n"
@@ -1453,8 +1453,9 @@ msgstr "Вже відповіли — кнопка лише показує, що
 msgid ""
 "Menu button sent again. Still not there — close the chat and open it "
 "again."
-msgstr "Кнопку меню надіслано знову. Якщо її досі немає, закрийте чат і "
-"відкрийте його знову."
+msgstr ""
+"Кнопку меню надіслано знову. Якщо її досі немає, закрийте чат і відкрийте"
+" його знову."
 
 #: ccbot/bot.py:3510
 msgid "Reading the release notes…"
@@ -1746,62 +1747,50 @@ msgid "Controls of the session you are talking to"
 msgstr "Керування сесією, з якою ти говориш"
 
 #: ccbot/bot.py:4222
-msgid "New session in a chosen directory"
-msgstr "Нова сесія у вибраному каталозі"
-
-#: ccbot/bot.py:4223
-msgid "Quota and context, without asking Claude"
-msgstr "Витрата лімітів і контекст, не питаючи Claude"
-
-#: ccbot/bot.py:4224
-msgid "Where the session stopped"
-msgstr "На чому зупинилась сесія"
-
-#: ccbot/bot.py:4225
 msgid "Interrupt what Claude is doing"
 msgstr "Перервати те, що Claude зараз робить"
 
-#: ccbot/bot.py:4226
-msgid "Clear the active session's context"
-msgstr "Очистити контекст активної сесії"
-
-#: ccbot/bot.py:4227
-msgid "Give a session your own name"
-msgstr "Перейменувати сесію"
-
-#: ccbot/bot.py:4228
-msgid "End the active session cleanly"
-msgstr "Завершити активну сесію коректно"
-
-#: ccbot/bot.py:4229
-msgid "Project directories for new sessions"
-msgstr "Робочі каталоги для нових сесій"
-
-#: ccbot/bot.py:4230
-msgid "Interface language"
-msgstr "Мова інтерфейсу"
-
-#: ccbot/bot.py:4231
-msgid "Last entries from the bot's journal"
-msgstr "Останні записи журналу бота"
-
-#: ccbot/bot.py:4232
-msgid "Claude Code version and session restarts"
-msgstr "Версія Claude Code і перезапуск сесій"
-
-#: ccbot/bot.py:4233
+#: ccbot/bot.py:4223
 msgid "Log Claude in to another account"
 msgstr "Увійти в Claude іншим акаунтом"
 
-#: ccbot/bot.py:4234
+#: ccbot/bot.py:4224
+msgid "Quota and context, without asking Claude"
+msgstr "Витрата лімітів і контекст, не питаючи Claude"
+
+#: ccbot/bot.py:4225
+msgid "Where the session stopped"
+msgstr "На чому зупинилась сесія"
+
+#: ccbot/bot.py:4226
+msgid "End the active session cleanly"
+msgstr "Завершити активну сесію коректно"
+
+#: ccbot/bot.py:4227
+msgid "Project directories for new sessions"
+msgstr "Робочі каталоги для нових сесій"
+
+#: ccbot/bot.py:4228
+msgid "Interface language"
+msgstr "Мова інтерфейсу"
+
+#: ccbot/bot.py:4229
+msgid "Last entries from the bot's journal"
+msgstr "Останні записи журналу бота"
+
+#: ccbot/bot.py:4230
+msgid "Claude Code version and session restarts"
+msgstr "Версія Claude Code і перезапуск сесій"
+
+#: ccbot/bot.py:4231
 msgid "Bot state: uptime, version, restart"
 msgstr "Стан бота: аптайм, версія, перезапуск"
 
-#: ccbot/bot.py:4235
+#: ccbot/bot.py:4232
 msgid "Help"
 msgstr "Довідка"
 
-#: ccbot/bot.py:4331
+#: ccbot/bot.py:4328
 #, python-brace-format
 msgid ""
 "<b>✅ The bot is back — the restart took {duration}.</b>\n"
@@ -1812,7 +1801,7 @@ msgstr ""
 "\n"
 "Код: <code>{version}</code>"
 
-#: ccbot/bot.py:4341
+#: ccbot/bot.py:4338
 msgid ""
 "<b>⚠️ I could not find the claude executable</b>\n"
 "\n"
@@ -2768,4 +2757,13 @@ msgstr ""
 
 #~ msgid "I will continue it myself: {when}."
 #~ msgstr ""
+
+#~ msgid "New session in a chosen directory"
+#~ msgstr "Нова сесія у вибраному каталозі"
+
+#~ msgid "Clear the active session's context"
+#~ msgstr "Очистити контекст активної сесії"
+
+#~ msgid "Give a session your own name"
+#~ msgstr "Перейменувати сесію"
 
