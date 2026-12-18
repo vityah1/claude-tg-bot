@@ -926,6 +926,45 @@ it is back up the bot reports in that same chat: "✅ Back — the restart took 
 A flag older than 10 minutes is ignored: it stands for a start that never
 returned.
 
+## Scheduled tasks (claude-later)
+
+`claude-later` (`~/.local/bin/claude-later`, not part of this repo) runs a
+task at a set time from cron as `claude -p --session-id <uuid> --name "⏰ …"`
+and sends its final answer, as the report, through a *separate* notify bot.
+That report carries a URL button `https://t.me/<this bot>?start=cl_<task id>`;
+the bot publishes its username for it in `~/.local/share/ccbot/bot_username`
+on every start (`_publish_username`; `$XDG_DATA_HOME/ccbot/bot_username`,
+which claude-later reads the same way).
+
+The bot only **reads** claude-later's `~/.local/state/claude-later/tasks.json`
+(`ccbot/later.py`; `CCBOT_LATER_STATE` points it at a fixture folder) and
+never talks to the runner:
+
+* **/sessions** lists, below the running sessions, the runs going on now (a
+  `running` task older than 70 min was left by a dead runner and is hidden)
+  and those finished in the last 48 hours that left a transcript and the bot
+  has not taken over yet: `⏰ <project> · <title> · ✅ 10:52` (a day other
+  than today adds the date; ❓ waits for a decision, 🔴 failed, ⚡ still
+  running). `callback_data` is `lt:<task id>`. Once a run is opened (tap,
+  deep link or the limit watch) its id goes to `meta.later_opened` and the ⏰
+  row is gone for good: after /exit the session is in 🕘 history like any
+  other.
+* **A tap or the deep link** (`/start cl_<id>`, `_open_later`) resumes the
+  run's transcript through the host like a closed session — the launch card,
+  the session active — and for a question or a failure adds «📜 Where it
+  stopped». A session the bot already holds is just made active. A run
+  still going is never opened (two `claude` processes on one transcript
+  would fork it): «⏳ Still running» with «🔄 Check again». One open per task
+  at a time.
+* **A run the account limit stopped** (`kind == "limit"`) is adopted by the
+  claude-later watch (`_later_loop`, once a minute) without a card and without
+  touching the active session, and gets «Continue.»: its turn ends on the same
+  limit and the bridge's own limit wait continues it after the reset. It runs
+  under the same per-task lock as a tap, so the two never start two sessions
+  on one transcript. A failed take-over is retried on the next ticks
+  (`meta.later_tries`); after three the chat is told and the task is dropped
+  (`meta.later_done`).
+
 ## Later
 
 * **Streaming an answer.** `sendRichMessageDraft` exists for exactly the case

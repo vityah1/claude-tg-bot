@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
+from datetime import datetime
+
 from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup
 from aiogram.utils.keyboard import InlineKeyboardBuilder
 
 from .i18n import _, language_name, offered
 from .sessions import DirStat, SessionView
+from .status_feed import TZ
 
 # Models and effort levels are NOT listed here. They come from the session's
 # own `get_server_info()` (`CCBot._sdk_picker`), because a table in the source
@@ -68,8 +71,26 @@ def _named(v: SessionView) -> str:
     return f"✏️ {v.name}" if v.saved_name else v.name
 
 
+# A claude-later run on /sessions: how it ended (or that it still runs).
+LATER_ICON = {"running": "⚡", "done": "✅", "ask": "❓", "failed": "🔴"}
+
+
+def later_row_text(v: SessionView) -> str:
+    """`⏰ finman · <title> · ✅ 10:52` — the time it finished (started, if
+    running); a day other than today adds the date (`✅ 17.12 10:52`)."""
+    when = ""
+    if v.mtime:
+        dt = datetime.fromtimestamp(v.mtime, TZ)
+        today = datetime.now(TZ).date()
+        when = dt.strftime("%H:%M" if dt.date() == today else "%d.%m %H:%M")
+    return _fit(f"⏰ {v.dir_name} · {v.name}",
+                f"{LATER_ICON.get(v.status, '•')} {when}".strip())
+
+
 def sessions_kb(managed: list[SessionView],
-                active: str | None = None) -> InlineKeyboardMarkup:
+                active: str | None = None,
+                scheduled: list[SessionView] | tuple[SessionView, ...] = ()
+                ) -> InlineKeyboardMarkup:
     kb = InlineKeyboardBuilder()
     for v in managed:
         icon = STATUS_ICON.get(v.status, "•")
@@ -84,6 +105,10 @@ def sessions_kb(managed: list[SessionView],
             text=_fit(f"{mark} {v.dir_name} · {label}", hint),
             callback_data=f"sp:{sid8(v.session_id)}",
         ))
+    # claude-later runs (`later.py`): a tap opens the run's own session.
+    for v in scheduled:
+        kb.row(InlineKeyboardButton(text=later_row_text(v),
+                                    callback_data=f"lt:{v.task_id}"[:64]))
     kb.row(
         InlineKeyboardButton(text=_("➕ New session"), callback_data="new"),
         InlineKeyboardButton(text=_("🕘 Recent"), callback_data="hist"),
@@ -546,4 +571,12 @@ def history_dirs_kb(dirs: list[DirStat]) -> InlineKeyboardMarkup:
         ))
     kb.row(InlineKeyboardButton(text=_("🔍 Find"), callback_data="hfind"))
     kb.row(InlineKeyboardButton(text=_("⬅️ Sessions"), callback_data="ls"))
+    return kb.as_markup()
+
+
+def later_running_kb(task_id: str) -> InlineKeyboardMarkup:
+    """«🔄 Check again» under «still running» for a claude-later run."""
+    kb = InlineKeyboardBuilder()
+    kb.row(InlineKeyboardButton(text=_("🔄 Check again"),
+                                callback_data=f"lt:{task_id}"[:64]))
     return kb.as_markup()

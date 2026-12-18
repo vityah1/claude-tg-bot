@@ -17,7 +17,7 @@ from pathlib import Path
 
 from aiogram import Bot, Dispatcher, F
 from aiogram.exceptions import TelegramBadRequest
-from aiogram.filters import Command, CommandStart
+from aiogram.filters import Command, CommandObject, CommandStart
 from aiogram.types import (
     BotCommand,
     BotCommandScopeAllPrivateChats,
@@ -34,6 +34,7 @@ from aiogram.types import (
 from . import (
     account,
     authlogin,
+    later,
     logsetup,
     media,
     rich,
@@ -80,6 +81,7 @@ from .keyboards import (
     history_dirs_kb,
     history_kb,
     lang_kb,
+    later_running_kb,
     project_dirs_kb,
     recap_kb,
     reroute_kb,
@@ -94,6 +96,7 @@ from .keyboards import (
     sessions_kb,
     update_kb,
 )
+from .paths import bot_username_file
 from .settings import Settings
 from .state import Managed, Store
 from .transport import TolerantSession
@@ -332,8 +335,27 @@ def _account_lines(views: list[sess.SessionView]) -> list[str]:
     return out
 
 
+def later_payload(args: str | None) -> str | None:
+    """The claude-later task id in a `/start cl_<id>` deep link, else None."""
+    payload = (args or "").strip()
+    task_id = payload[3:] if payload.startswith("cl_") else ""
+    return task_id if task_id and all(ch.isalnum() or ch in "-_" for ch in task_id) else None
+
+
+def _fmt_epoch(epoch: float) -> str:
+    """A moment for a claude-later card, in the bot's clock (`CCBOT_TZ`)."""
+    if not epoch:
+        return "—"
+    dt = datetime.fromtimestamp(epoch, status_feed.TZ)
+    if dt.date() == datetime.now(status_feed.TZ).date():
+        return _("today {time}").format(time=f"{dt:%H:%M}")
+    # TRANSLATORS: strftime format — a date this year, plus the time.
+    return dt.strftime(_("%d.%m %H:%M"))
+
+
 def _sessions_text(managed: list[sess.SessionView],
-                   active: str | None, behind: int = 0) -> str:
+                   active: str | None, behind: int = 0,
+                   scheduled: int = 0) -> str:
     """The list's caption: a legend for exactly the icons on the screen."""
     if managed:
         waiting = [v for v in managed if v.status == "waiting"]
@@ -361,6 +383,10 @@ def _sessions_text(managed: list[sess.SessionView],
         parts = [_("📋 <b>Sessions</b>\n\nNo session is running yet — "
                    "start one with {button}.").format(
                        button=_("➕ New session"))]
+    if scheduled:
+        parts.append(_("⏰ — scheduled tasks (claude-later) of the last 48 h: "
+                       "✅ done, ❓ waits for your decision, 🔴 failed, "
+                       "⚡ still running. Tap one to continue its session."))
     # Named through the button's own string so the sentence and the keyboard
     # cannot drift apart in a translation.
     parts.append(_("<b>{button}</b> — sessions closed earlier; resuming "
@@ -495,6 +521,14 @@ def _attachment(m: Message) -> _Att | None:
 
 # What a chat reports about itself rather than something the person sent:
 # pinning a card must not be answered with "I cannot read this".
+# claude-later: how often the bot looks for runs the account limit stopped,
+# and how many handled task ids it remembers (`meta.later_done`).
+_LATER_TICK = 60.0
+_LATER_DONE_CAP = 200
+# Attempts to take a limit-stopped run over before giving up and saying so.
+_LATER_TRIES = 3
+_LATER_FAIL_REPEAT = 3600.0
+
 _SERVICE_KINDS = frozenset({
     "pinned_message", "message_auto_delete_timer_changed",
     "chat_background_set", "write_access_allowed", "new_chat_members",
@@ -738,6 +772,8 @@ class CCBot:
         # The last history search per chat: a query does not fit in 64 bytes
         # of callback_data, so paging through the results needs it kept here.
         self.searches: dict[int, str] = {}
+        # One open of a claude-later run at a time per task (`_open_later`).
+        self.later_locks: dict[str, asyncio.Lock] = {}
         self.dp.update.outer_middleware(logsetup.UpdateLogMiddleware(cfg.allowed))
         # Per-update language, read from the settings first and from the
         # sender's Telegram profile second.
@@ -749,8 +785,14 @@ class CCBot:
         dp, F_ = self.dp, F
 
         @dp.message(CommandStart())
-        async def _start(m: Message):
+        async def _start(m: Message, command: CommandObject):
             if not self._ok(m):
+                return
+            # A deep link from a claude-later report (`t.me/<bot>?start=cl_<id>`)
+            # opens that run's session instead of the welcome.
+            task_id = later_payload(command.args)
+            if task_id:
+                await self._open_later(m.chat.id, task_id, m)
                 return
             # The standard way back when the client lost the menu button.
             await self._publish_menu(reset_button=True)
@@ -1298,8 +1340,9 @@ class CCBot:
         active = self.store.get_active(here.chat.id)
         disk = await updates.installed()
         behind = sum(1 for m in self.store.all_managed() if self._stale(m, disk))
-        text = _sessions_text(managed, active, behind)
-        kb = sessions_kb(managed, active)
+        scheduled = sess.scheduled_views(self.store)
+        text = _sessions_text(managed, active, behind, len(scheduled))
+        kb = sessions_kb(managed, active, scheduled)
         if isinstance(target, CallbackQuery):
             await self._safe_edit(here, text, reply_markup=kb, parse_mode="HTML")
             # It may have been a session's card a moment ago; as the list it
@@ -1368,6 +1411,25 @@ class CCBot:
         The row is written only once the host has the session up: a launch
         that fails leaves nothing behind that looks like a session.
         """
+        previous = self.store.get_active(chat_id)
+        session_id = await self._adopt(chat_id, cwd, resume, title)
+        if session_id is None:
+            return None
+        self.store.set_active(chat_id, session_id)
+        await self._launch_card(chat_id, session_id, previous, resumed=bool(resume))
+        # "Send the forwarded messages to a new session" ends here: the
+        # session exists now, so the batch that was waiting for one goes in.
+        await self._deliver_after_launch(chat_id, session_id)
+        return session_id
+
+    async def _adopt(self, chat_id: int, cwd: str, resume: str | None = None,
+                     title: str | None = None) -> str | None:
+        """Bring a session up in the host and give it a row; the id, or None.
+
+        No card and no switch of the active session: `_create` adds those for
+        a launch from the chat; the claude-later watch adopts a run the limit
+        stopped without them. Errors still go to *chat_id*.
+        """
         cwd = str(Path(cwd).expanduser())
         if not Path(cwd).is_dir():
             log.warning("create rejected: no such directory %r", cwd)
@@ -1382,7 +1444,6 @@ class CCBot:
             return None
         session_id = resume or str(uuid.uuid4())
         name = util.default_name(cwd, session_id)
-        previous = self.store.get_active(chat_id)
         # The launch name is the host's key for the session, and it can repeat:
         # a transcript resumed after /clear computes the name its row still
         # carries under the new id. Another session's name gets a suffix.
@@ -1408,12 +1469,186 @@ class CCBot:
         self.store.add(session_id, cwd, name)
         if title:
             self.store.set_title(session_id, title)
-        self.store.set_active(chat_id, session_id)
-        await self._launch_card(chat_id, session_id, previous, resumed=bool(resume))
-        # "Send the forwarded messages to a new session" ends here: the
-        # session exists now, so the batch that was waiting for one goes in.
-        await self._deliver_after_launch(chat_id, session_id)
         return session_id
+
+    # ------------------------------------------------------- claude-later
+    def _later_lock(self, task_id: str) -> asyncio.Lock:
+        lock = self.later_locks.get(task_id)
+        if lock is None:
+            lock = self.later_locks[task_id] = asyncio.Lock()
+        return lock
+
+    async def _open_later(self, chat_id: int, task_id: str, msg: Message) -> None:
+        """A claude-later run, from its report's button or a /sessions row.
+
+        A finished run's transcript is resumed like a closed session (the
+        launch card, active); one the bot already holds is just made active.
+        A run still going is never touched: two `claude` processes on one
+        transcript would fork it. One press at a time per task: a resume can
+        take a while, and a second tap must not start a second session.
+        """
+        async with self._later_lock(task_id):
+            t = later.get(task_id)
+            if t is None:
+                await msg.answer(_("⏰ <b>No scheduled task {id}</b>\n\nIt may "
+                                   "have been removed.").format(id=task_id),
+                                 parse_mode="HTML")
+                return
+            head = html.escape(t.title or t.id)
+            if t.status in ("pending", "cancelled"):
+                if t.status == "cancelled":
+                    text = _("⏰ <b>{title}</b>\n\nThis task was cancelled.")
+                else:
+                    text = _("⏰ <b>{title}</b>\n\nIt has not run yet — planned for {when}.")
+                text = text.format(title=head, when=_fmt_epoch(t.at))
+                await msg.answer(text, parse_mode="HTML")
+                return
+            if t.status == "running":
+                await msg.answer(
+                    _("⏳ <b>{title}</b>\n\nStill running since {when} — it can be "
+                      "opened once it has finished.").format(
+                          title=head, when=_fmt_epoch(t.started)),
+                    parse_mode="HTML", reply_markup=later_running_kb(t.id))
+                return
+            if not t.session_id or not sess.find_transcript(t.session_id):
+                await msg.answer(
+                    _("⏰ <b>{title}</b>\n\nThis run left no session to continue."
+                      ).format(title=head), parse_mode="HTML")
+                return
+            mgd = self.store.get(self.store.follow(t.session_id))
+            if mgd is not None:
+                await self._activate(chat_id, msg, mgd)
+                await self._send_session_card(msg, mgd)
+            else:
+                log.info("claude-later task=%s resume sid=%s kind=%s",
+                         t.id, t.session_id[:8], t.kind)
+                sid = await self._create(chat_id, t.cwd, resume=t.session_id,
+                                         title="⏰ " + (t.title or t.id))
+                mgd = self.store.get(sid) if sid else None
+                if mgd is None:
+                    return
+            later.mark_opened(self.store, t.id)
+            if t.asks or t.failed:
+                # Where it stopped: the question, or what it did before the failure.
+                await self._send_recap(chat_id, mgd)
+
+    def _later_done(self) -> list[str]:
+        raw = self.store.meta_get("later_done") or ""
+        return [x for x in raw.split(",") if x]
+
+    async def _later_loop(self) -> None:
+        """Runs the account limit stopped go to the bot's own limit wait.
+
+        The run's transcript is adopted quietly (no card, the active session
+        untouched) and gets «Continue.»: the host's turn then ends on the same
+        limit, and `bridge` continues it after the reset, as for any session.
+        Each task once (`meta.later_done`).
+        """
+        told, told_at = "", 0.0
+        while True:
+            with use_locale(self.watcher._locale()):
+                try:
+                    done = self._later_done()
+                    for t in later.limit_waiting(self.store, set(done)):
+                        tries = self._later_tries(t.id) + 1
+                        ok = False
+                        try:
+                            ok = await self._later_continue(t)
+                        except Exception as exc:
+                            log.exception("claude-later continue failed task=%s", t.id)
+                            told, told_at = await self._later_failure(exc, told, told_at)
+                        if ok or tries >= _LATER_TRIES:
+                            # Done with it: continued, or given up (said in the chat).
+                            done = [*done, t.id][-_LATER_DONE_CAP:]
+                            self.store.meta_set("later_done", ",".join(done))
+                            self._later_set_tries(t.id, None)
+                            if not ok:
+                                await self._later_gave_up(t)
+                        else:
+                            self._later_set_tries(t.id, tries)
+                except asyncio.CancelledError:
+                    raise
+                except Exception as exc:
+                    log.exception("claude-later watch tick failed")
+                    told, told_at = await self._later_failure(exc, told, told_at)
+            await asyncio.sleep(_LATER_TICK)
+
+    def _later_tries(self, task_id: str) -> int:
+        try:
+            return int(json.loads(self.store.meta_get("later_tries") or "{}").get(task_id, 0))
+        except (ValueError, AttributeError):
+            return 0
+
+    def _later_set_tries(self, task_id: str, n: int | None) -> None:
+        try:
+            tries = json.loads(self.store.meta_get("later_tries") or "{}")
+            if not isinstance(tries, dict):
+                tries = {}
+        except ValueError:
+            tries = {}
+        if n is None:
+            tries.pop(task_id, None)
+        else:
+            tries[task_id] = n
+        self.store.meta_set("later_tries", json.dumps(tries))
+
+    async def _later_gave_up(self, t: later.Task) -> None:
+        with contextlib.suppress(Exception):
+            await self.bot.send_message(
+                self.cfg.owner,
+                _("⚠️ <b>Scheduled task «{title}» was not continued</b>\n\n"
+                  "The bot could not take its session over after the limit. "
+                  "It can be opened by hand from /sessions.").format(
+                      title=html.escape(t.title or t.id)), parse_mode="HTML")
+
+    async def _later_continue(self, t: later.Task) -> bool:
+        """Hand a limit-stopped run to the bot's limit wait; True when it is
+        the bot's now (already taken over counts). Under the task's lock, like
+        a tap on its button, so the two never start two sessions on it."""
+        async with self._later_lock(t.id):
+            if later.adopted(self.store, t):
+                return True
+            if not sess.find_transcript(t.session_id):
+                log.info("claude-later task=%s limit: no transcript, skipped", t.id)
+                return True
+            sid = await self._adopt(self.cfg.owner, t.cwd, resume=t.session_id,
+                                    title="⏰ " + (t.title or t.id))
+            mgd = self.store.get(sid) if sid else None
+            if mgd is None:
+                return False
+            later.mark_opened(self.store, t.id)
+            log.info("claude-later task=%s limit: adopted sid=%s, sending Continue.",
+                     t.id, sid[:8] if sid else "")
+            await self.bridge.send(mgd, "Continue.")
+            return True
+
+    async def _later_failure(self, exc: Exception, told: str,
+                             told_at: float) -> tuple[str, float]:
+        """Say in the chat that the claude-later watch broke, once an hour."""
+        sig = f"{type(exc).__name__}: {exc}"
+        if sig == told and time.time() - told_at < _LATER_FAIL_REPEAT:
+            return told, told_at
+        with contextlib.suppress(Exception):
+            await self.bot.send_message(
+                self.cfg.owner,
+                _("⚠️ <b>The claude-later watch has crashed</b>\n\n"
+                  "<code>{error}</code>\n\nScheduled runs stopped by the limit "
+                  "are not continued by themselves. Details in /log.").format(
+                      error=html.escape(sig[:300])), parse_mode="HTML")
+        return sig, time.time()
+
+    async def _publish_username(self) -> None:
+        """Write @username where claude-later reads it for its report buttons."""
+        try:
+            me = await self.bot.get_me()
+            path = bot_username_file()
+            name = me.username or ""
+            if name and (not path.exists() or path.read_text().strip() != name):
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(name + "\n")
+                log.info("bot username published: %s", name)
+        except Exception:
+            log.exception("could not publish the bot username")
 
     async def _launch_card(self, chat_id: int, session_id: str,
                            previous: str | None, resumed: bool) -> None:
@@ -3674,6 +3909,12 @@ class CCBot:
                         path=html.escape(v.cwd)), sid)
             return
 
+        if data.startswith("lt:"):
+            # A claude-later row of /sessions, or «🔄 Check again».
+            await c.answer(_("Opening…"))
+            await self._open_later(chat_id, data[3:], msg)
+            return
+
         if data.startswith(("sp:", "s:", "open:")):
             # A row of /sessions (`sp:`) makes its session active at once and
             # turns the list into the session's card. Cards drawn before
@@ -4346,12 +4587,17 @@ class CCBot:
         if dropped:
             log.info("removed %d stale attachments", dropped)
         await self._recover_delayed()
+        await self._publish_username()
         self.watcher.start()
         self.bridge.start()
+        later_task = asyncio.create_task(self._later_loop(), name="later")
         log.info("polling started")
         try:
             await self.dp.start_polling(self.bot, handle_signals=False)
         finally:
+            later_task.cancel()
+            with contextlib.suppress(asyncio.CancelledError, Exception):
+                await later_task
             await self.bridge.stop()
             await self.watcher.stop()
             await self.bot.session.close()

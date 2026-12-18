@@ -5,6 +5,9 @@ Two kinds are surfaced:
 * ``managed``  — started (or resumed) by the bot and held by the session host;
                  fully controllable.
 * ``closed``   — historical transcripts that can be resumed through the host.
+
+A third, ``later``, is a claude-later run (`later.py`): listed under /sessions
+until the bot adopts its transcript.
 """
 
 from __future__ import annotations
@@ -22,7 +25,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 
-from . import transcript
+from . import later, transcript
 from .i18n import N_, _
 from .state import Managed, Store
 
@@ -191,8 +194,9 @@ class SessionView:
     session_id: str
     name: str
     cwd: str
-    kind: str                     # managed | closed
-    status: str = ""              # busy | idle | waiting | closed
+    kind: str                     # managed | closed | later
+    # busy | idle | waiting | closed; for kind later: running | done | ask | failed
+    status: str = ""
     waiting_for: str = ""
     title: str | None = None
     mtime: float = 0.0
@@ -203,6 +207,7 @@ class SessionView:
     launched: str = ""    # `claude -n`, when a human wrote it
     last: str = ""        # the prompt it stopped on
     account: str = ""     # the Claude account it runs under (`account.fill`)
+    task_id: str = ""     # a claude-later task (kind "later")
 
     @property
     def when(self) -> str:
@@ -350,6 +355,20 @@ async def managed_views(store: Store) -> list[SessionView]:
             session_id=m.session_id, name=m.label, cwd=m.cwd, kind="managed",
             status=state if state in ("busy", "waiting") else "idle",
             title=m.title, mtime=m.created_at, started_at=m.created_at))
+    return views
+
+
+def scheduled_views(store: Store, now: float | None = None) -> list[SessionView]:
+    """claude-later runs for /sessions (`later.visible`), as rows."""
+    views = []
+    for t in later.visible(store, now):
+        status = ("running" if t.status == "running" else "ask" if t.asks
+                  else "failed" if t.failed else "done")
+        views.append(SessionView(
+            session_id=t.session_id, name=t.title or t.id, cwd=t.cwd,
+            kind="later", status=status, title=t.title,
+            mtime=t.started if status == "running" else t.finished,
+            task_id=t.id))
     return views
 
 

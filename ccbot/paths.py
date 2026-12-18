@@ -45,3 +45,16 @@ STATE_DB = data_dir() / "state.db"
 LOG_FILE = cache_dir() / "bot.log"
 HOST_LOG_FILE = cache_dir() / "host.log"
 MEDIA_DIR = cache_dir() / "media"
+
+
+def later_state_dir() -> Path:
+    """claude-later's state folder (its `tasks.json`).
+
+    `CCBOT_LATER_STATE` overrides it for tests."""
+    raw = os.getenv("CCBOT_LATER_STATE")
+    return Path(raw).expanduser() if raw else Path.home() / ".local" / "state" / "claude-later"
+
+
+def bot_username_file() -> Path:
+    """Where the bot publishes its @username for claude-later's deep-link buttons."""
+    return data_dir() / "bot_username"

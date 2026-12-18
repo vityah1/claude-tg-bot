@@ -63,6 +63,7 @@ messages and cards. The long "why" lives in `README.md` — don't duplicate it.
 | Claude Code version | `claude --version` vs the session's; a 10-min check | `updates.py`, `watcher.py` |
 | `/login` | `claude auth login` under a pty | `authlogin.py` |
 | Language | gettext; a middleware per update + a context in background loops | `i18n.py` |
+| claude-later runs | reads its `tasks.json`; /sessions rows, deep link, limit watch | `later.py` |
 
 A separate host because a `claude` child dies with its parent: the bot restarts
 freely. `watcher.py` holds the chat-output helpers the bridge shares (`_emit`,
@@ -232,6 +233,12 @@ is restarted after a schema change.
   happened) bold on a line of its own, an empty line, then the details — never
   one run-on sentence. Check it as the real message on a phone before shipping
   (2026-11-25, «🟢 Text now goes to …» ran together: `_switch_note`).
+- 🔴 **claude-later runs are read, never driven** (`later.py`, README
+  "Scheduled tasks"): the bot reads `tasks.json` and resumes a finished run's
+  transcript (`_open_later`, `lt:` / `/start cl_<id>`); a `running` task is
+  never adopted (its `claude -p` still owns the transcript). The limit watch
+  (`_later_loop`) adopts through `_adopt` — no card, the `active` table
+  untouched. The username file it needs is written by `_publish_username`.
 - 🔴 **UI strings only through gettext** (`_()`, `ngettext()` with a number;
   then `pybabel extract` → `update` → translate → `compile`, README "Adding a
   language"). Comments, docstrings and logs: English, no `_()`. No `_()` at
