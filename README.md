@@ -129,6 +129,12 @@ used to be reachable only by walking through `/sessions` and tapping a row:
   effort levels the current model supports. Nothing is listed in the bot: a
   table in the source went stale the day Fable 5.1 shipped. A pick applies to
   this session only, and the host keeps it across a wake-up and a restart.
+  Only the newest release of each family is offered (Claude Code names it
+  by its alias — `opus`, `sonnet` — and older ones by their full ids).
+* **A new session asks first.** Started from the chat (not resumed), it posts
+  🧠 the model, then ◉ the effort, or «▶️ Keep …» to start as it is. Until
+  then whatever is meant for it — the forwarded messages that launched it,
+  text typed meanwhile — waits, and goes in as one batch once it is chosen.
 * **🔐 Mode** — auto, plan, accept edits or manual, switched on the running
   session.
 

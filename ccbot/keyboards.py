@@ -12,7 +12,8 @@ from .sessions import DirStat, SessionView
 from .status_feed import TZ
 
 # Models and effort levels are NOT listed here. They come from the session's
-# own `get_server_info()` (`CCBot._sdk_picker`), because a table in the source
+# own `get_server_info()` (`CCBot._sdk_picker`, `CCBot._setup_text`), and
+# only the newest of each family (`latest_models`), because a table in the source
 # is a table that goes stale.
 # The permission modes, in the order the picker offers them.
 MODES = [
@@ -278,15 +279,74 @@ def service_kb(can_restart: bool) -> InlineKeyboardMarkup:
     return kb.as_markup()
 
 
+def latest_models(models: list[dict]) -> list[dict]:
+    """Only the newest release of each family, as Claude Code lists them.
+
+    The CLI names the newest by its family alias ("opus", "sonnet") and every
+    older release by its full id ("claude-opus-4-8"), so the aliases are the
+    list (2026-12-18: "only the latest, not all the previous ones").
+    "Default" goes when it resolves to an alias already listed — two buttons
+    for one model. A list with no alias at all is shown whole.
+    """
+    aliases = [m for m in models
+               if not str(m.get("value") or "").startswith("claude-")]
+    named = {m.get("resolvedModel") for m in aliases if m.get("value") != "default"}
+    kept = [m for m in aliases
+            if m.get("value") != "default" or m.get("resolvedModel") not in named]
+    return kept or models
+
+
+def chosen_model(models: list[dict], current: str) -> dict | None:
+    """The one entry to tick: "Default" resolves to a model listed in its
+    own right, and two ticks read as two choices in force. An exact match
+    wins over the same model without its "[1m]"."""
+    for want in dict.fromkeys((current, current.partition("[")[0])):
+        hits = [m for m in models if m.get("resolvedModel") == want]
+        if hits:
+            return next((m for m in hits if m.get("value") != "default"), hits[0])
+    return None
+
+
+def setup_models_kb(session_id: str, models: list[dict], current: str,
+                    keep: str) -> InlineKeyboardMarkup:
+    """A new session's first question: its model, two to a row, and «▶️ Keep
+    …» to start with what it already has."""
+    s = sid8(session_id)
+    chosen = chosen_model(models, current)
+    buttons = []
+    for m in models:
+        value = str(m.get("value") or "")
+        if value and len(f"nsm:{s}:{value}".encode()) <= 64:
+            mark = "✅ " if m is chosen else ""
+            buttons.append(InlineKeyboardButton(
+                text=f"{mark}{m.get('displayName') or value}"[:30],
+                callback_data=f"nsm:{s}:{value}"))
+    kb = InlineKeyboardBuilder()
+    for i in range(0, len(buttons), 2):
+        kb.row(*buttons[i:i + 2])
+    kb.row(InlineKeyboardButton(text=keep[:60], callback_data=f"nsk:{s}"))
+    return kb.as_markup()
+
+
+def setup_effort_kb(session_id: str, levels: list[str], now: str) -> InlineKeyboardMarkup:
+    """A new session's second question: its reasoning effort; «⬅️ Model»
+    goes back to the first one."""
+    s = sid8(session_id)
+    buttons = [InlineKeyboardButton(text=("✅ " if lv == now else "") + lv,
+                                    callback_data=f"nse:{s}:{lv}") for lv in levels]
+    kb = InlineKeyboardBuilder()
+    for i in range(0, len(buttons), 3):
+        kb.row(*buttons[i:i + 3])
+    kb.row(InlineKeyboardButton(text=_("⬅️ Model"), callback_data=f"nsb:{s}"))
+    return kb.as_markup()
+
+
 def sdk_models_kb(session_id: str, models: list[dict],
                   current: str) -> InlineKeyboardMarkup:
     """The models an SDK session can switch to, as Claude Code lists them."""
     s = sid8(session_id)
     kb = InlineKeyboardBuilder()
-    # One mark: "Default" resolves to a model listed in its own right, and
-    # two ticks read as two choices in force.
-    hits = [m for m in models if m.get("resolvedModel") == current]
-    chosen = next((m for m in hits if m.get("value") != "default"), hits[0] if hits else None)
+    chosen = chosen_model(models, current)
     for m in models:
         value = str(m.get("value") or "")
         mark = "✅ " if m is chosen else ""

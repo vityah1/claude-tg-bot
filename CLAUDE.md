@@ -23,8 +23,9 @@ messages and cards. The long "why" lives in `README.md` — don't duplicate it.
 - 🔴 **Restarting the bot is your job**: after a tested change, restart it and
   say so (2026-10-01). Before that, check the log tail — an `in msg` from the
   last ~10 s with no `prompt ->`, a `held batch` with no `delivered` /
-  `dropped`, or a `delayed batch` with no `delivered` / `cancelled`, is still
-  in memory and a restart drops it. Sessions survive a bot
+  `dropped`, a `delayed batch` with no `delivered` / `cancelled`, or a
+  `setup batch grew` with no `setup done`, is still in memory and a restart
+  drops it. Sessions survive a bot
   restart (the bot replays the host journal from its last ack).
 - 🔴 **The bot's chat is the user's live workplace.** Live tests through it are
   allowed (he addresses his sessions by reply), but: never create a test
@@ -118,6 +119,15 @@ is restarted after a schema change.
   `_inbox_loop` waits for `_INBOX_QUIET` and every download, `_flush_inbox`
   sends one prompt sorted by `message_id`; `_batch_target` lets the first reply
   win; forwarded items keep their author (`media.build_batch_prompt`).
+- 🔴 **A new session asks for its model and effort first** (2026-12-18,
+  `_Setup`, `_ask_setup`): `_create` (not a resume, not claude-later)
+  posts 🧠 → ◉ (`nsm:`/`nse:`/`nsb:`/`nsk:` «▶️ Keep …»); until then
+  `_dispatch` keeps every non-command batch for it (the launching forward
+  included) and re-asks at the bottom. `_end_setup` sends the batch
+  *before* drawing the line, under the setup's lock (a double tap sent it
+  twice). Both model lists show only the newest of each family
+  (`latest_models`: CLI aliases, not `claude-…` ids) — his call, no
+  «older» button.
 - 🔴 **A forwarded batch waits for a destination** (`_Parked`, `_ask_route`:
   ▶️ Current / 📋 Another / 🗑 Discard); text sent meanwhile joins it and the
   question is re-asked at the bottom. New/Recent hand over to the pickers and

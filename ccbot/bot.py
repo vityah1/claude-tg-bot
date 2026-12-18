@@ -73,6 +73,7 @@ from .keyboards import (
     cancel_kb,
     cancel_rename_kb,
     choice_kb,
+    chosen_model,
     closed_kb,
     dirs_kb,
     done_kb,
@@ -83,6 +84,7 @@ from .keyboards import (
     history_kb,
     lang_kb,
     later_running_kb,
+    latest_models,
     project_dirs_kb,
     recap_kb,
     reroute_kb,
@@ -95,6 +97,8 @@ from .keyboards import (
     service_kb,
     session_kb,
     sessions_kb,
+    setup_effort_kb,
+    setup_models_kb,
     update_kb,
     without_ask,
 )
@@ -604,6 +608,28 @@ class _Parked:
 
 
 @dataclass
+class _Setup:
+    """A new session asking for its model and reasoning effort first.
+
+    A forwarded conversation used to start a session that went to work at
+    once on the default model, before the chat could say which one it
+    wanted (2026-12-18). Until both are picked, or «▶️ Keep …» is tapped,
+    whatever is meant for the session — the batch that launched it, text
+    typed meanwhile — waits here; then it goes as one batch.
+    """
+
+    chat_id: int
+    items: list[_Item] = field(default_factory=list)
+    # The question in the chat; asked again at the bottom when text joins,
+    # on the step it was on ("model" or "effort").
+    msg_id: int | None = None
+    step: str = "model"
+    # Claude Code's own list, read once (`get_server_info()`).
+    models: list[dict] = field(default_factory=list)
+    lock: asyncio.Lock = field(default_factory=asyncio.Lock)
+
+
+@dataclass
 class _Held:
     """Text that reached a session while it had a question open.
 
@@ -759,6 +785,8 @@ class CCBot:
         self.inbox: dict[int, _Inbox] = {}
         # Forwarded batches waiting for a destination, one per chat.
         self.parked: dict[int, _Parked] = {}
+        # New sessions asking for their model and effort, per session.
+        self.setups: dict[str, _Setup] = {}
         # Text kept out of a session that has a question open, per session.
         self.held: dict[str, _Held] = {}
         # Sent text that can still be taken back («↩️ Cancel»), by token.
@@ -1427,9 +1455,15 @@ class CCBot:
             return None
         self.store.set_active(chat_id, session_id)
         await self._launch_card(chat_id, session_id, previous, resumed=bool(resume))
+        if not resume:
+            # A new session asks for its model and effort before any work:
+            # the batch below waits in the setup (`_dispatch`).
+            self.setups[session_id] = _Setup(chat_id=chat_id)
         # "Send the forwarded messages to a new session" ends here: the
         # session exists now, so the batch that was waiting for one goes in.
         await self._deliver_after_launch(chat_id, session_id)
+        if not resume:
+            await self._ask_setup(session_id)
         return session_id
 
     async def _adopt(self, chat_id: int, cwd: str, resume: str | None = None,
@@ -1709,6 +1743,10 @@ class CCBot:
             log.warning("close failed id=%s: %s", session_id[:8], exc)
             return False
         self.store.remove(session_id)
+        setup = self.setups.pop(session_id, None)
+        if setup is not None:
+            log.info("setup batch dropped: session closed id=%s items=%d",
+                     session_id[:8], len(setup.items))
         return True
 
     # --------------------------------------------------- claude code updates
@@ -2005,6 +2043,7 @@ class CCBot:
         info = rt.info if rt else {}
         current = str(info.get("model") or "")
         if kind == "model":
+            models = latest_models(models)
             kb = sdk_models_kb(mgd.session_id, models, current)
             title = _("🧠 Model for <b>{name}</b> — this session only").format(
                 name=html.escape(mgd.full_label))
@@ -2024,6 +2063,194 @@ class CCBot:
                 lines.append(_("This model takes no effort level."))
         await c.answer()
         await self._safe_edit(msg, "\n".join(lines), parse_mode="HTML", reply_markup=kb)
+
+    # ------------------------------------------------- new session setup
+    def _setup_of(self, session_id: str) -> _Setup | None:
+        """The setup of this session, found under an id it had before a
+        `/clear` too (a lone command is not held) and moved to the new one."""
+        setup = self.setups.get(session_id)
+        if setup is not None:
+            return setup
+        old = next((k for k in self.setups if self.store.follow(k) == session_id), None)
+        if old is None:
+            return None
+        setup = self.setups[session_id] = self.setups.pop(old)
+        return setup
+
+    def _applied(self, mgd) -> tuple[str, str]:
+        """The model and effort the session runs with now, as the host said."""
+        rt = self.bridge.info(mgd)
+        info = rt.info if rt else {}
+        return str(info.get("model") or ""), str(info.get("effort") or "")
+
+    async def _setup_models(self, mgd, setup: _Setup) -> list[dict]:
+        """The newest models, read from the session once; [] if the host is silent."""
+        if not setup.models:
+            try:
+                server = (await self.bridge.link.call("info", name=mgd.name)).get("server") or {}
+            except HostError as exc:
+                log.warning("setup: no model list for %s: %s", mgd.session_id[:8], exc)
+                return []
+            setup.models = latest_models(
+                [m for m in server.get("models") or [] if isinstance(m, dict)])
+        return setup.models
+
+    @staticmethod
+    def _model_label(models: list[dict], model: str) -> str:
+        m = chosen_model(models, model)
+        if m is not None:
+            return str(m.get("displayName") or m.get("value"))
+        return model_name(model) if model else "—"
+
+    async def _setup_view(self, mgd, setup: _Setup) -> tuple[str, InlineKeyboardMarkup] | None:
+        """The setup question on its current step; None when there is nothing
+        to ask (no model list, or a model that takes no effort level)."""
+        models = await self._setup_models(mgd, setup)
+        if not models:
+            return None
+        model, effort = self._applied(mgd)
+        name = html.escape(mgd.full_label)
+        label = self._model_label(models, model)
+        if setup.step == "model":
+            lines = [_("🧠 <b>Model for {name}</b>").format(name=name), ""] + [
+                f"<b>{html.escape(str(m.get('displayName') or m.get('value')))}</b> — "
+                f"{html.escape(str(m.get('description') or ''))}" for m in models]
+            keep = (_("▶️ Keep {model} · {effort}").format(model=label, effort=effort)
+                    if effort else _("▶️ Keep {model}").format(model=label))
+            kb = setup_models_kb(mgd.session_id, models, model, keep)
+        else:
+            here = chosen_model(models, model) or {}
+            levels = [str(x) for x in here.get("supportedEffortLevels") or []]
+            if not levels:
+                return None
+            lines = [_("◉ <b>Reasoning effort for {name}</b>").format(name=name),
+                     _("Model: {model}").format(model=html.escape(label))]
+            kb = setup_effort_kb(mgd.session_id, levels, effort)
+        if setup.items:
+            n = len(setup.items)
+            lines += ["", ngettext(
+                "⏳ {count} message is waiting — it goes once you choose.",
+                "⏳ {count} messages are waiting — they go once you choose.",
+                n).format(count=n)]
+        return "\n".join(lines), kb
+
+    async def _ask_setup(self, session_id: str) -> None:
+        """Ask a new session's setup question at the bottom of the chat.
+
+        Asked again (the old one deleted) when text joins the batch: a
+        question scrolled above the messages it holds back is easy to miss.
+        """
+        setup = self._setup_of(session_id)
+        mgd = self.store.get(session_id)
+        if setup is None:
+            return
+        if mgd is None:
+            self.setups.pop(session_id, None)
+            return
+        async with setup.lock:
+            view = await self._setup_view(mgd, setup)
+            if self._setup_of(session_id) is not setup:
+                return          # settled by a tap while the list was read
+            if view is None:
+                # Nothing may wait on a question that cannot be asked.
+                await self._end_setup(mgd, None)
+                return
+            text, kb = view
+            old, setup.msg_id = setup.msg_id, None
+            if old is not None:
+                with contextlib.suppress(Exception):
+                    await self.bot.delete_message(setup.chat_id, old)
+            msg = await self.bot.send_message(setup.chat_id, text, parse_mode="HTML",
+                                              reply_markup=kb)
+            setup.msg_id = msg.message_id
+            self.store.remember_message(msg.message_id, session_id)
+
+    async def _end_setup(self, mgd, msg: Message | None,
+                         setup: _Setup | None = None, effort: str = "") -> None:
+        """The setup is settled: the batch that waited for it goes in, and
+        one line says what the session runs with. Called under the setup's
+        lock.
+
+        The batch goes first: once the setup is off the list, new text goes
+        straight to the session, and it must not overtake the batch while
+        Telegram draws the line. *setup* is a question left from before a
+        restart — nothing waits on it. *effort* is the level just picked:
+        the host's own word on it comes as an event that can arrive later.
+        """
+        live = self.setups.pop(mgd.session_id, None)
+        setup = live or setup
+        model, applied = self._applied(mgd)
+        effort = effort or applied
+        log.info("setup done id=%s model=%s effort=%s items=%d", mgd.session_id[:8],
+                 model, effort, len(live.items) if live else 0)
+        if live is not None and live.items:
+            await self._dispatch(live.chat_id, live.items, mgd)
+        name = html.escape(mgd.full_label)
+        label = html.escape(self._model_label(setup.models if setup else [], model))
+        summary = (_("✅ <b>{name}</b>: 🧠 {model} · ◉ {effort}").format(
+            name=name, model=label, effort=html.escape(effort)) if effort
+            else _("✅ <b>{name}</b>: 🧠 {model}").format(name=name, model=label))
+        if msg is not None:
+            await self._settle(msg, summary, mgd.session_id)
+        elif setup is not None:
+            if setup.msg_id is not None:
+                with contextlib.suppress(Exception):
+                    await self.bot.delete_message(setup.chat_id, setup.msg_id)
+            line = await self.bot.send_message(setup.chat_id, summary, parse_mode="HTML")
+            self.store.remember_message(line.message_id, mgd.session_id)
+
+    async def _setup_pick(self, c: CallbackQuery, msg: Message, mgd,
+                          what: str, value: str) -> None:
+        """A tap on a new session's setup question.
+
+        `nsm:` a model (then the effort step), `nse:` an effort level (done),
+        `nsb:` back to the models, `nsk:` keep what it has (done). One tap at
+        a time (the setup's lock): a second «high» must not send the batch
+        twice. A question left from before a restart still works; nothing
+        waits on it.
+        """
+        setup = self._setup_of(mgd.session_id) or \
+            _Setup(chat_id=msg.chat.id, msg_id=msg.message_id)
+        async with setup.lock:
+            live = self._setup_of(mgd.session_id) is setup
+            if what == "nsk":
+                await c.answer()
+                await self._end_setup(mgd, msg, setup)
+                return
+            if what == "nse":
+                # Always sent: right after a model change the cached level
+                # may be the old one.
+                try:
+                    await self.bridge.link.call("set_effort", name=mgd.name, effort=value)
+                except HostError:
+                    await c.answer(_picker_failed(), show_alert=True)
+                    return
+                await c.answer()
+                await self._end_setup(mgd, msg, setup, effort=value)
+                return
+            if what == "nsm":
+                try:
+                    await self.bridge.link.call("set_model", name=mgd.name, model=value)
+                except HostError:
+                    await c.answer(_picker_failed(), show_alert=True)
+                    return
+                picked = next((m for m in await self._setup_models(mgd, setup)
+                               if m.get("value") == value), None)
+                rt = self.bridge.info(mgd)
+                if rt is not None and picked and picked.get("resolvedModel"):
+                    rt.info["model"] = picked["resolvedModel"]
+                log.info("setup model -> %s id=%s", value, mgd.session_id[:8])
+                setup.step = "effort"
+            else:
+                setup.step = "model"
+            view = await self._setup_view(mgd, setup)
+            await c.answer()
+            if view is None:
+                await self._end_setup(mgd, msg, setup)
+                return
+            if live and self._setup_of(mgd.session_id) is not setup:
+                return
+            await self._safe_edit(msg, view[0], parse_mode="HTML", reply_markup=view[1])
 
     async def _sdk_pick(self, c: CallbackQuery, mgd, what: str, value: str) -> None:
         """A model (`smd:`) or an effort level (`sef:`) picked for an SDK session."""
@@ -2824,7 +3051,17 @@ class CCBot:
         *delay*: the batch went to the active session by default, so if that
         session is busy it waits `_DELAY` with «↩️ Cancel» — the window to
         notice it went to the wrong place.
+        A new session still asking for its model keeps the batch until it
+        has one (`_Setup`); a Claude command acts on it at once.
         """
+        setup = self._setup_of(mgd.session_id)
+        if setup is not None and not _is_command(items):
+            setup.items.extend(items)
+            log.info("setup batch grew to %d item(s) id=%s",
+                     len(setup.items), mgd.session_id[:8])
+            if setup.msg_id is not None:
+                await self._ask_setup(mgd.session_id)
+            return
         held = self._held_of(mgd.session_id)
         if held is not None:
             await self._join_held(held, items, mgd)
@@ -3975,6 +4212,16 @@ class CCBot:
                 parse_mode="HTML",
                 reply_markup=choice_kb(mgd.session_id, kind, mode),
             )
+            return
+
+        if data.startswith(("nsm:", "nse:", "nsk:", "nsb:")):
+            what, _sep, rest = data.partition(":")
+            short, _sep, value = rest.partition(":")
+            mgd = self._resolve(short)
+            if not mgd:
+                await c.answer(_("That session is gone"), show_alert=True)
+                return
+            await self._setup_pick(c, msg, mgd, what, value)
             return
 
         if data.startswith(("smd:", "sef:")):
