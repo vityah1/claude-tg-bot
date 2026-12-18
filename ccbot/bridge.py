@@ -186,6 +186,9 @@ class SdkBridge:
         # event can beat the confirmation it would update.
         self.taken: dict[str, float] = {}
         self.on_taken: Callable[[str, str], Awaitable[None]] | None = None
+        # The session's last open request closed (launch name): the bot takes
+        # «🔔 Show the question» off the cards still showing it.
+        self.on_question_gone: Callable[[str], Awaitable[None]] | None = None
         # Never handed out twice: an old button must not reach a newer text.
         self.again_next = int(store.meta_get("sdk_again_next") or 0) or \
             (max(self.again, default=0) + 1)
@@ -336,6 +339,16 @@ class SdkBridge:
 
     def question_open(self, mgd: Managed) -> bool:
         return any(q.name == mgd.name for q in self.requests.values())
+
+    async def _gone(self, name: str) -> None:
+        """Tell the bot when a session's last open request has closed."""
+        if self.on_question_gone is None or \
+                any(q.name == name for q in self.requests.values()):
+            return
+        try:
+            await self.on_question_gone(name)
+        except Exception:
+            log.exception("question-gone handler failed for %s", name)
 
     async def dismiss(self, mgd: Managed, message: str) -> int:
         """Decline every open request of the session (the held text's «close»)."""
@@ -575,6 +588,7 @@ class SdkBridge:
         for rid in [r for r in self.requests if r not in open_now]:
             req = self.requests.pop(rid)
             await self._retire(req, _("⏹ Question closed"))
+            await self._gone(req.name)
         for rid, r in open_now.items():
             if rid not in self.requests:
                 self.requests[rid] = _Req(rid=rid, name=r["name"], tool=r["tool"],
@@ -660,6 +674,8 @@ class SdkBridge:
             req = self.requests.pop(d.get("rid") or "", None)
             if req is not None and d.get("how") != "answered":
                 await self._retire(req, _("⏹ Question closed"))
+            if req is not None:
+                await self._gone(req.name)
         elif ev == "session_reset":
             await self._session_reset(name, d)
         elif ev == "fault":
@@ -1582,9 +1598,11 @@ class SdkBridge:
         if result == "ok":
             log.info("answered %s %s: %s", req.kind, req.rid[:8], label)
             await self._retire(req, label)
+            await self._gone(req.name)
             return True
         await self._retire(req, _("⏹ Question closed") if result != "already"
                            else _("✅ Already answered"))
+        await self._gone(req.name)
         return result == "already"
 
     # -- sending -----------------------------------------------------------

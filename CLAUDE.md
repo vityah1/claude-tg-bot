@@ -164,6 +164,11 @@ is restarted after a schema change.
 - 🔴 **«🔔 Show the question» is posted by the bridge tick, only on a tap**
   (`bridge.request_repost`; the old card gets «⬇️ Shown again below»). Picking
   a session from the list never posts it by itself (2026-11-10).
+  🔴 Once the session has no open question the button comes off every
+  card and recap still showing it (`_mark_ask` → `meta.ask_buttons`,
+  `bridge._gone` → `_on_question_gone`); a tap that redraws the message
+  untracks it (`_unmark_tapped`) — a stale button read as a new question
+  (2026-12-18).
 - 🔴 **A row of /sessions makes its session active at once** (`sp:` →
   `_activate`, the line saying so posted at the bottom): the old «▶️ Open» step
   drew its button on the list far up the chat and the next text went to the

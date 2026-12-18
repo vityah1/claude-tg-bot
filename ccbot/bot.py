@@ -76,6 +76,7 @@ from .keyboards import (
     closed_kb,
     dirs_kb,
     done_kb,
+    has_ask,
     held_kb,
     held_wait_kb,
     history_dirs_kb,
@@ -95,6 +96,7 @@ from .keyboards import (
     session_kb,
     sessions_kb,
     update_kb,
+    without_ask,
 )
 from .paths import bot_username_file
 from .settings import Settings
@@ -150,6 +152,12 @@ _DELAY_TICK = 0.5
 # Where an attachment lands while no session owns it yet — a forwarded batch
 # is downloaded before the chat has said which session it is for.
 _INBOX_DIR = "inbox"
+# Messages showing «🔔 Show the question», kept in `meta` so a restart still
+# takes the button off once the question closes; the newest few per session.
+_ASK_MARKS = "ask_buttons"
+_ASK_MARKS_CAP = 8
+# Taps that leave the card under them as it was: it stays on the list above.
+_CARD_KEEPING = frozenset({"ask", "recap", "screen", "usage"})
 
 # Text held back because the session had a question open: how often the
 # "send after the answer" wait looks, and how long the session has to stand
@@ -761,6 +769,7 @@ class CCBot:
         # Tokens already handed to a picker: a second tap is not "lost".
         self.rerouted: set[str] = set()
         self.bridge.on_taken = self._on_taken
+        self.bridge.on_question_gone = self._on_question_gone
         # Sessions a restart is under way in: a second press must not ask
         # the host for a second one.
         self.restarting: set[str] = set()
@@ -1017,6 +1026,7 @@ class CCBot:
                 return
             log.info("callback chat=%s data=%s",
                      c.message.chat.id if c.message else "—", c.data)
+            self._unmark_tapped(c)
             try:
                 await self._on_callback(c)
             except Exception as exc:
@@ -1683,6 +1693,7 @@ class CCBot:
             chat_id, text + "\n\n" + "\n".join(tail),
             parse_mode="HTML", reply_markup=kb)
         self.store.remember_message(msg.message_id, session_id)
+        await self._mark_ask(mgd, msg, kb)
 
     async def _close(self, session_id: str) -> bool:
         """End a session: the host shuts its Claude down; False if it did not."""
@@ -2204,8 +2215,10 @@ class CCBot:
                 msg = await self.bot.send_message(
                     chat_id, chunk, reply_markup=kb if i == len(chunks) - 1 else None)
                 self.store.remember_message(msg.message_id, mgd.session_id)
+            await self._mark_ask(mgd, msg, kb)
             return
         self.store.remember_message(msg.message_id, mgd.session_id)
+        await self._mark_ask(mgd, msg, kb)
 
     async def _interrupt_sdk(self, m: Message | None, mgd, note: str) -> None:
         """Esc for an SDK session: interrupt the turn, keep the session."""
@@ -4213,6 +4226,72 @@ class CCBot:
         """Does a card stand that «🔔 Show the question» could post again?"""
         return self.bridge.question_open(mgd)
 
+    def _ask_marks(self) -> dict[str, list[list]]:
+        """Launch name -> [chat, message, its keyboard as JSON] for every
+        message showing «🔔 Show the question»."""
+        try:
+            marks = json.loads(self.store.meta_get(_ASK_MARKS) or "{}")
+        except ValueError:
+            return {}
+        return marks if isinstance(marks, dict) else {}
+
+    def _save_ask_marks(self, marks: dict[str, list[list]]) -> None:
+        self.store.meta_set(_ASK_MARKS, json.dumps({k: v for k, v in marks.items() if v}))
+
+    async def _mark_ask(self, mgd, msg: Message | None,
+                        kb: InlineKeyboardMarkup | None) -> None:
+        """Remember a message that shows «🔔 Show the question», so the button
+        goes once the question is closed (`_on_question_gone`)."""
+        if msg is None or kb is None or not has_ask(kb):
+            return
+        marks = self._ask_marks()
+        rows = [r for r in marks.get(mgd.name, [])
+                if (r[0], r[1]) != (msg.chat.id, msg.message_id)]
+        rows.append([msg.chat.id, msg.message_id,
+                     kb.model_dump_json(exclude_none=True)])
+        marks[mgd.name] = rows[-_ASK_MARKS_CAP:]
+        self._save_ask_marks(marks)
+        if not self.bridge.question_open(mgd):
+            await self._on_question_gone(mgd.name)   # closed while it went out
+
+    def _unmark_ask(self, chat_id: int, message_id: int) -> None:
+        marks = self._ask_marks()
+        changed = False
+        for name, rows in marks.items():
+            kept = [r for r in rows if (r[0], r[1]) != (chat_id, message_id)]
+            if len(kept) != len(rows):
+                marks[name], changed = kept, True
+        if changed:
+            self._save_ask_marks(marks)
+
+    def _unmark_tapped(self, c: CallbackQuery) -> None:
+        """A tap may redraw the message under it (a card into a picker, a list),
+        and the saved keyboard would then overwrite what it became."""
+        msg = c.message
+        if not isinstance(msg, Message):
+            return
+        parts = (c.data or "").split(":")
+        if len(parts) == 3 and parts[0] == "k" and parts[2] in _CARD_KEEPING:
+            return
+        self._unmark_ask(msg.chat.id, msg.message_id)
+
+    async def _on_question_gone(self, name: str) -> None:
+        """The session has no open question any more: «🔔 Show the question»
+        comes off every message still showing it."""
+        marks = self._ask_marks()
+        rows = marks.pop(name, [])
+        if not rows:
+            return
+        self._save_ask_marks(marks)
+        for chat_id, message_id, raw in rows:
+            try:
+                kb = InlineKeyboardMarkup.model_validate_json(raw)
+                await self.bot.edit_message_reply_markup(
+                    chat_id=chat_id, message_id=message_id,
+                    reply_markup=without_ask(kb))
+            except Exception as exc:
+                log.debug("ask button not removed msg=%s: %s", message_id, exc)
+
     def _show_question(self, mgd) -> bool:
         """Have the card this session waits on posted again at the bottom.
 
@@ -4324,6 +4403,7 @@ class CCBot:
         # The message is this session's card now: a reply to it means this
         # session. Unregistered, it went to the active one (2026-11-24 19:17).
         self.store.remember_message(shown.message_id, mgd.session_id)
+        await self._mark_ask(mgd, shown, kb)
 
     async def _send_session_card(self, m: Message, mgd, note: str = "") -> None:
         """The same card as a new message — the way /menu opens the controls.
@@ -4340,6 +4420,7 @@ class CCBot:
         msg = await m.answer(text, reply_markup=kb, parse_mode="HTML")
         if msg:
             self.store.remember_message(msg.message_id, mgd.session_id)
+            await self._mark_ask(mgd, msg, kb)
 
     async def _apply_setting(self, mgd, kind: str, value: str) -> bool:
         """The permission mode, switched by the host; "manual" is its "default"."""
@@ -4363,6 +4444,13 @@ class CCBot:
             if not self._show_question(mgd):
                 await c.answer(_("It is not asking anything right now"),
                                show_alert=True)
+                # A card from before the button was tracked: take it off here.
+                msg = _editable(c)
+                kb = msg.reply_markup if msg is not None else None
+                if msg is not None and kb is not None and has_ask(kb):
+                    self._unmark_ask(msg.chat.id, msg.message_id)
+                    with contextlib.suppress(Exception):
+                        await msg.edit_reply_markup(reply_markup=without_ask(kb))
                 return
             await c.answer(_("The question is below"))
         elif action == "screen":

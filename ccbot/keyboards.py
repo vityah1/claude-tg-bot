@@ -323,6 +323,25 @@ def auth_retry_kb() -> InlineKeyboardMarkup:
     return kb.as_markup()
 
 
+def _is_ask(button: InlineKeyboardButton) -> bool:
+    data = button.callback_data or ""
+    return data.startswith("k:") and data.endswith(":ask")
+
+
+def has_ask(kb: InlineKeyboardMarkup | None) -> bool:
+    """Does the keyboard carry «🔔 Show the question»?"""
+    return kb is not None and any(_is_ask(b) for row in kb.inline_keyboard for b in row)
+
+
+def without_ask(kb: InlineKeyboardMarkup) -> InlineKeyboardMarkup | None:
+    """The same keyboard with «🔔 Show the question» taken out: the question
+    it would post is closed, and a button still standing reads as a new one
+    (2026-12-18). None when nothing else is left."""
+    rows = [[b for b in row if not _is_ask(b)] for row in kb.inline_keyboard]
+    rows = [row for row in rows if row]
+    return InlineKeyboardMarkup(inline_keyboard=rows) if rows else None
+
+
 def recap_kb(session_id: str, asking: bool, can_end: bool) -> InlineKeyboardMarkup | None:
     """Under «📜 Where it stopped»: «🔔 Show the question» for a waiting
     session, «🚪 End» for one that has finished — a recap is mostly read to
