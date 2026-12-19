@@ -197,8 +197,11 @@ is restarted after a schema change.
   *any* bot is posted as `botInfoDidLoad` with guid 0, an open chat with
   this bot adds that foreign `BotInfo` to its own map, and
   `ChatActivityEnterView.setBotInfo` shows the menu only for a map of one —
-  so another bot of his calling `setMyCommands` (My Assets did on every
-  deploy) swaps the menu for a «/» icon until the chat screen is reopened.
+  so another bot of his calling `setMyCommands` swaps the menu for a «/»
+  icon until the chat screen is reopened. Proved live: re-setting the
+  Trading Robot bot's unchanged list dropped it at once. My Assets, Trading
+  Robot, FinMan and WorkTime re-set theirs on every start; all four now
+  compare with `getMyCommands` first — a new bot of his must too.
 - **A new `/command` means four places**: `_register()`, `OWN_COMMANDS`,
   `CCBot.MENU`, `help_text()` (missing from `OWN_COMMANDS` it travels to Claude
   as text). 🔴 A command acting on a session also gets a session-card button
