@@ -372,6 +372,7 @@ has to be typed by hand.
 | `/esc` | **interrupts what Claude is doing**. The session stays alive, its context untouched |
 | `/clear` | clears the session's context. The session lives on, its history is gone |
 | `/dirs` | the project directories offered when starting a session |
+| `/app` | folders where the Claude app can start sessions by itself — see [The Claude app](#the-claude-app-remote-control) |
 | `/rename` | your own name for a session (`/rename -` gives the automatic one back) |
 | `/lang` | interface language (`en` and `uk` for now) |
 | `/update` | which Claude Code each session runs, which one is on disk, and a restart that keeps the context |
@@ -550,7 +551,8 @@ The controls under an opened session: «🔔 Show the question» (only while a
 question card stands — it posts that card again at the bottom of the chat, for
 when it has scrolled far up), «📜 Where it stopped», ⏸ Esc, 📊 Limits,
 🧹 /clear, 🗜 /compact, 🔁 Restart, 🧠 Model, ◉ Effort, 🔐 Mode, ✏️ Rename,
-🔑 Other account and 🚪 End.
+🔑 Other account and 🚪 End, plus «📱 To the Claude app» (see
+[The Claude app](#the-claude-app-remote-control)).
 
 A closed session gets a card of its own — full name, path, time of last
 activity, the first prompt (when the name came from an AI title), transcript
@@ -970,6 +972,64 @@ never talks to the runner:
   on one transcript. A failed take-over is retried on the next ticks
   (`meta.later_tries`); after three the chat is told and the task is dropped
   (`meta.later_done`).
+
+## The Claude app (Remote Control)
+
+A session can be moved from the chat to the official Claude app (phone or
+claude.ai/code) and back, and the app can be given folders to start sessions
+in by itself. Claude still runs on this machine; the app only shows it, so
+the machine has to stay on. It needs a subscription login. Code:
+`ccbot/remote.py` (systemd and tmux), `CCBot._to_app` / `_from_app` /
+`_rc_loop` and `/app` in `bot.py`.
+
+**«📱 To the Claude app»** on a session's card (only while the session is
+idle: no turn, no open question, no background tasks, no message of yours
+on its way):
+
+1. the host lets the session go (`close`; its host row is `closed`, so
+   nothing can wake it there);
+2. `claude --resume <id> --remote-control "<label>"` starts in a detached
+   tmux (the CLI wants a terminal) inside a transient user unit
+   `ccbot-rc-<sid8>` (`systemd-run --user`): a child of the bot or host unit
+   would die with that unit, this one outlives restarts of both;
+3. the bot reads what the CLI writes about itself in
+   `~/.claude/sessions/<pid>.json` — `bridgeSessionId` gives the link
+   `https://claude.ai/code/session_…`, `status` idle/busy, `sessionId`
+   (new after a /clear in the app). A first-run announcement dialog
+   (`waitingFor: "dialog open"`) is closed with Esc;
+4. the app does not show a resumed conversation's earlier messages, so the
+   bot types a prompt asking for a short recap (`transcript.RC_RECAP_PROMPT`,
+   opened by the fixed marker `[ccbot:rc-recap]`, which keeps it out of
+   captions and «📜 Where it stopped»);
+5. the chat gets the link with «↩️ Back to Telegram» and «🔗 Open in the
+   app». The state is the `rc` JSON column of `managed`
+   (`Managed.handoff` / `in_app`), written before anything runs.
+
+While a session is in the app: 📱 in /sessions, its card offers only the
+way back, recap and End, text and replies to it are not sent (`_dispatch` →
+`_say_in_app`), it is no forward destination. 🚪 End stops the app's
+process first.
+
+**«↩️ Back to Telegram»** waits for a reply the app is writing (up to 10
+min, «⏹ Stop it and bring it back» cuts it short with Esc), types `/exit`
+(the unit is stopped after 10 s otherwise), follows a new id with
+`Store.rebind` if the app ran /clear, has the host resume the transcript,
+makes the session active and posts «📜 Where it stopped».
+
+**A process that ended on its own** (closed in the app, the machine
+restarted) is noticed by `_rc_loop` (every 10 s, two confirmed misses; a
+failed `systemctl` check is never a death) and the session comes back to
+the host by itself, without changing the active session.
+
+**/app** (also «📱 Claude app» under /sessions) lists folders where the app
+can start sessions: each is `claude remote-control` in a unit file
+`~/.config/systemd/user/ccbot-app-<dir_key>.service`, enabled so it comes back
+with the machine (lingering is on), `--remote-control-session-name-prefix`
+the folder name. ▶️ Start / ⏹ Stop / 🔄 Restart, «🌿 Each session in its own
+worktree» (`--spawn worktree` vs `same-dir`), 🗑 Remove (disables and deletes
+the unit). The chosen folders are `meta.app_folders`. Sessions started in the
+app are not adopted by the bot: the folder card counts them (the server's
+`--sdk-url` children), and once finished they are in 🕘 like any other.
 
 ## Later
 

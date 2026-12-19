@@ -37,6 +37,7 @@ from . import (
     later,
     logsetup,
     media,
+    remote,
     rich,
     service,
     status_feed,
@@ -68,6 +69,11 @@ from .keyboards import (
     ACTIVE_ICON,
     HISTORY_PAGE,
     STATUS_ICON,
+    app_add_kb,
+    app_folder_kb,
+    app_kb,
+    app_wait_kb,
+    apps_kb,
     auth_link_kb,
     auth_retry_kb,
     cancel_kb,
@@ -115,7 +121,7 @@ log = logging.getLogger("ccbot.bot")
 # to Claude, so /model, /compact, /cost and friends keep working.
 OWN_COMMANDS = {"start", "help", "sessions", "menu", "new", "exit", "screen",
                 "esc", "usage", "clear", "log", "dirs", "rename", "service",
-                "restart", "lang", "update", "login"}
+                "restart", "lang", "update", "login", "app"}
 
 # Telegram's Bot API refuses to serve files larger than this.
 _MAX_ATTACHMENT = 20 * 1024 * 1024
@@ -139,6 +145,10 @@ _CARD_HEAD = 80
 # real project off the tail: with seven roots a limit of ten left three
 # slots, and 7loc-client-web fell out of the list a tap could reach.
 _DIR_CHOICES = 14
+# How often the handoffs to the Claude app are checked for a process that
+# ended on its own, and how long the way back waits for the app's reply.
+_RC_TICK = 10.0
+_RC_TURN_WAIT = 600.0
 # A half-finished prompt ("send me a path") expires rather than lingering.
 _PENDING_TTL = 180.0
 # How long a forwarded batch waits for someone to say where it goes. It has to
@@ -225,6 +235,9 @@ def help_text() -> str:
    as a reply to a session's message, that one (which then
    becomes active).
 /new — start a session (pick a directory)
+/app — folders where the Claude app can start sessions by
+   itself. «📱 To the Claude app» on a session's card moves that
+   session there; «↩️ Back to Telegram» brings it back.
 
 <b>Where things go</b>
 Without a reply, everything — text and commands — goes to the
@@ -430,6 +443,12 @@ def _close_failed(name: str) -> str:
              "The session host is not answering. The session may still be "
              "running — try again in a minute.").format(
                  name=html.escape(name))
+
+
+def _in_app_alert(mgd: Managed) -> str:
+    """A tap on a control of a session that is in the Claude app (an alert)."""
+    return _("📱 {name} is in the Claude app. Bring it back to Telegram first."
+             ).format(name=mgd.full_label)
 
 
 def _stale_card(command: str) -> str:
@@ -811,6 +830,11 @@ class CCBot:
         self.searches: dict[int, str] = {}
         # One open of a claude-later run at a time per task (`_open_later`).
         self.later_locks: dict[str, asyncio.Lock] = {}
+        # One handoff to or from the Claude app at a time per session, by its
+        # launch name (`_to_app`, `_from_app`); «⏹ Stop it and bring it back»
+        # cuts the wait for the app's reply short (`rc_now`).
+        self.rc_locks: dict[str, asyncio.Lock] = {}
+        self.rc_now: set[str] = set()
         self.dp.update.outer_middleware(logsetup.UpdateLogMiddleware(cfg.allowed))
         # Per-update language, read from the settings first and from the
         # sender's Telegram profile second.
@@ -892,6 +916,11 @@ class CCBot:
         async def _dirs(m: Message):
             if self._ok(m):
                 await self._show_dirs(m)
+
+        @dp.message(Command("app"))
+        async def _app(m: Message):
+            if self._ok(m):
+                await self._show_apps(m)
 
         @dp.message(Command("lang"))
         async def _lang(m: Message):
@@ -1735,6 +1764,25 @@ class CCBot:
         if not mgd:
             return True
         log.info("session closing id=%s name=%s", session_id[:8], mgd.full_label)
+        lock = self._rc_lock(mgd)
+        if lock.locked():
+            # A handoff or a return is under way: let it finish (a return
+            # waiting on the app's reply is cut short), then end what it left.
+            self.rc_now.add(mgd.name)
+            async with lock:
+                pass
+            mgd = self.store.get(self.store.follow(session_id))
+            if not mgd:
+                return True
+            session_id = mgd.session_id
+        if mgd.in_app:
+            # Its Claude runs for the app, not in the host: that one ends first.
+            try:
+                await remote.stop(str(mgd.handoff.get("unit")))
+            except (remote.RcError, OSError) as exc:
+                log.warning("close: app process not stopped id=%s: %s", session_id[:8], exc)
+                return False
+            self.store.set_rc(session_id, None)
         try:
             await self.bridge.close(mgd)
         except HostError as exc:
@@ -1748,6 +1796,515 @@ class CCBot:
             log.info("setup batch dropped: session closed id=%s items=%d",
                      session_id[:8], len(setup.items))
         return True
+
+    # ------------------------------------------------------- the Claude app
+    # A session moves to the Claude app by leaving the host and running as
+    # `claude --resume … --remote-control` in a unit of its own (`remote.py`);
+    # the way back stops that and has the host resume the same transcript.
+    # Never both at once: two CLIs on one transcript break it.
+    def _rc_lock(self, mgd) -> asyncio.Lock:
+        lock = self.rc_locks.get(mgd.name)
+        if lock is None:
+            lock = self.rc_locks[mgd.name] = asyncio.Lock()
+        return lock
+
+    def _rc_blocker(self, mgd) -> str | None:
+        """Why the session cannot move to the app right now; None: it can."""
+        name = html.escape(mgd.full_label)
+        state = self.bridge.state(mgd)
+        if state == "offline":
+            return _("⚠️ The session host is not answering. Try again in a moment.")
+        if state == "busy":
+            return _("⏳ <b>{name}</b> is working. Wait until it finishes, then try "
+                     "again.").format(name=name)
+        if state == "waiting" or self._question_open(mgd):
+            return _("❔ <b>{name}</b> is waiting for your answer. Answer it first."
+                     ).format(name=name)
+        rt = self.bridge.info(mgd)
+        if rt is not None and rt.info.get("background"):
+            return _("⏳ <b>{name}</b> has background tasks running; moving it would "
+                     "cut them off. Wait until they finish.").format(name=name)
+        sid = mgd.session_id
+        if self._setup_of(sid) or self._held_of(sid) or self._delayed_of(sid):
+            return _("⏳ <b>{name}</b> still has a message of yours on its way. Deal "
+                     "with it first.").format(name=name)
+        return None
+
+    async def _rc_say(self, chat_id: int, msg_id: int | None, text: str, mgd,
+                      kb: InlineKeyboardMarkup | None = None) -> int | None:
+        """Edit the handoff's progress message, or send a new one; its id."""
+        if msg_id:
+            try:
+                await self.bot.edit_message_text(text, chat_id=chat_id, message_id=msg_id,
+                                                 parse_mode="HTML", reply_markup=kb)
+                return msg_id
+            except TelegramBadRequest as exc:
+                if "message is not modified" in str(exc):
+                    return msg_id
+                log.info("rc progress edit failed: %s", exc)
+        msg = await self.bot.send_message(chat_id, text, parse_mode="HTML", reply_markup=kb)
+        self.store.remember_message(msg.message_id, mgd.session_id)
+        return msg.message_id
+
+    async def _to_app(self, chat_id: int, mgd) -> None:
+        """«📱 To the Claude app»: hand the session over, its link in the chat."""
+        async with self._rc_lock(mgd):
+            mgd = self.store.get(mgd.session_id)
+            if mgd is None or mgd.in_app:
+                return
+            why = self._rc_blocker(mgd)
+            if why:
+                note = await self.bot.send_message(chat_id, why, parse_mode="HTML")
+                self.store.remember_message(note.message_id, mgd.session_id)
+                return
+            name = html.escape(mgd.full_label)
+            sid = mgd.session_id
+            msg_id = await self._rc_say(chat_id, None, _(
+                "⏳ Moving <b>{name}</b> to the Claude app…").format(name=name), mgd)
+            unit = remote.unit_for(sid)
+            # Written before anything runs: a restart halfway finds it (`_rc_loop`).
+            hand = {"unit": unit, "state": "starting", "since": time.time(),
+                    "boot": remote.boot_id(), "chat": chat_id, "msg": msg_id}
+            self.store.set_rc(sid, hand)
+            log.info("rc handoff start id=%s unit=%s", sid[:8], unit)
+            try:
+                await self.bridge.close(mgd)
+            except HostError as exc:
+                log.warning("rc handoff: host close failed id=%s: %s", sid[:8], exc)
+                self.store.set_rc(sid, None)
+                await self._rc_say(chat_id, msg_id, _(
+                    "⚠️ <b>{name}</b> was not moved: the session host did not let it go "
+                    "(<code>{error}</code>). It stays in Telegram.").format(
+                        name=name, error=html.escape(str(exc)[:200])), mgd)
+                return
+            # A wake planned after a host restart would knock on a closed session.
+            if self.bridge.bg_due.pop(mgd.name, None) is not None:
+                self.bridge._save_bg()
+            try:
+                await remote.spawn(mgd.cwd, sid, mgd.label[:60], unit)
+            except (remote.RcError, OSError) as exc:
+                log.warning("rc handoff failed id=%s: %s", sid[:8], exc)
+                await self._rc_fail_back(mgd, hand, exc)
+                return
+            await self._rc_finish(mgd, hand)
+
+    async def _rc_finish(self, mgd, hand: dict) -> None:
+        """The handoff's second half: wait for the app, recap, the link in the chat.
+
+        Also what a bot restart in the middle of a handoff resumes (`_rc_tick`).
+        """
+        unit, sid = str(hand["unit"]), mgd.session_id
+        chat_id, msg_id = int(hand.get("chat") or self.cfg.owner), hand.get("msg")
+        try:
+            live = await remote.wait_ready(unit)
+        except (remote.RcError, OSError) as exc:
+            log.warning("rc handoff failed id=%s: %s", sid[:8], exc)
+            await self._rc_fail_back(mgd, hand, exc)
+            return
+        hand.update(state="active", url=live.url, sid_now=live.session_id)
+        self.store.set_rc(sid, hand)
+        try:
+            await remote.type_prompt(unit, transcript.RC_RECAP_PROMPT)
+        except (remote.RcError, OSError) as exc:
+            log.warning("rc recap prompt not typed id=%s: %s", sid[:8], exc)
+        log.info("rc handoff done id=%s url=%s", sid[:8], live.url)
+        await self._rc_say(chat_id, msg_id, _(
+            "📱 <b>{name}</b> is in the Claude app\n\n"
+            "Open the app and pick this session, or follow the link:\n"
+            "{url}\n\n"
+            "The app does not show the earlier messages, so the session first "
+            "writes a short recap there.\n"
+            "Messages sent here do not reach it until you bring it back."
+        ).format(name=html.escape(mgd.full_label), url=html.escape(live.url)), mgd,
+            app_kb(sid, live.url))
+
+    async def _rc_fail_back(self, mgd, hand: dict, exc: Exception) -> None:
+        """The handoff failed: stop what started and give the session back to the host.
+
+        Only once the app's process is confirmed gone: resumed next to a live
+        one, the transcript would fork. Otherwise the handoff stays recorded
+        and «↩️ Back to Telegram» tries again.
+        """
+        code = getattr(exc, "code", "")
+        reason = {
+            "timeout": _("the app did not connect in time"),
+            "died": _("Claude stopped right after the start (the folder may not be "
+                      "trusted yet, or the login lacks a subscription)"),
+            "no_tmux": _("tmux is not installed"),
+            "no_claude": _("the claude executable was not found"),
+        }.get(code) or str(exc)[:200]
+        name = html.escape(mgd.full_label)
+        chat_id, msg_id = int(hand.get("chat") or self.cfg.owner), hand.get("msg")
+        error = ""
+        try:
+            await remote.stop(str(hand["unit"]))
+            await self._host_resume(mgd)
+        except (remote.RcError, OSError, HostError) as err:
+            log.warning("rc fail-back failed id=%s: %s", mgd.session_id[:8], err)
+            error = str(err)[:200]
+        if error:
+            self.store.set_rc(mgd.session_id, hand | {"state": "back_failed"})
+            await self._rc_say(chat_id, msg_id, _(
+                "⚠️ <b>{name}</b> was not moved to the app: {reason}.\n\n"
+                "It did not come back to Telegram either: <code>{error}</code>"
+            ).format(name=name, reason=html.escape(reason), error=html.escape(error)),
+                mgd, app_kb(mgd.session_id))
+            return
+        self.store.set_rc(mgd.session_id, None)
+        await self._rc_say(chat_id, msg_id, _(
+            "⚠️ <b>{name}</b> was not moved to the app: {reason}.\n\n"
+            "It is back in Telegram, nothing is lost."
+        ).format(name=name, reason=html.escape(reason)), mgd)
+
+    async def _host_resume(self, mgd) -> None:
+        """Have the host take the session again; already there counts as done.
+
+        A bot restart between the host's resume and the row's update leaves
+        it there — its "exists" must not strand the session as not returned.
+        """
+        try:
+            await self.bridge.create(mgd, resume=True)
+        except HostError as exc:
+            if exc.code != "exists":
+                raise
+            log.info("rc: the host holds %s already", mgd.session_id[:8])
+
+    async def _from_app(self, chat_id: int, mgd, gone: str = "") -> None:
+        """«↩️ Back to Telegram»: stop the app's process, resume in the host.
+
+        *gone*: the process already ended on its own, and this is why.
+        """
+        async with self._rc_lock(mgd):
+            try:
+                await self._from_app_locked(chat_id, mgd, gone)
+            finally:
+                self.rc_now.discard(mgd.name)
+
+    async def _from_app_locked(self, chat_id: int, mgd, gone: str) -> None:
+        mgd = self.store.get(mgd.session_id)
+        if mgd is None or not mgd.in_app:
+            return
+        hand = mgd.handoff
+        unit = str(hand.get("unit"))
+        name = html.escape(mgd.full_label)
+        url = str(hand.get("url") or "")
+        before = hand.get("state")
+        msg_id = None
+
+        sid = mgd.session_id
+
+        def stay(text: str) -> dict:
+            hand["state"] = "active" if before != "back_failed" else before
+            self.store.set_rc(sid, hand)
+            return {"text": text, "kb": app_kb(sid, url)}
+
+        hand["state"] = "returning"
+        self.store.set_rc(mgd.session_id, hand)
+        alive = False if gone else await remote.alive(unit)
+        if alive is None:
+            # A failed check is not a stop: resuming next to a live CLI forks it.
+            out = stay(_("⚠️ Could not check whether <b>{name}</b> still runs in the "
+                         "app, so it stays there. Try again in a moment.").format(name=name))
+            await self._rc_say(chat_id, None, out["text"], mgd, out["kb"])
+            return
+        if alive:
+            msg_id = await self._rc_say(chat_id, None, _(
+                "⏳ Bringing <b>{name}</b> back…").format(name=name), mgd)
+            live = await remote.live(unit)
+            if live is not None and live.status == "busy" and mgd.name not in self.rc_now:
+                await self._rc_say(chat_id, msg_id, _(
+                    "⏳ <b>{name}</b> is still answering in the app. It comes back "
+                    "as soon as it finishes.").format(name=name), mgd,
+                    app_wait_kb(mgd.session_id))
+                deadline = time.monotonic() + _RC_TURN_WAIT
+                while time.monotonic() < deadline and mgd.name not in self.rc_now:
+                    await asyncio.sleep(3)
+                    live = await remote.live(unit)
+                    if live is None or live.status != "busy":
+                        break
+                else:
+                    if mgd.name not in self.rc_now:
+                        out = stay(_("⏳ <b>{name}</b> is still working in the app, so "
+                                     "it stays there. Try again later.").format(name=name))
+                        await self._rc_say(chat_id, msg_id, out["text"], mgd, out["kb"])
+                        return
+                if self.store.get(mgd.session_id) is None:
+                    return          # ended (🚪 End) while the reply was awaited
+            if mgd.name in self.rc_now:
+                with contextlib.suppress(remote.RcError, OSError):
+                    await remote.interrupt(unit)
+                await asyncio.sleep(2)
+            live = await remote.live(unit)
+            if live is not None and live.session_id:
+                hand["sid_now"] = live.session_id
+            try:
+                await remote.stop(unit)
+            except (remote.RcError, OSError) as exc:
+                log.warning("rc stop failed id=%s: %s", mgd.session_id[:8], exc)
+                out = stay(_("⚠️ <b>{name}</b> could not be stopped in the app "
+                             "(<code>{error}</code>), so it stays there.").format(
+                                 name=name, error=html.escape(str(exc)[:200])))
+                await self._rc_say(chat_id, msg_id, out["text"], mgd, out["kb"])
+                return
+        # A /clear in the app gave the work a new id: follow it, as for a
+        # /clear here (`Store.rebind`), so every old button still resolves.
+        now = str(hand.get("sid_now") or "")
+        if now and now != mgd.session_id and \
+                await asyncio.to_thread(transcript.find_transcript, now) is not None:
+            log.info("rc: session id moved in the app %s -> %s", mgd.session_id[:8], now[:8])
+            self.store.rebind(mgd.session_id, now)
+            mgd = self.store.get(now) or mgd
+        try:
+            await self._host_resume(mgd)
+        except HostError as exc:
+            log.warning("rc return: resume failed id=%s: %s", mgd.session_id[:8], exc)
+            hand["state"] = "back_failed"
+            self.store.set_rc(mgd.session_id, hand)
+            await self._rc_say(chat_id, msg_id, _(
+                "⚠️ <b>{name}</b> could not be brought back: <code>{error}</code>"
+            ).format(name=name, error=html.escape(str(exc)[:200])), mgd,
+                app_kb(mgd.session_id))
+            return
+        self.store.set_rc(mgd.session_id, None)
+        log.info("rc return done id=%s gone=%r", mgd.session_id[:8], gone)
+        if gone:
+            # Nobody tapped anything: where plain text goes stays as it was.
+            text = _("📱 <b>{name}</b> left the Claude app ({reason})\n\n"
+                     "It is back in Telegram; reply to its messages to "
+                     "continue.").format(name=name, reason=html.escape(gone))
+        else:
+            # Tapped on the session's own card, like answering a card (`_focus`).
+            self.store.set_active(chat_id, mgd.session_id)
+            text = _("🟢 <b>{name}</b> is back in Telegram\n\n"
+                     "Text goes to it again.").format(name=name)
+        await self._rc_say(chat_id, msg_id, text, mgd)
+        await self._send_recap(chat_id, mgd)
+
+    async def _say_in_app(self, chat_id: int, mgd) -> None:
+        """Text for a session in the app: not sent, the way back offered."""
+        msg = await self.bot.send_message(
+            chat_id,
+            _("📱 <b>{name}</b> is in the Claude app\n\n"
+              "The message was not sent. Bring the session back to Telegram to "
+              "continue here.").format(name=html.escape(mgd.full_label)),
+            parse_mode="HTML",
+            reply_markup=app_kb(mgd.session_id, str(mgd.handoff.get("url") or "")))
+        self.store.remember_message(msg.message_id, mgd.session_id)
+
+    async def _rc_loop(self) -> None:
+        """Notice a handoff whose process ended on its own, and bring it back.
+
+        Closed from the app, a machine restart: either way the host can have
+        the session again. Only a confirmed death counts — a failed check
+        (`remote.alive` → None) changes nothing.
+        """
+        failures = 0
+        while True:
+            await asyncio.sleep(_RC_TICK)
+            with use_locale(self.watcher._locale()):
+                try:
+                    await self._rc_tick()
+                    failures = 0
+                except asyncio.CancelledError:
+                    raise
+                except Exception as exc:
+                    log.exception("rc watch tick failed")
+                    failures += 1
+                    if failures == 3:
+                        await self.watcher._report_failure(exc)
+
+    async def _rc_tick(self) -> None:
+        for mgd in self.store.in_app():
+            if self._rc_lock(mgd).locked():
+                continue        # a handoff or a return is under way
+            hand = mgd.handoff
+            unit = str(hand.get("unit"))
+            state = hand.get("state")
+            if state == "back_failed":
+                continue        # waits for «↩️ Back to Telegram»
+            alive = await remote.alive(unit)
+            if alive is None:
+                continue
+            if alive and state == "starting":
+                # The bot restarted in the middle of the handoff: finish it.
+                async with self._rc_lock(mgd):
+                    await self._rc_finish(mgd, hand)
+                continue
+            if alive:
+                live = await remote.live(unit)
+                changed = state != "active" or hand.get("misses")
+                if live is not None and live.url and live.url != hand.get("url"):
+                    hand["url"] = live.url
+                    changed = True
+                if live is not None and live.session_id and \
+                        live.session_id != hand.get("sid_now"):
+                    hand["sid_now"] = live.session_id
+                    changed = True
+                if changed:
+                    # A bot restart in the middle of a return.
+                    hand.update(state="active", misses=0)
+                    self.store.set_rc(mgd.session_id, hand)
+                continue
+            hand["misses"] = int(hand.get("misses") or 0) + 1
+            self.store.set_rc(mgd.session_id, hand)
+            if hand["misses"] < 2:
+                continue
+            reason = (_("the computer restarted")
+                      if hand.get("boot") and hand.get("boot") != remote.boot_id()
+                      else _("it was closed in the app, or it ended"))
+            log.info("rc process gone id=%s unit=%s", mgd.session_id[:8], unit)
+            await self._from_app(int(hand.get("chat") or self.cfg.owner), mgd, gone=reason)
+
+    async def _rc_session_action(self, c: CallbackQuery, mgd, action: str) -> None:
+        chat_id = c.message.chat.id if c.message else self.cfg.owner
+        if action == "app":
+            if mgd.in_app:
+                await c.answer(_("It is in the Claude app already"), show_alert=True)
+                return
+            await c.answer(_("Moving it to the Claude app…"))
+            await self._to_app(chat_id, mgd)
+        elif action == "home":
+            if not mgd.in_app:
+                await c.answer(_("It is in Telegram already"), show_alert=True)
+                return
+            await c.answer(_("Bringing it back…"))
+            await self._from_app(chat_id, mgd)
+        elif action == "homenow":
+            if not mgd.in_app:
+                await c.answer(_("It is in Telegram already"), show_alert=True)
+                return
+            self.rc_now.add(mgd.name)
+            await c.answer(_("Stopping it…"))
+            if not self._rc_lock(mgd).locked():
+                await self._from_app(chat_id, mgd)
+
+    # ------------------------------------------------------- /app folders
+    def _app_folders(self) -> list[dict]:
+        try:
+            data = json.loads(self.store.meta_get("app_folders") or "[]")
+        except ValueError:
+            return []
+        return [d for d in data if isinstance(d, dict) and d.get("cwd")]
+
+    def _save_app_folders(self, folders: list[dict]) -> None:
+        self.store.meta_set("app_folders", json.dumps(folders))
+
+    def _app_folder(self, key: str) -> dict | None:
+        return next((d for d in self._app_folders() if sess.dir_key(d["cwd"]) == key), None)
+
+    async def _show_apps(self, target: Message | CallbackQuery) -> None:
+        folders = self._app_folders()
+        states = [await remote.server_state(d["cwd"]) for d in folders]
+        text = _("📱 <b>Claude app</b>\n\n"
+                 "Folders where the Claude app can start new sessions by itself. "
+                 "Each runs a small server on this computer.")
+        if not folders:
+            text += "\n\n" + _("No folders yet.")
+        kb = apps_kb([(d["cwd"], s) for d, s in zip(folders, states, strict=True)])
+        await self._show_or_edit(target, text, kb)
+
+    async def _show_or_edit(self, target: Message | CallbackQuery, text: str,
+                            kb: InlineKeyboardMarkup) -> None:
+        here = _editable(target)
+        if isinstance(target, CallbackQuery) and here is not None:
+            await self._safe_edit(here, text, reply_markup=kb, parse_mode="HTML")
+        elif here is not None:
+            await here.answer(text, reply_markup=kb, parse_mode="HTML")
+
+    async def _show_app_folder(self, target: Message | CallbackQuery, folder: dict,
+                               note: str = "") -> None:
+        cwd = folder["cwd"]
+        state = await remote.server_state(cwd)
+        label = {"running": _("running"), "starting": _("starting"),
+                 "failed": _("failed"), "stopped": _("stopped")}.get(state, state)
+        text = (_("📱 <b>{folder}</b>").format(folder=html.escape(Path(cwd).name or cwd))
+                + f"\n<code>{html.escape(cwd)}</code>\n\n"
+                + _("Status: {status}").format(status=label))
+        if state == "running":
+            n = await remote.server_sessions(cwd)
+            text += "\n" + ngettext("{n} session in the app right now",
+                                    "{n} sessions in the app right now", n).format(n=n)
+        elif state == "failed":
+            tail = await remote.server_log(cwd, 3)
+            if tail:
+                text += "\n<code>" + html.escape(tail[-1][:300]) + "</code>"
+        if note:
+            text += "\n\n" + note
+        await self._show_or_edit(
+            target, text, app_folder_kb(cwd, state, bool(folder.get("worktree"))))
+
+    async def _app_start(self, c: CallbackQuery, folder: dict) -> None:
+        cwd = folder["cwd"]
+        try:
+            began = await remote.start_server(cwd, bool(folder.get("worktree")))
+            why = await remote.wait_server(cwd, began)
+        except (remote.RcError, OSError) as exc:
+            why = str(exc)
+        note = (_("✅ Ready: start sessions in this folder from the Claude app.") if why is None
+                else _("⚠️ Not started: <code>{reason}</code>").format(
+                    reason=html.escape(why[:300])))
+        await self._show_app_folder(c, folder, note)
+
+    async def _app_callback(self, c: CallbackQuery, data: str) -> None:
+        parts = data.split(":")
+        action, key = parts[1], (parts[2] if len(parts) > 2 else "")
+        if action == "ls":
+            await c.answer()
+            await self._show_apps(c)
+            return
+        if action == "add":
+            await c.answer(_("Looking…"))
+            have = {d["cwd"] for d in self._app_folders()}
+            dirs = [d for d in await sess.recent_dirs(self.store, _DIR_CHOICES,
+                                                      roots=self.roots) if d not in have]
+            await self._show_or_edit(
+                c, _("📁 In which folder should the Claude app be able to start "
+                     "sessions?"), app_add_kb(dirs))
+            return
+        if action == "a":
+            cwd = next((d for d in await sess.recent_dirs(self.store, _DIR_CHOICES,
+                                                          roots=self.roots)
+                        if sess.dir_key(d) == key), None)
+            if cwd is None:
+                await c.answer(_stale_card("/app"), show_alert=True)
+                return
+            await c.answer(_("Starting…"))
+            folders = [d for d in self._app_folders() if d["cwd"] != cwd]
+            folder = {"cwd": cwd, "worktree": False}
+            self._save_app_folders([*folders, folder])
+            await self._app_start(c, folder)
+            return
+        folder = self._app_folder(key)
+        if folder is None:
+            await c.answer(_stale_card("/app"), show_alert=True)
+            return
+        if action == "f":
+            await c.answer()
+            await self._show_app_folder(c, folder)
+        elif action == "go":
+            await c.answer(_("Starting…"))
+            await self._app_start(c, folder)
+        elif action == "stop":
+            await c.answer(_("Stopping…"))
+            await remote.stop_server(folder["cwd"])
+            await self._show_app_folder(c, folder)
+        elif action == "wt":
+            await c.answer()
+            folder["worktree"] = not folder.get("worktree")
+            self._save_app_folders([folder if d["cwd"] == folder["cwd"] else d
+                                    for d in self._app_folders()])
+            if await remote.server_state(folder["cwd"]) in ("running", "starting"):
+                await self._app_start(c, folder)
+            else:
+                await self._show_app_folder(c, folder)
+        elif action == "rm":
+            await c.answer(_("Removing…"))
+            await remote.remove_server(folder["cwd"])
+            self._save_app_folders([d for d in self._app_folders()
+                                    if d["cwd"] != folder["cwd"]])
+            await self._show_apps(c)
+        else:
+            await c.answer(_stale_card("/app"), show_alert=True)
 
     # --------------------------------------------------- claude code updates
     # ----------------------------------------------------------------- login
@@ -2413,7 +2970,8 @@ class CCBot:
         else:
             said = {"busy": _("working"), "waiting": _("waiting for your answer"),
                     "idle": _("free"), "dormant": _("resting — your next message wakes it"),
-                    "offline": _("the session host is not answering")}.get(state, state)
+                    "offline": _("the session host is not answering"),
+                    "app": _("in the Claude app")}.get(state, state)
         parts = [_("**📜 {name}: where it stopped**").format(name=rich.md_escape(mgd.full_label)),
                  _("📊 State: {state}").format(state=rich.md_escape(said))]
         if rc.prompt:
@@ -3053,7 +3611,12 @@ class CCBot:
         notice it went to the wrong place.
         A new session still asking for its model keeps the batch until it
         has one (`_Setup`); a Claude command acts on it at once.
+        A session in the Claude app gets nothing: it is not the host's.
         """
+        row = self.store.get(mgd.session_id)
+        if row is not None and row.in_app:
+            await self._say_in_app(chat_id, row)
+            return
         setup = self._setup_of(mgd.session_id)
         if setup is not None and not _is_command(items):
             setup.items.extend(items)
@@ -4197,6 +4760,9 @@ class CCBot:
             if not mgd:
                 await c.answer(_("That session is gone"), show_alert=True)
                 return
+            if mgd.in_app:
+                await c.answer(_in_app_alert(mgd), show_alert=True)
+                return
             if kind in ("model", "effort"):
                 # The list is Claude Code's own (`get_server_info()`): a
                 # table in the bot went stale the day Fable 5.1 shipped.
@@ -4238,6 +4804,9 @@ class CCBot:
             mgd = self._resolve(short)
             if not mgd:
                 await c.answer(_("That session is gone"), show_alert=True)
+                return
+            if mgd.in_app:
+                await c.answer(_in_app_alert(mgd), show_alert=True)
                 return
             ok = await self._apply_setting(mgd, kind, value)
             await c.answer(_("Done") if ok else _("Could not switch that"))
@@ -4299,6 +4868,10 @@ class CCBot:
 
         if data.startswith("again:"):
             await self._send_again(c, msg, chat_id, data[6:])
+            return
+
+        if data.startswith("ap:"):
+            await self._app_callback(c, data)
             return
 
         if data.startswith("k:"):
@@ -4631,7 +5204,8 @@ class CCBot:
         await account.fill([view])
         if view.account:
             text += "\n" + account_line(view.account)
-        return text, session_kb(view, self._asking(mgd), path is not None)
+        return text, session_kb(view, self._asking(mgd), path is not None,
+                                app_url=str(mgd.handoff.get("url") or ""))
 
     async def _show_session_card(self, c: CallbackQuery, mgd) -> None:
         msg = _editable(c)
@@ -4680,6 +5254,12 @@ class CCBot:
         return True
 
     async def _session_action(self, c: CallbackQuery, mgd, action: str) -> None:
+        if action in ("app", "home", "homenow"):
+            await self._rc_session_action(c, mgd, action)
+            return
+        if mgd.in_app and action not in ("recap", "screen", "usage", "close", "quit"):
+            await c.answer(_in_app_alert(mgd), show_alert=True)
+            return
         if action == "recap":
             await c.answer()
             await self._send_recap(c.message.chat.id if c.message else self.cfg.owner, mgd)
@@ -4801,6 +5381,7 @@ class CCBot:
         ("screen", N_("Where the session stopped")),
         ("exit", N_("End the active session cleanly")),
         ("dirs", N_("Project directories for new sessions")),
+        ("app", N_("Claude app: folders it can start sessions in")),
         ("lang", N_("Interface language")),
         ("log", N_("Last entries from the bot's journal")),
         ("update", N_("Claude Code version and session restarts")),
@@ -4926,13 +5507,15 @@ class CCBot:
         self.watcher.start()
         self.bridge.start()
         later_task = asyncio.create_task(self._later_loop(), name="later")
+        rc_task = asyncio.create_task(self._rc_loop(), name="rc")
         log.info("polling started")
         try:
             await self.dp.start_polling(self.bot, handle_signals=False)
         finally:
-            later_task.cancel()
-            with contextlib.suppress(asyncio.CancelledError, Exception):
-                await later_task
+            for task in (later_task, rc_task):
+                task.cancel()
+                with contextlib.suppress(asyncio.CancelledError, Exception):
+                    await task
             await self.bridge.stop()
             await self.watcher.stop()
             await self.bot.session.close()

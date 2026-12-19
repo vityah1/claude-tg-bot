@@ -361,6 +361,8 @@ class SdkBridge:
 
     def state(self, mgd: Managed) -> str:
         rt = self.rt.get(mgd.name)
+        if mgd.in_app:
+            return "app"          # the host does not hold it (`remote.py`)
         if not self.link.online:
             return "offline"
         if self.question_open(mgd):

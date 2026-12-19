@@ -65,6 +65,7 @@ messages and cards. The long "why" lives in `README.md` — don't duplicate it.
 | `/login` | `claude auth login` under a pty | `authlogin.py` |
 | Language | gettext; a middleware per update + a context in background loops | `i18n.py` |
 | claude-later runs | reads its `tasks.json`; /sessions rows, deep link, limit watch | `later.py` |
+| The Claude app | handoff to `claude --remote-control` in a `ccbot-rc-<sid8>` unit and back; `/app` folder servers | `remote.py` |
 
 A separate host because a `claude` child dies with its parent: the bot restarts
 freely. `watcher.py` holds the chat-output helpers the bridge shares (`_emit`,
@@ -254,6 +255,13 @@ is restarted after a schema change.
   never adopted (its `claude -p` still owns the transcript). The limit watch
   (`_later_loop`) adopts through `_adopt` — no card, the `active` table
   untouched. The username file it needs is written by `_publish_username`.
+- 🔴 **A session in the Claude app is never the host's at the same time**
+  (2026-12-19, README "The Claude app"): two CLIs on one transcript fork it.
+  `Managed.rc` is written before the handoff runs; the unit name is stored,
+  never recomputed from the id (a /clear in the app changes the id); the
+  host row stays `closed` until `_from_app` resumes it; a failed
+  `remote.alive` check (None) is never a death. Every send path stops at
+  `_dispatch` / the `k:` `cfg:` `set:` guards for `in_app`.
 - 🔴 **UI strings only through gettext** (`_()`, `ngettext()` with a number;
   then `pybabel extract` → `update` → translate → `compile`, README "Adding a
   language"). Comments, docstrings and logs: English, no `_()`. No `_()` at

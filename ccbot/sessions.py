@@ -52,6 +52,7 @@ _STATUS_LABELS = {
     "busy": N_("working"),
     "idle": N_("idle"),
     "waiting": N_("waiting for you"),
+    "app": N_("in the Claude app"),
     "starting": N_("starting"),
     "closed": N_("closed"),
 }
@@ -195,7 +196,7 @@ class SessionView:
     name: str
     cwd: str
     kind: str                     # managed | closed | later
-    # busy | idle | waiting | closed; for kind later: running | done | ask | failed
+    # busy | idle | waiting | app | closed; for kind later: running | done | ask | failed
     status: str = ""
     waiting_for: str = ""
     title: str | None = None
@@ -350,10 +351,10 @@ sdk_state: Callable[[Managed], str] | None = None
 async def managed_views(store: Store) -> list[SessionView]:
     views = []
     for m in store.all_managed():
-        state = sdk_state(m) if sdk_state else "idle"
+        state = "app" if m.in_app else sdk_state(m) if sdk_state else "idle"
         views.append(SessionView(
             session_id=m.session_id, name=m.label, cwd=m.cwd, kind="managed",
-            status=state if state in ("busy", "waiting") else "idle",
+            status=state if state in ("busy", "waiting", "app") else "idle",
             title=m.title, mtime=m.created_at, started_at=m.created_at))
     return views
 

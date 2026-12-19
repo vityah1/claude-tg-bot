@@ -18,9 +18,17 @@ PROJECTS_DIR = Path.home() / ".claude" / "projects"
 
 # Tool calls are summarised, not dumped: the phone only needs to know what ran.
 _TOOL_HINT_KEYS = ("command", "file_path", "pattern", "path", "url", "prompt", "description")
+# Opens the prompt the bot types into a session moved to the Claude app
+# (`remote.py`): matched as a fixed string, never translated.
+RC_RECAP_MARK = "[ccbot:rc-recap]"
+RC_RECAP_PROMPT = (
+    f"{RC_RECAP_MARK} The user has just moved this session to the Claude app, which does "
+    "not show the earlier messages. Write a short recap for them in the language of this "
+    "conversation, five lines at most: where we stopped, what is done, what is next. "
+    "Do not use tools.")
 # Wrappers Claude injects as "user" messages; none of them is what a person
 # would recognise as what the session is about.
-_INJECTED_PREFIXES = ("<local-command", "<command-", "<system-", "<user-prompt",
+_INJECTED_PREFIXES = (RC_RECAP_MARK, "<local-command", "<command-", "<system-", "<user-prompt",
                       "<session-", "Caveat:", "<task-notification",
                       # What Claude Code writes after compacting a session:
                       # it opens half the long ones and names none of them.

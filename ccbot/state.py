@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import sqlite3
 import time
 from dataclasses import dataclass, fields
@@ -165,6 +166,22 @@ class Managed(_Named):
     created_at: float
     title: str | None
     custom_name: str | None = None
+    # A session moved to the Claude app (`remote.py`): JSON with the unit it
+    # runs in, its link and the handoff's progress; None while the host has it.
+    rc: str | None = None
+
+    @property
+    def handoff(self) -> dict:
+        try:
+            d = json.loads(self.rc) if self.rc else {}
+        except ValueError:
+            return {}
+        return d if isinstance(d, dict) else {}
+
+    @property
+    def in_app(self) -> bool:
+        """True while the session is not the host's: moved, moving or coming back."""
+        return bool(self.handoff.get("unit"))
 
 
 class Store:
@@ -180,6 +197,7 @@ class Store:
         self.conn.executescript(_SCHEMA)
         self._add_custom_name()
         self._add_backend()
+        self._add_rc()
         self.conn.commit()
 
     def _add_backend(self) -> None:
@@ -188,6 +206,22 @@ class Store:
         if "backend" not in columns:
             self.conn.execute(
                 "ALTER TABLE managed ADD COLUMN backend TEXT NOT NULL DEFAULT 'tmux'")
+
+    def _add_rc(self) -> None:
+        """The handoff to the Claude app (`Managed.rc`) came later."""
+        columns = {r["name"] for r in self.conn.execute("PRAGMA table_info(managed)")}
+        if "rc" not in columns:
+            self.conn.execute("ALTER TABLE managed ADD COLUMN rc TEXT")
+
+    def set_rc(self, session_id: str, data: dict | None) -> None:
+        """Record (or with None clear) a session's handoff to the Claude app."""
+        self.conn.execute("UPDATE managed SET rc=? WHERE session_id=?",
+                          (json.dumps(data) if data else None, session_id))
+        self.conn.commit()
+
+    def in_app(self) -> list[Managed]:
+        """Sessions handed over to the Claude app."""
+        return [m for m in self.all_managed() if m.in_app]
 
     def _add_custom_name(self) -> None:
         """Split a hand-picked name out of `name`, which must stay the launch one.

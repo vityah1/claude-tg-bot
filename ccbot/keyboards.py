@@ -3,12 +3,13 @@
 from __future__ import annotations
 
 from datetime import datetime
+from pathlib import Path
 
 from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup
 from aiogram.utils.keyboard import InlineKeyboardBuilder
 
 from .i18n import _, language_name, offered
-from .sessions import DirStat, SessionView
+from .sessions import DirStat, SessionView, dir_key
 from .status_feed import TZ
 
 # Models and effort levels are NOT listed here. They come from the session's
@@ -34,6 +35,7 @@ STATUS_ICON = {
     "waiting": "⏸",
     "starting": "🔄",
     "closed": "🕘",
+    "app": "📱",
 }
 
 
@@ -120,6 +122,7 @@ def sessions_kb(managed: list[SessionView],
         InlineKeyboardButton(text=_("🔄 Refresh"), callback_data="ls"),
         InlineKeyboardButton(text=_("🔧 Restore the menu"), callback_data="menufix"),
     )
+    kb.row(InlineKeyboardButton(text=_("📱 Claude app"), callback_data="ap:ls"))
     return kb.as_markup()
 
 
@@ -148,12 +151,22 @@ def cancel_kb(tok: str) -> InlineKeyboardMarkup:
 
 
 def session_kb(v: SessionView, asking: bool = False,
-               has_transcript: bool = True) -> InlineKeyboardMarkup:
+               has_transcript: bool = True, app_url: str = "") -> InlineKeyboardMarkup:
     """A session's controls. «📜 Where it stopped» is the recap read from its
     transcript — there is no screen to show — so a session that has not
-    written one yet (a fresh launch) does not get the button."""
+    written one yet (a fresh launch) does not get the button.
+    A session in the Claude app is not the host's: the model, the mode and
+    the rest act through the host, so only the way back is offered."""
     s = sid8(v.session_id)
     kb = InlineKeyboardBuilder()
+    if v.status == "app":
+        _app_rows(kb, v.session_id, app_url)
+        if has_transcript:
+            kb.row(InlineKeyboardButton(text=_("📜 Where it stopped"),
+                                        callback_data=f"k:{s}:recap"))
+        kb.row(InlineKeyboardButton(text=_("🚪 End"), callback_data=f"k:{s}:close"),
+               InlineKeyboardButton(text=_("⬅️ Sessions"), callback_data="ls"))
+        return kb.as_markup()
     if asking:
         # The session waits on a question whose card may be far up the chat
         # by now; this sends it again at the bottom (`CCBot._show_question`).
@@ -162,6 +175,7 @@ def session_kb(v: SessionView, asking: bool = False,
     if has_transcript:
         kb.row(InlineKeyboardButton(text=_("📜 Where it stopped"),
                                     callback_data=f"k:{s}:recap"))
+    kb.row(InlineKeyboardButton(text=_("📱 To the Claude app"), callback_data=f"k:{s}:app"))
     kb.row(InlineKeyboardButton(text="⏸ Esc", callback_data=f"k:{s}:esc"),
            InlineKeyboardButton(text=_("📊 Limits"), callback_data=f"k:{s}:usage"))
     kb.row(InlineKeyboardButton(text="🧹 /clear", callback_data=f"k:{s}:clear"),
@@ -174,6 +188,76 @@ def session_kb(v: SessionView, asking: bool = False,
            InlineKeyboardButton(text=_("🔑 Other account"), callback_data=f"k:{s}:login"),
            InlineKeyboardButton(text=_("🚪 End"), callback_data=f"k:{s}:close"))
     kb.row(InlineKeyboardButton(text=_("⬅️ Sessions"), callback_data="ls"))
+    return kb.as_markup()
+
+
+def _home_label(path: str) -> str:
+    """A path as a button shows it: the home directory as "~"."""
+    home = str(Path.home())
+    return ("~" + path[len(home):]) if path.startswith(home) else path
+
+
+def _app_rows(kb: InlineKeyboardBuilder, session_id: str, url: str) -> None:
+    kb.row(InlineKeyboardButton(text=_("↩️ Back to Telegram"),
+                                callback_data=f"k:{sid8(session_id)}:home"))
+    if url:
+        kb.row(InlineKeyboardButton(text=_("🔗 Open in the app"), url=url))
+
+
+def app_kb(session_id: str, url: str = "") -> InlineKeyboardMarkup:
+    """Under a session that is in the Claude app: the way back, and its link."""
+    kb = InlineKeyboardBuilder()
+    _app_rows(kb, session_id, url)
+    return kb.as_markup()
+
+
+def app_wait_kb(session_id: str) -> InlineKeyboardMarkup:
+    """While the way back waits for the app's reply to finish."""
+    kb = InlineKeyboardBuilder()
+    kb.row(InlineKeyboardButton(text=_("⏹ Stop it and bring it back"),
+                                callback_data=f"k:{sid8(session_id)}:homenow"))
+    return kb.as_markup()
+
+
+def apps_kb(folders: list[tuple[str, str]]) -> InlineKeyboardMarkup:
+    """/app: the folders the Claude app can start sessions in, (path, state)."""
+    kb = InlineKeyboardBuilder()
+    for path, state in folders:
+        label = _home_label(path)
+        icon = {"running": "🟢", "starting": "🔄", "failed": "🔴"}.get(state, "⚪")
+        kb.row(InlineKeyboardButton(text=_fit(f"{icon} {label}"),
+                                    callback_data=f"ap:f:{dir_key(path)}"))
+    kb.row(InlineKeyboardButton(text=_("➕ Add a folder"), callback_data="ap:add"))
+    kb.row(InlineKeyboardButton(text=_("⬅️ Sessions"), callback_data="ls"))
+    return kb.as_markup()
+
+
+def app_add_kb(dirs: list[str]) -> InlineKeyboardMarkup:
+    """Folders that can be added to /app."""
+    kb = InlineKeyboardBuilder()
+    for d in dirs:
+        label = _home_label(d)
+        kb.row(InlineKeyboardButton(text=_fit(f"📁 {label}"),
+                                    callback_data=f"ap:a:{dir_key(d)}"))
+    kb.row(InlineKeyboardButton(text=_("⬅️ Back"), callback_data="ap:ls"))
+    return kb.as_markup()
+
+
+def app_folder_kb(path: str, state: str, worktree: bool) -> InlineKeyboardMarkup:
+    """One /app folder: start or stop its server, its spawn mode, remove it."""
+    k = dir_key(path)
+    kb = InlineKeyboardBuilder()
+    if state in ("running", "starting"):
+        kb.row(InlineKeyboardButton(text=_("⏹ Stop"), callback_data=f"ap:stop:{k}"),
+               InlineKeyboardButton(text=_("🔄 Restart"), callback_data=f"ap:go:{k}"))
+    else:
+        kb.row(InlineKeyboardButton(text=_("▶️ Start"), callback_data=f"ap:go:{k}"))
+    kb.row(InlineKeyboardButton(
+        text=_("🌿 Each session in its own worktree: yes") if worktree
+        else _("🌿 Each session in its own worktree: no"),
+        callback_data=f"ap:wt:{k}"))
+    kb.row(InlineKeyboardButton(text=_("🗑 Remove"), callback_data=f"ap:rm:{k}"),
+           InlineKeyboardButton(text=_("⬅️ Back"), callback_data="ap:ls"))
     return kb.as_markup()
 
 
@@ -223,6 +307,8 @@ def route_pick_kb(managed: list[SessionView], active: str | None = None,
     """
     kb = InlineKeyboardBuilder()
     for v in managed:
+        if v.status == "app":
+            continue        # in the Claude app: nothing can be sent to it from here
         icon = STATUS_ICON.get(v.status, "•")
         label = _distinct_name(v.name, v.dir_name)
         mark = ACTIVE_ICON if v.session_id == active else icon
@@ -522,9 +608,8 @@ def restart_confirm_kb() -> InlineKeyboardMarkup:
 def project_dirs_kb(dirs: list[str], discovered: bool) -> InlineKeyboardMarkup:
     """Manage the shortlist of project directories."""
     kb = InlineKeyboardBuilder()
-    home = str(__import__("pathlib").Path.home())
     for i, d in enumerate(dirs):
-        label = ("~" + d[len(home):]) if d.startswith(home) else d
+        label = _home_label(d)
         kb.row(InlineKeyboardButton(
             text=f"➖ {label}", callback_data=f"rmdir:{i}",
         ))
@@ -539,9 +624,8 @@ def project_dirs_kb(dirs: list[str], discovered: bool) -> InlineKeyboardMarkup:
 def dirs_kb(dirs: list[str]) -> InlineKeyboardMarkup:
     """The folders a new session can start in."""
     kb = InlineKeyboardBuilder()
-    home = str(__import__("pathlib").Path.home())
     for i, d in enumerate(dirs):
-        label = ("~" + d[len(home):]) if d.startswith(home) else d
+        label = _home_label(d)
         kb.row(InlineKeyboardButton(text=f"📁 {label}", callback_data=f"nd:{i}"))
     kb.row(InlineKeyboardButton(text=_("✏️ Another path"), callback_data="nd:manual"))
     kb.row(InlineKeyboardButton(text=_("⬅️ Cancel"), callback_data="ls"))
