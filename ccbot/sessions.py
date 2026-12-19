@@ -6,8 +6,9 @@ Two kinds are surfaced:
                  fully controllable.
 * ``closed``   — historical transcripts that can be resumed through the host.
 
-A third, ``later``, is a claude-later run (`later.py`): listed under /sessions
-until the bot adopts its transcript.
+A third, ``later``, is a claude-later run (`later.py`): one running, waiting
+for a decision or failed is listed under /sessions until the bot adopts its
+transcript; a quiet one is in neither list until its report's button opens it.
 """
 
 from __future__ import annotations
@@ -547,6 +548,11 @@ def _closed_view(scan: Scan, mtime: float, size: int, saved: str) -> SessionView
     )
 
 
+# claude-later notes a run's finish after its `claude -p` exits, a little
+# after the transcript's last write.
+_QUIET_SETTLE = 120
+
+
 async def closed_all(store: Store, roots: tuple[str, ...] = (),
                      cwd: str | None = None,
                      query: str = "") -> list[SessionView]:
@@ -566,6 +572,10 @@ async def closed_all(store: Store, roots: tuple[str, ...] = (),
     # Throwaway forks the bot made for a side question (/btw) are no
     # sessions of the user's: they never show up in history.
     live_ids |= store.hidden_ids()
+    # A claude-later run that finished with nothing to decide is opened from
+    # its report's button; listed here, a run a day would bury the rest.
+    # Written to after it finished, it was continued: listed like any other.
+    quiet = later.quiet_sessions(store)
     saved_names = store.saved_names()
     want = cwd.rstrip("/") if cwd else None
     needle = query.strip().casefold()
@@ -580,6 +590,8 @@ async def closed_all(store: Store, roots: tuple[str, ...] = (),
     views: list[SessionView] = []
     for mtime, path in files:
         if path.stem in live_ids:
+            continue
+        if mtime <= quiet.get(path.stem, 0.0) + _QUIET_SETTLE:
             continue
         scan = _scan_file(path, store)
         if not scan.session_id or not scan.cwd:

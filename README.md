@@ -949,13 +949,18 @@ never talks to the runner:
 
 * **/sessions** lists, below the running sessions, the runs going on now (a
   `running` task older than 70 min was left by a dead runner and is hidden)
-  and those finished in the last 48 hours that left a transcript and the bot
-  has not taken over yet: `⏰ <project> · <title> · ✅ 10:52` (a day other
-  than today adds the date; ❓ waits for a decision, 🔴 failed, ⚡ still
-  running). `callback_data` is `lt:<task id>`. Once a run is opened (tap,
-  deep link or the limit watch) its id goes to `meta.later_opened` and the ⏰
-  row is gone for good: after /exit the session is in 🕘 history like any
-  other.
+  and those finished in the last 48 hours that wait for a decision or failed,
+  left a transcript and the bot has not taken over yet:
+  `⏰ <project> · <title> · ❓ 10:52` (a day other than today adds the date;
+  ❓ waits for a decision, 🔴 failed, ⚡ still running). `callback_data` is
+  `lt:<task id>`. Once a run is opened (tap, deep link or the limit watch) its
+  id goes to `meta.later_opened` and the ⏰ row is gone for good: after /exit
+  the session is in 🕘 history like any other.
+* **A quiet run** (finished, nothing to decide: `Task.quiet`) is in neither
+  list — a few runs a day would bury the user's own sessions in 🕘 history
+  (2026-12-19). Its report's button is the way in; once opened it is the
+  bot's like any other (`later.quiet_sessions` stops hiding it; a transcript
+  written after the run finished is listed too, `meta.later_opened` being capped).
 * **A tap or the deep link** (`/start cl_<id>`, `_open_later`) resumes the
   run's transcript through the host like a closed session — the launch card,
   the session active — and for a question or a failure adds «📜 Where it

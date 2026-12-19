@@ -68,6 +68,11 @@ class Task:
     def failed(self) -> bool:
         return self.status == "failed"
 
+    @property
+    def quiet(self) -> bool:
+        """Finished well with nothing left to decide: its report says it all."""
+        return self.status == "done" and not self.asks
+
     @classmethod
     def from_json(cls, d: dict) -> Task | None:
         tid = d.get("id")
@@ -125,19 +130,32 @@ def adopted(store: Store, task: Task) -> bool:
 
 def visible(store: Store, now: float | None = None) -> list[Task]:
     """What /sessions lists: runs going on now (not left behind by a dead
-    runner), and runs finished within `VISIBLE_FOR` that left a transcript to
-    continue and the bot has not taken over yet. Newest first."""
+    runner), and runs finished within `VISIBLE_FOR` that wait for a decision
+    or failed, left a transcript to continue and the bot has not taken over
+    yet. A quiet run is not listed: its report's button opens it. Newest
+    first."""
     now = time.time() if now is None else now
     out = []
     for t in load():
         if (t.status == "running" and t.started
                 and now - t.started <= STALE_RUNNING) or (
-                t.status in ("done", "failed") and t.session_id
+                t.status in ("done", "failed") and not t.quiet and t.session_id
                 and t.finished and now - t.finished <= VISIBLE_FOR
                 and not adopted(store, t) and find_transcript(t.session_id)):
             out.append(t)
     out.sort(key=lambda t: t.finished or t.started, reverse=True)
     return out
+
+
+def quiet_sessions(store: Store) -> dict[str, float]:
+    """Transcripts of quiet runs the bot has not taken over, with when each
+    run finished: kept out of 🕘 history, where a run a day would bury the
+    user's own sessions. Opened once (its report's button), a run is the
+    bot's and listed like any other — `meta.later_opened` is capped, so the
+    caller also lists a transcript written after the run finished."""
+    ids = set(opened(store))
+    return {t.session_id: t.finished for t in load()
+            if t.quiet and t.session_id and t.finished and t.id not in ids}
 
 
 def limit_waiting(store: Store, done: set[str], now: float | None = None) -> list[Task]:
