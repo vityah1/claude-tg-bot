@@ -511,7 +511,7 @@ class SdkBridge:
             return
         self._fail_sig, self._fail_told = sig, now
         await self._say(_("⚠️ <b>The SDK session bridge has crashed</b>\n"
-                          "<code>{error}</code>\n\nDetails in /log.").format(
+                          "<code>{error}</code>").format(
                               error=html.escape(sig[:300])), parse_mode="HTML")
 
     async def _pulse(self, name: str, rt: _Rt, now: float) -> None:
@@ -1471,7 +1471,7 @@ class SdkBridge:
             answer = {"behavior": "deny", "message": "The user denied this in Telegram."}
             label = _("❌ Denied")
         ok = await self._answer(req, answer, label)
-        await c.answer(label if ok else _("Could not pass the answer on — see /log"),
+        await c.answer(label if ok else _("Could not pass the answer on"),
                        show_alert=not ok)
         return mgd if ok else None
 
@@ -1514,7 +1514,7 @@ class SdkBridge:
         if not done:
             await c.answer()
             return None
-        await c.answer(_("Answered") if ok else _("Could not pass the answer on — see /log"),
+        await c.answer(_("Answered") if ok else _("Could not pass the answer on"),
                        show_alert=not ok)
         return mgd if ok else None
 
@@ -1576,7 +1576,7 @@ class SdkBridge:
             if not done:
                 return "next", mgd, _("✏️ Answer taken — the next part is on the card.")
             return ("done", mgd, _("✏️ Answered.")) if ok else \
-                ("failed", mgd, _("Could not pass the answer on — see /log"))
+                ("failed", mgd, _("Could not pass the answer on"))
         if act == "pr":
             answer = {"behavior": "deny", "message":
                       f"The user wants the plan changed: {text}. Revise the plan and "
@@ -1587,7 +1587,7 @@ class SdkBridge:
             label = _("❌ Denied with a reason")
         ok = await self._answer(req, answer, label)
         return ("done", mgd, label) if ok else \
-            ("failed", mgd, _("Could not pass the answer on — see /log"))
+            ("failed", mgd, _("Could not pass the answer on"))
 
     async def _answer(self, req: _Req, answer: dict[str, Any], label: str) -> bool:
         try:

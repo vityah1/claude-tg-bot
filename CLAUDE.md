@@ -35,8 +35,8 @@ messages and cards. The long "why" lives in `README.md` — don't duplicate it.
 - Install: `./install.sh` (wraps `bin/setup.py`); `./install.sh --doctor`
   checks everything (claude, venv, `.env` with a live `getMe`, both units, the
   host socket, linger, the log) and changes nothing.
-- Logs: `~/.cache/ccbot/bot.log` (or `journalctl --user -u claude-tg-bot`, or
-  `/log` in the chat) and `~/.cache/ccbot/host.log`; `CCBOT_LOG_LEVEL=DEBUG`
+- Logs: `~/.cache/ccbot/bot.log` (or `journalctl --user -u claude-tg-bot`) and
+  `~/.cache/ccbot/host.log`; `CCBOT_LOG_LEVEL=DEBUG`
   adds the `claude` stderr the host sees.
 - Python is `.venv/bin/python` only (3.14, made by `uv`, **no pip** — use
   `uv pip install`). Runtime deps: aiogram 3, python-dotenv, `claude-agent-sdk`

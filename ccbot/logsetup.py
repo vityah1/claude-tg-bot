@@ -13,7 +13,6 @@ from pathlib import Path
 from aiogram import BaseMiddleware
 
 from . import authlogin, paths, rich
-from .i18n import _
 
 LOG_PATH = paths.LOG_FILE
 LOG_DIR = LOG_PATH.parent
@@ -44,21 +43,6 @@ def setup(level: int | str = logging.INFO) -> Path:
 
     logging.getLogger("aiogram.event").setLevel(logging.WARNING)
     return LOG_PATH
-
-
-def tail(lines: int = 60) -> str:
-    """Last *lines* of the log, for showing in chat."""
-    if not LOG_PATH.exists():
-        return _("The log is empty.")
-    try:
-        with LOG_PATH.open("rb") as fh:
-            fh.seek(0, 2)
-            size = fh.tell()
-            fh.seek(max(0, size - 64 * 1024))
-            data = fh.read().decode("utf-8", "replace")
-    except OSError as exc:
-        return _("Cannot read the log: {error}").format(error=exc)
-    return "\n".join(data.splitlines()[-lines:])
 
 
 def content_kind(msg) -> str:

@@ -61,14 +61,6 @@ def split_text(text: str, limit: int = _SAFE) -> list[str]:
     return chunks
 
 
-def as_pre(text: str, limit: int = _SAFE) -> str:
-    """Wrap terminal output in a monospace block, tail-trimmed to fit."""
-    text = text.rstrip()
-    if len(text) > limit:
-        text = "…\n" + text[-limit:]
-    return f"<pre>{html.escape(text)}</pre>"
-
-
 def bar(pct: int, width: int = 10) -> str:
     """A text gauge for /usage."""
     pct = max(0, min(100, pct))

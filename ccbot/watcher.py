@@ -116,8 +116,8 @@ class Watcher:
         self.failure_told = now
         await self._say(
             _("⚠️ <b>The Claude Code version check has crashed</b>\n"
-              "<code>{error}</code>\n\nThe sessions are not affected. "
-              "Details in /log.").format(error=html.escape(signature[:300])),
+              "<code>{error}</code>\n\nThe sessions are not affected.").format(
+                  error=html.escape(signature[:300])),
             parse_mode="HTML",
         )
 

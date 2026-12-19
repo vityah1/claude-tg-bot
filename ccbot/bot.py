@@ -112,7 +112,7 @@ from .paths import bot_username_file
 from .settings import Settings
 from .state import Managed, Store
 from .transport import TolerantSession
-from .util import account_line, as_pre, split_text, usage_report
+from .util import account_line, split_text, usage_report
 from .watcher import Watcher
 
 log = logging.getLogger("ccbot.bot")
@@ -120,7 +120,7 @@ log = logging.getLogger("ccbot.bot")
 # Commands the bot handles itself; anything else starting with "/" is forwarded
 # to Claude, so /model, /compact, /cost and friends keep working.
 OWN_COMMANDS = {"start", "help", "sessions", "menu", "new", "exit", "screen",
-                "esc", "usage", "clear", "log", "dirs", "rename", "service",
+                "esc", "usage", "clear", "dirs", "rename", "service",
                 "restart", "lang", "update", "login", "app"}
 
 # Telegram's Bot API refuses to serve files larger than this.
@@ -286,7 +286,6 @@ Any other <code>/command</code> (<code>/model</code>, <code>/compact</code>,
    menu button beside the input box if Telegram lost it.
 /service — uptime, code version, session host state, restart button
 /restart — restart the bot (Claude's sessions are unaffected)
-/log — the last lines of the journal
 /dirs — directories offered when starting a session
 /lang — interface language
 
@@ -927,17 +926,6 @@ class CCBot:
             if self._ok(m):
                 await self._show_langs(m)
 
-        @dp.message(Command("log"))
-        async def _log(m: Message):
-            if not self._ok(m):
-                return
-            body = logsetup.tail(50)
-            # Log lines are long by nature; a rich block scrolls where <pre>
-            # used to fold every one of them into three.
-            if not await rich.send(self.bot, m.chat.id,
-                                   blocks=[rich.pre(rich.ascii_frame(body))]):
-                await m.answer(as_pre(body), parse_mode="HTML")
-
         @dp.message(Command("service"))
         async def _service(m: Message):
             if not self._ok(m):
@@ -1069,7 +1057,7 @@ class CCBot:
                 with use_locale(self._locale(self._user_of(event.update))):
                     text = _("⚠️ <b>Could not handle this message</b>\n"
                              "<code>{error}</code>\n\n"
-                             "Your sessions are unaffected. Details in /log."
+                             "Your sessions are unaffected."
                              ).format(error=html.escape(detail[:300]))
                 await self.bot.send_message(chat, text, parse_mode="HTML")
             except Exception:
@@ -1089,7 +1077,7 @@ class CCBot:
             except Exception as exc:
                 log.exception("callback failed: data=%s", c.data)
                 await c.answer(
-                    _("Error: {error} — see /log").format(error=type(exc).__name__),
+                    _("Error: {error}").format(error=type(exc).__name__),
                     show_alert=True)
 
     @staticmethod
@@ -1257,7 +1245,7 @@ class CCBot:
                 _("⚙️ PID {pid} · started by hand — a crash will not bring it "
                   "back").format(pid=os.getpid()))
         lines.append(_("📋 Sessions: {count}").format(count=len(managed)))
-        lines.append(_("📓 Journal: <code>{path}</code> — /log").format(
+        lines.append(_("📓 Journal: <code>{path}</code>").format(
             path=logsetup.LOG_PATH))
         lines += ["", await self._host_lines()]
         return "\n".join(lines)
@@ -1706,7 +1694,7 @@ class CCBot:
                 self.cfg.owner,
                 _("⚠️ <b>The claude-later watch has crashed</b>\n\n"
                   "<code>{error}</code>\n\nScheduled runs stopped by the limit "
-                  "are not continued by themselves. Details in /log.").format(
+                  "are not continued by themselves.").format(
                       error=html.escape(sig[:300])), parse_mode="HTML")
         return sig, time.time()
 
@@ -3137,7 +3125,7 @@ class CCBot:
             log.exception("inbox flush failed: chat=%s", chat_id)
             with contextlib.suppress(Exception):
                 await self.bot.send_message(
-                    chat_id, _("❌ Could not pass that on — see /log"))
+                    chat_id, _("❌ Could not pass that on"))
 
     async def _flush_inbox(self, chat_id: int) -> None:
         """Everything the chat has queued leaves as a single prompt."""
@@ -3407,7 +3395,7 @@ class CCBot:
     async def _say_not_passed(self, rec: _Outgoing) -> None:
         """A delayed batch that failed: said on its notice, with «🔁 Send again»."""
         mgd = self.store.get(self.store.follow(rec.session_id))
-        text = _("❌ Could not pass that on — see /log")
+        text = _("❌ Could not pass that on")
         kb = self.bridge.again_kb([(mgd.name, _batch_text(rec.items))]) if mgd else None
         if rec.ack is not None:
             with contextlib.suppress(Exception):
@@ -3549,7 +3537,7 @@ class CCBot:
             with contextlib.suppress(Exception):
                 await msg.edit_reply_markup(reply_markup=reroute_kb(tok))
             with contextlib.suppress(Exception):
-                await c.answer(_("❌ Could not pass that on — see /log"), show_alert=True)
+                await c.answer(_("❌ Could not pass that on"), show_alert=True)
             return
         self.rerouted.add(tok)
         await c.answer()
@@ -3812,8 +3800,7 @@ class CCBot:
             if "update" in parts:
                 text = _("⚠️ Telegram sent something this version of the bot "
                          "cannot read at all, and it was skipped. If it was a "
-                         "message, send it again in another form. Details in "
-                         "/log.")
+                         "message, send it again in another form.")
             else:
                 text = _("⚠️ Part of this message could not be read by this "
                          "version of the bot and was left out: {parts}. The "
@@ -4045,7 +4032,7 @@ class CCBot:
             with contextlib.suppress(Exception):
                 await self.bot.send_message(
                     held.chat_id if held else self.cfg.owner,
-                    _("❌ Could not pass that on — see /log"))
+                    _("❌ Could not pass that on"))
 
     async def _explicit_route(self, items: list[_Item]) -> tuple | None:
         """The session a batch names itself, by replying to one of ours.

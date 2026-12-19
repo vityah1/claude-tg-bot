@@ -286,8 +286,7 @@ chat rather than staying quiet. Both units also spell out PATH explicitly.
 ## The log
 
 Written to `~/.cache/ccbot/bot.log` (rotating, 2 MB × 3) and to journald in
-parallel; the host writes `~/.cache/ccbot/host.log`. `/log` shows the last
-lines right in the chat.
+parallel; the host writes `~/.cache/ccbot/host.log`.
 
 It is recorded systematically rather than in selected spots: an outer
 middleware catches **every** update before any handler — including the ones
@@ -378,7 +377,7 @@ has to be typed by hand.
 | `/update` | which Claude Code each session runs, which one is on disk, and a restart that keeps the context |
 | `/login` | logs Claude in to another account (also «🔑 Other account» on the session card): the sign-in link comes to the chat, the code goes back as a message |
 | `/exit` | **ends the session**: the host shuts its Claude down |
-| `/service`, `/restart`, `/log` | the bot itself — see [Driving it from the phone](#driving-it-from-the-phone) |
+| `/service`, `/restart` | the bot itself — see [Driving it from the phone](#driving-it-from-the-phone) |
 
 All of them act on the **active** session, or — in a reply — on the one whose
 message you are quoting.
