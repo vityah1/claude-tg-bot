@@ -140,10 +140,8 @@ _NEWS_LIMIT = 24000
 # How much of a name a card's heading may take before it is trimmed; the rest
 # of it still reaches the reader, on the "it started with" line.
 _CARD_HEAD = 80
-# How many directories the "new session" list may offer. Configured roots
-# come first and are always kept, so a low cap makes each added root push a
-# real project off the tail: with seven roots a limit of ten left three
-# slots, and 7loc-client-web fell out of the list a tap could reach.
+# How many directories the "new session" list may offer, busiest first
+# (`sess.recent_dirs`).
 _DIR_CHOICES = 14
 # How often the handoffs to the Claude app are checked for a process that
 # ended on its own, and how long the way back waits for the app's reply.
@@ -1412,8 +1410,9 @@ class CCBot:
         if dirs:
             # The button is named through a placeholder so the sentence and the
             # keyboard can never drift apart in a translation.
-            head = _("📁 <b>Project directories</b>\n\nThese are the "
-                     "directories offered under {button}.").format(
+            head = _("📁 <b>Project directories</b>\n\n{button} offers the "
+                     "folders inside these where you worked in the last 30 "
+                     "days, the busiest first.").format(
                          button=_("➕ New session"))
             if fixed:
                 head += "\n\n" + _(

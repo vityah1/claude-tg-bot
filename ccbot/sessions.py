@@ -38,6 +38,9 @@ CLAUDE_JSON = Path.home() / ".claude.json"
 
 _LIVE_TTL = 5.0            # seconds; `claude agents --json` spawns a node process
 _HISTORY_LIMIT = 25
+# A directory is offered for a new session only if a session ran in it within
+# this many days (`recent_dirs`).
+_ACTIVE_DAYS = 30
 _HEAD_BYTES = 32 * 1024
 _TAIL_BYTES = 64 * 1024
 _TAIL_MAX_BLOCK = 8 * 1024 * 1024
@@ -739,31 +742,75 @@ async def closed_view(store: Store, short: str,
                         store.saved_name(scan.session_id) or "")
 
 
+def is_worktree(path: str) -> bool:
+    """True for a linked git worktree — a helper's checkout, not a project.
+
+    Agents start their sessions in `.claude/worktrees/<task>` (or a sibling
+    checkout made with `git worktree add`); each holds one session and then
+    lies around. A linked worktree's `.git` is a file pointing into the main
+    repository's `.git/worktrees/`, which tells it apart from a submodule
+    (`.git/modules/`).
+    """
+    if "/.claude/worktrees/" in path.rstrip("/") + "/":
+        return True
+    try:
+        head = (Path(path) / ".git").read_text(errors="replace")[:4096]
+    except OSError:
+        return False
+    return head.startswith("gitdir:") and "/worktrees/" in head
+
+
 async def recent_dirs(store: Store, limit: int = 12,
                       roots: tuple[str, ...] = ()) -> list[str]:
     """Directories worth offering when starting a session.
 
-    Configured roots come first and are always present — they are the explicit
-    entry points. Below them come sub-directories that were actually worked in
-    recently, newest first, so live projects stay one tap away.
+    Ranked by how many sessions ran in each over the last `_ACTIVE_DAYS`,
+    then by the latest of them: the project worked in every day is the one a
+    tap should reach, however long ago its last session ended. The roots only
+    bound the list — pinning them on top kept directories nobody had opened
+    in months while the busiest project fell past the cap (2026-12-19:
+    backend/pay4say, 164 sessions a month, missing). A directory idle for
+    the whole window drops out; "✏️ Another path" still reaches it.
+    Worktrees are never offered (`is_worktree`).
     """
-    seen: list[str] = []
+    since = time.time() - _ACTIVE_DAYS * 86400
+    stats: dict[str, DirStat] = {}
 
-    def push(path: str | None) -> None:
-        if not path or path in seen:
+    def count(path: str | None, mtime: float) -> None:
+        if not path or mtime < since:
             return
-        if not under_roots(path, roots):
-            return
-        if Path(path).is_dir():
-            seen.append(path)
+        path = path.rstrip("/") or "/"
+        st = stats.get(path)
+        if st is None:
+            stats[path] = DirStat(cwd=path, count=1, mtime=mtime)
+        else:
+            st.count += 1
+            st.mtime = max(st.mtime, mtime)
 
-    for root in roots:
-        push(root)
-
+    now = time.time()
+    # Running sessions are activity too; closed_all leaves them out. One
+    # held by the bot is usually in `claude agents` as well: count it once.
+    running: dict[str, str | None] = {
+        m.session_id: m.cwd for m in store.all_managed()}
     for a in await live_agents():
-        push(a.get("cwd"))
+        running.setdefault(a.get("sessionId") or str(id(a)), a.get("cwd"))
+    for cwd in running.values():
+        count(cwd, now)
     for v in await closed_all(store, roots):
-        push(v.cwd)
-        if len(seen) >= limit:
-            break
-    return seen[:limit]
+        count(v.cwd, v.mtime)
+
+    ranked = sorted(stats.values(), key=lambda s: (s.count, s.mtime),
+                    reverse=True)
+    picked: list[str] = []
+    for st in ranked:
+        if not under_roots(st.cwd, roots) or is_worktree(st.cwd):
+            continue
+        if Path(st.cwd).is_dir():
+            picked.append(st.cwd)
+            if len(picked) >= limit:
+                break
+    if not picked:
+        # Nothing worked in lately (a fresh install with a shortlist): the
+        # roots are still the place to start.
+        picked = [r for r in roots if Path(r).is_dir()][:limit]
+    return picked
