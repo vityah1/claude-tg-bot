@@ -308,6 +308,8 @@ def product_card(langs: list[tuple[str, str]], texts: dict, meta: news.Meta) -> 
         "schema": PRODUCT_SCHEMA,
         "id": PRODUCT,
         "name": meta.name,
+        "icon": "🤖",  # the card icon on the vhworx.com index (as before the move)
+        "icon_style": "teal",
         "url": page_url(DEFAULT_LANG),
         "card": card,
     }
