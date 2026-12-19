@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-19 00:23+0000\n"
+"POT-Creation-Date: 2026-12-19 01:05+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1841,22 +1841,18 @@ msgid "Interface language"
 msgstr ""
 
 #: ccbot/bot.py:5386
-msgid "Last entries from the bot's journal"
-msgstr ""
-
-#: ccbot/bot.py:5387
 msgid "Claude Code version and session restarts"
 msgstr ""
 
-#: ccbot/bot.py:5388
+#: ccbot/bot.py:5387
 msgid "Bot state: uptime, version, restart"
 msgstr ""
 
-#: ccbot/bot.py:5389
+#: ccbot/bot.py:5388
 msgid "Help"
 msgstr ""
 
-#: ccbot/bot.py:5485
+#: ccbot/bot.py:5484
 #, python-brace-format
 msgid ""
 "<b>✅ The bot is back — the restart took {duration}.</b>\n"
@@ -1864,7 +1860,7 @@ msgid ""
 "Code: <code>{version}</code>"
 msgstr ""
 
-#: ccbot/bot.py:5495
+#: ccbot/bot.py:5494
 msgid ""
 "<b>⚠️ I could not find the claude executable</b>\n"
 "\n"

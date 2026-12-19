@@ -5383,7 +5383,6 @@ class CCBot:
         ("dirs", N_("Project directories for new sessions")),
         ("app", N_("Claude app: folders it can start sessions in")),
         ("lang", N_("Interface language")),
-        ("log", N_("Last entries from the bot's journal")),
         ("update", N_("Claude Code version and session restarts")),
         ("service", N_("Bot state: uptime, version, restart")),
         ("help", N_("Help")),
