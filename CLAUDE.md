@@ -193,6 +193,12 @@ is restarted after a schema change.
   (reset_button=True)`): `/start` and «🔧 Restore the menu» under
   /sessions. Never on every start or command — and a fix that leaves the
   only way back in a command the user doesn't send is no fix (2026-12-12).
+  The cause (2026-12-19, Telegram Android source): `updateBotCommands` of
+  *any* bot is posted as `botInfoDidLoad` with guid 0, an open chat with
+  this bot adds that foreign `BotInfo` to its own map, and
+  `ChatActivityEnterView.setBotInfo` shows the menu only for a map of one —
+  so another bot of his calling `setMyCommands` (My Assets did on every
+  deploy) swaps the menu for a «/» icon until the chat screen is reopened.
 - **A new `/command` means four places**: `_register()`, `OWN_COMMANDS`,
   `CCBot.MENU`, `help_text()` (missing from `OWN_COMMANDS` it travels to Claude
   as text). 🔴 A command acting on a session also gets a session-card button
