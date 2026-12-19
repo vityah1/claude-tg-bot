@@ -551,6 +551,46 @@ def _closed_view(scan: Scan, mtime: float, size: int, saved: str) -> SessionView
 # claude-later notes a run's finish after its `claude -p` exits, a little
 # after the transcript's last write.
 _QUIET_SETTLE = 120
+# (path, mtime, size, since) -> whether a person wrote after `since`.
+_prompted_cache: dict[tuple[str, float, int, float], bool] = {}
+
+
+def _prompted_after(path: Path, mtime: float, since: float) -> bool:
+    """Whether someone typed a message into the transcript after *since*.
+
+    Opening a session and leaving it appends service records (mode, cost)
+    without a word from anybody: that alone does not make a quiet claude-later
+    run one of the user's sessions.
+    """
+    try:
+        size = path.stat().st_size
+    except OSError:
+        return False
+    key = (str(path), mtime, size, since)
+    hit = _prompted_cache.get(key)
+    if hit is not None:
+        return hit
+    found = False
+    try:
+        with path.open("rb") as fh:
+            for raw in fh:
+                line = raw.decode("utf-8", "replace")
+                if not _may_be_prompt(line) or not transcript.prompt_text(line):
+                    continue
+                stamp = _json_field(line, "timestamp") or ""
+                try:
+                    at = datetime.fromisoformat(stamp.replace("Z", "+00:00")).timestamp()
+                except ValueError:
+                    continue
+                if at > since + _QUIET_SETTLE:
+                    found = True
+                    break
+    except OSError:
+        pass
+    if len(_prompted_cache) > 500:
+        _prompted_cache.clear()
+    _prompted_cache[key] = found
+    return found
 
 
 async def closed_all(store: Store, roots: tuple[str, ...] = (),
@@ -574,8 +614,8 @@ async def closed_all(store: Store, roots: tuple[str, ...] = (),
     live_ids |= store.hidden_ids()
     # A claude-later run that finished with nothing to decide is opened from
     # its report's button; listed here, a run a day would bury the rest.
-    # Written to after it finished, it was continued: listed like any other.
-    quiet = later.quiet_sessions(store)
+    # Someone wrote in it after it finished: one of the user's sessions.
+    quiet = later.quiet_sessions()
     saved_names = store.saved_names()
     want = cwd.rstrip("/") if cwd else None
     needle = query.strip().casefold()
@@ -591,7 +631,8 @@ async def closed_all(store: Store, roots: tuple[str, ...] = (),
     for mtime, path in files:
         if path.stem in live_ids:
             continue
-        if mtime <= quiet.get(path.stem, 0.0) + _QUIET_SETTLE:
+        finished = quiet.get(path.stem)
+        if finished is not None and not _prompted_after(path, mtime, finished):
             continue
         scan = _scan_file(path, store)
         if not scan.session_id or not scan.cwd:

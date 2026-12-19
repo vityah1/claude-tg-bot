@@ -958,9 +958,10 @@ never talks to the runner:
   the session is in 🕘 history like any other.
 * **A quiet run** (finished, nothing to decide: `Task.quiet`) is in neither
   list — a few runs a day would bury the user's own sessions in 🕘 history
-  (2026-12-19). Its report's button is the way in; once opened it is the
-  bot's like any other (`later.quiet_sessions` stops hiding it; a transcript
-  written after the run finished is listed too, `meta.later_opened` being capped).
+  (2026-12-19). Its report's button is the way in. It reaches 🕘 history only
+  once someone has typed a message into it after it finished
+  (`later.quiet_sessions` + `sessions._prompted_after`): opened to read and
+  left, it stays out — resuming alone appends service records, no prompt.
 * **A tap or the deep link** (`/start cl_<id>`, `_open_later`) resumes the
   run's transcript through the host like a closed session — the launch card,
   the session active — and for a question or a failure adds «📜 Where it

@@ -147,15 +147,13 @@ def visible(store: Store, now: float | None = None) -> list[Task]:
     return out
 
 
-def quiet_sessions(store: Store) -> dict[str, float]:
-    """Transcripts of quiet runs the bot has not taken over, with when each
-    run finished: kept out of 🕘 history, where a run a day would bury the
-    user's own sessions. Opened once (its report's button), a run is the
-    bot's and listed like any other — `meta.later_opened` is capped, so the
-    caller also lists a transcript written after the run finished."""
-    ids = set(opened(store))
+def quiet_sessions() -> dict[str, float]:
+    """Transcripts of quiet runs with when each run finished: kept out of 🕘
+    history, where a run a day would bury the user's own sessions, unless
+    someone wrote in it afterwards (the caller checks). Opening one from its
+    report's button just to read it and leaving is not enough (2026-12-19)."""
     return {t.session_id: t.finished for t in load()
-            if t.quiet and t.session_id and t.finished and t.id not in ids}
+            if t.quiet and t.session_id and t.finished}
 
 
 def limit_waiting(store: Store, done: set[str], now: float | None = None) -> list[Task]:
