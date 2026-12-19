@@ -1,0 +1,26 @@
+{
+  "language": "Bulgarian",
+  "register": "Address the user with the formal «Вие» and the polite imperative (изпратете, изберете, въведете, Вашият, Вашите), always capitalized «Вие / Ваш» as Bulgarian banks and utilities do, never «ти» (изпрати, твоят); use the same form in every string, also in the bot messages, in Cyrillic with Bulgarian (not Russian) spelling, quotes „…“, an en dash with spaces « – » in sentences, a decimal comma (12,50 €), and units written as kWh and m³ (or куб. м).",
+  "terms": [
+    "meter → уред (generic), on a specific utility електромер, газомер, водомер; meter reading, reading (the number) → показание (plural показания), in full «показание на електромера / водомера»; the first one → начално показание; never «четене», «измерване», «брояч», «отчет» for the number itself",
+    "to read a meter → отчитам уреда (отчитане на водомера); to submit a reading to the provider → подаване на показания, «подайте показание», self-reading by the customer → самоотчет",
+    "reading history → история на показанията",
+    "service (one utility at an address: electricity, gas, water, garbage) → услуга (plural услуги); never «сервиз», «обслужване», «служба»",
+    "utilities as the name of the app section or a menu item → Битови сметки; as a heading about the costs → Ток, газ, вода; never «Комунални» alone, «Помощни програми», «Инструменти», «Утилити»",
+    "utility bill (what the app calculates from the reading) → сметка за ток, газ или вода (сметката); never «законопроект», «банкнота»; «фактура» only for the supplier's own invoice",
+    "tariff → тарифа; price per unit → цена за единица (цена за kWh, цена за m³); fixed monthly fee of a supplier → фиксирана месечна такса; never «тариф»",
+    "subscription as a tariff type (a fixed amount every month, no meter) → фиксирана сума на месец; never «абонамент», «абонаментен план», «подписка»",
+    "subscription / plan of the FinMan app itself (Premium) → абонамент Premium, план „Premium“; never «подписка»",
+    "provider → доставчик (електроснабдително дружество for electricity, ВиК оператор for water); grid operator → мрежов оператор, for electricity also ЕРП (електроразпределително предприятие); never «провайдер» for utilities",
+    "provider's online account (cabinet) → онлайн профил / клиентски портал; never «кабинет», «личен кабинет»",
+    "address (a home whose meters are tracked) → адрес (plural адреси); «имот» only where the property itself is meant",
+    "bank statement → банково извлечение (извлечение по сметка); transaction → транзакция (plural транзакции), also «операция»; to import → импортирам, импортиране (на файл); never «изявление», «декларация» for a statement",
+    "expense, expenses → разход, разходи; income → приход, приходи; category → категория (plural категории); never «доход» for an income entry, «харчове» in UI",
+    "expense tracker → приложение за разходи, проследяване на разходите / домашен бюджет (as people search it); never «тракер за разходи»",
+    "fuel receipt → касова бележка за гориво; pump display → дисплей на колонката; refuel → зареждане, зареждам (заредих 40 л); never «разписка за гориво», «презареждане»",
+    "odometer → километраж (both the counter and the value); cost per km → цена на километър / разходи на км; never «пробег», never «разход на км» (that means fuel consumption, л/100 км)",
+    "tenant → наемател; landlord → наемодател; family group → семейна група; never «квартирант», «хазяин» in UI",
+    "to recognize (a photo by AI) → разпознава, разпознаване; AI → AI, in full «изкуствен интелект»; never «ИИ» alone, «признава»",
+    "bot → бот (WhatsApp бот, Telegram бот, «бот в WhatsApp»); name WhatsApp before Telegram when both are listed and the order is free"
+  ]
+}

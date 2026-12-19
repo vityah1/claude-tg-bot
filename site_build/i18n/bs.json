@@ -1,0 +1,298 @@
+{
+ "CARD_ABOUT": {
+  "h": "ddaac89d2b0fc035",
+  "t": "omogućava Vam da upravljate sesijama Claude Code sa telefona"
+ },
+ "CARD_CTA_GITHUB": {
+  "h": "a4d03a01460ace48",
+  "t": "Pogledajte na GitHubu"
+ },
+ "CARD_CTA_LEARN": {
+  "h": "99cd8deec528c2fd",
+  "t": "Saznajte više"
+ },
+ "CARD_FEATURE_1": {
+  "h": "e6022beeac575980",
+  "t": "Paralelne sesije u različitim fasciklama projekata — svaka sa svojim CLAUDE.md, vještinama i MCP serverima"
+ },
+ "CARD_FEATURE_2": {
+  "h": "e14cb3bdb7742115",
+  "t": "Odgovarajte na Claudeova interaktivna pitanja i zahtjeve za dozvole dugmadima"
+ },
+ "CARD_FEATURE_3": {
+  "h": "d441de7aa1c43c16",
+  "t": "Radi kada je ugrađeni remote control Claude Code-a isključen politikom organizacije"
+ },
+ "CARD_FEATURE_4": {
+  "h": "c941769691e9dc4f",
+  "t": "Tačne vrijednosti konteksta, limita za 5 sati i 7 dana te troška sesije – bez potrošnje nijednog tokena"
+ },
+ "CARD_FEATURE_5": {
+  "h": "aabc1c6ca9da70b9",
+  "t": "Fotografije, albumi i PDF datoteke s telefona stižu u sesiju kao datoteke"
+ },
+ "CARD_FEATURE_6": {
+  "h": "15921f5332be2c4a",
+  "t": "Sesija pokrenuta sa telefona čuva historiju na Vašoj mašini: možete je kasnije vratiti ili je prenijeti u aplikaciju Claude i nazad"
+ },
+ "CARD_TAGLINE": {
+  "h": "02ea3e9823c5b653",
+  "t": "Upravljajte sesijama Claude Code s Telegrama – dispečer za Linux i WSL"
+ },
+ "CARD_TITLE": {
+  "h": "fa22025178b11f3b",
+  "t": "claude-tg-bot"
+ },
+ "FOOTER_COPY": {
+  "h": "b4f4e3a28885213c",
+  "t": "© 2026 VHWorx"
+ },
+ "FOOTER_PRIVACY": {
+  "h": "f7bc4fbf6ba26695",
+  "t": "Politika privatnosti"
+ },
+ "FOOTER_REFUND": {
+  "h": "bbc9e30bd218c2ea",
+  "t": "Politika povrata"
+ },
+ "FOOTER_TERMS": {
+  "h": "e1d50f682984c715",
+  "t": "Uslovi korištenja"
+ },
+ "LANGS_LABEL": {
+  "h": "40b5cfd4f4f99193",
+  "t": "Ova stranica na drugim jezicima:"
+ },
+ "PAGE_COMPARE_1_DESC": {
+  "h": "a1cfcacd08467462",
+  "t": "Ništa ne mora biti omogućeno na strani dobavljača. Bot komunicira sa Claude Code CLI-jem koji je već instaliran na vašem računaru, pa nastavlja raditi kada korporativna politika isključi ugrađene kanale — i radi na isti način bez obzira na to šta official klijenti rade dalje."
+ },
+ "PAGE_COMPARE_1_TITLE": {
+  "h": "1b90b67b0581bc89",
+  "t": "Umjesto ugrađenog daljinskog upravljanja"
+ },
+ "PAGE_COMPARE_2_DESC": {
+  "h": "26066218ea42bbef",
+  "t": "Terminalna aplikacija na telefonu može doći do sesije, ali odgovoriti na dijalog s označenom opcijom na maloj tastaturi je tačka na kojoj sve pada u vodu. Ovdje opcije postaju dugmad, široki dijagram se pomiče u stranu umjesto da se prelama, a Claudeov odgovor stiže kao čist, lijepo oblikovan tekst."
+ },
+ "PAGE_COMPARE_2_TITLE": {
+  "h": "44ca40ef649ae55a",
+  "t": "Umjesto SSH-a sa telefona"
+ },
+ "PAGE_COMPARE_3_DESC": {
+  "h": "859f918b2416603d",
+  "t": "API omotač komunicira s modelom; claude-tg-bot upravlja Vašim Claude Code. Isti radni direktorij, isti CLAUDE.md, vještine, MCP serveri i pravila dozvola, ista kvota pretplate — a sesija pokrenuta sa telefona čuva historiju na disku, pa je možete vratiti ili nastaviti u aplikaciji Claude."
+ },
+ "PAGE_COMPARE_3_TITLE": {
+  "h": "e2902f93f4a911d0",
+  "t": "Umjesto bota koji omotava API"
+ },
+ "PAGE_COMPARE_HEADING": {
+  "h": "e14088a6d03df3bd",
+  "t": "Čime se razlikuje od alternativa"
+ },
+ "PAGE_COMPARE_INTRO": {
+  "h": "67a0729e52071397",
+  "t": "Tri stvari do kojih ljudi inače posegnu umjesto ovoga i šta se ovdje mijenja."
+ },
+ "PAGE_CTA_GITHUB": {
+  "h": "0e7eed36e1331399",
+  "t": "Pogledajte na GitHubu"
+ },
+ "PAGE_CTA_INSTALL": {
+  "h": "e7a20805f48cc94b",
+  "t": "Instalacija jednom komandom"
+ },
+ "PAGE_FEATURE_1": {
+  "h": "be1f45f86fbe93b1",
+  "t": "Interaktivna pitanja i upiti za dozvole alata stižu kao dugmad, a višekoračni dijalozi – jedno pitanje po jedno"
+ },
+ "PAGE_FEATURE_10": {
+  "h": "08bca2c0d92c8286",
+  "t": "Interfejs na engleskom i ukrajinskom odmah po instalaciji, mijenja se komandom <code>/lang</code> bez ponovnog pokretanja"
+ },
+ "PAGE_FEATURE_11": {
+  "h": "e613795b8d3e710e",
+  "t": "Prosljedite cijeli razgovor i on stiže Claude-u kao jedan upit, a ne poruku po poruku – svaki red kaže ko ga je napisao, a prilozi ostaju vezani za red u kojem su stigli"
+ },
+ "PAGE_FEATURE_2": {
+  "h": "7ddbff542e34c125",
+  "t": "Pokrenite sesiju u bilo kojoj fascikli projekta – lista direktorijuma se preuzima iz historije vaših vlastitih sesija, a ne unosi ručno u kod"
+ },
+ "PAGE_FEATURE_3": {
+  "h": "cd746b40a8d4806c",
+  "t": "Model, nivo razmišljanja i režim dozvola mijenjaju se direktno iz kartice sesije"
+ },
+ "PAGE_FEATURE_4": {
+  "h": "1d230162315cfede",
+  "t": "Tačan prikaz popunjenosti konteksta, ograničenja od 5 sati i 7 dana te troškova sesije – <code>/usage</code> ih prikazuje odmah i ne troši tokene"
+ },
+ "PAGE_FEATURE_5": {
+  "h": "34b9189acafe9d49",
+  "t": "Automatska upozorenja pri pragovima konteksta i ograničenja, tako da sesija nikad ne udari u zid bez najave"
+ },
+ "PAGE_FEATURE_6": {
+  "h": "fe71ff15bc980aa6",
+  "t": "Fotografije, albumi i PDF datoteke poslani u chat se snimaju i predaju Claude-u kao putanje do datoteka"
+ },
+ "PAGE_FEATURE_7": {
+  "h": "a850a8541da805fe",
+  "t": "Sesije koje ste pokretali u terminalu također su u historiji, a možete ih vratiti sa telefona"
+ },
+ "PAGE_FEATURE_8": {
+  "h": "335736ff91ee5d7b",
+  "t": "Zatvorene sesije se vraćaju komandom resume, a nakon <code>/clear</code> bot sam prelazi na novi ID sesije"
+ },
+ "PAGE_FEATURE_9": {
+  "h": "806ecbbbdf0b7c08",
+  "t": "Nijedan kvar ne prolazi nezapaženo: greška u rukovaocu ili u petlji praćenja prijavljuje se u chatu, a ne skriva u logu"
+ },
+ "PAGE_HERO_LEAD": {
+  "h": "6bfeb8f750a4f64c",
+  "t": "claude-tg-bot radi na Vašoj mašini sa Linuxom ili WSL-om i upravlja pravim sesijama Claude Code putem zvaničnog Claude Agent SDK-a. Sa telefona vidite sve sesije, pokrećete nove u bilo kojoj fascikli projekta, vraćate zatvorene — i, što je najvažnije, odgovarate na interaktivna pitanja Claudea pomoću dugmadi."
+ },
+ "PAGE_HERO_TITLE": {
+  "h": "3fdfa3ad7effd1a8",
+  "t": "Vaše sesije Claude Code – upravljane sa Telegrama"
+ },
+ "PAGE_LINKS_HEADING": {
+  "h": "75479733485385cf",
+  "t": "Linkovi"
+ },
+ "PAGE_LINK_CLAUDE_DESC": {
+  "h": "51b4423261bf70b4",
+  "t": "CLI kojim bot upravlja – potreban je i instalira se zasebno"
+ },
+ "PAGE_LINK_CLAUDE_TITLE": {
+  "h": "2cf2c5ccce56ced8",
+  "t": "Claude Code"
+ },
+ "PAGE_LINK_INSTALL_DESC": {
+  "h": "17a2aa24648af86a",
+  "t": "Klonirajte repozitorij, pokrenite ./install.sh i odgovorite na dva pitanja"
+ },
+ "PAGE_LINK_INSTALL_TITLE": {
+  "h": "a4c4b497f41206d4",
+  "t": "Brzi početak"
+ },
+ "PAGE_LINK_ISSUES_DESC": {
+  "h": "c64346304e552e52",
+  "t": "Prijavite grešku ili predložite funkciju – doprinosi su dobrodošli"
+ },
+ "PAGE_LINK_ISSUES_TITLE": {
+  "h": "90de2f2136b6bc22",
+  "t": "Problemi i ideje"
+ },
+ "PAGE_LINK_LANG_DESC": {
+  "h": "61e3f493190ffe93",
+  "t": "Za novi jezik interfejsa uopće nije potreban Python – dovoljna je datoteka prijevoda"
+ },
+ "PAGE_LINK_LANG_TITLE": {
+  "h": "e3a92939556f4e01",
+  "t": "Dodajte jezik"
+ },
+ "PAGE_LINK_LICENSE_DESC": {
+  "h": "9329fa773081e554",
+  "t": "Koristite, mijenjajte, distribuirajte – traži se samo navođenje autorstva"
+ },
+ "PAGE_LINK_LICENSE_TITLE": {
+  "h": "b44f9ed8f7094269",
+  "t": "MIT licenca"
+ },
+ "PAGE_LINK_REPO_DESC": {
+  "h": "9086f15f6b2252f7",
+  "t": "Repozitorij sa kompletnom dokumentacijom i skriptom za instalaciju"
+ },
+ "PAGE_LINK_REPO_TITLE": {
+  "h": "771c1068604f38a6",
+  "t": "Izvorni kod"
+ },
+ "PAGE_META_DESCRIPTION": {
+  "h": "b2b1a4b550f80421",
+  "t": "Telegram dispečer otvorenog koda za Claude Code na Linuxu i WSL-u: odgovarajte na Claudeova pitanja dugmadima, vodite paralelne sesije, pratite kontekst i limite. MIT."
+ },
+ "PAGE_META_TITLE": {
+  "h": "ec32d03689518e98",
+  "t": "claude-tg-bot — upravljajte Claude Code sesijama iz Telegrama"
+ },
+ "PAGE_REQ_1": {
+  "h": "b013f8e8828593af",
+  "t": "Linux ili WSL sa korisničkom sesijom systemd-a — nativni Windows nije podržan, jer bot i njegov domaćin sesija rade kao systemd korisničke jedinice"
+ },
+ "PAGE_REQ_2": {
+  "h": "e57ca29c17f9d891",
+  "t": "Instaliran Claude Code sa izvršenom prijavom i Python 3.12 ili noviji — ostalo će obaviti instalater"
+ },
+ "PAGE_REQ_3": {
+  "h": "d8961f9fa64474aa",
+  "t": "Token bota od @BotFather — instalater ga provjerava odmah, pa se greška u znaku uoči za nekoliko sekundi"
+ },
+ "PAGE_REQ_4": {
+  "h": "fd201afb0f6f0c50",
+  "t": "Ništa više: bez servera, bez dodatnog računa, bez pretplate. Licenca MIT i besplatno — radi na pretplati Claude Code-a za koju već plaćate."
+ },
+ "PAGE_REQ_HEADING": {
+  "h": "747ea4a8b6bcd3fe",
+  "t": "Šta vam je potrebno"
+ },
+ "PAGE_REQ_INTRO": {
+  "h": "2024614e55c53ca7",
+  "t": "Jedan skript obavlja cijelu instalaciju i dokazuje da je uspjela slanjem poruke na Vaš Telegram. Ponovno pokretanje služi i kao put za ažuriranje."
+ },
+ "PAGE_WHAT_HEADING": {
+  "h": "83c7f9c96277c493",
+  "t": "Šta dobijate"
+ },
+ "PAGE_WHAT_INTRO": {
+  "h": "d4695179340070a4",
+  "t": "Sve navedeno radi iz običnog Telegram čata — nije potrebno instalirati aplikaciju na telefon."
+ },
+ "PAGE_WHY_HEADING": {
+  "h": "2a271ffb31979d5a",
+  "t": "Čemu služi"
+ },
+ "PAGE_WHY_P1": {
+  "h": "699ad9a0b855a7ca",
+  "t": "Claude Code najbolje radi unutar Vašeg repozitorijuma: sa CLAUDE.md tog projekta, njegovim vještinama, MCP serverima i pravilima dozvola. Svaka sesija koju ovdje pokrenete je sesija u pravoj fascikli na Vašem računaru, sa svim tim već postavljenim — a ne odvojen čat koji ne zna ništa o Vašem okruženju."
+ },
+ "PAGE_WHY_P2": {
+  "h": "b2f26ff3a7a96217",
+  "t": "Sesije rade paralelno i nezavisno. Kada pokrenete zadatak u jednom projektu, pa otvorite drugi, prva se ne zaustavlja — nastavlja raditi, a njen odgovor stiže uz vlastiti naziv sesije. To je svakodnevni slučaj: dugi refaktoring u jednom repozitorijumu dok pregledate manju ispravku u drugom."
+ },
+ "PAGE_WHY_P3": {
+  "h": "4fc87b9ad97a2a6b",
+  "t": "A nastao je zato što su ugrađeni kanali – <code>--remote-control</code>, <code>--channels</code> – isključeni pravilima organizacije na mnogim korporativnim nalozima. Tamo gdje su dostupni, to je sasvim dobar način rada. Tamo gdje nisu, ovo je pravi put: ne treba ništa uključivati na strani Anthropica, jer radi preko zvaničnog Claude Agent SDK-a i Claude Code-a koji već imate."
+ },
+ "WHATS_NEW": {
+  "h": "8c14b818a2567033",
+  "t": "Šta je novo"
+ },
+ "WN_BACK": {
+  "h": "44a0e1c16311d5ca",
+  "t": "← O claude-tg-bot"
+ },
+ "WN_EMPTY": {
+  "h": "6295bfd5d3bdf365",
+  "t": "Još nema ažuriranja."
+ },
+ "WN_LEAD": {
+  "h": "e309605110e5a721",
+  "t": "Nove mogućnosti i izmjene, najnovije prve."
+ },
+ "WN_META_DESCRIPTION": {
+  "h": "eb8294b0f1aa5b1f",
+  "t": "Nove mogućnosti i izmjene u claude-tg-bot, Telegram dispečeru za sesije Claude Code."
+ },
+ "WN_META_TITLE": {
+  "h": "8fead0ec94e03da1",
+  "t": "Šta je novo u claude-tg-bot"
+ },
+ "WN_MONTHS": {
+  "h": "92f38514c97c90c9",
+  "t": "januar,februar,mart,april,maj,juni,juli,august,septembar,oktobar,novembar,decembar"
+ },
+ "WN_RSS": {
+  "h": "2930ced04937c16d",
+  "t": "RSS-feed"
+ }
+}

@@ -1,0 +1,26 @@
+{
+  "language": "Polish",
+  "register": "Address the user with informal 2nd person singular (Ty: wyślij, wybierz, Twój), never «Pan/Pani», never «Państwo»; the same form in every string, also in the bot messages.",
+  "terms": [
+    "meter → licznik; meter reading, reading → odczyt (plural odczyty); the value on the meter → stan licznika; the first one → odczyt początkowy; never «pomiar», «wskazanie»",
+    "to read a meter → odczytać licznik; to submit a reading → podać stan licznika / przekazać odczyt",
+    "reading history → historia odczytów",
+    "service (one utility at an address: electricity, gas, water, garbage) → usługa (plural usługi)",
+    "utilities as the name of the app section or a menu item → Liczniki; as a heading about the costs → Prąd, gaz, woda; never «Narzędzia», «Media» alone as a menu item",
+    "utility bill → rachunek za prąd, gaz lub wodę (rachunek)",
+    "tariff → taryfa; price per unit → cena jednostkowa; fixed monthly fee of a supplier → opłata stała",
+    "subscription as a tariff type (a fixed amount every month, no meter) → stała kwota miesięczna; never «subskrypcja», «abonament»",
+    "subscription / plan of the FinMan app itself (Premium) → subskrypcja, plan Premium",
+    "provider → dostawca; grid operator → operator sieci",
+    "provider's online account (cabinet) → e-BOK (konto klienta)",
+    "address (a home whose meters are tracked) → adres",
+    "bank statement → wyciąg bankowy; transaction → transakcja; to import → zaimportować",
+    "expense, expenses → wydatek, wydatki; income → przychód, przychody; category → kategoria",
+    "expense tracker → budżet domowy / kontrola wydatków",
+    "fuel receipt → paragon za paliwo; pump display → wyświetlacz dystrybutora; refuel → tankowanie, zatankować",
+    "odometer → licznik przebiegu, as a value «przebieg»; cost per km → koszt na km",
+    "tenant → najemca; landlord → wynajmujący; family group → grupa rodzinna",
+    "to recognize (a photo by AI) → rozpoznać; AI → AI",
+    "bot → bot; name WhatsApp before Telegram when both are listed and the order is free"
+  ]
+}

@@ -1,0 +1,9 @@
+product = "claude-tg-bot"
+name = "claude-tg-bot"
+url = "https://vhworx.com/claude-tg-bot"
+langs = ["en", "uk"]
+social_allowed = false
+
+[pages]
+en = "https://vhworx.com/claude-tg-bot/whats-new"
+uk = "https://vhworx.com/uk/claude-tg-bot/whats-new"

@@ -1,0 +1,26 @@
+{
+  "language": "Slovak",
+  "register": "Address the user with the formal 2nd person plural «vy» (zadajte, vyberte, odošlite, váš, vaše), lowercase in UI text and never «ty» (zadaj, vyber, tvoj); use the same form in every string, also in the bot messages. Always write full diacritics (č, ď, ľ, ĺ, ň, ŕ, š, ť, ž, ý, á, é, í, ó, ú, ä, ô); use a decimal comma and a non-breaking space before units and the currency, as in «12,50 €» and «150 kWh»; use Slovak quotation marks „…“; use an en dash with spaces « – » in a sentence, not «—».",
+  "terms": [
+    "meter → merač (specific: elektromer, plynomer, vodomer); meter reading, reading → stav merača (plural stavy meračov), the act → odpočet; the first one → počiatočný stav; never «čítanie», «meranie», «hodnota merania», «počítadlo»",
+    "to read a meter → odčítať stav merača; to submit a reading to the provider → nahlásiť stav merača / nahlásiť samoodpočet; never «prečítať merač»",
+    "reading history → história odpočtov",
+    "service (one utility at an address: electricity, gas, water, garbage) → služba (plural služby); never «servis», «zákaznícka služba», «utilita»",
+    "utilities as the name of the app section or a menu item → Merače; as a heading about the costs → Elektrina, plyn, voda (in running text also «energie»); never «Utility», «Verejné služby», «Komunálne služby», «Nástroje»",
+    "utility bill (what the app calculates from the reading) → platba or faktúra za elektrinu, plyn alebo vodu; never «účet za utility»; do not use «vyúčtovanie» for this, because that word means the supplier's annual settlement invoice",
+    "tariff → tarifa (distribution rate class → sadzba); price per unit → cena za jednotku (cena za kWh, za m³); fixed monthly fee of a supplier → stála mesačná platba",
+    "subscription as a tariff type (a fixed amount every month, no meter) → pevná mesačná suma (paušál); never «predplatné», «abonmán», «záloha»",
+    "subscription / plan of the FinMan app itself (Premium) → predplatné Premium, balík Premium",
+    "provider (company that supplies electricity/gas/water) → dodávateľ; grid operator → distribučná spoločnosť (formally prevádzkovateľ distribučnej sústavy); never «poskytovateľ», «zásobovateľ»",
+    "provider's online account (cabinet) → zákaznícka zóna (online účet dodávateľa); never «kabinet», «osobný kabinet»",
+    "address (a home whose meters are tracked) → adresa; never «odberné miesto» for the home, because that term means one supply point, which is one service",
+    "bank statement → výpis z účtu; transaction → transakcia (plural transakcie), also pohyb na účte; to import → importovať; never «bankové vyhlásenie», «výkaz»",
+    "expense, expenses → výdavok, výdavky; income → príjem, príjmy; category → kategória; never «útrata», «výdaj»",
+    "expense tracker → rodinný rozpočet (the product category) or prehľad výdavkov / evidencia výdavkov (a tool name); never «sledovač výdavkov», «tracker výdavkov»",
+    "fuel receipt → bloček za palivo (pokladničný doklad); pump display → displej výdajného stojana; refuel → tankovanie, natankovať",
+    "odometer → tachometer (počítadlo kilometrov), as a value «stav tachometra» or «najazdené km»; cost per km → náklady na km; never «odometer»",
+    "tenant → nájomca; landlord → prenajímateľ; family group → rodinná skupina; never «nájomník» in formal text, «majiteľ» for the landlord",
+    "to recognize (a photo by AI) → rozpoznať; AI → AI (in full «umelá inteligencia»); never «UI», because it collides with «používateľské rozhranie»",
+    "bot → bot (WhatsApp bot, Telegram bot); name WhatsApp before Telegram when both are listed and the order is free"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "language": "Catalan",
+  "register": "Address the user with the «vós» form used in Catalan software (2nd person plural verbs with singular reference: envieu, seleccioneu, feu; possessive vostre / vostra), never «tu» and never «vostè»; the same form in every string, also in the bot messages; write the geminate «l·l» with the middle dot (·, not a period), use the straight apostrophe for elision (l'aigua, d'electricitat) and «cometes baixes» for quotes.",
+  "terms": [
+    "meter → comptador; meter reading, reading → lectura (plural lectures), in full «lectura del comptador»; the first one → lectura inicial; never «metre», «mesurador», «mesura», «mesurament»",
+    "to read a meter → llegir el comptador / prendre la lectura; to submit a reading to the provider → comunicar la lectura (enviar la lectura); never «llegir-ne el número», «presentar la lectura»",
+    "reading history → historial de lectures (historial); never «història»",
+    "service (one utility at an address: electricity, gas, water, garbage) → servei (plural serveis); for electricity, gas and water alone also «subministrament»; never «atenció al client», «servei al client»",
+    "utilities as the name of the app section or a menu item → Comptadors; as a heading about the costs → Llum, gas i aigua (or Subministraments); never «Utilitats», «Serveis públics», «Útils»",
+    "utility bill (what the app calculates from the reading) → factura de la llum, del gas o de l'aigua (la factura); never «factura d'utilitats», «compte»",
+    "tariff → tarifa; price per unit → preu per kWh / m³, on the bill «terme d'energia» (terme variable); fixed monthly fee of a supplier → terme fix (electricity: «terme de potència»; water: «quota fixa»)",
+    "subscription as a tariff type (a fixed amount every month, no meter) → import fix mensual; never «subscripció», «abonament»",
+    "subscription / plan of the FinMan app itself (Premium) → subscripció Premium, pla Premium",
+    "provider → companyia, for electricity and gas «comercialitzadora»; grid operator → distribuïdora; never «proveïdor de serveis», «operador de xarxa»",
+    "provider's online account (cabinet) → àrea de clients (oficina virtual); never «gabinet», «compte en línia del proveïdor»",
+    "address (a home whose meters are tracked) → adreça; never «direcció»",
+    "bank statement → extracte bancari; transaction → moviment (plural moviments), «transacció» only in technical contexts; to import → importar",
+    "expense, expenses → despesa, despeses; income → ingrés, ingressos; category → categoria; never «gasto», «expensa», «renda» for income",
+    "expense tracker → control de despeses (the product category) or gestor de despeses (a tool name)",
+    "fuel receipt → tiquet de combustible (tiquet de la benzinera); pump display → pantalla del sortidor; refuel → repostatge, repostar; never «rebut de fuel», «recarregar»",
+    "odometer → comptaquilòmetres, as a value «quilometratge»; cost per km → cost per quilòmetre (cost per km); never «odòmetre»",
+    "tenant → llogater (or inquilí); landlord → propietari (in contracts «arrendador»); family group → grup familiar",
+    "to recognize (a photo by AI) → reconèixer; AI → IA; never «AI», «intel·ligència artificial» spelled without the middle dot",
+    "bot → bot (bot de WhatsApp, bot de Telegram); name WhatsApp before Telegram when both are listed and the order is free"
+  ]
+}

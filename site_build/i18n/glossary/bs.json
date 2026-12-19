@@ -1,0 +1,26 @@
+{
+  "language": "Bosnian (Latin script)",
+  "register": "Address the user with the formal «Vi» written with a capital V (Vi, Vaš, Vam, Vas; imperatives unesite, pošaljite, odaberite), never «ti» (tvoj, unesi), and use the same form in every string, also in the bot messages; write in Latin script with all diacritics (č, ć, dž, đ, š, ž), ijekavian forms (cijena, mjesec, vrijednost, mjerenje), Bosnian standard vocabulary (historija, hiljada, sedmica, sistem, porodica, vještačka), quotation marks „…“, a decimal comma (12,50 KM) and « – » (en dash with spaces) for a dash in a sentence.",
+  "terms": [
+    "meter → brojilo (plural brojila), for water also vodomjer; meter reading, reading → očitanje (plural očitanja); the number on the meter → stanje brojila; the first one → početno stanje brojila; never «metar», «mjerač», «čitanje», «mjerenje», «brojač»",
+    "to read a meter → očitati brojilo; to submit a reading to the provider → prijaviti stanje brojila (samoočitanje); never «predati čitanje», «poslati mjerenje»",
+    "reading history → historija očitanja; never «istorija», «povijest»",
+    "service (one utility at an address: electricity, gas, water, garbage) → usluga (plural usluge); never «servis», «služba»",
+    "utilities as the name of the app section or a menu item → Brojila; as a heading about the costs → Struja, gas, voda; never «Komunalije», «Komunalne usluge», «Uslužni programi», «Režije» as a menu item",
+    "utility bill (what the app calculates from the reading) → račun za struju, gas ili vodu (račun); never «faktura», «komunalni račun»; a bank account is always «bankovni račun» so the two are never confused",
+    "tariff → tarifa; price per unit → cijena po jedinici (cijena po kWh, po m³); fixed monthly fee of a supplier → fiksna mjesečna naknada; never «tarifna stopa» for the unit price",
+    "subscription as a tariff type (a fixed amount every month, no meter) → fiksni mjesečni iznos; never «pretplata», «abonman», «subskripcija»",
+    "subscription / plan of the FinMan app itself (Premium) → pretplata, paket „Premium“; never «subskripcija», «plan» alone",
+    "provider → snabdjevač (plural snabdjevači); grid operator → operator distributivnog sistema (ODS); never «opskrbljivač», «pružatelj», «dobavljač», «sustav»",
+    "provider's online account (cabinet) → korisnički portal; never «kabinet», «lični kabinet»",
+    "address (a home whose meters are tracked) → adresa",
+    "bank statement → izvod iz banke (bankovni izvod); transaction → transakcija; to import → uvesti (noun uvoz); never «izjava», «importovati»",
+    "expense, expenses → trošak, troškovi; income → prihod, prihodi; category → kategorija; never «rashod», «izdatak» in the UI",
+    "expense tracker → praćenje troškova (the tool) or kućni budžet (the product category as people search it)",
+    "fuel receipt → račun za gorivo (fiskalni račun); pump display → ekran na pumpi; refuel → točenje goriva, natočiti gorivo; never «dopuna goriva», «punjenje goriva»",
+    "odometer → brojač kilometara, as a value «kilometraža» (stanje kilometraže); cost per km → trošak po kilometru; never «odometar»",
+    "tenant → podstanar; landlord → stanodavac; family group → porodična grupa; never «najmoprimac», «najmodavac», «obiteljska grupa»",
+    "to recognize (a photo by AI) → prepoznati; AI → AI (in full «vještačka inteligencija»); never «umjetna inteligencija», «UI»",
+    "bot → bot (WhatsApp bot, Telegram bot); name WhatsApp before Telegram when both are listed and the order is free"
+  ]
+}

@@ -1,0 +1,298 @@
+{
+ "CARD_ABOUT": {
+  "h": "ddaac89d2b0fc035",
+  "t": "leidžia valdyti Claude Code sesijas iš telefono"
+ },
+ "CARD_CTA_GITHUB": {
+  "h": "a4d03a01460ace48",
+  "t": "Žiūrėti GitHub"
+ },
+ "CARD_CTA_LEARN": {
+  "h": "99cd8deec528c2fd",
+  "t": "Sužinoti daugiau"
+ },
+ "CARD_FEATURE_1": {
+  "h": "e6022beeac575980",
+  "t": "Lygiagrečios sesijos skirtinguose projektų aplankuose, kiekviena su savo CLAUDE.md, skilais ir MCP serveriais"
+ },
+ "CARD_FEATURE_2": {
+  "h": "e14cb3bdb7742115",
+  "t": "Atsakykite į interaktyvius Claude klausimus ir leidimų prašymus mygtukais"
+ },
+ "CARD_FEATURE_3": {
+  "h": "d441de7aa1c43c16",
+  "t": "Veikia, kai Claude Code įmontuotas nuotolinis valdymas išjungtas organizacijos politika"
+ },
+ "CARD_FEATURE_4": {
+  "h": "c941769691e9dc4f",
+  "t": "Tiksli konteksto užimtis, 5 valandų ir 7 dienų limitai bei sesijos kaina – be nė vieno išleisto žetono"
+ },
+ "CARD_FEATURE_5": {
+  "h": "aabc1c6ca9da70b9",
+  "t": "Nuotraukos, albumai ir PDF iš telefono patenka į sesiją kaip failai"
+ },
+ "CARD_FEATURE_6": {
+  "h": "15921f5332be2c4a",
+  "t": "Sesija iš telefono išsaugo savo istoriją jūsų kompiuteryje: vėliau ją galite grąžinti arba perkelti į Claude programėlę ir atgal"
+ },
+ "CARD_TAGLINE": {
+  "h": "02ea3e9823c5b653",
+  "t": "Valdykite Claude Code sesijas per Telegram – dispečeris Linux ir WSL"
+ },
+ "CARD_TITLE": {
+  "h": "fa22025178b11f3b",
+  "t": "claude-tg-bot"
+ },
+ "FOOTER_COPY": {
+  "h": "b4f4e3a28885213c",
+  "t": "© 2026 VHWorx"
+ },
+ "FOOTER_PRIVACY": {
+  "h": "f7bc4fbf6ba26695",
+  "t": "Privatumo politika"
+ },
+ "FOOTER_REFUND": {
+  "h": "bbc9e30bd218c2ea",
+  "t": "Grąžinimo politika"
+ },
+ "FOOTER_TERMS": {
+  "h": "e1d50f682984c715",
+  "t": "Naudojimo sąlygos"
+ },
+ "LANGS_LABEL": {
+  "h": "40b5cfd4f4f99193",
+  "t": "Šis puslapis kitomis kalbomis:"
+ },
+ "PAGE_COMPARE_1_DESC": {
+  "h": "a1cfcacd08467462",
+  "t": "Tiekėjo pusėje nieko įjungti nereikia. Botas veikia su Claude Code CLI, jau įdiegtu jūsų kompiuteryje, todėl tebeveikia, kai organizacijos politika išjungia integruotus kanalus, ir veikia taip pat, nepriklausomai nuo to, ką oficialūs klientai darys toliau."
+ },
+ "PAGE_COMPARE_1_TITLE": {
+  "h": "1b90b67b0581bc89",
+  "t": "Vietoj integruoto nuotolinio valdymo"
+ },
+ "PAGE_COMPARE_2_DESC": {
+  "h": "26066218ea42bbef",
+  "t": "Terminalo programa telefone gali pasiekti sesiją, tačiau atsakyti į dialogą su paryškintu variantu mažyte klaviatūra – būtent čia viskas subyra. Čia variantai tampa mygtukais, plati diagrama slenka į šoną, o ne lūžta į kelias eilutes, o Claude atsakymas atkeliauja tvarkingu, suformatuotu tekstu."
+ },
+ "PAGE_COMPARE_2_TITLE": {
+  "h": "44ca40ef649ae55a",
+  "t": "Vietoj SSH iš telefono"
+ },
+ "PAGE_COMPARE_3_DESC": {
+  "h": "859f918b2416603d",
+  "t": "API apvalkalas bendrauja su modeliu; claude-tg-bot valdo jūsų Claude Code. Tas pats darbo katalogas, tas pats CLAUDE.md, įgūdžiai, MCP serveriai ir leidimų taisyklės, ta pati prenumeratos kvota – o sesija, pradėta iš telefono, išsaugo istoriją diske, todėl ją galite grąžinti arba tęsti Claude programėlėje."
+ },
+ "PAGE_COMPARE_3_TITLE": {
+  "h": "e2902f93f4a911d0",
+  "t": "Vietoj boto, kuris tik perduoda API"
+ },
+ "PAGE_COMPARE_HEADING": {
+  "h": "e14088a6d03df3bd",
+  "t": "Kuo tai skiriasi"
+ },
+ "PAGE_COMPARE_INTRO": {
+  "h": "67a0729e52071397",
+  "t": "Trys dalykai, į kuriuos įprastai kreipiamasi vietoj to, ir kas čia pasikeičia."
+ },
+ "PAGE_CTA_GITHUB": {
+  "h": "0e7eed36e1331399",
+  "t": "Žiūrėti GitHub"
+ },
+ "PAGE_CTA_INSTALL": {
+  "h": "e7a20805f48cc94b",
+  "t": "Įdiegti viena komanda"
+ },
+ "PAGE_FEATURE_1": {
+  "h": "be1f45f86fbe93b1",
+  "t": "Interaktyvūs klausimai ir įrankių leidimų užklausos rodomi mygtukais, daugiapakopiai dialogai – po vieną klausimą."
+ },
+ "PAGE_FEATURE_10": {
+  "h": "08bca2c0d92c8286",
+  "t": "Sąsaja anglų ir ukrainiečių kalbomis jau įdiegta, kalba perjungiama komanda <code>/lang</code> be paleidimo iš naujo."
+ },
+ "PAGE_FEATURE_11": {
+  "h": "e613795b8d3e710e",
+  "t": "Perduokite visą pokalbį – jis pasiekia Claude vienu užklausos tekstu, o ne po žinutę. Kiekvienoje eilutėje nurodyta, kas ją parašė, o priedai lieka susieti su eilute, kurioje buvo pridėti."
+ },
+ "PAGE_FEATURE_2": {
+  "h": "7ddbff542e34c125",
+  "t": "Pradėkite sesiją bet kuriame projekto aplanke – katalogų sąrašas sudaromas iš jūsų pačių sesijų istorijos, o ne įrašytas į kodą."
+ },
+ "PAGE_FEATURE_3": {
+  "h": "cd746b40a8d4806c",
+  "t": "Modelis, samprotavimo lygis ir leidimų režimas perjungiami tiesiai iš sesijos kortelės."
+ },
+ "PAGE_FEATURE_4": {
+  "h": "1d230162315cfede",
+  "t": "Tikslus konteksto naudojimas, 5 valandų ir 7 dienų limitai bei sesijos kaina – <code>/usage</code> parodo juos iš karto ir nenaudoja žetonų"
+ },
+ "PAGE_FEATURE_5": {
+  "h": "34b9189acafe9d49",
+  "t": "Automatiniai įspėjimai, kai konteksto ar limitų naudojimas pasiekia ribines reikšmes, kad sesija niekada netikėtai neprisiliestų prie ribos."
+ },
+ "PAGE_FEATURE_6": {
+  "h": "fe71ff15bc980aa6",
+  "t": "Pokalbyje išsiųstos nuotraukos, albumai ir PDF failai išsaugomi ir perduodami Claude kaip failų keliai."
+ },
+ "PAGE_FEATURE_7": {
+  "h": "a850a8541da805fe",
+  "t": "Sesijos, kurias paleidote terminale, taip pat yra istorijoje, o jas galite grąžinti iš telefono"
+ },
+ "PAGE_FEATURE_8": {
+  "h": "335736ff91ee5d7b",
+  "t": "Uždarytos sesijos grįžta per resume, o po <code>/clear</code> botas pats persijungia į naują sesijos ID."
+ },
+ "PAGE_FEATURE_9": {
+  "h": "806ecbbbdf0b7c08",
+  "t": "Nė vienas gedimas neliks nepastebėtas: klaida apdorojime ar stebėjimo cikle pateikiama pokalbyje, o ne paslepiama žurnale."
+ },
+ "PAGE_HERO_LEAD": {
+  "h": "6bfeb8f750a4f64c",
+  "t": "claude-tg-bot veikia jūsų kompiuteryje su Linux arba WSL ir valdo tikras Claude Code sesijas per oficialų Claude Agent SDK. Iš telefono matote visas sesijas, pradedate naujas bet kuriame projekto aplanke, grąžinate uždarytas – ir, svarbiausia, atsakote į interaktyvius Claude klausimus mygtukais."
+ },
+ "PAGE_HERO_TITLE": {
+  "h": "3fdfa3ad7effd1a8",
+  "t": "Jūsų Claude Code sesijos – valdomos per Telegram"
+ },
+ "PAGE_LINKS_HEADING": {
+  "h": "75479733485385cf",
+  "t": "Nuorodos"
+ },
+ "PAGE_LINK_CLAUDE_DESC": {
+  "h": "51b4423261bf70b4",
+  "t": "CLI, kuriuo valdo botas – būtinas ir diegiamas atskirai"
+ },
+ "PAGE_LINK_CLAUDE_TITLE": {
+  "h": "2cf2c5ccce56ced8",
+  "t": "Claude Code"
+ },
+ "PAGE_LINK_INSTALL_DESC": {
+  "h": "17a2aa24648af86a",
+  "t": "Klonuokite saugyklą, paleiskite ./install.sh, atsakykite į du klausimus"
+ },
+ "PAGE_LINK_INSTALL_TITLE": {
+  "h": "a4c4b497f41206d4",
+  "t": "Greitas startas"
+ },
+ "PAGE_LINK_ISSUES_DESC": {
+  "h": "c64346304e552e52",
+  "t": "Pranešti apie klaidą ar pasiūlyti funkciją – įnašai laukiami"
+ },
+ "PAGE_LINK_ISSUES_TITLE": {
+  "h": "90de2f2136b6bc22",
+  "t": "Problemos ir idėjos"
+ },
+ "PAGE_LINK_LANG_DESC": {
+  "h": "61e3f493190ffe93",
+  "t": "Naujai sąsajos kalbai visai nereikia Python – tik vertimo failo"
+ },
+ "PAGE_LINK_LANG_TITLE": {
+  "h": "e3a92939556f4e01",
+  "t": "Pridėti kalbą"
+ },
+ "PAGE_LINK_LICENSE_DESC": {
+  "h": "9329fa773081e554",
+  "t": "Naudokite, keiskite, platinkite – reikalaujama tik nurodyti autorystę"
+ },
+ "PAGE_LINK_LICENSE_TITLE": {
+  "h": "b44f9ed8f7094269",
+  "t": "MIT licencija"
+ },
+ "PAGE_LINK_REPO_DESC": {
+  "h": "9086f15f6b2252f7",
+  "t": "Saugykla su pilna dokumentacija ir diegimo scenarijumi"
+ },
+ "PAGE_LINK_REPO_TITLE": {
+  "h": "771c1068604f38a6",
+  "t": "Šaltinio kodas"
+ },
+ "PAGE_META_DESCRIPTION": {
+  "h": "b2b1a4b550f80421",
+  "t": "Atvirasis Telegram dispečeris Claude Code (Linux, WSL): atsakykite į klausimus mygtukais, vykdykite lygiagrečias sesijas, matykite kontekstą ir ribas. MIT."
+ },
+ "PAGE_META_TITLE": {
+  "h": "ec32d03689518e98",
+  "t": "claude-tg-bot – valdykite Claude Code sesijas iš Telegram"
+ },
+ "PAGE_REQ_1": {
+  "h": "b013f8e8828593af",
+  "t": "Linux arba WSL su systemd naudotojo sesija – vietinis Windows netinka, nes botas ir jo sesijų serveris veikia kaip systemd naudotojo vienetai"
+ },
+ "PAGE_REQ_2": {
+  "h": "e57ca29c17f9d891",
+  "t": "Įdiegtas ir prisijungtas Claude Code bei Python 3.12 ar naujesnė versija – likusį padarys diegimo programa"
+ },
+ "PAGE_REQ_3": {
+  "h": "d8961f9fa64474aa",
+  "t": "Boto prieigos raktas iš @BotFather – diegimo programa jį patikrina iš karto, tad klaida paaiškės per kelias sekundes"
+ },
+ "PAGE_REQ_4": {
+  "h": "fd201afb0f6f0c50",
+  "t": "Daugiau nieko nereikia: nei serverio, nei papildomos paskyros, nei prenumeratos. MIT licencija ir nemokama – veikia su Claude Code prenumerata, kurią jau mokate."
+ },
+ "PAGE_REQ_HEADING": {
+  "h": "747ea4a8b6bcd3fe",
+  "t": "Ko jums reikia"
+ },
+ "PAGE_REQ_INTRO": {
+  "h": "2024614e55c53ca7",
+  "t": "Vienas scenarijus atlieka visą diegimą ir įrodo, kad viskas pavyko, nusiųsdamas jums žinutę Telegram. Pakartotinis paleidimas kartu yra ir atnaujinimo būdas."
+ },
+ "PAGE_WHAT_HEADING": {
+  "h": "83c7f9c96277c493",
+  "t": "Ką gaunate"
+ },
+ "PAGE_WHAT_INTRO": {
+  "h": "d4695179340070a4",
+  "t": "Visa tai veikia įprastame Telegram pokalbyje – telefone programėlės įdiegti nereikia."
+ },
+ "PAGE_WHY_HEADING": {
+  "h": "2a271ffb31979d5a",
+  "t": "Kam tai skirta"
+ },
+ "PAGE_WHY_P1": {
+  "h": "699ad9a0b855a7ca",
+  "t": "Claude Code geriausiai veikia jūsų repozitorijoje: su to projekto CLAUDE.md, jo skilais, MCP serveriais ir leidimų taisyklėmis. Kiekviena čia paleista sesija – tai sesija tikrame jūsų kompiuterio aplanke, kur visa tai jau paruošta, o ne atskirtas pokalbis, nieko nežinantis apie jūsų aplinką."
+ },
+ "PAGE_WHY_P2": {
+  "h": "b2f26ff3a7a96217",
+  "t": "Sesijos vykdomos lygiagrečiai ir nepriklausomai. Jei pradėjote užduotį viename projekte ir atidarėte kitą, pirmoji nesustoja – ji tęsia darbą, o jos atsakymas ateina su savo sesijos pavadinimu. Tai kasdienis atvejis: ilgas refaktoringas viename repozitorijoje, kol jūs peržiūrite nedidelę pataisą kitame."
+ },
+ "PAGE_WHY_P3": {
+  "h": "4fc87b9ad97a2a6b",
+  "t": "Jis atsirado todėl, kad įmontuoti kanalai – <code>--remote-control</code>, <code>--channels</code> – daugelyje korporatyvinių paskyrų yra išjungti organizacijos politika. Ten, kur jie prieinami, tai visiškai geras darbo būdas. Ten, kur jie neprieinami, šis kelias – vienintelis: nieko įjungti tiekėjo pusėje nereikia, nes botas veikia per oficialų Claude Agent SDK ir jūsų jau turimą Claude Code."
+ },
+ "WHATS_NEW": {
+  "h": "8c14b818a2567033",
+  "t": "Kas naujo"
+ },
+ "WN_BACK": {
+  "h": "44a0e1c16311d5ca",
+  "t": "← Apie claude-tg-bot"
+ },
+ "WN_EMPTY": {
+  "h": "6295bfd5d3bdf365",
+  "t": "Naujienų kol kas nėra."
+ },
+ "WN_LEAD": {
+  "h": "e309605110e5a721",
+  "t": "Nauji funkcijos ir pakeitimai, naujausi – pirmi."
+ },
+ "WN_META_DESCRIPTION": {
+  "h": "eb8294b0f1aa5b1f",
+  "t": "Nauji funkcijos ir pakeitimai claude-tg-bot – Telegram dispečeryje Claude Code sesijoms."
+ },
+ "WN_META_TITLE": {
+  "h": "8fead0ec94e03da1",
+  "t": "Kas naujo claude-tg-bot"
+ },
+ "WN_MONTHS": {
+  "h": "92f38514c97c90c9",
+  "t": "sausio,vasario,kovo,balandžio,gegužės,birželio,liepos,rugpjūčio,rugsėjo,spalio,lapkričio,gruodžio"
+ },
+ "WN_RSS": {
+  "h": "2930ced04937c16d",
+  "t": "RSS srautas"
+ }
+}

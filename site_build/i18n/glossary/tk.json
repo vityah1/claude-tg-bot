@@ -1,0 +1,26 @@
+{
+  "language": "Turkmen",
+  "register": "Address the user with the formal «Siz» (imperative -yň/-iň: iberiň, saýlaň, giriziň; possessive -yňyz/-iňiz: hasabyňyz, salgyňyz), never «sen» or the bare imperative (iber, saýla); the same form in every string, also in the bot messages. Write in the Turkmen Latin alphabet with ç, ä, ž, ň, ö, ş, ü, ý, never Cyrillic or substitutes such as «n», «y» for ň, ý; decimal comma (12,5 kWt·sag) and the space as the thousands separator.",
+  "terms": [
+    "meter → hasaplaýjy (elektrik / gaz / suw hasaplaýjysy); meter reading, reading → görkeziji (plural görkezijiler), in full «hasaplaýjynyň görkezijisi»; the first one → başlangyç görkeziji; never «okalyş», «okama», «ölçeg», «metr»",
+    "to read a meter → hasaplaýjynyň görkezijisini almak; to submit a reading to the provider → görkezijini üpjün edijä ibermek / bermek",
+    "reading history → görkezijileriň taryhy (short: Taryh)",
+    "service (one utility at an address: electricity, gas, water, garbage) → hyzmat (plural hyzmatlar); never «serwis», «müşderi hyzmaty»",
+    "utilities as the name of the app section or a menu item → Hasaplaýjylar; as a heading about the costs → Elektrik, gaz, suw or Jemagat hyzmatlary; never «Utilitler», «Peýdaly programmalar», «Kommunalka»",
+    "utility bill (what the app calculates from the reading) → elektrik, gaz ýa-da suw üçin töleg (short: töleg, tölenmeli mukdar); never «utilita hasaby», «hasap-faktura»",
+    "tariff → nyrh (plural nyrhlar); price per unit → birlik üçin baha (1 kWt·sag / 1 m³ üçin baha); fixed monthly fee of a supplier → aýlyk hemişelik töleg",
+    "subscription as a tariff type (a fixed amount every month, no meter) → aýda kesgitli mukdar; never «abuna», «ýazylma»",
+    "subscription / plan of the FinMan app itself (Premium) → abuna, «Premium» tarifi",
+    "provider → üpjün ediji (plural üpjün edijiler); grid operator → elektrik ulgamynyň operatory; never «prowaýder», «üpjünçi»",
+    "provider's online account (cabinet) → şahsy otag; never «kabinet», «onlaýn hasap»",
+    "address (a home whose meters are tracked) → salgy (plural salgylar); never «adres»",
+    "bank statement → bank göçürmesi (always with «bank», so it is never confused with a meter reading); transaction → amal (plural amallar); to import → import etmek",
+    "expense, expenses → çykdajy, çykdajylar; income → girdeji, girdejiler; category → kategoriýa (plural kategoriýalar); never «harajat», «gelir»",
+    "expense tracker → çykdajylary hasaba almak / maşgala býujeti",
+    "fuel receipt → ýangyç çegi; pump display → ýangyç guýujy enjamyň ekrany; refuel → ýangyç guýmak, ýangyç guýuş",
+    "odometer → odometr, as a value «geçilen ýol» (km); cost per km → 1 km üçin çykdajy",
+    "tenant → kärendeçi; landlord → öý eýesi; family group → maşgala topary",
+    "to recognize (a photo by AI) → tanamak (suraty tanamak); AI → emeli aň; never «AI» untranslated, «süni intellekt»",
+    "bot → bot (WhatsApp boty, Telegram boty); name WhatsApp before Telegram when both are listed and the order is free"
+  ]
+}

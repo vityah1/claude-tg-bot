@@ -1,0 +1,298 @@
+{
+ "CARD_ABOUT": {
+  "h": "ddaac89d2b0fc035",
+  "t": "telefonyňyzdan Claude Code sessiýalaryny dolandyrmaga mümkinçilik berýär"
+ },
+ "CARD_CTA_GITHUB": {
+  "h": "a4d03a01460ace48",
+  "t": "GitHub-da görmek"
+ },
+ "CARD_CTA_LEARN": {
+  "h": "99cd8deec528c2fd",
+  "t": "Köp maglumat"
+ },
+ "CARD_FEATURE_1": {
+  "h": "e6022beeac575980",
+  "t": "Taslama papkalarynda parallel sessiýalar, her biri öz CLAUDE.md, skillary we MCP serwerleri bilen"
+ },
+ "CARD_FEATURE_2": {
+  "h": "e14cb3bdb7742115",
+  "t": "Claude-yň interaktiw soraglaryna we rugsat soraglaryna düwmeler bilen jogap beriň"
+ },
+ "CARD_FEATURE_3": {
+  "h": "d441de7aa1c43c16",
+  "t": "Claude Code-yň içgurluşly remote control aýratynlygy guramanyň syýasaty bilen öçürilende işleýär"
+ },
+ "CARD_FEATURE_4": {
+  "h": "c941769691e9dc4f",
+  "t": "Takyk kontekst, 5 sagatlyk we 7 günlük çäkler we sessiýanyň bahasy — tokeni harçlamazdan"
+ },
+ "CARD_FEATURE_5": {
+  "h": "aabc1c6ca9da70b9",
+  "t": "Telefondan suratlar, albomlar we PDF-ler faýl hökmünde sessiýa gelýär"
+ },
+ "CARD_FEATURE_6": {
+  "h": "15921f5332be2c4a",
+  "t": "Telefondan açylan sessiýa taryhyny öz kompýuteriňizde saklaýar: ony soň yzyna getirip bilersiňiz ýa-da Claude programmasyna geçirip, yzyna gaýtarып bilersiňiz"
+ },
+ "CARD_TAGLINE": {
+  "h": "02ea3e9823c5b653",
+  "t": "Claude Code sessiýalaryňyzy Telegram-dan dolandyryň — Linux we WSL üçin dispetçer"
+ },
+ "CARD_TITLE": {
+  "h": "fa22025178b11f3b",
+  "t": "claude-tg-bot"
+ },
+ "FOOTER_COPY": {
+  "h": "b4f4e3a28885213c",
+  "t": "© 2026 VHWorx"
+ },
+ "FOOTER_PRIVACY": {
+  "h": "f7bc4fbf6ba26695",
+  "t": "Gizlinlik syýasaty"
+ },
+ "FOOTER_REFUND": {
+  "h": "bbc9e30bd218c2ea",
+  "t": "Yzyna gaýtarmak syýasaty"
+ },
+ "FOOTER_TERMS": {
+  "h": "e1d50f682984c715",
+  "t": "Ulanyş şertleri"
+ },
+ "LANGS_LABEL": {
+  "h": "40b5cfd4f4f99193",
+  "t": "Bu sahypa beýleki dillerde:"
+ },
+ "PAGE_COMPARE_1_DESC": {
+  "h": "a1cfcacd08467462",
+  "t": "Üpjün ediji tarapda hiç zat açmak gerek däl. Bot siziň enjamyňyzda eýýäm gurnalan Claude Code CLI bilen işleýär, şonuň üçin guramanyň syýasaty girizilen kanallary öçürse-de, işlemegini dowam etdirýär — we resmi müşderiler näme etse-de, şol bir ýol bilen işleýär."
+ },
+ "PAGE_COMPARE_1_TITLE": {
+  "h": "1b90b67b0581bc89",
+  "t": "Girizilen uzakdan dolandyrmanyň ýerine"
+ },
+ "PAGE_COMPARE_2_DESC": {
+  "h": "26066218ea42bbef",
+  "t": "Telefondaky terminal programmasy sessiýa çenli ýetip biler, emma görkezilen görnüşli dialogy kiçijik klawiatura bilen jogap bermek ýerinde meseläniň ýüze çykýan ýeri. Bu ýerde görnüşler düwmä öwrülýär, giň diagramma ýaňy ýok ýerinden sagat-ýana gaçman, gorizontal aýlanýar, Claude-yň jogaby bolsa arassa, dogry formatlanan tekst bolup gelýär."
+ },
+ "PAGE_COMPARE_2_TITLE": {
+  "h": "44ca40ef649ae55a",
+  "t": "Telefondan SSH-iň ýerine"
+ },
+ "PAGE_COMPARE_3_DESC": {
+  "h": "859f918b2416603d",
+  "t": "API-ni örän ýönekeý sarmaýan bot model bilen gepleşýär; claude-tg-bot bolsa Claude Code-y dolandyrýar. Şol bir işleýän katalog, şol bir CLAUDE.md, skillar, MCP serwerleri we rugsat düzgünleri, şol bir abunalyk kwotasy — we telefondan başlanan sessiýa taryhyny diskde saklaýar, şonuň üçin ony yzyna getirip bilersiňiz ýa-da Claude programmasynda dowam etdirip bilersiňiz."
+ },
+ "PAGE_COMPARE_3_TITLE": {
+  "h": "e2902f93f4a911d0",
+  "t": "API-ni oraýan botyň ýerine"
+ },
+ "PAGE_COMPARE_HEADING": {
+  "h": "e14088a6d03df3bd",
+  "t": "Başgalar bilen deňeşdirilişi"
+ },
+ "PAGE_COMPARE_INTRO": {
+  "h": "67a0729e52071397",
+  "t": "Adamlaryň adatça ulanýan üç zady we bu ýerde nämeleriň üýtgeýändigi."
+ },
+ "PAGE_CTA_GITHUB": {
+  "h": "0e7eed36e1331399",
+  "t": "GitHub-da görmek"
+ },
+ "PAGE_CTA_INSTALL": {
+  "h": "e7a20805f48cc94b",
+  "t": "Bir buýruk bilen gurnaň"
+ },
+ "PAGE_FEATURE_1": {
+  "h": "be1f45f86fbe93b1",
+  "t": "Interaktiw soraglar we gurallara rugsat soraglary düwmeler bilen gelýär, köp ädimli dialoglar bolsa bir gezekde bir sorag bilen gelýär"
+ },
+ "PAGE_FEATURE_10": {
+  "h": "08bca2c0d92c8286",
+  "t": "Iňlis we ukrain dilleriniň interfeýsi taýyn gelýär, <code>/lang</code> arkaly täzeden başlatmazdan üýtgedilýär"
+ },
+ "PAGE_FEATURE_11": {
+  "h": "e613795b8d3e710e",
+  "t": "Bütin söhbeti iberiň — ol Claude-a bir prompt hökmünde gelýär, aýry-aýry habarlar bolup däl: her setir kimiň ýazanyny görkezýär, goşmaçalar bolsa olar gelen setir bilen baglanyşykly galýar"
+ },
+ "PAGE_FEATURE_2": {
+  "h": "7ddbff542e34c125",
+  "t": "Islendik proýekt papkasynda sessiýa başladyň — papkalaryň sanawy siziň öz sessiýa taryhyňyzdan alynýar, kodda hasaplanmaýar"
+ },
+ "PAGE_FEATURE_3": {
+  "h": "cd746b40a8d4806c",
+  "t": "Model, pikirlenme derejesi we rugsat režimi sessiýa kartasyndan göni üýtgedilýär"
+ },
+ "PAGE_FEATURE_4": {
+  "h": "1d230162315cfede",
+  "t": "Kontekstiň dogry ulanylyşy, 5 sagatlyk we 7 günlük çäkler we sessiýanyň bahasy — <code>/usage</code> olary birden görkezýär we token sarp etmeýär"
+ },
+ "PAGE_FEATURE_5": {
+  "h": "34b9189acafe9d49",
+  "t": "Kontekst we çäk derejelerinde awtomatik duýduryşlar — sessiýa hiç wagt duýdurmazdan çäge urulmaýar"
+ },
+ "PAGE_FEATURE_6": {
+  "h": "fe71ff15bc980aa6",
+  "t": "Çata iberilen suratlar, albomlar we PDF faýllar saklanýar we Claude-a faýl ýollary görnüşinde berilýär"
+ },
+ "PAGE_FEATURE_7": {
+  "h": "a850a8541da805fe",
+  "t": "Terminalda işleden sessiýalaryňyz hem taryhda bar, olary telefondan yzyna getirip bilersiňiz"
+ },
+ "PAGE_FEATURE_8": {
+  "h": "335736ff91ee5d7b",
+  "t": "Ýapylan sessiýalary resume buýrugy bilen gaýtarmak mümkin, <code>/clear</code>-dan soň bolsa bot täze sessiýa id-sine özi geçýär"
+ },
+ "PAGE_FEATURE_9": {
+  "h": "806ecbbbdf0b7c08",
+  "t": "Hiç bir säwlik ses-tynsyz galmaýar: işleýjidäki ýa-da synlaýjy siklindäki ýalňyşlyk çata habar berilýär, logda gizlenmeýär"
+ },
+ "PAGE_HERO_LEAD": {
+  "h": "6bfeb8f750a4f64c",
+  "t": "claude-tg-bot öz kompýuteriňizde, Linux ýa-da WSL-de işleýär we resmi Claude Agent SDK arkaly hakyky Claude Code sessiýalaryny dolandyrýar. Telefondan ähli sessiýalary görýärsiňiz, islendik taslama papkasynda täze sessiýalary başlaýarsyňyz, ýapylanlaryny yzyna getirýärsiňiz — we iň esasysy, Claude-yň interaktiw soraglaryna düwmeler bilen jogap berýärsiňiz."
+ },
+ "PAGE_HERO_TITLE": {
+  "h": "3fdfa3ad7effd1a8",
+  "t": "Claude Code sessiýalaryňyz — Telegram arkaly dolandyrylýar"
+ },
+ "PAGE_LINKS_HEADING": {
+  "h": "75479733485385cf",
+  "t": "Baglanyşyklar"
+ },
+ "PAGE_LINK_CLAUDE_DESC": {
+  "h": "51b4423261bf70b4",
+  "t": "Botyň dolandyrýan CLI-si — zerur, aýry gurulýar"
+ },
+ "PAGE_LINK_CLAUDE_TITLE": {
+  "h": "2cf2c5ccce56ced8",
+  "t": "Claude Code"
+ },
+ "PAGE_LINK_INSTALL_DESC": {
+  "h": "17a2aa24648af86a",
+  "t": "Repozitoriýany klonlaň, ./install.sh-ny işlediň, iki soraga jogap beriň"
+ },
+ "PAGE_LINK_INSTALL_TITLE": {
+  "h": "a4c4b497f41206d4",
+  "t": "Çalt başlamak"
+ },
+ "PAGE_LINK_ISSUES_DESC": {
+  "h": "c64346304e552e52",
+  "t": "Säwligi habar beriň ýa-da funksiýa teklip ediň — goşandyňyz hoş garşylanýar"
+ },
+ "PAGE_LINK_ISSUES_TITLE": {
+  "h": "90de2f2136b6bc22",
+  "t": "Meseleler we pikirler"
+ },
+ "PAGE_LINK_LANG_DESC": {
+  "h": "61e3f493190ffe93",
+  "t": "Interfeýsiň täze dilini goşmak üçin Python hiç gerek däl — diňe terjime faýly"
+ },
+ "PAGE_LINK_LANG_TITLE": {
+  "h": "e3a92939556f4e01",
+  "t": "Dil goşmak"
+ },
+ "PAGE_LINK_LICENSE_DESC": {
+  "h": "9329fa773081e554",
+  "t": "Ulanyň, üýtgediň, paýlaşyň — diňe awtorlyk görkezilmegi talap edilýär"
+ },
+ "PAGE_LINK_LICENSE_TITLE": {
+  "h": "b44f9ed8f7094269",
+  "t": "MIT lisenziýasy"
+ },
+ "PAGE_LINK_REPO_DESC": {
+  "h": "9086f15f6b2252f7",
+  "t": "Doly dokumentasiýasy we gurnamak skripti bolan repozitoriýa"
+ },
+ "PAGE_LINK_REPO_TITLE": {
+  "h": "771c1068604f38a6",
+  "t": "Çeşme kody"
+ },
+ "PAGE_META_DESCRIPTION": {
+  "h": "b2b1a4b550f80421",
+  "t": "Linux we WSL üçin açyk çeşmeli Telegram dispetçeri: Claude Code-y dolandyryň, soraglara düwmeler bilen jogap beriň, parallel sessiýalary işlediň. MIT."
+ },
+ "PAGE_META_TITLE": {
+  "h": "ec32d03689518e98",
+  "t": "claude-tg-bot — Claude Code sessiýalaryny Telegramdan dolandyrmak"
+ },
+ "PAGE_REQ_1": {
+  "h": "b013f8e8828593af",
+  "t": "systemd ulanyjy sessiýasy bilen Linux ýa-da WSL — ýerli Windows bolup bilmez, sebäbi bot we onuň sessiýa hosty systemd ulanyjy birlikleri hökmünde işleýär"
+ },
+ "PAGE_REQ_2": {
+  "h": "e57ca29c17f9d891",
+  "t": "Claude Code gurlan we girilen, şeýle hem Python 3.12 ýa-da has täze — galanyny gurnama özi ederi"
+ },
+ "PAGE_REQ_3": {
+  "h": "d8961f9fa64474aa",
+  "t": "@BotFather-den bot tokeni — gurnaýjy ony şol bada barlaýar, şonuň üçin ýalňyşlyk sekuntlarda ýüze çykýar"
+ },
+ "PAGE_REQ_4": {
+  "h": "fd201afb0f6f0c50",
+  "t": "Başga hiç zat gerek däl: serwer ýok, aýratyn hasap ýok, abuna ýok. MIT lisenziýaly we mugt — siziň eýýäm töleýän Claude Code abunaňyz bilen işleýär."
+ },
+ "PAGE_REQ_HEADING": {
+  "h": "747ea4a8b6bcd3fe",
+  "t": "Size zerur zatlar"
+ },
+ "PAGE_REQ_INTRO": {
+  "h": "2024614e55c53ca7",
+  "t": "Bir skript bütin gurnamany ýerine ýetirýär we netijäni Telegramda size habar iberip barlaýar. Ony täzeden işletmek täzelemegiň ýoludyr."
+ },
+ "PAGE_WHAT_HEADING": {
+  "h": "83c7f9c96277c493",
+  "t": "Siz näme alýarsyňyz"
+ },
+ "PAGE_WHAT_INTRO": {
+  "h": "d4695179340070a4",
+  "t": "Aşakda görkezilen ähli mümkinçilikler adaty Telegram söhbetinde işleýär — telefona gurnamaly programma ýok."
+ },
+ "PAGE_WHY_HEADING": {
+  "h": "2a271ffb31979d5a",
+  "t": "Bu näme üçin niýetlenen"
+ },
+ "PAGE_WHY_P1": {
+  "h": "699ad9a0b855a7ca",
+  "t": "Claude Code iň gowy netijesini repozitoriýaňyzyň içinde berýär: şol taslamanyň CLAUDE.md faýly, skillary, MCP serwerleri, rugsat düzgünleri bilen. Bu ýerde başlaýan her sessiýa kompýuteriňizdäki hakyky papkadaky sessiýa bolýar, bularyň hemmesi eýýäm taýýar — sazlamalaryňyz barada hiç zat bilmeýän aýrylan söhbet däl."
+ },
+ "PAGE_WHY_P2": {
+  "h": "b2f26ff3a7a96217",
+  "t": "Sessiýalar parallel we garaşsyz işleýär. Bir taslamada işi başladyp, beýlekisini açsaňyz, birinji togtamaýar — dowam edýär, onuň jogaby bolsa öz sessiýasynyň adyny alyp gelýär. Gündelik ýagdaý: bir repozitoriýada uzyn refaktoring, beýlekisinde kiçi düzedişi barlamak."
+ },
+ "PAGE_WHY_P3": {
+  "h": "4fc87b9ad97a2a6b",
+  "t": "Ol hem, gurlan kanallar — <code>--remote-control</code>, <code>--channels</code> — köp korporatiw hasaplarda guramanyň syýasaty bilen öçürilendigi üçin döredildi. Eger olar elýeterli bolsa, olar işlemek üçin ajaýyp usul. Eger elýeterli däl bolsa, bu ýol girelgesi: satyjynyň tarapynda hiç zat açmak talap edilmeýär, sebäbi ol resmi Claude Agent SDK we eýýäm öz Claude Code-yňyz arkaly işleýär."
+ },
+ "WHATS_NEW": {
+  "h": "8c14b818a2567033",
+  "t": "Täzelikler"
+ },
+ "WN_BACK": {
+  "h": "44a0e1c16311d5ca",
+  "t": "← claude-tg-bot hakda"
+ },
+ "WN_EMPTY": {
+  "h": "6295bfd5d3bdf365",
+  "t": "Entäk täzelenmeler ýok."
+ },
+ "WN_LEAD": {
+  "h": "e309605110e5a721",
+  "t": "Täze mümkinçilikler we üýtgeşmeler, iň täzesi ilki."
+ },
+ "WN_META_DESCRIPTION": {
+  "h": "eb8294b0f1aa5b1f",
+  "t": "claude-tg-bot-daky täze mümkinçilikler we üýtgeşmeler — Claude Code sessiýalary üçin Telegram dispetçeri."
+ },
+ "WN_META_TITLE": {
+  "h": "8fead0ec94e03da1",
+  "t": "claude-tg-bot-da näme täze"
+ },
+ "WN_MONTHS": {
+  "h": "92f38514c97c90c9",
+  "t": "ýanwar,fewral,mart,aprel,maý,iýun,iýul,awgust,sentýabr,oktýabr,noýabr,dekabr"
+ },
+ "WN_RSS": {
+  "h": "2930ced04937c16d",
+  "t": "RSS habarnamasy"
+ }
+}

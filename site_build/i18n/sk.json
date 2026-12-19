@@ -1,0 +1,298 @@
+{
+ "CARD_ABOUT": {
+  "h": "ddaac89d2b0fc035",
+  "t": "umožňuje ovládať relácie Claude Code z telefónu"
+ },
+ "CARD_CTA_GITHUB": {
+  "h": "a4d03a01460ace48",
+  "t": "Zobraziť na GitHub"
+ },
+ "CARD_CTA_LEARN": {
+  "h": "99cd8deec528c2fd",
+  "t": "Zistiť viac"
+ },
+ "CARD_FEATURE_1": {
+  "h": "e6022beeac575980",
+  "t": "Paralelné relácie v rôznych priečinkoch projektov – každá so svojím CLAUDE.md, skilmi a MCP servermi"
+ },
+ "CARD_FEATURE_2": {
+  "h": "e14cb3bdb7742115",
+  "t": "Odpovedajte na interaktívne otázky Claude a výzvy na povolenie tlačidlami"
+ },
+ "CARD_FEATURE_3": {
+  "h": "d441de7aa1c43c16",
+  "t": "Funguje aj vtedy, keď je vstavané vzdialené ovládanie Claude Code vypnuté politikou organizácie"
+ },
+ "CARD_FEATURE_4": {
+  "h": "c941769691e9dc4f",
+  "t": "Presné údaje o kontexte, 5-hodinových a 7-dňových limitoch a cene relácie – bez spotrebovania jediného tokenu"
+ },
+ "CARD_FEATURE_5": {
+  "h": "aabc1c6ca9da70b9",
+  "t": "Fotky, albumy a PDF z telefónu sa do relácie dostanú ako súbory"
+ },
+ "CARD_FEATURE_6": {
+  "h": "15921f5332be2c4a",
+  "t": "Relácia spustená z telefónu si uchováva históriu vo vašom počítači: môžete ju neskôr obnoviť alebo ju presunúť do aplikácie Claude a späť"
+ },
+ "CARD_TAGLINE": {
+  "h": "02ea3e9823c5b653",
+  "t": "Ovládajte relácie Claude Code z Telegramu – dispečer pre Linux a WSL"
+ },
+ "CARD_TITLE": {
+  "h": "fa22025178b11f3b",
+  "t": "claude-tg-bot"
+ },
+ "FOOTER_COPY": {
+  "h": "b4f4e3a28885213c",
+  "t": "© 2026 VHWorx"
+ },
+ "FOOTER_PRIVACY": {
+  "h": "f7bc4fbf6ba26695",
+  "t": "Zásady ochrany osobných údajov"
+ },
+ "FOOTER_REFUND": {
+  "h": "bbc9e30bd218c2ea",
+  "t": "Zásady vrátenia peňazí"
+ },
+ "FOOTER_TERMS": {
+  "h": "e1d50f682984c715",
+  "t": "Podmienky používania"
+ },
+ "LANGS_LABEL": {
+  "h": "40b5cfd4f4f99193",
+  "t": "Táto stránka v ďalších jazykoch:"
+ },
+ "PAGE_COMPARE_1_DESC": {
+  "h": "a1cfcacd08467462",
+  "t": "Na strane výrobcu nič zapínať nemusíte. Bot komunikuje s CLI Claude Code, ktoré je už nainštalované na vašom počítači, takže funguje aj vtedy, keď pravidlo organizácie vypína vstavané kanály – a funguje rovnako bez ohľadu na to, čo urobia oficiálni klienti ďalej."
+ },
+ "PAGE_COMPARE_1_TITLE": {
+  "h": "1b90b67b0581bc89",
+  "t": "Namiesto vstavaného vzdialeného ovládania"
+ },
+ "PAGE_COMPARE_2_DESC": {
+  "h": "26066218ea42bbef",
+  "t": "Terminálová aplikácia v telefóne sa dokáže pripojiť k relácii, no odpovedať na dialóg so zvýrazneným výberom možnosti na malej klávesnici je miesto, kde to zlyhá. Tu sa možnosti zmenia na tlačidlá, široký diagram sa posúva do strany namiesto zalamovania a odpoveď Claude príde ako čisto naformátovaný text."
+ },
+ "PAGE_COMPARE_2_TITLE": {
+  "h": "44ca40ef649ae55a",
+  "t": "Namiesto SSH z telefónu"
+ },
+ "PAGE_COMPARE_3_DESC": {
+  "h": "859f918b2416603d",
+  "t": "API obal komunikuje s modelom; claude-tg-bot riadi váš Claude Code. Rovnaký pracovný adresár, rovnaký CLAUDE.md, skilly, MCP servery a pravidlá oprávnení, rovnaká kvóta predplatného – a relácia spustená z telefónu si uchováva históriu na disku, takže ju môžete obnoviť alebo pokračovať v nej v aplikácii Claude."
+ },
+ "PAGE_COMPARE_3_TITLE": {
+  "h": "e2902f93f4a911d0",
+  "t": "Namiesto bota, ktorý obaľuje API"
+ },
+ "PAGE_COMPARE_HEADING": {
+  "h": "e14088a6d03df3bd",
+  "t": "Porovnanie s alternatívami"
+ },
+ "PAGE_COMPARE_INTRO": {
+  "h": "67a0729e52071397",
+  "t": "Tri veci, po ktorých ľudia bežne siahajú namiesto toho, a čo sa tu mení."
+ },
+ "PAGE_CTA_GITHUB": {
+  "h": "0e7eed36e1331399",
+  "t": "Pozrieť na GitHub"
+ },
+ "PAGE_CTA_INSTALL": {
+  "h": "e7a20805f48cc94b",
+  "t": "Inštalácia jedným príkazom"
+ },
+ "PAGE_FEATURE_1": {
+  "h": "be1f45f86fbe93b1",
+  "t": "Interaktívne otázky a výzvy na povolenie nástrojov prichádzajú ako tlačidlá, viackrokové dialógy po jednej otázke"
+ },
+ "PAGE_FEATURE_10": {
+  "h": "08bca2c0d92c8286",
+  "t": "Anglické a ukrajinské rozhranie už v základnej ponuke, prepína sa príkazom <code>/lang</code> bez reštartu"
+ },
+ "PAGE_FEATURE_11": {
+  "h": "e613795b8d3e710e",
+  "t": "Prepošlite celú konverzáciu – do Claude sa dostane ako jeden pokyn, nie správa po správe. Každý riadok uvádza, kto ho napísal, a prílohy zostávajú priradené k riadku, v ktorom prišli"
+ },
+ "PAGE_FEATURE_2": {
+  "h": "7ddbff542e34c125",
+  "t": "Spustite reláciu v ľubovoľnom priečinku projektu – zoznam adresárov sa načíta z vašej vlastnej histórie relácií, nie je napevno zadaný v kóde"
+ },
+ "PAGE_FEATURE_3": {
+  "h": "cd746b40a8d4806c",
+  "t": "Model, úroveň uvažovania a režim povolení sa prepínajú priamo z karty relácie"
+ },
+ "PAGE_FEATURE_4": {
+  "h": "1d230162315cfede",
+  "t": "Presný stav kontextu, limity na 5 hodín a 7 dní a náklady na reláciu – <code>/usage</code> ich zobrazí okamžite a nespotrebuje žiadne tokeny"
+ },
+ "PAGE_FEATURE_5": {
+  "h": "34b9189acafe9d49",
+  "t": "Automatické upozornenia pri prekročení prahov kontextu a limitov, aby relácia nikdy nenarazila na limit bez varovania"
+ },
+ "PAGE_FEATURE_6": {
+  "h": "fe71ff15bc980aa6",
+  "t": "Fotografie, albumy a súbory PDF odoslané do chatu sa uložia a Claude ich dostane ako cesty k súborom"
+ },
+ "PAGE_FEATURE_7": {
+  "h": "a850a8541da805fe",
+  "t": "Relácie, ktoré ste spustili v termináli, sú tiež v histórii a z telefónu ich môžete obnoviť"
+ },
+ "PAGE_FEATURE_8": {
+  "h": "335736ff91ee5d7b",
+  "t": "Zatvorené relácie sa obnovia príkazom resume a po <code>/clear</code> bot automaticky prejde na nové ID relácie"
+ },
+ "PAGE_FEATURE_9": {
+  "h": "806ecbbbdf0b7c08",
+  "t": "Žiadna chyba nezostane nepovšimnutá: chyba v obslužnom kóde alebo v slučke sledovania sa ohlási v chate, nie skryje sa v logu"
+ },
+ "PAGE_HERO_LEAD": {
+  "h": "6bfeb8f750a4f64c",
+  "t": "claude-tg-bot beží na vašom vlastnom počítači s Linuxom alebo WSL a riadi skutočné relácie Claude Code cez oficiálny Claude Agent SDK. Z telefónu vidíte všetky relácie, spúšťate nové v ľubovoľnom priečinku projektu, obnovujete uzavreté – a hlavne odpovedáte na interaktívne otázky Claude pomocou tlačidiel."
+ },
+ "PAGE_HERO_TITLE": {
+  "h": "3fdfa3ad7effd1a8",
+  "t": "Vaše relácie Claude Code – ovládané z Telegramu"
+ },
+ "PAGE_LINKS_HEADING": {
+  "h": "75479733485385cf",
+  "t": "Odkazy"
+ },
+ "PAGE_LINK_CLAUDE_DESC": {
+  "h": "51b4423261bf70b4",
+  "t": "CLI, ktoré bot ovláda – je potrebné a inštaluje sa samostatne"
+ },
+ "PAGE_LINK_CLAUDE_TITLE": {
+  "h": "2cf2c5ccce56ced8",
+  "t": "Claude Code"
+ },
+ "PAGE_LINK_INSTALL_DESC": {
+  "h": "17a2aa24648af86a",
+  "t": "Klonujte repozitár, spustite ./install.sh a odpovedzte na dve otázky"
+ },
+ "PAGE_LINK_INSTALL_TITLE": {
+  "h": "a4c4b497f41206d4",
+  "t": "Rýchly štart"
+ },
+ "PAGE_LINK_ISSUES_DESC": {
+  "h": "c64346304e552e52",
+  "t": "Nahláste chybu alebo navrhnite funkciu – príspevky sú vítané"
+ },
+ "PAGE_LINK_ISSUES_TITLE": {
+  "h": "90de2f2136b6bc22",
+  "t": "Problémy a nápady"
+ },
+ "PAGE_LINK_LANG_DESC": {
+  "h": "61e3f493190ffe93",
+  "t": "Nové jazyk rozhrania nevyžaduje vôbec žiadny Python – stačí súbor s prekladom"
+ },
+ "PAGE_LINK_LANG_TITLE": {
+  "h": "e3a92939556f4e01",
+  "t": "Pridať jazyk"
+ },
+ "PAGE_LINK_LICENSE_DESC": {
+  "h": "9329fa773081e554",
+  "t": "Používajte, upravujte, šírte – vyžaduje sa len uvedenie autorstva"
+ },
+ "PAGE_LINK_LICENSE_TITLE": {
+  "h": "b44f9ed8f7094269",
+  "t": "Licencia MIT"
+ },
+ "PAGE_LINK_REPO_DESC": {
+  "h": "9086f15f6b2252f7",
+  "t": "Repozitár s úplnou dokumentáciou a inštalačným skriptom"
+ },
+ "PAGE_LINK_REPO_TITLE": {
+  "h": "771c1068604f38a6",
+  "t": "Zdrojový kód"
+ },
+ "PAGE_META_DESCRIPTION": {
+  "h": "b2b1a4b550f80421",
+  "t": "Telegram dispečer pre Claude Code pre Linux a WSL s otvoreným kódom: tlačidlá na odpovede Claude, paralelné relácie, kontext a limity. MIT."
+ },
+ "PAGE_META_TITLE": {
+  "h": "ec32d03689518e98",
+  "t": "claude-tg-bot – ovládanie relácií Claude Code z Telegramu"
+ },
+ "PAGE_REQ_1": {
+  "h": "b013f8e8828593af",
+  "t": "Linux alebo WSL s používateľskou reláciou systemd – natívny Windows nefunguje, pretože bot a jeho hostiteľ relácií bežia ako používateľské jednotky systemd"
+ },
+ "PAGE_REQ_2": {
+  "h": "e57ca29c17f9d891",
+  "t": "Nainštalovaný a prihlásený Claude Code a Python 3.12 alebo novší – inštalátor zvyšok zvládne"
+ },
+ "PAGE_REQ_3": {
+  "h": "d8961f9fa64474aa",
+  "t": "Token bota od @BotFather – inštalátor ho overí hneď, takže preklep sa odhalí do niekoľkých sekúnd"
+ },
+ "PAGE_REQ_4": {
+  "h": "fd201afb0f6f0c50",
+  "t": "Nič viac: žiadny server, žiadny ďalší účet, žiadne predplatné. Licencia MIT, zadarmo – beží na predplatnom Claude Code, za ktoré už platíte."
+ },
+ "PAGE_REQ_HEADING": {
+  "h": "747ea4a8b6bcd3fe",
+  "t": "Čo potrebujete"
+ },
+ "PAGE_REQ_INTRO": {
+  "h": "2024614e55c53ca7",
+  "t": "Jeden skript urobí celú inštaláciu a overí ju tým, že vám pošle správu v Telegrame. Opätovné spustenie slúži zároveň ako cesta aktualizácie."
+ },
+ "PAGE_WHAT_HEADING": {
+  "h": "83c7f9c96277c493",
+  "t": "Čo získate"
+ },
+ "PAGE_WHAT_INTRO": {
+  "h": "d4695179340070a4",
+  "t": "Všetko uvedené funguje z bežného chatu v Telegrame – na telefóne nemusíte inštalovať žiadnu aplikáciu."
+ },
+ "PAGE_WHY_HEADING": {
+  "h": "2a271ffb31979d5a",
+  "t": "Na čo to slúži"
+ },
+ "PAGE_WHY_P1": {
+  "h": "699ad9a0b855a7ca",
+  "t": "Claude Code pracuje najlepšie vo vnútri vášho repozitára: s CLAUDE.md daného projektu, jeho skilmi, MCP servermi a pravidlami povolení. Každá relácia, ktorú tu spustíte, je relácia v skutočnom priečinku vo vašom počítači, kde je už toto všetko nastavené – nie odtrhnutý chat, ktorý nič nevie o vašom nastavení."
+ },
+ "PAGE_WHY_P2": {
+  "h": "b2f26ff3a7a96217",
+  "t": "Relácie bežia paralelne a nezávisle. Keď spustíte úlohu v jednom projekte a potom otvoríte iný, prvá sa nezastaví – ďalej beží a jej odpoveď príde označená vlastným názvom. Typický prípad je dlhý refaktoring v jednom repozitári, zatiaľ čo v inom kontrolujete malú opravu."
+ },
+ "PAGE_WHY_P3": {
+  "h": "4fc87b9ad97a2a6b",
+  "t": "Vznikol preto, že vstavané kanály – <code>--remote-control</code>, <code>--channels</code> – sú na mnohých firemných účtoch vypnuté politikou organizácie. Tam, kde sú dostupné, ide o úplne dobrý spôsob práce. Tam, kde nie sú, je to cesta dnu: nič sa nemusí zapínať na strane dodávateľa, pretože funguje cez oficiálny Claude Agent SDK a Claude Code, ktorý už máte."
+ },
+ "WHATS_NEW": {
+  "h": "8c14b818a2567033",
+  "t": "Čo je nové"
+ },
+ "WN_BACK": {
+  "h": "44a0e1c16311d5ca",
+  "t": "← O claude-tg-bot"
+ },
+ "WN_EMPTY": {
+  "h": "6295bfd5d3bdf365",
+  "t": "Zatiaľ žiadne aktualizácie."
+ },
+ "WN_LEAD": {
+  "h": "e309605110e5a721",
+  "t": "Nové funkcie a zmeny, od najnovších."
+ },
+ "WN_META_DESCRIPTION": {
+  "h": "eb8294b0f1aa5b1f",
+  "t": "Nové funkcie a zmeny v claude-tg-bot, Telegram dispečeri pre relácie Claude Code."
+ },
+ "WN_META_TITLE": {
+  "h": "8fead0ec94e03da1",
+  "t": "Novinky v claude-tg-bot"
+ },
+ "WN_MONTHS": {
+  "h": "92f38514c97c90c9",
+  "t": "januára,februára,marca,apríla,mája,júna,júla,augusta,septembra,októbra,novembra,decembra"
+ },
+ "WN_RSS": {
+  "h": "2930ced04937c16d",
+  "t": "RSS kanál"
+ }
+}

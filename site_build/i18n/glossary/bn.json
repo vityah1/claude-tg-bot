@@ -1,0 +1,26 @@
+{
+  "language": "Bengali",
+  "register": "Address the user with the formal «আপনি» (আপনার, আপনাকে; imperatives পাঠান, নির্বাচন করুন, জমা দিন), never «তুমি» or «তুই»; the same form in every string, also in the bot messages; write in Bengali script with the dari «।» at the end of a sentence, Bengali digits (০–৯) in running text, the names FinMan, WhatsApp and Telegram in Latin script, and Bangladesh standard usage (পানি, not জল).",
+  "terms": [
+    "meter → মিটার; meter reading, reading → মিটার রিডিং, short রিডিং (plural রিডিংগুলো), as on the bill «বর্তমান রিডিং», «পূর্ববর্তী রিডিং»; the first one → প্রথম রিডিং; never «পঠন», «পাঠ», «পরিমাপ»",
+    "to read a meter → মিটার রিডিং নেওয়া / মিটার দেখা; to submit a reading to the provider → রিডিং জমা দেওয়া (জমা দিন); never «মিটার পড়া»",
+    "reading history → রিডিংয়ের ইতিহাস",
+    "service (one utility at an address: electricity, gas, water, garbage) → সেবা (plural সেবাগুলো); never «গ্রাহকসেবা», «কাস্টমার সার্ভিস», «পরিষেবা কেন্দ্র»",
+    "utilities as the name of the app section or a menu item → মিটার; as a heading about the costs → বিদ্যুৎ, গ্যাস, পানি; never «উপযোগ», «উপযোগিতা», «ইউটিলিটিজ» as a menu item",
+    "utility bill (what the app calculates from the reading) → বিদ্যুৎ, গ্যাস বা পানির বিল (বিল); never «উপযোগ বিল», «চালান»",
+    "tariff → ট্যারিফ (রেট); price per unit → প্রতি ইউনিটের দাম; fixed monthly fee of a supplier → মাসিক নির্ধারিত চার্জ (on electricity bills «ডিমান্ড চার্জ»); never «শুল্ক» (customs duty)",
+    "subscription as a tariff type (a fixed amount every month, no meter) → নির্দিষ্ট মাসিক বিল (মিটার ছাড়া); never «সাবস্ক্রিপশন», «চাঁদা»",
+    "subscription / plan of the FinMan app itself (Premium) → সাবস্ক্রিপশন, প্রিমিয়াম প্ল্যান",
+    "provider → সরবরাহকারী প্রতিষ্ঠান (সরবরাহকারী); electricity or gas grid operator → বিতরণ কোম্পানি; never «প্রদানকারী», «প্রোভাইডার»",
+    "provider's online account (cabinet) → গ্রাহক পোর্টাল (অনলাইন অ্যাকাউন্ট); never «ক্যাবিনেট», «মন্ত্রিসভা»",
+    "address (a home whose meters are tracked) → ঠিকানা",
+    "bank statement → ব্যাংক স্টেটমেন্ট (formal «হিসাব বিবরণী»); transaction → লেনদেন; to import → ইমপোর্ট করা (ইমপোর্ট করুন); never «আমদানি» (trade import)",
+    "expense, expenses → খরচ (plural খরচগুলো), in headings also ব্যয়; income → আয়; category → ক্যাটাগরি; never «বিভাগ» (department, division)",
+    "expense tracker → আয়-ব্যয়ের হিসাব (the product category) or খরচ ট্র্যাকার (a tool name)",
+    "fuel receipt → তেলের রসিদ; pump display → পাম্পের ডিসপ্লে; refuel → তেল নেওয়া, তেল ভরা; never «রিফুয়েল», «পুনঃজ্বালানি»",
+    "odometer → ওডোমিটার, as a value «ওডোমিটার রিডিং (কিমি)»; cost per km → প্রতি কিমি খরচ; never «মাইলেজ» for the counter value (it means km per litre)",
+    "tenant → ভাড়াটিয়া; landlord → বাড়িওয়ালা; family group → পারিবারিক গ্রুপ; never «প্রজা», «জমিদার»",
+    "to recognize (a photo by AI) → শনাক্ত করা; AI → এআই; never «স্বীকৃতি দেওয়া», «চেনা»",
+    "bot → বট (WhatsApp বট, Telegram বট); name WhatsApp before Telegram when both are listed and the order is free"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "language": "Romanian",
+  "register": "Address the user with informal «tu» (trimite, alege, tău), never «dumneavoastră»; the same form in every string, also in the bot messages. Use ș and ț with comma below.",
+  "terms": [
+    "meter → contor; meter reading, reading → index (plural indexuri); a reading the customer takes and sends → autocitire; the first one → index inițial; never «citire» as the value, never «măsurătoare»",
+    "to read a meter → citi contorul; to submit a reading → transmite indexul",
+    "reading history → istoric",
+    "service (one utility at an address: electricity, gas, water, garbage) → utilitate (plural utilități)",
+    "utilities as the name of the app section or a menu item → Utilități; as a heading about the costs → Curent, gaz și apă",
+    "utility bill → factură (plural facturi)",
+    "tariff → tarif; price per unit → preț pe unitate; fixed monthly fee → abonament lunar fix",
+    "subscription as a tariff type (a fixed amount every month, no meter) → sumă fixă lunară",
+    "subscription / plan of the FinMan app itself (Premium) → abonament, planul Premium",
+    "provider → furnizor; grid operator → distribuitor",
+    "provider's online account (cabinet) → contul de client online",
+    "address (a home whose meters are tracked) → adresă",
+    "bank statement → extras de cont; transaction → tranzacție; to import → importa",
+    "expense, expenses → cheltuială, cheltuieli; income → venit, venituri; category → categorie",
+    "expense tracker → evidența cheltuielilor",
+    "fuel receipt → bon de benzinărie; pump display → afișajul pompei; refuel → alimentare, a alimenta",
+    "odometer → kilometraj (the counter and the value); cost per km → cost pe km",
+    "tenant → chiriaș; landlord → proprietar; family group → grup de familie",
+    "to recognize (a photo by AI) → recunoaște; AI → AI",
+    "bot → bot; name WhatsApp before Telegram when both are listed and the order is free"
+  ]
+}

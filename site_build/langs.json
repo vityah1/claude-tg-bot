@@ -1,0 +1,218 @@
+[
+ {
+  "code": "zh",
+  "name": "中文"
+ },
+ {
+  "code": "es",
+  "name": "Español"
+ },
+ {
+  "code": "en",
+  "name": "English"
+ },
+ {
+  "code": "hi",
+  "name": "हिन्दी"
+ },
+ {
+  "code": "ar",
+  "name": "العربية"
+ },
+ {
+  "code": "bn",
+  "name": "বাংলা"
+ },
+ {
+  "code": "pt",
+  "name": "Português"
+ },
+ {
+  "code": "ru",
+  "name": "Русский"
+ },
+ {
+  "code": "ja",
+  "name": "日本語"
+ },
+ {
+  "code": "pa",
+  "name": "ਪੰਜਾਬੀ"
+ },
+ {
+  "code": "de",
+  "name": "Deutsch"
+ },
+ {
+  "code": "ko",
+  "name": "한국어"
+ },
+ {
+  "code": "fr",
+  "name": "Français"
+ },
+ {
+  "code": "tr",
+  "name": "Türkçe"
+ },
+ {
+  "code": "vi",
+  "name": "Tiếng Việt"
+ },
+ {
+  "code": "id",
+  "name": "Indonesia"
+ },
+ {
+  "code": "it",
+  "name": "Italiano"
+ },
+ {
+  "code": "fa",
+  "name": "فارسی"
+ },
+ {
+  "code": "pl",
+  "name": "Polski"
+ },
+ {
+  "code": "uk",
+  "name": "Українська"
+ },
+ {
+  "code": "ms",
+  "name": "Melayu"
+ },
+ {
+  "code": "ro",
+  "name": "Română"
+ },
+ {
+  "code": "nl",
+  "name": "Nederlands"
+ },
+ {
+  "code": "el",
+  "name": "Ελληνικά"
+ },
+ {
+  "code": "cs",
+  "name": "Čeština"
+ },
+ {
+  "code": "sv",
+  "name": "Svenska"
+ },
+ {
+  "code": "hu",
+  "name": "Magyar"
+ },
+ {
+  "code": "th",
+  "name": "ภาษาไทย"
+ },
+ {
+  "code": "da",
+  "name": "Dansk"
+ },
+ {
+  "code": "fi",
+  "name": "Suomi"
+ },
+ {
+  "code": "no",
+  "name": "Norsk"
+ },
+ {
+  "code": "sk",
+  "name": "Slovenčina"
+ },
+ {
+  "code": "bg",
+  "name": "Български"
+ },
+ {
+  "code": "hr",
+  "name": "Hrvatski"
+ },
+ {
+  "code": "sr",
+  "name": "Српски"
+ },
+ {
+  "code": "bs",
+  "name": "Bosanski"
+ },
+ {
+  "code": "lt",
+  "name": "Lietuvių"
+ },
+ {
+  "code": "sl",
+  "name": "Slovenščina"
+ },
+ {
+  "code": "lv",
+  "name": "Latviešu"
+ },
+ {
+  "code": "et",
+  "name": "Eesti"
+ },
+ {
+  "code": "az",
+  "name": "Azərbaycan"
+ },
+ {
+  "code": "kk",
+  "name": "Қазақша"
+ },
+ {
+  "code": "uz",
+  "name": "O'zbek"
+ },
+ {
+  "code": "tg",
+  "name": "Тоҷикӣ"
+ },
+ {
+  "code": "tk",
+  "name": "Türkmen"
+ },
+ {
+  "code": "ky",
+  "name": "Кыргызча"
+ },
+ {
+  "code": "hy",
+  "name": "Հայերեն"
+ },
+ {
+  "code": "ka",
+  "name": "ქართული"
+ },
+ {
+  "code": "be",
+  "name": "Беларуская"
+ },
+ {
+  "code": "sq",
+  "name": "Shqip"
+ },
+ {
+  "code": "mk",
+  "name": "Македонски"
+ },
+ {
+  "code": "mn",
+  "name": "Монгол"
+ },
+ {
+  "code": "ca",
+  "name": "Català"
+ },
+ {
+  "code": "af",
+  "name": "Afrikaans"
+ }
+]

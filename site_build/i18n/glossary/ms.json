@@ -1,0 +1,26 @@
+{
+  "language": "Malay",
+  "register": "Address the user with «anda» (akaun anda, bil anda) and plain imperatives (Masukkan, Pilih, Hantar, Sila semak), never «kamu», «awak», «engkau» or «Tuan/Puan»; the same form in every string, also in the bot messages. Write Bahasa Melayu in Rumi script with Malaysian spelling and vocabulary, never Indonesian forms (akaun not akun, bil not tagihan, elektrik not listrik, aplikasi, pengguna). Write amounts as «RM12.50» with a decimal point and units as «kWj» and «m³».",
+  "terms": [
+    "meter → meter; meter reading, reading → bacaan meter (plural unchanged: bacaan meter); the first one → bacaan awal; never «meteran», «stand meter», «pengukuran», «pembacaan»",
+    "to read a meter → membaca meter; to submit a reading to the provider → hantar bacaan meter; never «serahkan», «kirim»",
+    "reading history → sejarah bacaan; never «riwayat», «histori»",
+    "service (one utility at an address: electricity, gas, water, garbage) → perkhidmatan (plural perkhidmatan); never «servis», «layanan», «khidmat pelanggan»",
+    "utilities as the name of the app section or a menu item → Utiliti; as a heading about the costs → Elektrik, gas, air; never «Utilitas», «Kegunaan», «Kemudahan awam», «Alatan»",
+    "utility bill (what the app calculates from the reading) → bil elektrik, gas atau air (bil), in general «bil utiliti»; never «tagihan», «invois», «rekening»",
+    "tariff → tarif; price per unit → kadar seunit (e.g. sen/kWj); fixed monthly fee of a supplier → caj tetap bulanan; never «yuran», «harga satuan»",
+    "subscription as a tariff type (a fixed amount every month, no meter) → amaun tetap bulanan; never «langganan», «abonemen»",
+    "subscription / plan of the FinMan app itself (Premium) → langganan, pelan Premium",
+    "provider → pembekal (e.g. pembekal elektrik); grid operator → pengendali grid; never «penyedia», «provider», «operator jaringan»",
+    "provider's online account (cabinet) → akaun dalam talian (portal pelanggan); never «kabinet», «akun online»",
+    "address (a home whose meters are tracked) → alamat; on a bill also «premis»",
+    "bank statement → penyata bank; transaction → transaksi; to import → import (diimport); never «laporan bank», «mutasi rekening», «mengimpor»",
+    "expense, expenses → perbelanjaan; income → pendapatan; category → kategori; never «pengeluaran», «pemasukan», «belanja» alone",
+    "expense tracker → penjejak perbelanjaan / aplikasi rekod perbelanjaan; never «pelacak pengeluaran»",
+    "fuel receipt → resit minyak; pump display → paparan pam; refuel → isi minyak; never «struk», «bensin», «bahan bakar»",
+    "odometer → odometer, as a value «bacaan odometer»; cost per km → kos setiap km; never «spidometer»",
+    "tenant → penyewa; landlord → tuan rumah; family group → kumpulan keluarga; never «pemilik rumah» for the landlord of a rented home, «grup keluarga»",
+    "to recognize (a photo by AI) → mengecam; AI → AI (in full «kecerdasan buatan»); never «mengiktiraf», «mengenali»",
+    "bot → bot (bot WhatsApp, bot Telegram); name WhatsApp before Telegram when both are listed and the order is free"
+  ]
+}

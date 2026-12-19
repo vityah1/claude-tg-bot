@@ -1,0 +1,26 @@
+{
+  "language": "Italian",
+  "register": "Address the user with informal «tu» (invia, scegli, il tuo), never «Lei» and never «voi»; the same form in every string, also in the bot messages.",
+  "terms": [
+    "meter → contatore; meter reading, reading → lettura (plural letture), in full «lettura del contatore»; a reading the customer takes and sends → autolettura; the first one → lettura iniziale; never «misurazione», «rilevazione»",
+    "to read a meter → leggere il contatore; to submit a reading to the provider → comunicare l'autolettura",
+    "reading history → storico",
+    "service (one utility at an address: electricity, gas, water, garbage) → utenza (plural utenze); never «servizio» for this",
+    "utilities as the name of the app section or a menu item → Utenze; as a heading about the costs → Luce, gas e acqua; never «Utilità», «Servizi pubblici»",
+    "utility bill → bolletta (plural bollette)",
+    "tariff → tariffa; price per unit → prezzo unitario; fixed monthly fee of a supplier → quota fissa",
+    "subscription as a tariff type (a fixed amount every month, no meter) → quota fissa mensile; never «abbonamento»",
+    "subscription / plan of the FinMan app itself (Premium) → abbonamento, piano Premium",
+    "provider → fornitore; electricity or gas grid operator → distributore",
+    "provider's online account (cabinet) → area clienti",
+    "address (a home whose meters are tracked) → indirizzo",
+    "bank statement → estratto conto; transaction → movimento; to import → importare",
+    "expense, expenses → spesa, spese; income → entrata, entrate; category → categoria",
+    "expense tracker → gestione spese",
+    "fuel receipt → scontrino del carburante; pump display → display della pompa; refuel → rifornimento, fare rifornimento",
+    "odometer → contachilometri, as a value «chilometraggio»; cost per km → costo al km",
+    "tenant → inquilino; landlord → proprietario; family group → gruppo famiglia",
+    "to recognize (a photo by AI) → riconoscere; AI → IA",
+    "bot → bot; name WhatsApp before Telegram when both are listed and the order is free"
+  ]
+}

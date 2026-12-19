@@ -1,0 +1,45 @@
+{% extends "layout.html" %}
+
+{% block head_extra %}
+<link rel="alternate" type="application/rss+xml" title="{{ t.WN_RSS }}" href="{{ rss_url }}">
+{% endblock %}
+
+
+{% block extra_styles %}
+.wn { padding: 48px 0 64px; }
+.wn .back { display: inline-block; font-size: 14px; margin-bottom: 20px; }
+.wn h1 { font-size: 34px; line-height: 1.2; margin-bottom: 8px; letter-spacing: -0.02em; }
+.wn .lead { color: var(--text-light); margin-bottom: 8px; }
+.wn .rss { font-size: 14px; }
+.wn-day { margin-top: 36px; }
+.wn-day h2 { font-size: 14px; font-weight: 600; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 12px; }
+.wn-item { border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin-bottom: 12px; scroll-margin-top: 16px; }
+.wn-item:target { border-color: var(--primary-light); box-shadow: 0 0 0 3px rgba(59,130,246,0.15); }
+.wn-item h3 { font-size: 17px; margin-bottom: 6px; }
+.wn-item p { font-size: 15px; color: var(--text-light); }
+.wn-empty { margin-top: 32px; color: var(--text-light); }
+@media (max-width: 640px) { .wn h1 { font-size: 28px; } }
+{% endblock %}
+
+{% block content %}
+<main class="wn">
+  <div class="container">
+    <a class="back" href="{{ page_url }}">{{ t.WN_BACK }}</a>
+    {# U+2011 keeps the product name on one line #}
+    <h1>{{ t.WN_META_TITLE | replace("claude-tg-bot", "claude\u2011tg\u2011bot") }}</h1>
+    <p class="lead">{{ t.WN_LEAD }}</p>
+    <a class="rss" href="{{ rss_url }}">{{ t.WN_RSS }}</a>
+{% for day, items in days %}
+    <section class="wn-day">
+      <h2><time datetime="{{ day.isoformat() }}">{{ fmt_date(day) }}</time></h2>
+{% for e in items %}      <article class="wn-item" id="{{ e.id }}">
+        <h3>{{ e.title(lang) }}</h3>
+        <p>{{ e.body(lang) }}</p>
+      </article>
+{% endfor %}    </section>
+{% else %}
+    <p class="wn-empty">{{ t.WN_EMPTY }}</p>
+{% endfor %}
+  </div>
+</main>
+{% endblock %}

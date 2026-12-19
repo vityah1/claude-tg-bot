@@ -1,0 +1,26 @@
+{
+  "language": "Swedish",
+  "register": "Address the user with the informal «du» (din, ditt, dina, dig; imperative skicka, välj), always lowercase and never «ni» or «Ni»; the same form in every string, also in the bot messages. Swedish typography: quotation marks ”…” (the same closing-style mark on both sides), en dash with spaces « – » in sentences, decimal comma (12,50 kr), a space before «kr» and as the thousands separator (1 250 kr), and compounds written as one word (elmätare, månadsavgift), never split (no «el mätare»), with a hyphen after names and abbreviations (Premium-abonnemang, WhatsApp-bot).",
+  "terms": [
+    "meter → mätare (elmätare, gasmätare, vattenmätare); meter reading, reading → mätarställning (plural mätarställningar); the first one → startställning (första mätarställningen); never «läsning», «mätning», «avläsning» for the number itself",
+    "to read a meter → läsa av mätaren; to submit a reading to the provider → rapportera mätarställning / lämna mätarställning",
+    "reading history → historik (in full «historik för mätarställningar»)",
+    "service (one utility at an address: electricity, gas, water, garbage) → tjänst (plural tjänster); never «service», «kundtjänst», «nyttighet», «försörjning»",
+    "utilities as the name of the app section or a menu item → Mätare; as a heading about the costs → El, gas, vatten; never «Verktyg», «Allmännyttiga tjänster», «Nyttigheter», «Driftkostnader»",
+    "utility bill (what the app calculates from the reading) → faktura för el, gas eller vatten (elräkning, gasräkning, vattenräkning; «räkning» or «faktura» alone); never «nyttoräkning», «försörjningsräkning»",
+    "tariff → pris / elavtal (fast eller rörligt pris); «taxa» only for water and waste (VA-taxa, avfallstaxa), «tariff» only for grid fees (nättariff); price per unit → pris per kWh / per m³ (energipris); fixed monthly fee of a supplier → fast avgift / månadsavgift",
+    "subscription as a tariff type (a fixed amount every month, no meter) → fast belopp per månad; never «abonnemang», «prenumeration»",
+    "subscription / plan of the FinMan app itself (Premium) → abonnemang, Premium-abonnemang",
+    "provider → leverantör (elleverantör, elhandelsbolag for electricity); grid operator → elnätsbolag (nätägare); never «tillhandahållare», «försörjare»",
+    "provider's online account (cabinet) → Mina sidor; never «kabinett», «onlinekonto»",
+    "address (a home whose meters are tracked) → adress",
+    "bank statement → kontoutdrag; transaction → transaktion; to import → importera",
+    "expense, expenses → utgift, utgifter; income → inkomst, inkomster; category → kategori",
+    "expense tracker → budgetapp (the product category, also «hushållsbudget») or utgiftskoll (a tool name); never «utgiftsspårare», «kostnadsspårare»",
+    "fuel receipt → tankningskvitto (bensinkvitto); pump display → pumpens display; refuel → tankning, tanka",
+    "odometer → vägmätare, as a value «mätarställning» (in car context «vägmätarställning» to avoid confusion with utility meters); cost per km → kostnad per km (Swedes also say «per mil» = 10 km; keep km unless the setting says mil)",
+    "tenant → hyresgäst; landlord → hyresvärd; family group → familjegrupp",
+    "to recognize (a photo by AI) → känna igen (läsa av for numbers on a meter or receipt); AI → AI; never «erkänna», «identifiera» for a photo",
+    "bot → bot (WhatsApp-bot, Telegram-bot); name WhatsApp before Telegram when both are listed and the order is free"
+  ]
+}

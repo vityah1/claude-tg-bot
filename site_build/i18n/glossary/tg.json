@@ -1,0 +1,26 @@
+{
+  "language": "Tajik",
+  "register": "Address the user with the formal «Шумо» and 2nd person plural verbs (фиристед, интихоб кунед, ворид кунед, суроғаи Шумо / суроғаатон), never «ту» or singular imperatives (фирист, интихоб кун); the same form in every string, also in the bot messages. Write in Tajik Cyrillic with the proper letters ғ, ӣ, қ, ӯ, ҳ, ҷ, never Russian look-alikes (г, и, к, у, х, ч), use «» quotes, a decimal comma and units кВт·с, м³.",
+  "terms": [
+    "meter → ҳисобкунак (plural ҳисобкунакҳо); meter reading, reading → нишондиҳанда (plural нишондиҳандаҳо), in full «нишондиҳандаи ҳисобкунак»; the first one → нишондиҳандаи ибтидоӣ; never «хониш», «андозагирӣ», «ченак», «счётчик»",
+    "to read a meter → нишондиҳандаро аз ҳисобкунак гирифтан; to submit a reading to the provider → нишондиҳандаро супоридан / ба таъминкунанда фиристодан",
+    "reading history → таърихи нишондиҳандаҳо; never «таърихи хониш»",
+    "service (one utility at an address: electricity, gas, water, garbage) → хизматрасонӣ (plural хизматрасониҳо); never «хидмат», «сервис», «хизматрасонии муштариён»",
+    "utilities as the name of the app section or a menu item → Ҳисобкунакҳо; as a heading about the costs → Барқ, газ, об; never «Утилитҳо», «Асбобҳо», «Коммунал» as a menu item",
+    "utility bill (what the app calculates from the reading) → ҳисобнома барои барқ, газ ё об (ҳисобнома); never «квитансия», «счёт», «суратҳисоб» (that is a bank account)",
+    "tariff → тарифа; price per unit → нархи як воҳид (нархи 1 кВт·с, нархи 1 м³); fixed monthly fee of a supplier → пардохти доимии моҳона (ҳаққи абонентӣ)",
+    "subscription as a tariff type (a fixed amount every month, no meter) → маблағи собити моҳона; never «обуна», «абонемент»",
+    "subscription / plan of the FinMan app itself (Premium) → обунаи Premium, тарифаи «Premium»",
+    "provider → таъминкунанда (ширкати таъминкунанда); grid operator → оператори шабака; never «провайдер», «таҳвилгар»",
+    "provider's online account (cabinet) → кабинети шахсӣ; never «утоқи шахсӣ», «ҳуҷра»",
+    "address (a home whose meters are tracked) → суроға (plural суроғаҳо); never «адрес»",
+    "bank statement → иқтибос аз суратҳисоби бонкӣ (иқтибоси бонкӣ); transaction → амалиёт (plural амалиётҳо); to import → ворид кардан; never «выписка», «транзаксия», «импорт кардан»",
+    "expense, expenses → харҷ, хароҷот; income → даромад, даромадҳо; category → категория (plural категорияҳо)",
+    "expense tracker → ҳисоби хароҷот / буҷаи оилавӣ",
+    "fuel receipt → чеки сӯзишворӣ; pump display → экрани колонкаи сӯзишворӣ; refuel → сӯзишворӣ гирифтан, пур кардани бак; never «заправка»",
+    "odometer → одометр, as a value «масофаи тайшуда»; cost per km → арзиши 1 км; never «пробег»",
+    "tenant → иҷоранишин; landlord → соҳиби манзил (иҷорадиҳанда); family group → гурӯҳи оилавӣ",
+    "to recognize (a photo by AI) → шинохтан; AI → зеҳни сунъӣ; never «сунъӣ интеллект», «ИИ»",
+    "bot → бот (боти WhatsApp, боти Telegram); name WhatsApp before Telegram when both are listed and the order is free"
+  ]
+}

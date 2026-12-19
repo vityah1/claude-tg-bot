@@ -1,0 +1,26 @@
+{
+  "language": "Serbian (Cyrillic script)",
+  "register": "Address the user with the formal 2nd person plural (Ви, Ваш, Вам; пошаљите, изаберите, унесите), capitalised as in Serbian bank and EPS apps, never «ти» or «твој»; the same form in every string, also in the bot messages. Write in Cyrillic script with ekavian spelling (снабдевач, мерење), keep only brand names in Latin (FinMan, WhatsApp, Telegram, Premium), use „…“ quotation marks, and use « – » (en dash with spaces) as a dash in a sentence.",
+  "terms": [
+    "meter → бројило (plural бројила), for water also водомер and for gas гасомер; meter reading, reading → стање бројила (plural стања бројила); the act of reading → очитавање; the first one → почетно стање; never «читање», «мерење», «метар», «мерач»",
+    "to read a meter → очитати бројило; to submit a reading to the provider → пријавити стање бројила (самоочитавање); never «послати читање»",
+    "reading history → историја очитавања",
+    "service (one utility at an address: electricity, gas, water, garbage) → услуга (plural услуге); never «сервис», «служба»",
+    "utilities as the name of the app section or a menu item → Бројила; as a heading about the costs → Струја, гас, вода; never «Комуналије» alone as a menu item, never «Услужни програми», «Алати»",
+    "utility bill (what the app calculates from the reading) → рачун за струју, гас или воду (рачун); never «фактура», «билл»",
+    "tariff → тарифа; price per unit → цена по јединици (цена по kWh, цена по m³); fixed monthly fee of a supplier → фиксна месечна накнада",
+    "subscription as a tariff type (a fixed amount every month, no meter) → паушал, паушални месечни износ; never «претплата», «абонман»",
+    "subscription / plan of the FinMan app itself (Premium) → претплата, пакет Premium",
+    "provider → снабдевач; grid operator → оператор дистрибутивног система (ОДС); never «провајдер», «добављач»",
+    "provider's online account (cabinet) → кориснички портал (онлајн налог); never «кабинет»",
+    "address (a home whose meters are tracked) → адреса",
+    "bank statement → извод (банкарски извод, always with «банкарски» when it could be confused); transaction → трансакција; to import → увести (Увези, увоз); never «импортовати»",
+    "expense, expenses → трошак, трошкови; income → приход, приходи; category → категорија; never «издатак», «расход» in the UI",
+    "expense tracker → праћење трошкова (the product category), кућни буџет",
+    "fuel receipt → рачун за гориво (фискални рачун); pump display → дисплеј пумпе; refuel → точење горива, наточити гориво; never «пуњење горива»",
+    "odometer → километар-сат, as a value «километража» (стање километар-сата); cost per km → трошак по километру",
+    "tenant → закупац (подстанар); landlord → станодавац (закуподавац); family group → породична група",
+    "to recognize (a photo by AI) → препознати; AI → AI or вештачка интелигенција; never the abbreviation «ВИ», which reads as the pronoun «Ви»",
+    "bot → бот (WhatsApp бот, Telegram бот); name WhatsApp before Telegram when both are listed and the order is free"
+  ]
+}

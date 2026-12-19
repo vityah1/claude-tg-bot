@@ -1,0 +1,26 @@
+{
+  "language": "Georgian",
+  "register": "Address the user with the formal plural «თქვენ» (თქვენი, გთხოვთ, აირჩიეთ, გაგზავნეთ, შეიყვანეთ), never the informal «შენ» (შენი, აირჩიე, გაგზავნე); use the same form in every string, also in the bot messages; write in Mkhedruli with no capital letters, use Georgian quotes „…“, keep brand names in Latin script with case endings after a hyphen (WhatsApp-ში, Telegram-ზე, Premium-ის), and write amounts with a decimal comma and the lari sign after the number (12,50 ₾).",
+  "terms": [
+    "meter → მრიცხველი (plural მრიცხველები); meter reading, reading → ჩვენება, in full «მრიცხველის ჩვენება» (plural ჩვენებები); the first reading → საწყისი ჩვენება; never «კითხვა», «წაკითხვა», «გაზომვა», «მაჩვენებელი»",
+    "to read a meter → მრიცხველის ჩვენების აღება; to submit a reading to the provider → ჩვენების გადაცემა (გადაეცით ჩვენება); never «მრიცხველის წაკითხვა»",
+    "reading history → ჩვენებების ისტორია",
+    "service (one utility at an address: electricity, gas, water, garbage) → სერვისი (plural სერვისები), in a sentence also «კომუნალური სერვისი»; never «კლიენტთა მომსახურება», «მომსახურების ცენტრი» (customer service)",
+    "utilities as the name of the app section or a menu item → კომუნალური; as a heading about the costs → კომუნალური ხარჯები or ელექტროენერგია, გაზი, წყალი; never «უტილიტები», «საზოგადოებრივი მომსახურება», «კომუნალური საწარმოები»; never «შუქი» for electricity in UI",
+    "utility bill (what the app calculates from the reading) → გადასახადი, in full «კომუნალური გადასახადი» or «ელექტროენერგიის / გაზის / წყლის გადასახადი»; the amount → გადასახდელი თანხა; the paper bill → ქვითარი; never «ინვოისი», «ანგარიშ-ფაქტურა», «ბილი»",
+    "tariff → ტარიფი; price per unit → ერთეულის ფასი (ფასი 1 კვტ.სთ-ზე, 1 მ³-ზე); fixed monthly fee of a supplier → ფიქსირებული ყოველთვიური საფასური (აბონენტის საფასური)",
+    "subscription as a tariff type (a fixed amount every month, no meter) → ფიქსირებული თანხა თვეში; never «გამოწერა», «აბონემენტი»; note «აბონენტი» means the utility's customer, not a subscription",
+    "subscription / plan of the FinMan app itself (Premium) → გამოწერა, პაკეტი „Premium“ (Premium გამოწერა)",
+    "provider (company that supplies electricity/gas/water) → მიმწოდებელი (ელექტროენერგიის / გაზის / წყლის მიმწოდებელი) or კომპანია; grid operator → გამანაწილებელი კომპანია (officially «განაწილების სისტემის ოპერატორი»); never «პროვაიდერი» (means an internet provider)",
+    "provider's online account (cabinet) → პირადი კაბინეტი; the customer's number in it → აბონენტის ნომერი; never «ონლაინ ანგარიში» (ანგარიში is a bank account)",
+    "address (a home whose meters are tracked) → მისამართი (plural მისამართები)",
+    "bank statement → ამონაწერი, in full «საბანკო ამონაწერი» / «ანგარიშის ამონაწერი»; transaction → ტრანზაქცია (plural ტრანზაქციები); to import → იმპორტი (ამონაწერის იმპორტი), as an action «ფაილის ატვირთვა»; never «განცხადება», «ბანკის ანგარიშგება»",
+    "expense, expenses → ხარჯი, ხარჯები; income → შემოსავალი, შემოსავლები; category → კატეგორია (plural კატეგორიები)",
+    "expense tracker → ხარჯების აღრიცხვა (the product category, as people search it), also ოჯახის ბიუჯეტი; never «ხარჯების ტრეკერი»",
+    "fuel receipt → საწვავის ჩეკი; pump display → საწვავის სვეტის ეკრანი (ტაბლო); refuel → საწვავის ჩასხმა, ჩასხმა (ჩაასხით საწვავი); never «საწვავით შევსება», «დატენვა»",
+    "odometer → ოდომეტრი, as a value «გარბენი»; cost per km → ხარჯი 1 კმ-ზე (ღირებულება კილომეტრზე)",
+    "tenant → დამქირავებელი; landlord → გამქირავებელი (მესაკუთრე); the two words differ by one letter, never swap them; never «მოიჯარე»/«მეიჯარე» (commercial lease); family group → ოჯახის ჯგუფი",
+    "to recognize (a photo by AI) → ამოცნობა (ფოტოს ამოცნობა, ამოიცნო); AI → ხელოვნური ინტელექტი, «AI» only in short labels; never «აღიარება», «ცნობა»",
+    "bot → ბოტი (WhatsApp ბოტი, Telegram ბოტი; ბოტი WhatsApp-ში); name WhatsApp before Telegram when both are listed and the order is free"
+  ]
+}

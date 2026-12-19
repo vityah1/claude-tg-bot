@@ -1,0 +1,27 @@
+{
+ "about": "claude-tg-bot is a free open-source (MIT) Telegram bot by VHWorx (one independent developer from Ukraine) for developers who use Claude Code: it runs on their own Linux or WSL machine and drives real Claude Code sessions through the official Claude Agent SDK, so from the phone they see every session, start new ones in any project folder, bring closed ones back and answer Claude's interactive questions with buttons. The readers are software developers: keep usual developer terms (CLI, SDK, MCP, repository, session) the way developers in that language say them.",
+ "keep": [
+  "VHWorx",
+  "claude-tg-bot",
+  "Claude",
+  "Claude Code",
+  "Claude Agent SDK",
+  "Telegram",
+  "CLAUDE.md",
+  "MCP",
+  "Linux",
+  "WSL",
+  "Windows",
+  "systemd",
+  "Python",
+  "GitHub",
+  "@BotFather",
+  "MIT",
+  "RSS",
+  "ASCII",
+  "./install.sh"
+ ],
+ "langs": "../langs.json",
+ "rules": [],
+ "site": "the product page of claude-tg-bot on vhworx.com"
+}

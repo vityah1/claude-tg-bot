@@ -1,0 +1,26 @@
+{
+  "language": "Punjabi (Gurmukhi script)",
+  "register": "Address the user with the respectful «ਤੁਸੀਂ» and polite imperative forms (ਭੇਜੋ, ਚੁਣੋ, ਤੁਹਾਡਾ), never «ਤੂੰ»; the same form in every string, also in the bot messages. Gurmukhi script only; keep brand names, numbers and units in Latin/Arabic digits as in the source.",
+  "terms": [
+    "meter → ਮੀਟਰ; meter reading, reading → ਮੀਟਰ ਰੀਡਿੰਗ (ਰੀਡਿੰਗ); the first reading → ਸ਼ੁਰੂਆਤੀ ਰੀਡਿੰਗ; never «ਪੜ੍ਹਨਾ», «ਮਾਪ»",
+    "to read a meter → ਮੀਟਰ ਰੀਡਿੰਗ ਲੈਣਾ; to submit a reading to the provider → ਰੀਡਿੰਗ ਭੇਜਣਾ",
+    "reading history → ਰੀਡਿੰਗ ਦਾ ਇਤਿਹਾਸ",
+    "service (one utility at an address: electricity, gas, water, garbage) → ਸੇਵਾ (ਸੇਵਾਵਾਂ); never «ਗਾਹਕ ਸੇਵਾ» for this",
+    "utilities as the name of the app section or a menu item → ਮੀਟਰ; as a heading about the costs → ਬਿਜਲੀ, ਗੈਸ, ਪਾਣੀ",
+    "utility bill (what the app calculates from the reading) → ਬਿਜਲੀ, ਗੈਸ ਜਾਂ ਪਾਣੀ ਦਾ ਬਿੱਲ",
+    "tariff → ਟੈਰਿਫ਼ (ਦਰ); price per unit → ਪ੍ਰਤੀ ਯੂਨਿਟ ਕੀਮਤ; fixed monthly fee of a supplier → ਮਾਸਿਕ ਫ਼ਿਕਸਡ ਚਾਰਜ",
+    "subscription as a tariff type (a fixed amount every month, no meter) → ਹਰ ਮਹੀਨੇ ਨਿਸ਼ਚਿਤ ਰਕਮ; never «ਸਬਸਕ੍ਰਿਪਸ਼ਨ» for this",
+    "subscription / plan of the FinMan app itself (Premium) → ਸਬਸਕ੍ਰਿਪਸ਼ਨ, Premium ਪਲਾਨ",
+    "provider (company that supplies electricity/gas/water) → ਸਪਲਾਇਰ (ਬਿਜਲੀ ਕੰਪਨੀ); grid operator → ਡਿਸਟ੍ਰੀਬਿਊਸ਼ਨ ਕੰਪਨੀ",
+    "provider's online account (cabinet) → ਕੰਪਨੀ ਦਾ ਔਨਲਾਈਨ ਖਾਤਾ",
+    "address (a home whose meters are tracked) → ਪਤਾ",
+    "bank statement → ਬੈਂਕ ਸਟੇਟਮੈਂਟ; transaction → ਲੈਣ-ਦੇਣ; to import → ਇੰਪੋਰਟ ਕਰਨਾ",
+    "expense, expenses → ਖ਼ਰਚਾ, ਖ਼ਰਚੇ; income → ਆਮਦਨ; category → ਸ਼੍ਰੇਣੀ",
+    "expense tracker → ਖ਼ਰਚਾ ਟ੍ਰੈਕਰ, ਹਿਸਾਬ-ਕਿਤਾਬ ਐਪ",
+    "fuel receipt → ਪੈਟਰੋਲ ਪੰਪ ਦੀ ਰਸੀਦ; pump display → ਪੰਪ ਦੀ ਸਕ੍ਰੀਨ; refuel → ਤੇਲ ਭਰਵਾਉਣਾ",
+    "odometer → ਓਡੋਮੀਟਰ, as a value «ਕਿਲੋਮੀਟਰ ਰੀਡਿੰਗ»; cost per km → ਪ੍ਰਤੀ ਕਿਲੋਮੀਟਰ ਖ਼ਰਚਾ",
+    "tenant → ਕਿਰਾਏਦਾਰ; landlord → ਮਕਾਨ ਮਾਲਕ; family group → ਪਰਿਵਾਰਕ ਗਰੁੱਪ",
+    "to recognize (a photo by AI) → ਪਛਾਣਨਾ; AI → AI",
+    "bot → ਬੋਟ (WhatsApp ਬੋਟ, Telegram ਬੋਟ); name WhatsApp before Telegram when both are listed and the order is free"
+  ]
+}

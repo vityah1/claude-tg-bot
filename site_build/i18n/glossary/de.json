@@ -1,0 +1,28 @@
+{
+  "language": "German",
+  "register": "Address the user with the formal «Sie» (Ihr, Ihnen), never «du»; the same form in every string, also in the bot messages.",
+  "terms": [
+    "meter reading, reading → Zählerstand (plural Zählerstände); the first one → Anfangsstand; never Ablesung, Lesung, Messwert, Messung",
+    "to read a meter → Zähler ablesen; to submit a reading to the provider → Zählerstand melden / übermitteln",
+    "reading history → Verlauf",
+    "service (one utility at an address: electricity, gas, water, garbage) → Dienst (plural Dienste); never Dienstleistung, Service, Sparte",
+    "utilities as the name of the app section or a menu item → Zähler; as a heading about the costs → Strom, Gas, Wasser; never Nebenkosten, Utilities, Versorgungsunternehmen, Versorgungsleistungen",
+    "utilities / utility bills inside a sentence, a tag or a list → Strom, Gas und Wasser; the words Nebenkosten and Dienstleistung must not appear in any string",
+    "utility bill (what the app calculates from the reading) → Kosten or Rechnung für Strom, Gas, Wasser; never Nebenkostenabrechnung",
+    "tariff → Tarif; price per unit → Arbeitspreis; fixed monthly fee of a supplier → Grundpreis",
+    "subscription as a tariff type (a fixed amount every month, no meter) → Festbetrag pro Monat; never Abonnement",
+    "subscription / plan of the FinMan app itself (Premium) → Abo, Tarif «Premium»",
+    "provider → Anbieter; electricity or gas grid operator → Netzbetreiber; supplier → Versorger",
+    "provider's online account (cabinet) → Kundenportal",
+    "address (a home whose meters are tracked) → Adresse",
+    "bank statement → Kontoauszug; transaction → Buchung; to import → importieren",
+    "expense, expenses → Ausgabe, Ausgaben; income → Einnahme, Einnahmen; category → Kategorie",
+    "expense tracker → Haushaltsbuch (the product category) or Ausgaben-Tracker (a tool name)",
+    "fuel receipt → Tankbeleg; pump display → Zapfsäulenanzeige; refuel → Tankfüllung, tanken",
+    "odometer → Kilometerstand; cost per km → Kosten pro Kilometer",
+    "tenant → Mieter; landlord → Vermieter; family group → Familiengruppe",
+    "to recognize (a photo by AI) → erkennen; AI → KI",
+    "bot → Bot (WhatsApp-Bot, Telegram-Bot); name WhatsApp before Telegram when both are listed and the order is free",
+    "dash in a sentence → « – » (en dash with spaces), not «—»"
+  ]
+}

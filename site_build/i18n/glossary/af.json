@@ -1,0 +1,26 @@
+{
+  "language": "Afrikaans",
+  "register": "Address the user with the formal «u» (u, u s'n; verbs stay unchanged: stuur, kies, dien u lesing in), never «jy», «jou», «julle»; the same form in every string, also in the bot messages. Write «u» in lower case. Spelling follows the AWS (Afrikaanse Woordelys en Spelreëls). Write the article «'n» in lower case, and at the start of a sentence capitalise the next word («'n Lesing is gestoor»). Join compounds with a foreign or brand element using a hyphen («WhatsApp-bot», «Premium-intekening»). Use the decimal comma and a space as the thousands separator (R1 250,50).",
+  "terms": [
+    "meter → meter (plural meters); meter reading → meterlesing (plural meterlesings), in short «lesing»; the first one → beginlesing; never «meting», «aflesing», «lees»",
+    "to read a meter → die meter lees; to submit a reading to the provider → meterlesing indien / instuur",
+    "reading history → lesinggeskiedenis (in short «geskiedenis»)",
+    "service (one utility at an address: electricity, gas, water, garbage) → diens (plural dienste); never «kliëntediens», «diensverlening»",
+    "utilities as the name of the app section or a menu item → Meters; as a heading about the costs → Elektrisiteit, gas, water; never «Nutsdienste», «Utiliteite», «Hulpmiddels»",
+    "utility bill (what the app calculates from the reading) → rekening vir elektrisiteit, gas of water (die rekening); never «faktuur», «nutsrekening»",
+    "tariff → tarief; price per unit → eenheidsprys (prys per kWh); fixed monthly fee of a supplier → vaste heffing / basiese heffing; never «fooi», «ledegeld»",
+    "subscription as a tariff type (a fixed amount every month, no meter) → vaste maandelikse bedrag; never «intekening», «subskripsie»",
+    "subscription / plan of the FinMan app itself (Premium) → intekening, Premium-intekening / Premium-pakket; never «subskripsie»",
+    "provider (company that supplies electricity, gas or water) → verskaffer (diensverskaffer); grid operator → netwerkoperateur",
+    "provider's online account (cabinet) → aanlyn rekening / selfdiensportaal; never «kabinet», «kantoor»",
+    "address (a home whose meters are tracked) → adres (plural adresse)",
+    "bank statement → bankstaat; transaction → transaksie (plural transaksies); to import → invoer; never «bankverklaring», «importeer»",
+    "expense, expenses → uitgawe, uitgawes; income → inkomste (no separate plural); category → kategorie (plural kategorieë)",
+    "expense tracker → begrotingsapp (the product category), «hou u uitgawes by» (as a phrase); never «uitgawe-opspoorder», «uitgawe-tracker»",
+    "fuel receipt → brandstofstrokie (petrolstrokie); pump display → pompskerm; refuel → volmaak, brandstof ingooi; never «hervul», «hertank»",
+    "odometer → afstandmeter, as a value «kilometerstand»; cost per km → koste per km",
+    "tenant → huurder; landlord → verhuurder; family group → gesinsgroep; never «familiegroep»",
+    "to recognize (a photo by AI) → herken; AI → KI (kunsmatige intelligensie)",
+    "bot → bot (WhatsApp-bot, Telegram-bot); name WhatsApp before Telegram when both are listed and the order is free"
+  ]
+}

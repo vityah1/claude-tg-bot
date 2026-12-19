@@ -1,0 +1,26 @@
+{
+  "language": "Persian (Farsi)",
+  "register": "Address the user with the formal «شما» and plural verb forms (انتخاب کنید، ارسال کنید، وارد کنید، حساب شما), never «تو», singular imperatives (انتخاب کن) or the suffix «ـت» (حسابت); the same form in every string, also in the bot messages. Script and typography: always Persian «ی» and «ک», never Arabic «ي» «ك»; use the zero-width non-joiner (نیم‌فاصله) in می‌, ‌ها, ‌های, ‌ای (ثبت می‌شود، کنتورها, صورت‌حساب); Persian digits ۰–۹ in text; Persian comma «،», question mark «؟» and guillemets «»; amounts in «ریال» or «تومان», consistently one of them.",
+  "terms": [
+    "meter → کنتور (plural کنتورها); meter reading, reading → رقم کنتور (plural ارقام کنتور / رقم‌های کنتور), on bills «رقم قبلی» and «رقم فعلی»; the first one → رقم اولیه; never «خوانش», «اندازه‌گیری», «سنجش», «قرائت» for the number itself",
+    "to read a meter → قرائت کنتور / خواندن کنتور; to submit a reading to the provider → خوداظهاری رقم کنتور / ثبت رقم کنتور",
+    "reading history → سابقهٔ ارقام کنتور, short «سابقه»; never «تاریخ» alone (= date)",
+    "service (one utility at an address: electricity, gas, water, garbage) → سرویس (plural سرویس‌ها): سرویس برق، سرویس گاز؛ never «خدمات مشتریان», «پشتیبانی», «خدمت»",
+    "utilities as the name of the app section or a menu item → کنتورها; as a heading about the costs → آب، برق و گاز; never «خدمات عمومی», «تأسیسات», «امکانات», «ابزارها»",
+    "utility bill (what the app calculates from the reading) → قبض (plural قبوض): قبض برق، قبض گاز، قبض آب؛ never «صورت‌حساب خدمات», «فاکتور»",
+    "tariff → تعرفه; price per unit → بهای هر واحد (بهای هر کیلووات‌ساعت، هر مترمکعب); fixed monthly fee of a supplier → آبونمان",
+    "subscription as a tariff type (a fixed amount every month, no meter) → مبلغ ثابت ماهانه; never «اشتراک», «آبونمان»",
+    "subscription / plan of the FinMan app itself (Premium) → اشتراک ویژه، طرح «Premium»; never «آبونمان», «عضویت»",
+    "provider → شرکت تأمین‌کننده, concretely «شرکت گاز», «شرکت آب و فاضلاب»; grid operator → شرکت توزیع نیروی برق; never «فراهم‌کننده», «پرووایدر»",
+    "provider's online account (cabinet) → حساب کاربری (در سامانهٔ شرکت), also «پنل کاربری»; never «کابینه», «کابینت»",
+    "address (a home whose meters are tracked) → نشانی; never «آدرس» in one string and «نشانی» in another",
+    "bank statement → صورت‌حساب بانکی / گردش حساب; transaction → تراکنش; to import → وارد کردن (درون‌ریزی); never «ایمپورت», «معامله»",
+    "expense, expenses → هزینه، هزینه‌ها; income → درآمد، درآمدها; category → دسته‌بندی; never «مخارج» mixed with «هزینه», «طبقه»",
+    "expense tracker → مدیریت هزینه‌ها (a tool name) or حسابداری شخصی / مدیریت مالی شخصی (the product category as people search it)",
+    "fuel receipt → رسید سوخت‌گیری; pump display → نمایشگر پمپ بنزین; refuel → سوخت‌گیری، بنزین زدن; never «شارژ», «پر کردن»",
+    "odometer → کیلومترشمار, as a value «کارکرد» (کیلومتر); cost per km → هزینه به ازای هر کیلومتر",
+    "tenant → مستأجر; landlord → صاحب‌خانه (formal «موجر»); family group → گروه خانوادگی",
+    "to recognize (a photo by AI) → تشخیص دادن (تشخیص خودکار); AI → هوش مصنوعی; never «شناختن», «به رسمیت شناختن», bare «AI»",
+    "bot → ربات (ربات واتساپ، ربات تلگرام); never «بات»; name WhatsApp before Telegram when both are listed and the order is free: «واتساپ و تلگرام»"
+  ]
+}

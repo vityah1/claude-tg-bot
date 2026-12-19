@@ -30,7 +30,7 @@ ignore = [
 ]
 
 [tool.basedpyright]
-include = ["ccbot", "main.py", "bin/setup.py"]
+include = ["ccbot", "main.py", "bin/setup.py", "site_build", "tests"]
 venvPath = "."
 venv = ".venv"
 typeCheckingMode = "standard"
@@ -38,3 +38,15 @@ typeCheckingMode = "standard"
 # InaccessibleMessage | None); the rules that matter are kept as errors below.
 reportMissingTypeArgument = false
 reportUnusedCallResult = false
+
+[tool.ruff.lint.per-file-ignores]
+# A verbatim copy of the shared module of the `product-news` skill (its own line length is 120).
+"site_build/news.py" = ["E501"]
+# The same for the shared translator of the `site-translate` skill.
+"site_build/sitetr.py" = ["E501"]
+
+[tool.pytest.ini_options]
+# Only the product page (site_build/, deploy/) has tests; the bot is checked by bin/check.sh.
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"

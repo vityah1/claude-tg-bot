@@ -1,0 +1,26 @@
+{
+  "language": "Uzbek (Latin script)",
+  "register": "Address the user with the polite plural «siz» (sizning, sizga) and the polite imperative in -ing / -ng (yuboring, tanlang, kiriting), never «sen» or the bare imperative (yubor, tanla); use the same form in every string, also in the bot messages. Write in Latin script only, never Cyrillic. Write oʻ and gʻ with the turned comma ʻ (U+02BB) and the tutuq belgisi with ʼ (U+02BC), never with ' or `. Use «» for quotation marks.",
+  "terms": [
+    "meter → hisoblagich (plural hisoblagichlar); meter reading, reading → koʻrsatkich (plural koʻrsatkichlar), in full «hisoblagich koʻrsatkichi»; the first one → boshlangʻich koʻrsatkich; never «oʻqish», «oʻlchov», «schyotchik», «metr»",
+    "to read a meter → hisoblagich koʻrsatkichini olish (yozib olish); to submit a reading to the provider → koʻrsatkichni yuborish / koʻrsatkichni kiritish",
+    "reading history → koʻrsatkichlar tarixi",
+    "service (one utility at an address: electricity, gas, water, garbage) → xizmat (plural xizmatlar); never «servis», «mijozlarga xizmat»",
+    "utilities as the name of the app section or a menu item → Kommunal xizmatlar; as a heading about the costs → Elektr, gaz, suv (or Kommunal toʻlovlar); never «Utilitalar», «Kommunalka», «Foydali dasturlar»",
+    "utility bill (what the app calculates from the reading) → elektr, gaz yoki suv uchun toʻlov (toʻlov summasi); never «hisob» alone (it means account), never «schyot»",
+    "tariff → tarif; price per unit → bir birlik narxi (1 kVt·soat narxi, 1 m³ narxi); fixed monthly fee of a supplier → oylik abonent toʻlovi",
+    "subscription as a tariff type (a fixed amount every month, no meter) → belgilangan oylik summa; never «obuna», «abonement»",
+    "subscription / plan of the FinMan app itself (Premium) → obuna, «Premium» tarifi",
+    "provider (company that supplies electricity, gas or water) → yetkazib beruvchi (taʼminotchi); grid operator → elektr tarmoqlari korxonasi / tarmoq operatori; never «provayder» (it means an internet provider)",
+    "provider's online account (cabinet) → shaxsiy kabinet",
+    "address (a home whose meters are tracked) → manzil (plural manzillar); never «adres»",
+    "bank statement → hisob koʻchirmasi (bank koʻchirmasi); transaction → tranzaksiya (plural tranzaksiyalar); to import → import qilish; never «bayonot», «bitim»",
+    "expense, expenses → xarajat, xarajatlar; income → daromad, daromadlar; category → kategoriya (plural kategoriyalar); never «harajat», «sarflash»",
+    "expense tracker → xarajatlar hisobi (ilovasi) / uy budjeti",
+    "fuel receipt → yoqilgʻi cheki; pump display → kolonka displeyi; refuel → yoqilgʻi quyish; never «zapravka», «benzin cheki» (the fuel may also be metan or propan)",
+    "odometer → odometr; as a value → yurgan masofa (km); cost per km → 1 km uchun xarajat; never «probeg»",
+    "tenant → ijarachi; landlord → uy egasi (ijaraga beruvchi); family group → oila guruhi",
+    "to recognize (a photo by AI) → aniqlash / tanib olish; AI → sunʼiy intellekt, short «SI»",
+    "bot → bot (WhatsApp-bot, Telegram-bot); name WhatsApp before Telegram when both are listed and the order is free"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "language": "Spanish (neutral, for Spain and Latin America alike)",
+  "register": "Address the user with informal «tú» (tu, tus, envía, elige), never «usted» and never «vos»; the same form in every string, also in the bot messages. Prefer words understood in every Spanish-speaking country.",
+  "terms": [
+    "meter → medidor (never «contador»: in Latin America it means an accountant); meter reading, reading → lectura (plural lecturas), in full «lectura del medidor»; the first one → lectura inicial; never «medición», «registro»",
+    "to read a meter → tomar la lectura; to submit a reading to the provider → enviar la lectura",
+    "reading history → historial",
+    "service (one utility at an address: electricity, gas, water, garbage) → servicio (plural servicios)",
+    "utilities as the name of the app section or a menu item → Medidores; as a heading about the costs → Luz, gas y agua; never «Utilidades», «Servicios públicos»",
+    "utility bill → recibo de luz, gas o agua (el recibo); never «factura de utilidades»",
+    "tariff → tarifa; price per unit → precio por unidad; fixed monthly fee of a supplier → cargo fijo",
+    "subscription as a tariff type (a fixed amount every month, no meter) → cuota fija mensual; never «suscripción»",
+    "subscription / plan of the FinMan app itself (Premium) → suscripción, plan Premium",
+    "provider → proveedor; the company that supplies electricity, gas or water → compañía",
+    "provider's online account (cabinet) → área de clientes",
+    "address (a home whose meters are tracked) → dirección",
+    "bank statement → extracto bancario (el extracto); transaction → movimiento; to import → importar",
+    "expense, expenses → gasto, gastos; income → ingreso, ingresos; category → categoría",
+    "expense tracker → control de gastos",
+    "fuel receipt → ticket de la gasolinera; pump display → pantalla del surtidor; refuel → carga de combustible, cargar combustible",
+    "odometer → odómetro, as a value «kilometraje»; cost per km → costo por km",
+    "tenant → inquilino; landlord → propietario; family group → grupo familiar",
+    "to recognize (a photo by AI) → reconocer; AI → IA",
+    "bot → bot; name WhatsApp before Telegram when both are listed and the order is free",
+    "questions and exclamations open with ¿ and ¡"
+  ]
+}

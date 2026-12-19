@@ -1,0 +1,26 @@
+{
+  "language": "Hindi",
+  "register": "Address the user with the respectful «आप» and polite imperatives in -ें (भेजें, चुनें, जोड़ें, आपका, आपकी), never «तुम»/«तू» or -ो forms (भेजो, चुनो); the same form in every string, also in the bot messages; write in Devanagari with nukta where standard (फ़्यूल, ज़्यादा), keep brand and product names in Latin script (FinMan, WhatsApp, Telegram, Premium), use Western digits 0–9 (not Devanagari numerals), and end full sentences with the danda «।».",
+  "terms": [
+    "meter → मीटर; meter reading, reading → रीडिंग (plural रीडिंग, invariant), in full «मीटर रीडिंग»; the first one → पहली रीडिंग / शुरुआती रीडिंग; never पठन, पाठ्यांक, माप, पढ़ाई",
+    "to read a meter → मीटर रीडिंग लेना / मीटर देखना; to submit a reading to the provider → रीडिंग जमा करना / रीडिंग भेजना; never मीटर पढ़ना",
+    "reading history → रीडिंग इतिहास; never रीडिंग हिस्ट्री, पठन इतिहास",
+    "service (one utility at an address: electricity, gas, water, garbage) → सेवा (plural सेवाएँ); for a metered utility also कनेक्शन (बिजली कनेक्शन); never सर्विस, ग्राहक सेवा, उपयोगिता",
+    "utilities as the name of the app section or a menu item → मीटर; as a heading about the costs → बिजली, गैस, पानी; never उपयोगिताएँ, यूटिलिटी, सुविधाएँ, उपयोगिता सेवाएँ",
+    "utility bill (what the app calculates from the reading) → बिजली, गैस या पानी का बिल (बिल); never उपयोगिता बिल, विधेयक",
+    "tariff → टैरिफ / दर; price per unit → प्रति यूनिट दर; fixed monthly fee of a supplier → स्थायी शुल्क (फ़िक्स्ड चार्ज); never प्रशुल्क, स्थिर फ़ीस",
+    "subscription as a tariff type (a fixed amount every month, no meter) → तय मासिक राशि; never सदस्यता, सब्सक्रिप्शन",
+    "subscription / plan of the FinMan app itself (Premium) → सब्सक्रिप्शन, Premium प्लान; never सदस्यता शुल्क, टैरिफ",
+    "provider → सेवा प्रदाता, in context बिजली कंपनी / गैस कंपनी / जल बोर्ड; grid operator → वितरण कंपनी (डिस्कॉम); never आपूर्तिकर्ता, विक्रेता",
+    "provider's online account (cabinet) → ग्राहक पोर्टल (ऑनलाइन खाता); never कैबिनेट, मंत्रिमंडल",
+    "address (a home whose meters are tracked) → पता; never ठिकाना, संबोधन",
+    "bank statement → बैंक स्टेटमेंट (खाता विवरण); transaction → लेन-देन; to import → इम्पोर्ट करना; never आयात करना, सौदा, विवरण पत्र",
+    "expense, expenses → खर्च (plural खर्च); income → आय / आमदनी; category → श्रेणी; never व्यय, कमाई for income in labels",
+    "expense tracker → खर्च ट्रैकर (a tool name) / खर्च का हिसाब-किताब (the product category)",
+    "fuel receipt → पेट्रोल पंप की रसीद (ईंधन रसीद); pump display → पंप की स्क्रीन; refuel → ईंधन भरवाना (पेट्रोल / डीज़ल भरवाना); never ईंधन प्राप्ति, पुनः ईंधन",
+    "odometer → ओडोमीटर, as a value «ओडोमीटर रीडिंग» / «किलोमीटर»; cost per km → प्रति किमी खर्च; never दूरीमापी",
+    "tenant → किरायेदार; landlord → मकान मालिक; family group → परिवार समूह; never पट्टेदार, ज़मींदार",
+    "to recognize (a photo by AI) → पहचानना; AI → AI (एआई); never कृत्रिम बुद्धिमत्ता in UI labels, never मान्यता देना",
+    "bot → बॉट (WhatsApp बॉट, Telegram बॉट); name WhatsApp before Telegram when both are listed and the order is free"
+  ]
+}

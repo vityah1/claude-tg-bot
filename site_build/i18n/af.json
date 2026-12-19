@@ -1,0 +1,298 @@
+{
+ "CARD_ABOUT": {
+  "h": "ddaac89d2b0fc035",
+  "t": "laat u Claude Code-sessies vanaf u telefoon beheer"
+ },
+ "CARD_CTA_GITHUB": {
+  "h": "a4d03a01460ace48",
+  "t": "Kyk op GitHub"
+ },
+ "CARD_CTA_LEARN": {
+  "h": "99cd8deec528c2fd",
+  "t": "Lees meer"
+ },
+ "CARD_FEATURE_1": {
+  "h": "e6022beeac575980",
+  "t": "Parallelle sessies in verskillende projekgidse, elk met sy eie CLAUDE.md, vaardighede en MCP-bedieners"
+ },
+ "CARD_FEATURE_2": {
+  "h": "e14cb3bdb7742115",
+  "t": "Antwoord op Claude se interaktiewe vrae en toestemmingsversoeke met knoppies"
+ },
+ "CARD_FEATURE_3": {
+  "h": "d441de7aa1c43c16",
+  "t": "Werk wanneer Claude Code se ingeboude afstandbeheer deur 'n organisasiebeleid afgeskakel is"
+ },
+ "CARD_FEATURE_4": {
+  "h": "c941769691e9dc4f",
+  "t": "Presiese konteks, 5-uur- en 7-dag-limiete en sessiekoste — sonder om 'n token te spandeer"
+ },
+ "CARD_FEATURE_5": {
+  "h": "aabc1c6ca9da70b9",
+  "t": "Foto's, albums en PDF's vanaf die foon bereik die sessie as lêers"
+ },
+ "CARD_FEATURE_6": {
+  "h": "15921f5332be2c4a",
+  "t": "'n Sessie vanaf die foon hou sy geskiedenis op u masjien: haal dit later terug of skuif dit na die Claude-app en terug"
+ },
+ "CARD_TAGLINE": {
+  "h": "02ea3e9823c5b653",
+  "t": "Beheer u Claude Code-sessies vanaf Telegram — 'n versender vir Linux en WSL"
+ },
+ "CARD_TITLE": {
+  "h": "fa22025178b11f3b",
+  "t": "claude-tg-bot"
+ },
+ "FOOTER_COPY": {
+  "h": "b4f4e3a28885213c",
+  "t": "© 2026 VHWorx"
+ },
+ "FOOTER_PRIVACY": {
+  "h": "f7bc4fbf6ba26695",
+  "t": "Privaatheidsbeleid"
+ },
+ "FOOTER_REFUND": {
+  "h": "bbc9e30bd218c2ea",
+  "t": "Terugbetalingsbeleid"
+ },
+ "FOOTER_TERMS": {
+  "h": "e1d50f682984c715",
+  "t": "Gebruiksvoorwaardes"
+ },
+ "LANGS_LABEL": {
+  "h": "40b5cfd4f4f99193",
+  "t": "Hierdie bladsy in ander tale:"
+ },
+ "PAGE_COMPARE_1_DESC": {
+  "h": "a1cfcacd08467462",
+  "t": "Niks hoef aan die verskaffer se kant geaktiveer te word nie. Die bot praat met die Claude Code-CLI wat reeds op u masjien geïnstalleer is, so dit bly werk wanneer 'n organisasiebeleid die ingeboude kanale afskakel — en dit werk op dieselfde manier, ongeag wat die amptelike kliënte daarna doen."
+ },
+ "PAGE_COMPARE_1_TITLE": {
+  "h": "1b90b67b0581bc89",
+  "t": "In plaas van die ingeboude afstandbeheer"
+ },
+ "PAGE_COMPARE_2_DESC": {
+  "h": "26066218ea42bbef",
+  "t": "'n Terminal-app op 'n foon kan wel by die sessie uitkom, maar om op 'n dialoog met 'n uitgeligte opsie te antwoord met 'n klein sleutelbord is waar dit misluk. Hier word die opsies knoppies, 'n breë diagram rol sywaarts in plaas van om te wrap, en Claude se antwoord kom aan as netjiese, geformateerde teks."
+ },
+ "PAGE_COMPARE_2_TITLE": {
+  "h": "44ca40ef649ae55a",
+  "t": "In plaas van SSH vanaf die foon"
+ },
+ "PAGE_COMPARE_3_DESC": {
+  "h": "859f918b2416603d",
+  "t": "'n API-omhulsel praat met 'n model; claude-tg-bot stuur u Claude Code aan. Dieselfde werkgids, dieselfde CLAUDE.md, vaardighede, MCP-bedieners en toestemmingsreëls, dieselfde intekeningkwota — en 'n sessie wat vanaf die foon begin, hou sy geskiedenis op skyf, sodat u dit kan terughaal of in die Claude-app kan voortsit."
+ },
+ "PAGE_COMPARE_3_TITLE": {
+  "h": "e2902f93f4a911d0",
+  "t": "In plaas van 'n bot-omhulsel oor die API"
+ },
+ "PAGE_COMPARE_HEADING": {
+  "h": "e14088a6d03df3bd",
+  "t": "Hoe dit vergelyk"
+ },
+ "PAGE_COMPARE_INTRO": {
+  "h": "67a0729e52071397",
+  "t": "Drie dinge waarna mense in die plek daarvan gryp, en wat hier verander."
+ },
+ "PAGE_CTA_GITHUB": {
+  "h": "0e7eed36e1331399",
+  "t": "Kyk op GitHub"
+ },
+ "PAGE_CTA_INSTALL": {
+  "h": "e7a20805f48cc94b",
+  "t": "Installeer met een opdrag"
+ },
+ "PAGE_FEATURE_1": {
+  "h": "be1f45f86fbe93b1",
+  "t": "Interaktiewe vrae en toestemmingsversoeke vir gereedskap verskyn as knoppies; dialoë met meer stappe kom een vraag op 'n keer"
+ },
+ "PAGE_FEATURE_10": {
+  "h": "08bca2c0d92c8286",
+  "t": "Koppelvlak in Engels en Oekraïens, verander met <code>/lang</code> sonder 'n herbegin"
+ },
+ "PAGE_FEATURE_11": {
+  "h": "e613795b8d3e710e",
+  "t": "Stuur 'n hele gesprek deur — dit bereik Claude as een prompt, nie een boodskap op 'n keer nie: elke reël wys wie dit geskryf het, en aanhangsels bly by die reël waarmee hulle gekom het"
+ },
+ "PAGE_FEATURE_2": {
+  "h": "7ddbff542e34c125",
+  "t": "Begin 'n sessie in enige projekgids — die lys van gidse word uit u eie sessiegeskiedenis ontdek, nooit vasgekodeer nie"
+ },
+ "PAGE_FEATURE_3": {
+  "h": "cd746b40a8d4806c",
+  "t": "Model, inspanningsvlak en toestemmingsmodus wissel reguit op die sessiekaart"
+ },
+ "PAGE_FEATURE_4": {
+  "h": "1d230162315cfede",
+  "t": "Presiese konteksgebruik, 5-uur- en 7-dag-limiete en sessiekoste — <code>/usage</code> wys hulle dadelik en verbruik geen tokens nie"
+ },
+ "PAGE_FEATURE_5": {
+  "h": "34b9189acafe9d49",
+  "t": "Outomatiese waarskuwings by konteks- en limietdrempels, sodat 'n sessie nooit sonder waarskuwing teen die muur vasloop nie"
+ },
+ "PAGE_FEATURE_6": {
+  "h": "fe71ff15bc980aa6",
+  "t": "Foto's, albums en PDF's wat in die klets gestuur word, word gestoor en as lêerpaaie aan Claude oorhandig"
+ },
+ "PAGE_FEATURE_7": {
+  "h": "a850a8541da805fe",
+  "t": "Sessies wat u in 'n terminaal laat loop het, is ook in die geskiedenis, en u kan dit vanaf die foon terughaal"
+ },
+ "PAGE_FEATURE_8": {
+  "h": "335736ff91ee5d7b",
+  "t": "Geslote sessies kom terug met resume, en na <code>/clear</code> volg die bot die nuwe sessie-id outomaties"
+ },
+ "PAGE_FEATURE_9": {
+  "h": "806ecbbbdf0b7c08",
+  "t": "Geen fout bly stil nie: 'n fout in 'n hanteerder of in die waarnemerlus word in die klets gemeld, nie in 'n logboek begrawe nie"
+ },
+ "PAGE_HERO_LEAD": {
+  "h": "6bfeb8f750a4f64c",
+  "t": "claude-tg-bot loop op u eie Linux- of WSL-masjien en stuur werklike Claude Code-sessies aan deur die amptelike Claude Agent SDK. Vanaf die foon sien u elke sessie, begin nuwe in enige projekgids, haal gesluite sessies terug — en, bo alles, antwoord u Claude se interaktiewe vrae met knoppies."
+ },
+ "PAGE_HERO_TITLE": {
+  "h": "3fdfa3ad7effd1a8",
+  "t": "Beheer u Claude Code-sessies vanaf Telegram"
+ },
+ "PAGE_LINKS_HEADING": {
+  "h": "75479733485385cf",
+  "t": "Skakels"
+ },
+ "PAGE_LINK_CLAUDE_DESC": {
+  "h": "51b4423261bf70b4",
+  "t": "Die CLI wat die bot beheer — benodig, en word afsonderlik geïnstalleer"
+ },
+ "PAGE_LINK_CLAUDE_TITLE": {
+  "h": "2cf2c5ccce56ced8",
+  "t": "Claude Code"
+ },
+ "PAGE_LINK_INSTALL_DESC": {
+  "h": "17a2aa24648af86a",
+  "t": "Kloon die bewaarplek, voer ./install.sh uit, beantwoord twee vrae"
+ },
+ "PAGE_LINK_INSTALL_TITLE": {
+  "h": "a4c4b497f41206d4",
+  "t": "Vinnige begin"
+ },
+ "PAGE_LINK_ISSUES_DESC": {
+  "h": "c64346304e552e52",
+  "t": "Meld 'n fout of stel 'n funksie voor — bydraes is welkom"
+ },
+ "PAGE_LINK_ISSUES_TITLE": {
+  "h": "90de2f2136b6bc22",
+  "t": "Probleme en idees"
+ },
+ "PAGE_LINK_LANG_DESC": {
+  "h": "61e3f493190ffe93",
+  "t": "'n Nuwe koppelvlaktaal het glad geen Python nodig nie — net 'n vertaallêer"
+ },
+ "PAGE_LINK_LANG_TITLE": {
+  "h": "e3a92939556f4e01",
+  "t": "Voeg 'n taal by"
+ },
+ "PAGE_LINK_LICENSE_DESC": {
+  "h": "9329fa773081e554",
+  "t": "Gebruik dit, verander dit, versprei dit — slegs erkenning van die outeur word vereis"
+ },
+ "PAGE_LINK_LICENSE_TITLE": {
+  "h": "b44f9ed8f7094269",
+  "t": "MIT-lisensie"
+ },
+ "PAGE_LINK_REPO_DESC": {
+  "h": "9086f15f6b2252f7",
+  "t": "Die bewaarplek, met die volledige dokumentasie en die installeerskrip"
+ },
+ "PAGE_LINK_REPO_TITLE": {
+  "h": "771c1068604f38a6",
+  "t": "Bronkode"
+ },
+ "PAGE_META_DESCRIPTION": {
+  "h": "b2b1a4b550f80421",
+  "t": "Oopbron-Telegram-verdeler vir Claude Code op Linux en WSL: beantwoord Claude se vrae met knoppies, laat parallelle sessies loop, sien konteks en limiete. MIT."
+ },
+ "PAGE_META_TITLE": {
+  "h": "ec32d03689518e98",
+  "t": "claude-tg-bot — beheer Claude Code-sessies vanaf Telegram"
+ },
+ "PAGE_REQ_1": {
+  "h": "b013f8e8828593af",
+  "t": "Linux of WSL met 'n systemd-gebruikersessie — inheemse Windows werk nie, omdat die bot en sy sessiegasheer as systemd-gebruikerseenhede loop nie"
+ },
+ "PAGE_REQ_2": {
+  "h": "e57ca29c17f9d891",
+  "t": "Claude Code geïnstalleer en aangemeld, en Python 3.12 of nuwer — die installeerder doen die res"
+ },
+ "PAGE_REQ_3": {
+  "h": "d8961f9fa64474aa",
+  "t": "'n Bottoken van @BotFather — die installeerder kontroleer dit onmiddellik, so 'n tikfout word in sekondes opgespoor"
+ },
+ "PAGE_REQ_4": {
+  "h": "fd201afb0f6f0c50",
+  "t": "Niks anders nie: geen bediener, geen addisionele rekening nie, geen intekening nie. MIT-gelisensieer en gratis — dit werk op die Claude Code-intekening waarvoor u reeds betaal."
+ },
+ "PAGE_REQ_HEADING": {
+  "h": "747ea4a8b6bcd3fe",
+  "t": "Wat u nodig het"
+ },
+ "PAGE_REQ_INTRO": {
+  "h": "2024614e55c53ca7",
+  "t": "Een skrip voltooi die hele installasie en bevestig dat dit geslaag het deur 'n boodskap aan u in Telegram te stuur. Dit weer uitvoer is ook hoe u opdateer."
+ },
+ "PAGE_WHAT_HEADING": {
+  "h": "83c7f9c96277c493",
+  "t": "Wat u kry"
+ },
+ "PAGE_WHAT_INTRO": {
+  "h": "d4695179340070a4",
+  "t": "Alles hieronder werk vanuit 'n gewone Telegram-gesprek — daar is geen toepassing om op die foon te installeer nie."
+ },
+ "PAGE_WHY_HEADING": {
+  "h": "2a271ffb31979d5a",
+  "t": "Waarvoor dit dien"
+ },
+ "PAGE_WHY_P1": {
+  "h": "699ad9a0b855a7ca",
+  "t": "Claude Code werk die beste binne u bewaarplek: met die CLAUDE.md van daardie projek, sy vaardighede, sy MCP-bedieners en sy toestemmingsreëls. Elke sessie wat u hier begin, is 'n sessie in 'n regte gids op u masjien, met al dit reeds in plek — nie 'n losstaande gesprek wat niks van u opstelling weet nie."
+ },
+ "PAGE_WHY_P2": {
+  "h": "b2f26ff3a7a96217",
+  "t": "Sessies loop parallel en onafhanklik. As u 'n taak in een projek begin en dan 'n ander oopmaak, stop die eerste nie — dit werk voort, en die antwoord kom met sy eie naam as onderskrif. Dit is die alledaagse geval: 'n lang herstrukturering in een bewaarplek terwyl u 'n klein regstelling in 'n ander nagaan."
+ },
+ "PAGE_WHY_P3": {
+  "h": "4fc87b9ad97a2a6b",
+  "t": "En dit bestaan omdat die ingeboude kanale — <code>--remote-control</code>, <code>--channels</code> — op baie korporatiewe rekeninge deur 'n organisasiebeleid afgeskakel is. Waar hulle beskikbaar is, is hulle 'n uitstekende manier om te werk. Waar hulle nie is nie, is dit die uitweg: dit vereis niks wat aan die verskaffer se kant geaktiveer moet word nie, omdat dit werk deur die amptelike Claude Agent SDK en die Claude Code wat u reeds het."
+ },
+ "WHATS_NEW": {
+  "h": "8c14b818a2567033",
+  "t": "Wat is nuut"
+ },
+ "WN_BACK": {
+  "h": "44a0e1c16311d5ca",
+  "t": "← Oor claude-tg-bot"
+ },
+ "WN_EMPTY": {
+  "h": "6295bfd5d3bdf365",
+  "t": "Nog geen opdaterings nie."
+ },
+ "WN_LEAD": {
+  "h": "e309605110e5a721",
+  "t": "Nuwe kenmerke en veranderinge, die nuutste eerste."
+ },
+ "WN_META_DESCRIPTION": {
+  "h": "eb8294b0f1aa5b1f",
+  "t": "Nuwe kenmerke en veranderinge in claude-tg-bot, die Telegram-dispatcher vir Claude Code-sessies."
+ },
+ "WN_META_TITLE": {
+  "h": "8fead0ec94e03da1",
+  "t": "Wat is nuut in claude-tg-bot"
+ },
+ "WN_MONTHS": {
+  "h": "92f38514c97c90c9",
+  "t": "Januarie,Februarie,Maart,April,Mei,Junie,Julie,Augustus,September,Oktober,November,Desember"
+ },
+ "WN_RSS": {
+  "h": "2930ced04937c16d",
+  "t": "RSS-stroom"
+ }
+}

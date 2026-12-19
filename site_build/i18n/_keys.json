@@ -1,0 +1,224 @@
+{
+ "CARD_ABOUT": {
+  "context": "Product card of claude-tg-bot on the vhworx.com home page: one line in the «about the author» list, continues «claude-tg-bot …» — starts with a lowercase verb, no final period, max 240 characters"
+ },
+ "CARD_CTA_GITHUB": {
+  "context": "Product card of claude-tg-bot on the vhworx.com home page: second button, opens the GitHub repository (short)"
+ },
+ "CARD_CTA_LEARN": {
+  "context": "Product card of claude-tg-bot on the vhworx.com home page: first button, opens the product page (short)"
+ },
+ "CARD_FEATURE_1": {
+  "context": "Product card of claude-tg-bot on the vhworx.com home page: feature line 1 of 6 (also in the page's structured data featureList). Max 200 characters"
+ },
+ "CARD_FEATURE_2": {
+  "context": "Product card of claude-tg-bot on the vhworx.com home page: feature line 2 of 6 (also in the page's structured data featureList). Max 200 characters"
+ },
+ "CARD_FEATURE_3": {
+  "context": "Product card of claude-tg-bot on the vhworx.com home page: feature line 3 of 6 (also in the page's structured data featureList). Max 200 characters"
+ },
+ "CARD_FEATURE_4": {
+  "context": "Product card of claude-tg-bot on the vhworx.com home page: feature line 4 of 6 (also in the page's structured data featureList). Max 200 characters"
+ },
+ "CARD_FEATURE_5": {
+  "context": "Product card of claude-tg-bot on the vhworx.com home page: feature line 5 of 6 (also in the page's structured data featureList). Max 200 characters"
+ },
+ "CARD_FEATURE_6": {
+  "context": "Product card of claude-tg-bot on the vhworx.com home page: feature line 6 of 6 (also in the page's structured data featureList). Max 200 characters"
+ },
+ "CARD_TAGLINE": {
+  "context": "Product card of claude-tg-bot on the vhworx.com home page: one-sentence description under the title, max 200 characters"
+ },
+ "CARD_TITLE": {
+  "context": "Product card of claude-tg-bot on the vhworx.com home page: the title (the product name, keep as is)"
+ },
+ "FOOTER_COPY": {
+  "context": "Footer of every page: copyright line (keep as is)"
+ },
+ "FOOTER_PRIVACY": {
+  "context": "Footer link to the vhworx.com Privacy Policy"
+ },
+ "FOOTER_REFUND": {
+  "context": "Footer link to the vhworx.com Refund Policy"
+ },
+ "FOOTER_TERMS": {
+  "context": "Footer link to the vhworx.com Terms of Service"
+ },
+ "LANGS_LABEL": {
+  "context": "Label above the list of links to the same page in other languages"
+ },
+ "PAGE_COMPARE_1_DESC": {
+  "context": "claude-tg-bot product page (vhworx.com/claude-tg-bot): paragraph of comparison card 1 of 3"
+ },
+ "PAGE_COMPARE_1_TITLE": {
+  "context": "claude-tg-bot product page (vhworx.com/claude-tg-bot): title of comparison card 1 of 3 («Instead of …»)"
+ },
+ "PAGE_COMPARE_2_DESC": {
+  "context": "claude-tg-bot product page (vhworx.com/claude-tg-bot): paragraph of comparison card 2 of 3"
+ },
+ "PAGE_COMPARE_2_TITLE": {
+  "context": "claude-tg-bot product page (vhworx.com/claude-tg-bot): title of comparison card 2 of 3 («Instead of …»)"
+ },
+ "PAGE_COMPARE_3_DESC": {
+  "context": "claude-tg-bot product page (vhworx.com/claude-tg-bot): paragraph of comparison card 3 of 3"
+ },
+ "PAGE_COMPARE_3_TITLE": {
+  "context": "claude-tg-bot product page (vhworx.com/claude-tg-bot): title of comparison card 3 of 3 («Instead of …»)"
+ },
+ "PAGE_COMPARE_HEADING": {
+  "context": "claude-tg-bot product page (vhworx.com/claude-tg-bot): heading of the section comparing the bot with alternatives"
+ },
+ "PAGE_COMPARE_INTRO": {
+  "context": "claude-tg-bot product page (vhworx.com/claude-tg-bot): intro line of the comparison section"
+ },
+ "PAGE_CTA_GITHUB": {
+  "context": "claude-tg-bot product page (vhworx.com/claude-tg-bot): secondary button at the top, opens the GitHub repository"
+ },
+ "PAGE_CTA_INSTALL": {
+  "context": "claude-tg-bot product page (vhworx.com/claude-tg-bot): main button at the top, leads to the install instructions"
+ },
+ "PAGE_FEATURE_1": {
+  "context": "claude-tg-bot product page (vhworx.com/claude-tg-bot): bullet 1 of 11 in the «What you get» feature list; keep <code> commands as they are"
+ },
+ "PAGE_FEATURE_10": {
+  "context": "claude-tg-bot product page (vhworx.com/claude-tg-bot): bullet 10 of 11 in the «What you get» feature list; keep <code> commands as they are"
+ },
+ "PAGE_FEATURE_11": {
+  "context": "claude-tg-bot product page (vhworx.com/claude-tg-bot): bullet 11 of 11 in the «What you get» feature list; keep <code> commands as they are"
+ },
+ "PAGE_FEATURE_2": {
+  "context": "claude-tg-bot product page (vhworx.com/claude-tg-bot): bullet 2 of 11 in the «What you get» feature list; keep <code> commands as they are"
+ },
+ "PAGE_FEATURE_3": {
+  "context": "claude-tg-bot product page (vhworx.com/claude-tg-bot): bullet 3 of 11 in the «What you get» feature list; keep <code> commands as they are"
+ },
+ "PAGE_FEATURE_4": {
+  "context": "claude-tg-bot product page (vhworx.com/claude-tg-bot): bullet 4 of 11 in the «What you get» feature list; keep <code> commands as they are"
+ },
+ "PAGE_FEATURE_5": {
+  "context": "claude-tg-bot product page (vhworx.com/claude-tg-bot): bullet 5 of 11 in the «What you get» feature list; keep <code> commands as they are"
+ },
+ "PAGE_FEATURE_6": {
+  "context": "claude-tg-bot product page (vhworx.com/claude-tg-bot): bullet 6 of 11 in the «What you get» feature list; keep <code> commands as they are"
+ },
+ "PAGE_FEATURE_7": {
+  "context": "claude-tg-bot product page (vhworx.com/claude-tg-bot): bullet 7 of 11 in the «What you get» feature list; keep <code> commands as they are"
+ },
+ "PAGE_FEATURE_8": {
+  "context": "claude-tg-bot product page (vhworx.com/claude-tg-bot): bullet 8 of 11 in the «What you get» feature list; keep <code> commands as they are"
+ },
+ "PAGE_FEATURE_9": {
+  "context": "claude-tg-bot product page (vhworx.com/claude-tg-bot): bullet 9 of 11 in the «What you get» feature list; keep <code> commands as they are"
+ },
+ "PAGE_HERO_LEAD": {
+  "context": "claude-tg-bot product page (vhworx.com/claude-tg-bot): lead paragraph under the main heading at the top; «Claude Agent SDK» is a product name"
+ },
+ "PAGE_HERO_TITLE": {
+  "context": "claude-tg-bot product page (vhworx.com/claude-tg-bot): main heading (h1) at the top of the page"
+ },
+ "PAGE_LINKS_HEADING": {
+  "context": "claude-tg-bot product page (vhworx.com/claude-tg-bot): heading of the list of useful links at the bottom"
+ },
+ "PAGE_LINK_CLAUDE_DESC": {
+  "context": "claude-tg-bot product page (vhworx.com/claude-tg-bot): one-line description under a link card title at the bottom"
+ },
+ "PAGE_LINK_CLAUDE_TITLE": {
+  "context": "claude-tg-bot product page (vhworx.com/claude-tg-bot): title of a link card at the bottom"
+ },
+ "PAGE_LINK_INSTALL_DESC": {
+  "context": "claude-tg-bot product page (vhworx.com/claude-tg-bot): one-line description under a link card title at the bottom"
+ },
+ "PAGE_LINK_INSTALL_TITLE": {
+  "context": "claude-tg-bot product page (vhworx.com/claude-tg-bot): title of a link card at the bottom"
+ },
+ "PAGE_LINK_ISSUES_DESC": {
+  "context": "claude-tg-bot product page (vhworx.com/claude-tg-bot): one-line description under a link card title at the bottom"
+ },
+ "PAGE_LINK_ISSUES_TITLE": {
+  "context": "claude-tg-bot product page (vhworx.com/claude-tg-bot): title of a link card at the bottom"
+ },
+ "PAGE_LINK_LANG_DESC": {
+  "context": "claude-tg-bot product page (vhworx.com/claude-tg-bot): one-line description under a link card title at the bottom"
+ },
+ "PAGE_LINK_LANG_TITLE": {
+  "context": "claude-tg-bot product page (vhworx.com/claude-tg-bot): title of a link card at the bottom"
+ },
+ "PAGE_LINK_LICENSE_DESC": {
+  "context": "claude-tg-bot product page (vhworx.com/claude-tg-bot): one-line description under a link card title at the bottom"
+ },
+ "PAGE_LINK_LICENSE_TITLE": {
+  "context": "claude-tg-bot product page (vhworx.com/claude-tg-bot): title of a link card at the bottom"
+ },
+ "PAGE_LINK_REPO_DESC": {
+  "context": "claude-tg-bot product page (vhworx.com/claude-tg-bot): one-line description under a link card title at the bottom"
+ },
+ "PAGE_LINK_REPO_TITLE": {
+  "context": "claude-tg-bot product page (vhworx.com/claude-tg-bot): title of a link card at the bottom"
+ },
+ "PAGE_META_DESCRIPTION": {
+  "context": "claude-tg-bot product page (vhworx.com/claude-tg-bot): SEO meta description. Max 160 characters"
+ },
+ "PAGE_META_TITLE": {
+  "context": "claude-tg-bot product page (vhworx.com/claude-tg-bot): SEO <title>. Max 65 characters"
+ },
+ "PAGE_REQ_1": {
+  "context": "claude-tg-bot product page (vhworx.com/claude-tg-bot): item 1 of 4 of the «What you need» list"
+ },
+ "PAGE_REQ_2": {
+  "context": "claude-tg-bot product page (vhworx.com/claude-tg-bot): item 2 of 4 of the «What you need» list"
+ },
+ "PAGE_REQ_3": {
+  "context": "claude-tg-bot product page (vhworx.com/claude-tg-bot): item 3 of 4 of the «What you need» list"
+ },
+ "PAGE_REQ_4": {
+  "context": "claude-tg-bot product page (vhworx.com/claude-tg-bot): item 4 of 4 of the «What you need» list"
+ },
+ "PAGE_REQ_HEADING": {
+  "context": "claude-tg-bot product page (vhworx.com/claude-tg-bot): heading of the requirements section"
+ },
+ "PAGE_REQ_INTRO": {
+  "context": "claude-tg-bot product page (vhworx.com/claude-tg-bot): intro paragraph of the requirements section"
+ },
+ "PAGE_WHAT_HEADING": {
+  "context": "claude-tg-bot product page (vhworx.com/claude-tg-bot): heading of the feature list section"
+ },
+ "PAGE_WHAT_INTRO": {
+  "context": "claude-tg-bot product page (vhworx.com/claude-tg-bot): intro line of the feature list section"
+ },
+ "PAGE_WHY_HEADING": {
+  "context": "claude-tg-bot product page (vhworx.com/claude-tg-bot): heading of the «what it is for» section"
+ },
+ "PAGE_WHY_P1": {
+  "context": "claude-tg-bot product page (vhworx.com/claude-tg-bot): paragraph 1 of 3 of the «What it is for» section; keep <code> flags as they are"
+ },
+ "PAGE_WHY_P2": {
+  "context": "claude-tg-bot product page (vhworx.com/claude-tg-bot): paragraph 2 of 3 of the «What it is for» section; keep <code> flags as they are"
+ },
+ "PAGE_WHY_P3": {
+  "context": "claude-tg-bot product page (vhworx.com/claude-tg-bot): paragraph 3 of 3 of the «What it is for» section; keep <code> flags as they are"
+ },
+ "WHATS_NEW": {
+  "context": "claude-tg-bot product page (vhworx.com/claude-tg-bot): link at the top of the page to the «What's new» page (short)"
+ },
+ "WN_BACK": {
+  "context": "«What's new» page of claude-tg-bot (vhworx.com/claude-tg-bot/whats-new): link back to the product page at the top"
+ },
+ "WN_EMPTY": {
+  "context": "«What's new» page of claude-tg-bot (vhworx.com/claude-tg-bot/whats-new): shown when there are no entries yet"
+ },
+ "WN_LEAD": {
+  "context": "«What's new» page of claude-tg-bot (vhworx.com/claude-tg-bot/whats-new): lead line under the heading"
+ },
+ "WN_META_DESCRIPTION": {
+  "context": "«What's new» page of claude-tg-bot (vhworx.com/claude-tg-bot/whats-new): SEO meta description and RSS feed description. Max 160 characters"
+ },
+ "WN_META_TITLE": {
+  "context": "«What's new» page of claude-tg-bot (vhworx.com/claude-tg-bot/whats-new): page heading, SEO <title> and RSS feed title"
+ },
+ "WN_MONTHS": {
+  "context": "«What's new» page of claude-tg-bot (vhworx.com/claude-tg-bot/whats-new): the 12 month names in the genitive/date form used after a day number («19 December 2026»), comma-separated with no spaces, exactly 12 items in calendar order"
+ },
+ "WN_RSS": {
+  "context": "«What's new» page of claude-tg-bot (vhworx.com/claude-tg-bot/whats-new): link to the RSS feed"
+ }
+}

@@ -1,0 +1,26 @@
+{
+  "language": "Kazakh (Cyrillic script)",
+  "register": "Address the user with the formal «Сіз» (Сіздің, Сізге; polite imperative in -ыңыз/-іңіз/-ңыз/-ңіз: жіберіңіз, таңдаңыз, енгізіңіз), never «сен» or bare imperatives (жібер, таңда); the same form in every string, also in the bot messages. Write in Kazakh Cyrillic with the proper letters ә, ғ, қ, ң, ө, ұ, ү, һ, і, never Russian или Latin look-alikes (и for і, у for ұ/ү, Latin i), use « » quotation marks, and attach suffixes to Latin brand names with a hyphen following vowel harmony (WhatsApp-қа, Telegram-ға, FinMan-да).",
+  "terms": [
+    "meter → есептегіш (plural есептегіштер); meter reading, reading → көрсеткіш (plural көрсеткіштер), in full «есептегіш көрсеткіші»; the first one → бастапқы көрсеткіш; never «оқу», «оқылым», «өлшеу», «счетчик»",
+    "to read a meter → есептегіштің көрсеткішін алу; to submit a reading to the provider → көрсеткішті беру / жіберу (көрсеткіштерді жіберу)",
+    "reading history → көрсеткіштер тарихы",
+    "service (one utility at an address: electricity, gas, water, garbage) → қызмет (plural қызметтер); never «сервис», never «қызмет көрсету» (customer service), never «қолдау қызметі»",
+    "utilities as the name of the app section or a menu item → Коммуналдық қызметтер (short label: Есептегіштер); as a heading about the costs → Коммуналдық төлемдер or Электр, газ, су; never «Утилиталар», «Пайдалы бағдарламалар», «Коммуналка»",
+    "utility bill (what the app calculates from the reading) → төлем сомасы, шот (электр, газ, су үшін шот); the paper bill from the provider → түбіртек; never «вексель», «квитанция» in a Kazakh string",
+    "tariff → тариф; price per unit → бірлік бағасы (1 кВт·сағ бағасы, 1 м³ бағасы); fixed monthly fee of a supplier → абоненттік төлем",
+    "subscription as a tariff type (a fixed amount every month, no meter) → ай сайынғы тұрақты сома (есептегішсіз); never «жазылым», «абонемент»",
+    "subscription / plan of the FinMan app itself (Premium) → жазылым, «Premium» тарифі",
+    "provider (company that supplies electricity/gas/water) → жеткізуші (ресурс жеткізуші ұйым); grid operator → электр желілік компания (желі операторы); never «провайдер» (internet provider)",
+    "provider's online account (cabinet) → жеке кабинет; never «онлайн-аккаунт», «кабинет» alone",
+    "address (a home whose meters are tracked) → мекенжай; never «адрес»",
+    "bank statement → банк үзіндісі (шоттан үзінді); transaction → операция; to import → импорттау; never «мәлімдеме», «есеп» for the statement",
+    "expense, expenses → шығыс, шығыстар; income → кіріс, кірістер; category → санат (plural санаттар); never «пайда» (profit), never «категория»",
+    "expense tracker → шығыстарды есепке алу (the product category), отбасы бюджеті (as people search it)",
+    "fuel receipt → жанармай чегі; pump display → жанармай құю колонкасының таблосы; refuel → жанармай құю, жанармай құйдыру; never «отын чегі», «бензин түбіртегі»",
+    "odometer → одометр, as a value «жүрген жолы» (жүрісі, км); cost per km → 1 км құны",
+    "tenant → жалға алушы; landlord → жалға беруші (үй иесі); family group → отбасылық топ",
+    "to recognize (a photo by AI) → тану (суретті тану); AI → ЖИ (жасанды интеллект); never «мойындау», never «AI» or «ИИ» in Kazakh strings",
+    "bot → бот (WhatsApp-бот, Telegram-бот); name WhatsApp before Telegram when both are listed and the order is free"
+  ]
+}

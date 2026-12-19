@@ -1,0 +1,298 @@
+{
+ "CARD_ABOUT": {
+  "h": "ddaac89d2b0fc035",
+  "t": "可以用手机远程操控 Claude Code 会话"
+ },
+ "CARD_CTA_GITHUB": {
+  "h": "a4d03a01460ace48",
+  "t": "在 GitHub 上查看"
+ },
+ "CARD_CTA_LEARN": {
+  "h": "99cd8deec528c2fd",
+  "t": "了解更多"
+ },
+ "CARD_FEATURE_1": {
+  "h": "e6022beeac575980",
+  "t": "在不同项目文件夹中并行运行会话，每个会话均有各自的 CLAUDE.md、技能和 MCP 服务器"
+ },
+ "CARD_FEATURE_2": {
+  "h": "e14cb3bdb7742115",
+  "t": "用按钮回答 Claude 的交互式问题和权限请求"
+ },
+ "CARD_FEATURE_3": {
+  "h": "d441de7aa1c43c16",
+  "t": "即使组织策略关闭了 Claude Code 内置的远程控制功能，本工具依然可用"
+ },
+ "CARD_FEATURE_4": {
+  "h": "c941769691e9dc4f",
+  "t": "无需消耗任何令牌，即可查看精确的上下文、5 小时与 7 天限额及会话费用"
+ },
+ "CARD_FEATURE_5": {
+  "h": "aabc1c6ca9da70b9",
+  "t": "手机上的照片、相册和 PDF 会以文件形式进入会话"
+ },
+ "CARD_FEATURE_6": {
+  "h": "15921f5332be2c4a",
+  "t": "从手机发起的会话会在您的机器上保存历史记录：稍后可以将其恢复，也可以转到 Claude 应用中继续，再切换回来"
+ },
+ "CARD_TAGLINE": {
+  "h": "02ea3e9823c5b653",
+  "t": "通过 Telegram 操控您的 Claude Code 会话，适用于 Linux 和 WSL 的调度器"
+ },
+ "CARD_TITLE": {
+  "h": "fa22025178b11f3b",
+  "t": "claude-tg-bot"
+ },
+ "FOOTER_COPY": {
+  "h": "b4f4e3a28885213c",
+  "t": "© 2026 VHWorx"
+ },
+ "FOOTER_PRIVACY": {
+  "h": "f7bc4fbf6ba26695",
+  "t": "隐私政策"
+ },
+ "FOOTER_REFUND": {
+  "h": "bbc9e30bd218c2ea",
+  "t": "退款政策"
+ },
+ "FOOTER_TERMS": {
+  "h": "e1d50f682984c715",
+  "t": "服务条款"
+ },
+ "LANGS_LABEL": {
+  "h": "40b5cfd4f4f99193",
+  "t": "本页面的其他语言："
+ },
+ "PAGE_COMPARE_1_DESC": {
+  "h": "a1cfcacd08467462",
+  "t": "无需在供应商一侧做任何设置。该机器人与您机器上已安装的 Claude Code 命令行工具协同工作，因此即使企业政策关闭了内置渠道，它依然可以使用；而且无论官方客户端之后如何变化，它的工作方式都保持一致。"
+ },
+ "PAGE_COMPARE_1_TITLE": {
+  "h": "1b90b67b0581bc89",
+  "t": "替代内置远程控制功能"
+ },
+ "PAGE_COMPARE_2_DESC": {
+  "h": "26066218ea42bbef",
+  "t": "在手机上的终端应用虽然能连接到会话，但用小屏键盘回答带高亮选项的对话框时，体验就很糟糕。这里，选项会变成按钮；宽幅图表可以左右滚动，而不是自动折行；Claude 的回答则以整洁的排版文本呈现。"
+ },
+ "PAGE_COMPARE_2_TITLE": {
+  "h": "44ca40ef649ae55a",
+  "t": "替代手机上的 SSH 连接"
+ },
+ "PAGE_COMPARE_3_DESC": {
+  "h": "859f918b2416603d",
+  "t": "API 封装器与模型对话；claude-tg-bot 则驱动您的 Claude Code。相同的工作目录、相同的 CLAUDE.md、技能、MCP 服务器和权限规则，以及相同的订阅额度——而从手机发起的会话会把历史记录保存在磁盘上，您可以将其恢复，或在 Claude 应用中继续。"
+ },
+ "PAGE_COMPARE_3_TITLE": {
+  "h": "e2902f93f4a911d0",
+  "t": "替代仅调用模型 API 的封装机器人"
+ },
+ "PAGE_COMPARE_HEADING": {
+  "h": "e14088a6d03df3bd",
+  "t": "与其他方案的对比"
+ },
+ "PAGE_COMPARE_INTRO": {
+  "h": "67a0729e52071397",
+  "t": "人们通常会用以下三种方式替代，下面说明这里有何不同。"
+ },
+ "PAGE_CTA_GITHUB": {
+  "h": "0e7eed36e1331399",
+  "t": "在 GitHub 上查看"
+ },
+ "PAGE_CTA_INSTALL": {
+  "h": "e7a20805f48cc94b",
+  "t": "一条命令即可安装"
+ },
+ "PAGE_FEATURE_1": {
+  "h": "be1f45f86fbe93b1",
+  "t": "交互式问题和工具权限请求以按钮形式呈现，多步对话则每次只显示一个问题"
+ },
+ "PAGE_FEATURE_10": {
+  "h": "08bca2c0d92c8286",
+  "t": "开箱即用的英文和乌克兰文界面，使用 <code>/lang</code> 切换，无需重启"
+ },
+ "PAGE_FEATURE_11": {
+  "h": "e613795b8d3e710e",
+  "t": "转发整段聊天记录后，它会作为一条提示词发送给 Claude，并按对话格式排列，每行标明作者，附件则与其所在的那一行保持对应，而不是逐条转发为多个提示词"
+ },
+ "PAGE_FEATURE_2": {
+  "h": "7ddbff542e34c125",
+  "t": "可在任意项目文件夹中启动会话——目录列表取自您自己的会话历史，而非写死在代码中"
+ },
+ "PAGE_FEATURE_3": {
+  "h": "cd746b40a8d4806c",
+  "t": "可直接在聊天中的会话卡片上切换模型、推理强度和权限模式"
+ },
+ "PAGE_FEATURE_4": {
+  "h": "1d230162315cfede",
+  "t": "精确查看上下文使用量、5 小时和 7 天用量限制以及会话费用——<code>/usage</code> 可立即显示这些信息，且不消耗 token"
+ },
+ "PAGE_FEATURE_5": {
+  "h": "34b9189acafe9d49",
+  "t": "上下文或限额用量达到阈值时自动发出提醒，让会话不会在毫无预警的情况下触顶"
+ },
+ "PAGE_FEATURE_6": {
+  "h": "fe71ff15bc980aa6",
+  "t": "发送到聊天中的照片、相册和 PDF 文件会被保存，并以文件路径的形式交给 Claude 处理"
+ },
+ "PAGE_FEATURE_7": {
+  "h": "a850a8541da805fe",
+  "t": "您在终端中运行的会话同样会出现在历史记录中，您可以从手机将其恢复"
+ },
+ "PAGE_FEATURE_8": {
+  "h": "335736ff91ee5d7b",
+  "t": "已关闭的会话可通过 resume 恢复；执行 <code>/clear</code> 后，Claude 会启动新的会话 ID，机器人会自动跟随切换"
+ },
+ "PAGE_FEATURE_9": {
+  "h": "806ecbbbdf0b7c08",
+  "t": "任何故障都不会悄无声息：处理程序或监视循环中的错误会直接发送到聊天中，而不是埋在日志里"
+ },
+ "PAGE_HERO_LEAD": {
+  "h": "6bfeb8f750a4f64c",
+  "t": "claude-tg-bot 运行在您自己的 Linux 或 WSL 机器上，通过官方的 Claude Agent SDK 驱动真实的 Claude Code 会话。在手机上，您可以查看每一个会话，在任意项目文件夹中启动新会话，恢复已关闭的会话——最重要的是，您可以用按钮回答 Claude 的交互式问题。"
+ },
+ "PAGE_HERO_TITLE": {
+  "h": "3fdfa3ad7effd1a8",
+  "t": "通过 Telegram 管理您的 Claude Code 会话"
+ },
+ "PAGE_LINKS_HEADING": {
+  "h": "75479733485385cf",
+  "t": "相关链接"
+ },
+ "PAGE_LINK_CLAUDE_DESC": {
+  "h": "51b4423261bf70b4",
+  "t": "机器人所驱动的命令行工具——必需，需单独安装"
+ },
+ "PAGE_LINK_CLAUDE_TITLE": {
+  "h": "2cf2c5ccce56ced8",
+  "t": "Claude Code"
+ },
+ "PAGE_LINK_INSTALL_DESC": {
+  "h": "17a2aa24648af86a",
+  "t": "克隆代码仓库，运行 ./install.sh，回答两个问题"
+ },
+ "PAGE_LINK_INSTALL_TITLE": {
+  "h": "a4c4b497f41206d4",
+  "t": "快速开始"
+ },
+ "PAGE_LINK_ISSUES_DESC": {
+  "h": "c64346304e552e52",
+  "t": "报告错误或提出功能建议——欢迎贡献代码"
+ },
+ "PAGE_LINK_ISSUES_TITLE": {
+  "h": "90de2f2136b6bc22",
+  "t": "问题与建议"
+ },
+ "PAGE_LINK_LANG_DESC": {
+  "h": "61e3f493190ffe93",
+  "t": "添加新的界面语言完全不需要 Python，只需一个翻译文件"
+ },
+ "PAGE_LINK_LANG_TITLE": {
+  "h": "e3a92939556f4e01",
+  "t": "添加语言"
+ },
+ "PAGE_LINK_LICENSE_DESC": {
+  "h": "9329fa773081e554",
+  "t": "可以使用、修改和分发，唯一要求是保留署名"
+ },
+ "PAGE_LINK_LICENSE_TITLE": {
+  "h": "b44f9ed8f7094269",
+  "t": "MIT 许可证"
+ },
+ "PAGE_LINK_REPO_DESC": {
+  "h": "9086f15f6b2252f7",
+  "t": "代码仓库，包含完整文档和安装脚本"
+ },
+ "PAGE_LINK_REPO_TITLE": {
+  "h": "771c1068604f38a6",
+  "t": "源代码"
+ },
+ "PAGE_META_DESCRIPTION": {
+  "h": "b2b1a4b550f80421",
+  "t": "开源 Telegram 调度工具，用于在 Linux 和 WSL 上管理 Claude Code 会话：用按钮回答 Claude 的问题，并行运行多个会话，查看上下文和用量限制。MIT 许可。"
+ },
+ "PAGE_META_TITLE": {
+  "h": "ec32d03689518e98",
+  "t": "claude-tg-bot ——通过 Telegram 管理 Claude Code 会话"
+ },
+ "PAGE_REQ_1": {
+  "h": "b013f8e8828593af",
+  "t": "带有 systemd 用户会话的 Linux 或 WSL——原生 Windows 无法使用，因为机器人及其会话宿主以 systemd 用户单元的形式运行"
+ },
+ "PAGE_REQ_2": {
+  "h": "e57ca29c17f9d891",
+  "t": "已安装并登录的 Claude Code，以及 Python 3.12 或更高版本——其余内容由安装程序处理"
+ },
+ "PAGE_REQ_3": {
+  "h": "d8961f9fa64474aa",
+  "t": "来自 @BotFather 的机器人令牌——安装程序会立即验证，输入错误几秒钟内即可发现"
+ },
+ "PAGE_REQ_4": {
+  "h": "fd201afb0f6f0c50",
+  "t": "无需其他条件：不需要服务器、额外账户或订阅。采用 MIT 许可，免费使用——它运行在您已经付费的 Claude Code 订阅之上。"
+ },
+ "PAGE_REQ_HEADING": {
+  "h": "747ea4a8b6bcd3fe",
+  "t": "您需要准备什么"
+ },
+ "PAGE_REQ_INTRO": {
+  "h": "2024614e55c53ca7",
+  "t": "一个脚本即可完成全部安装，并通过向您的 Telegram 发送消息来确认安装成功。再次运行该脚本即可完成更新。"
+ },
+ "PAGE_WHAT_HEADING": {
+  "h": "83c7f9c96277c493",
+  "t": "您将获得什么"
+ },
+ "PAGE_WHAT_INTRO": {
+  "h": "d4695179340070a4",
+  "t": "以下全部功能均可通过普通的 Telegram 聊天使用——无需在手机上安装任何应用。"
+ },
+ "PAGE_WHY_HEADING": {
+  "h": "2a271ffb31979d5a",
+  "t": "用途"
+ },
+ "PAGE_WHY_P1": {
+  "h": "699ad9a0b855a7ca",
+  "t": "Claude Code 在您的代码仓库中才能发挥最佳效果：该项目的 CLAUDE.md、技能、MCP 服务器和权限规则都在其中。您在这里启动的每个会话，都是在您电脑上一个真实文件夹中的会话，上述配置已全部就绪——而不是一个与您的环境毫无关联的独立聊天。"
+ },
+ "PAGE_WHY_P2": {
+  "h": "b2f26ff3a7a96217",
+  "t": "会话并行且相互独立运行。在一个项目中启动任务后再打开另一个项目，并不会停止前一个任务——它会继续运行，其回答会带上自己的会话名称送达。日常场景正是如此：在一个代码仓库中进行长时间的重构，同时审阅另一个仓库中的小修改。"
+ },
+ "PAGE_WHY_P3": {
+  "h": "4fc87b9ad97a2a6b",
+  "t": "它之所以存在，是因为内置的通道——<code>--remote-control</code>、<code>--channels</code>——在许多企业账户上被组织策略关闭了。在可用的地方，它们本身就是很好的工作方式。而在不可用的地方，这里就是一条出路：它无需在供应商一侧启用任何功能，因为它通过官方的 Claude Agent SDK 和您已经安装的 Claude Code 运行。"
+ },
+ "WHATS_NEW": {
+  "h": "8c14b818a2567033",
+  "t": "更新内容"
+ },
+ "WN_BACK": {
+  "h": "44a0e1c16311d5ca",
+  "t": "← 关于 claude-tg-bot"
+ },
+ "WN_EMPTY": {
+  "h": "6295bfd5d3bdf365",
+  "t": "暂无更新。"
+ },
+ "WN_LEAD": {
+  "h": "e309605110e5a721",
+  "t": "新功能与变更，按时间从新到旧排列。"
+ },
+ "WN_META_DESCRIPTION": {
+  "h": "eb8294b0f1aa5b1f",
+  "t": "claude-tg-bot 的新功能与变更，它是用于管理 Claude Code 会话的 Telegram 机器人。"
+ },
+ "WN_META_TITLE": {
+  "h": "8fead0ec94e03da1",
+  "t": "claude-tg-bot 最新动态"
+ },
+ "WN_MONTHS": {
+  "h": "92f38514c97c90c9",
+  "t": "1月,2月,3月,4月,5月,6月,7月,8月,9月,10月,11月,12月"
+ },
+ "WN_RSS": {
+  "h": "2930ced04937c16d",
+  "t": "RSS 订阅源"
+ }
+}

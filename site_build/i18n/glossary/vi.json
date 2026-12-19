@@ -1,0 +1,26 @@
+{
+  "language": "Vietnamese",
+  "register": "Address the user as «bạn» (bạn, của bạn, hãy gửi, vui lòng chọn), never «quý khách», «anh/chị», «mày», and keep the same form in every string, also in the bot messages; use Latin script with full diacritics in Unicode NFC, sentence case in headings and buttons (only the first word and proper names capitalized), a dot as the thousands separator and a comma for decimals (1.250.000 đ, 2,5 kWh), and the currency sign «đ» after the amount with a space.",
+  "terms": [
+    "meter → đồng hồ (đồng hồ nước, đồng hồ gas), for electricity công tơ điện; meter reading, reading → chỉ số (chỉ số công tơ, chỉ số đồng hồ); on the bill → chỉ số cũ / chỉ số mới; the first one → chỉ số ban đầu; never «số đọc», «lần đọc», «phép đo», «máy đo», «mét»",
+    "to read a meter → ghi chỉ số (ghi chỉ số công tơ); to submit a reading to the provider → gửi chỉ số / báo chỉ số cho nhà cung cấp; never «đọc đồng hồ», «nộp số đọc»",
+    "reading history → lịch sử chỉ số",
+    "service (one utility at an address: electricity, gas, water, garbage) → dịch vụ (dịch vụ điện, dịch vụ nước, dịch vụ gas, phí rác); never «chăm sóc khách hàng», «tiện ích»",
+    "utilities as the name of the app section or a menu item → Điện nước; as a heading about the costs → Điện, nước, gas (tiền điện nước); never «Tiện ích», «Tiện ích công cộng», «Dịch vụ tiện ích», «Dịch vụ công»",
+    "utility bill (what the app calculates from the reading) → hóa đơn tiền điện / tiền nước / tiền gas, in general tiền điện nước; never «hóa đơn tiện ích»",
+    "tariff → biểu giá (biểu giá điện, giá bậc thang for tiered prices); price per unit → đơn giá; fixed monthly fee of a supplier → phí cố định hàng tháng; never «thuế quan», «cước» for electricity or water",
+    "subscription as a tariff type (a fixed amount every month, no meter) → giá khoán / số tiền cố định hàng tháng (tiền nước khoán); never «thuê bao», «đăng ký», «gói đăng ký»",
+    "subscription / plan of the FinMan app itself (Premium) → gói Premium (nâng cấp Premium, gói tháng, gói năm)",
+    "provider (company that supplies electricity/gas/water) → nhà cung cấp (công ty điện lực, công ty cấp nước); grid operator → đơn vị điện lực / điện lực; never «nhà phân phối», «nhà điều hành lưới»",
+    "provider's online account (cabinet) → tài khoản trực tuyến của nhà cung cấp (trang / ứng dụng chăm sóc khách hàng); never «nội các», «tủ», «buồng»",
+    "address (a home whose meters are tracked) → địa chỉ",
+    "bank statement → sao kê ngân hàng (sao kê tài khoản); transaction → giao dịch; to import → nhập (nhập từ tệp); never «nhập khẩu», «báo cáo ngân hàng»",
+    "expense, expenses → khoản chi, chi tiêu; income → khoản thu, thu nhập; category → danh mục; never «chi phí» for household spending in lists, never «loại» for category",
+    "expense tracker → quản lý chi tiêu / sổ thu chi (ứng dụng quản lý chi tiêu); never «trình theo dõi chi phí»",
+    "fuel receipt → hóa đơn đổ xăng (biên lai xăng); pump display → màn hình cột bơm; refuel → lần đổ xăng, đổ xăng (đổ dầu for diesel); never «tiếp nhiên liệu», «nạp lại»",
+    "odometer → đồng hồ công-tơ-mét, as a value số km (số ODO); cost per km → chi phí mỗi km (chi phí/km); never «máy đo quãng đường»",
+    "tenant → người thuê nhà; landlord → chủ nhà; family group → nhóm gia đình; never «tá điền», «địa chủ»",
+    "to recognize (a photo by AI) → nhận dạng (AI nhận dạng ảnh); AI → AI; never «công nhận», «thừa nhận»",
+    "bot → bot (bot WhatsApp, bot Telegram); name WhatsApp before Telegram when both are listed and the order is free"
+  ]
+}

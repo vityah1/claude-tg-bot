@@ -1,0 +1,26 @@
+{
+  "language": "Albanian",
+  "register": "Address the user with the formal 2nd person plural «ju» (dërgoni, zgjidhni, shtoni, juaj), never the informal «ti» (dërgo, zgjidh, yt/jote); the same form in every string, also in the bot messages. Always write the letters «ë» and «ç» (never «e»/«c» as substitutes), use «lekë» for the currency in amounts, and quote names with « » or „ “ consistently.",
+  "terms": [
+    "meter → matës (plural matësit), electricity also «njehsor»; meter reading, reading → lexim (plural leximet), in full «leximi i matësit»; the first one → leximi fillestar; on bills «leximi i mëparshëm» / «leximi aktual»; never «metër», «matje», «matësi i leximit»",
+    "to read a meter → lexoni matësin; to submit a reading to the provider → dërgoni / deklaroni leximin te furnizuesi",
+    "reading history → historiku i leximeve (historiku)",
+    "service (one utility at an address: electricity, gas, water, garbage) → shërbim (plural shërbime); never «shërbimi i klientit», «servis»",
+    "utilities as the name of the app section or a menu item → Matësit; as a heading about the costs → Energjia elektrike, gazi, uji; never «Utilitete», «Shërbime publike», «Komunalitë» as a menu item",
+    "utility bill (what the app calculates from the reading) → fatura (fatura e energjisë elektrike, e gazit, e ujit; colloquially «fatura e dritave»); never «llogari» for a bill",
+    "tariff → tarifë; price per unit → çmimi për njësi (lekë/kWh, lekë/m³); fixed monthly fee of a supplier → tarifa fikse mujore",
+    "subscription as a tariff type (a fixed amount every month, no meter) → shumë fikse mujore; never «abonim», «pajtim»",
+    "subscription / plan of the FinMan app itself (Premium) → abonim, plani «Premium»",
+    "provider → furnizues (plural furnizuesit); grid operator → operatori i shpërndarjes (operatori i rrjetit)",
+    "provider's online account (cabinet) → llogaria e klientit (portali online); never «kabinet», «kabineti personal»",
+    "address (a home whose meters are tracked) → adresë (plural adresat)",
+    "bank statement → ekstrakt bankar, «ekstrakti i llogarisë»; transaction → transaksion (plural transaksionet); to import → importoni",
+    "expense, expenses → shpenzim, shpenzime; income → të ardhura (always plural); category → kategori (plural kategoritë); never «fitim» for income",
+    "expense tracker → menaxhimi i shpenzimeve (the product category) or buxheti familjar",
+    "fuel receipt → fatura e karburantit (kuponi tatimor); pump display → ekrani i pompës; refuel → furnizim me karburant, mbushni karburant",
+    "odometer → kilometrazh, as a value «kilometrazhi» (km të përshkuara); cost per km → kosto për km; never «odometër»",
+    "tenant → qiramarrës; landlord → qiradhënës (pronari); family group → grupi familjar",
+    "to recognize (a photo by AI) → njeh, njohje («AI-ja njeh foton»); AI → AI, in full «inteligjenca artificiale»; never «rikonoj», «UA»",
+    "bot → bot (plural botët: boti i WhatsApp, boti i Telegram); name WhatsApp before Telegram when both are listed and the order is free"
+  ]
+}

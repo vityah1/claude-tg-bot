@@ -1,0 +1,26 @@
+{
+  "language": "Armenian",
+  "register": "Address the user with the formal «Դուք» (Ձեր, Ձեզ; imperatives ուղարկեք, ընտրեք, մուտքագրեք), never «դու» (քո, ուղարկիր); the same form in every string, also in the bot messages. Eastern Armenian in the official (reformed) orthography; Armenian punctuation: full stop «։» (never «:» or «.»), quotes « », the question mark «՞» and exclamation mark «՜» or «՛» placed over the stressed vowel of the word, not at the end of the sentence; numbers with a space as thousands separator and a comma for decimals (1 250,5 ֏).",
+  "terms": [
+    "meter → հաշվիչ (plural հաշվիչներ); meter reading, reading → ցուցմունք (plural ցուցմունքներ), in full «հաշվիչի ցուցմունք»; the first one → սկզբնական ցուցմունք; never «ընթերցում», «չափում», «ցուցանիշ»",
+    "to read a meter → հաշվիչի ցուցմունքը վերցնել / գրանցել; to submit a reading to the provider → փոխանցել ցուցմունքը (Ցուցմունքի փոխանցում); never «կարդալ հաշվիչը»",
+    "reading history → ցուցմունքների պատմություն",
+    "service (one utility at an address: electricity, gas, water, garbage) → ծառայություն (plural ծառայություններ); never «սպասարկում» (that is customer service)",
+    "utilities as the name of the app section or a menu item → Կոմունալ ծառայություններ (short: Կոմունալ); as a heading about the costs → Էլեկտրաէներգիա, գազ, ջուր or Կոմունալ ծախսեր; never «Օժանդակ ծրագրեր», «Կոմունալ ծրագրեր», «Ուտիլիտներ»",
+    "utility bill (what the app calculates from the reading) → վճարման ենթակա գումար / կոմունալ վճար (էլեկտրաէներգիայի, գազի, ջրի վարձ); never «օրինագիծ», «հաշիվ-ապրանքագիր»",
+    "tariff → սակագին; price per unit → միավորի գին (1 կՎտ·ժ-ի, 1 մ³-ի գին); fixed monthly fee of a supplier → բաժանորդային վճար (ամսական ֆիքսված վճար); never «տարիֆ»",
+    "subscription as a tariff type (a fixed amount every month, no meter) → ամսական ֆիքսված գումար; never «բաժանորդագրություն»",
+    "subscription / plan of the FinMan app itself (Premium) → բաժանորդագրություն, «Premium» փաթեթ",
+    "provider → մատակարար (մատակարար ընկերություն); electricity or gas grid operator → բաշխիչ ընկերություն (ցանցի օպերատոր); never «պրովայդեր» (that is an internet provider)",
+    "provider's online account (cabinet) → անձնական էջ; never «կաբինետ», «անձնական գրասենյակ»",
+    "address (a home whose meters are tracked) → հասցե (plural հասցեներ)",
+    "bank statement → բանկային քաղվածք (always with «բանկային»); transaction → գործարք; to import → ներմուծել; never «հայտարարություն», «տրանզակցիա»",
+    "expense, expenses → ծախս, ծախսեր; income → եկամուտ, եկամուտներ; category → կատեգորիա (plural կատեգորիաներ)",
+    "expense tracker → ծախսերի հաշվառում (the product category) / ընտանեկան բյուջե",
+    "fuel receipt → վառելիքի կտրոն (ՀԴՄ կտրոն); pump display → լցակայանի սյան էկրան; refuel → լիցքավորում, լիցքավորել",
+    "odometer → վազքաչափ, as a value «վազք» (կմ); cost per km → 1 կմ-ի արժեք",
+    "tenant → վարձակալ; landlord → վարձատու (սեփականատեր); family group → ընտանեկան խումբ",
+    "to recognize (a photo by AI) → ճանաչել (լուսանկարը ճանաչվեց); AI → ԱԲ (արհեստական բանականություն), spelled out in full at first mention; never «ԱԻ»",
+    "bot → բոտ (WhatsApp բոտ, Telegram բոտ); name WhatsApp before Telegram when both are listed and the order is free"
+  ]
+}

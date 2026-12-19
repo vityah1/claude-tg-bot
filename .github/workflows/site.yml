@@ -1,0 +1,67 @@
+# The product page on vhworx.com/claude-tg-bot: build, test, ship to the server.
+# The repository is public, so this runs on a GitHub-hosted runner (never a self-hosted one) and
+# reaches the server only through a deploy key whose forced command is deploy/receive.sh.
+# Secrets: SITE_DEPLOY_KEY (private key), SITE_KNOWN_HOSTS (the server's pinned host key line).
+name: site
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "site_build/**"
+      - "news/**"
+      - "deploy/receive.sh"
+      - "deploy/nginx/**"
+      - "tests/**"
+      - "requirements-site.txt"
+      - ".github/workflows/site.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: site-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # lastmod comes from the history
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install
+        run: python -m pip install -r requirements-site.txt pytest
+
+      - name: Test
+        run: python -m pytest -q tests
+
+      - name: Build
+        run: python -m site_build.build --out out
+
+      - name: Pack
+        run: |
+          set -o pipefail
+          tar --sort=name --owner=0 --group=0 --numeric-owner --mtime=@0 -C out -cf - . \
+            | gzip -n > site.tar.gz
+          ls -l site.tar.gz
+
+      - name: Ship
+        env:
+          SITE_DEPLOY_KEY: ${{ secrets.SITE_DEPLOY_KEY }}
+          SITE_KNOWN_HOSTS: ${{ secrets.SITE_KNOWN_HOSTS }}
+        run: |
+          umask 077
+          printf '%s\n' "$SITE_DEPLOY_KEY" > deploy_key
+          printf '%s\n' "$SITE_KNOWN_HOSTS" > known_hosts
+          ssh -4 -i deploy_key -o IdentitiesOnly=yes -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes -o UserKnownHostsFile=known_hosts \
+            ccbot-site@161.97.138.40 "deploy ${GITHUB_SHA}" < site.tar.gz
+          rm -f deploy_key known_hosts

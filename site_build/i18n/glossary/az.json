@@ -1,0 +1,26 @@
+{
+  "language": "Azerbaijani (Latin script)",
+  "register": "Address the user with the formal «Siz» (Sizin, Sizə; imperatives göndərin, seçin, daxil edin), never «sən» (göndər, seç, sənin); the same form in every string, also in the bot messages; Latin script only, never Cyrillic, always with the letters ə, ı, İ, ğ, ö, ü, ş, ç (never «e» for «ə» or «i» for «ı», and capital of «i» is «İ»), quotes as « ».",
+  "terms": [
+    "meter → sayğac (plural sayğaclar); meter reading, reading → göstərici (plural göstəricilər), in full «sayğacın göstəricisi»; the first one → ilkin göstərici; never «oxunuş», «qiraət», «ölçmə», «ölçü»",
+    "to read a meter → sayğacın göstəricisini götürmək; to submit a reading to the provider → göstəricini göndərmək / təqdim etmək; never «sayğacı oxumaq»",
+    "reading history → göstəricilər tarixçəsi (short «Tarixçə»); never «tarix» (means date), «hekayə»",
+    "service (one utility at an address: electricity, gas, water, garbage) → xidmət (plural xidmətlər); never «servis», «müştəri xidməti»",
+    "utilities as the name of the app section or a menu item → Sayğaclar; as a heading about the costs → Elektrik, qaz, su; inside a sentence → kommunal xərclər; never «Utilitlər», «Kommunallar», «Faydalı xidmətlər»",
+    "utility bill (what the app calculates from the reading) → elektrik, qaz və ya su üçün hesab (ödəniş məbləği); never «faktura», «qanun layihəsi», «veksel»",
+    "tariff → tarif; price per unit → vahidin qiyməti (1 kVt·saat, 1 m³ üçün qiymət); fixed monthly fee of a supplier → sabit aylıq haqq",
+    "subscription as a tariff type (a fixed amount every month, no meter) → sabit aylıq məbləğ; never «abunə», «abunəlik»",
+    "subscription / plan of the FinMan app itself (Premium) → abunəlik, «Premium» planı",
+    "provider (company that supplies electricity/gas/water) → təchizatçı (təchizatçı şirkət); grid operator → paylayıcı şəbəkə operatoru; never «provayder» (used only for internet)",
+    "provider's online account (cabinet) → şəxsi kabinet",
+    "address (a home whose meters are tracked) → ünvan",
+    "bank statement → bank çıxarışı (hesabdan çıxarış); transaction → əməliyyat; to import → idxal etmək; never «tranzaksiya», «bəyanat»",
+    "expense, expenses → xərc, xərclər; income → gəlir, gəlirlər; category → kateqoriya; never «məxaric», «mədaxil» (accounting jargon)",
+    "expense tracker → xərclərin uçotu / ailə büdcəsi (the product category) or xərc izləyicisi (a tool name)",
+    "fuel receipt → yanacaq çeki; pump display → yanacaq kolonkasının ekranı; refuel → yanacaq doldurma, yanacaq doldurmaq",
+    "odometer → odometr, as a value «yürüş» (km); cost per km → 1 km üçün xərc; never «probeq», «sayğac» alone",
+    "tenant → kirayəçi; landlord → ev sahibi; family group → ailə qrupu",
+    "to recognize (a photo by AI) → tanımaq; AI → süni intellekt (short Sİ); never «Aİ», «AI» in running text",
+    "bot → bot (WhatsApp botu, Telegram botu); name WhatsApp before Telegram when both are listed and the order is free"
+  ]
+}

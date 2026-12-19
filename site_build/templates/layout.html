@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}"{% if rtl %} dir="rtl"{% endif %}>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <title>{{ title }}</title>
+    <meta name="description" content="{{ description }}">
+    <link rel="canonical" href="{{ canonical }}">
+{% for code, href in alternates %}    <link rel="alternate" hreflang="{{ code }}" href="{{ href }}">
+{% endfor %}    <link rel="alternate" hreflang="x-default" href="{{ x_default }}">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ canonical }}">
+    <meta property="og:site_name" content="VHWorx">
+    <meta property="og:title" content="{{ title }}">
+    <meta property="og:description" content="{{ description }}">
+    <meta property="og:locale" content="{{ lang }}">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="{{ title }}">
+    <meta name="twitter:description" content="{{ description }}">
+    {% block head_extra %}{% endblock %}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1d4ed8;
+            --primary-light: #3b82f6;
+            --primary-dark: #1e40af;
+            --text: #111827;
+            --text-light: #6b7280;
+            --bg: #ffffff;
+            --bg-alt: #f8fafc;
+            --border: #e5e7eb;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            background: var(--bg);
+        }
+        .container { max-width: {{ container_max }}; margin: 0 auto; padding: 0 24px; }
+        a { color: var(--primary); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            padding: 11px 24px; border-radius: 8px; font-weight: 600; font-size: 15px;
+            text-decoration: none; transition: all 0.2s; cursor: pointer; border: none;
+        }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); text-decoration: none; }
+        .btn-outline { border: 2px solid var(--primary); color: var(--primary); background: transparent; }
+        .btn-outline:hover { background: #eff6ff; text-decoration: none; }
+
+        header { padding: 20px 0; border-bottom: 1px solid var(--border); }
+        header .container { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+        .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; color: var(--text); text-decoration: none; }
+        .logo:hover { text-decoration: none; }
+        .logo-mark {
+            width: 36px; height: 36px; background: var(--primary); border-radius: 8px;
+            display: flex; align-items: center; justify-content: center; color: white;
+            font-weight: 800; font-size: 16px; flex-shrink: 0;
+        }
+        .header-links { display: flex; align-items: center; gap: 6px 20px; flex-wrap: wrap; justify-content: flex-end; font-size: 14px; }
+        .header-links .muted { color: var(--text-light); }
+
+        footer { padding: 48px 0 32px; border-top: 1px solid var(--border); text-align: center; }
+        .footer-legal { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; margin-bottom: 12px; }
+        .footer-legal a { color: var(--primary); text-decoration: none; font-size: 14px; padding: 2px 4px; }
+        .footer-legal a:hover { text-decoration: underline; }
+        .footer-copy { color: var(--text-light); font-size: 13px; margin-bottom: 10px; }
+        .footer-contact { color: var(--text-light); font-size: 13px; }
+        .footer-contact a { color: var(--text-light); }
+        .footer-contact a:hover { color: var(--primary); }
+        .footer-langs { max-width: 900px; margin: 28px auto 0; font-size: 13px; color: var(--text-light); }
+        .footer-langs p { margin-bottom: 8px; }
+        .footer-langs div { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; }
+        .footer-langs a { color: var(--text-light); }
+        .footer-langs a:hover { color: var(--primary); }
+        @media (max-width: 640px) { .header-links .muted { display: none; } }
+        /* Commands and code read left to right on right-to-left pages too. */
+        code, pre { direction: ltr; unicode-bidi: isolate; }
+
+        {% block extra_styles %}{% endblock %}
+    </style>
+{% if lang_redirect %}    <script>
+    /* The English address is the x-default: a visitor whose browser prefers a language this page
+       has goes to that version, unless they came from this site or picked a language here. */
+    (function () {
+        try {
+            if (localStorage.getItem("vhworx-lang")) return;
+            if (document.referrer && document.referrer.indexOf(location.origin + "/") === 0) return;
+            var have = {{ lang_redirect.codes | tojson }};
+            var prefs = navigator.languages || [navigator.language || ""];
+            for (var i = 0; i < prefs.length; i++) {
+                var c = String(prefs[i] || "").toLowerCase().split("-")[0];
+                if (c === "nb" || c === "nn") c = "no";
+                if (c === "en") return;
+                if (have.indexOf(c) !== -1) {
+                    location.replace("/" + c + {{ lang_redirect.path | tojson }} + location.hash);
+                    return;
+                }
+            }
+        } catch (e) {}
+    })();
+    </script>
+{% endif %}</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="{{ hub_home }}" class="logo">
+                <div class="logo-mark">V</div>
+                VHWorx
+            </a>
+            <div class="header-links">
+                {% block header_links %}{% endblock %}
+                <a href="mailto:support@vhworx.com" class="muted">support@vhworx.com</a>
+            </div>
+        </div>
+    </header>
+
+    {% block content %}{% endblock %}
+
+    <footer>
+        <div class="container">
+            <p class="footer-copy">{{ t.FOOTER_COPY }}</p>
+            <div class="footer-legal">
+                <a href="{{ legal.privacy }}">{{ t.FOOTER_PRIVACY }}</a>
+                <a href="{{ legal.terms }}">{{ t.FOOTER_TERMS }}</a>
+                <a href="{{ legal.refund }}">{{ t.FOOTER_REFUND }}</a>
+            </div>
+            <div class="footer-contact">
+                <a href="mailto:support@vhworx.com">support@vhworx.com</a>
+            </div>
+{% if lang_links %}            <nav class="footer-langs" aria-label="{{ t.LANGS_LABEL }}">
+                <p>{{ t.LANGS_LABEL }}</p>
+                <div>{% for code, name, href in lang_links %}<a href="{{ href }}" hreflang="{{ code }}" lang="{{ code }}" data-lang="{{ code }}">{{ name }}</a>{% endfor %}</div>
+            </nav>
+            <script>
+            document.addEventListener("click", function (e) {
+                var a = e.target.closest && e.target.closest("a[data-lang]");
+                if (a) { try { localStorage.setItem("vhworx-lang", a.getAttribute("data-lang")); } catch (err) {} }
+            });
+            </script>
+{% endif %}        </div>
+    </footer>
+</body>
+</html>

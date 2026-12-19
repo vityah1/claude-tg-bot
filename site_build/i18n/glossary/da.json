@@ -1,0 +1,26 @@
+{
+  "language": "Danish",
+  "register": "Address the user with the informal «du» (dig, din, dit, dine; imperative: send, vælg, indtast), never the formal «De/Dem/Deres»; the same form in every string, also in the bot messages. Danish typography: decimal comma and thousands point (1.234,50 kr.), «kr.» after the amount, «pr.» with a full stop (pris pr. kWh), month and weekday names in lowercase (13. december 2026), and compounds written as one word (elmåler, vandregning, not «el måler»).",
+  "terms": [
+    "meter → måler (plural målere: elmåler, gasmåler, vandmåler); meter reading, reading → aflæsning (plural aflæsninger), the number on the meter → målerstand; the first one → startaflæsning / første målerstand; never «læsning», «måling», «tælleraflæsning»",
+    "to read a meter → aflæse måleren; to submit a reading to the provider → indberette aflæsningen / indberette målerstanden (most Danish electricity meters are remote-read, «fjernaflæst», but the natural verb is still «aflæse»); never «indsende læsning»",
+    "reading history → historik, in full «aflæsningshistorik»",
+    "service (one utility at an address: electricity, gas, water, garbage) → forsyning (plural forsyninger; garbage → affald); never «service», «tjeneste», «ydelse»",
+    "utilities as the name of the app section or a menu item → Målere; as a heading about the costs → El, gas og vand; never «Forsyningsselskaber», «Hjælpeprogrammer», «Værktøjer», «Utilities»",
+    "utility bill (what the app calculates from the reading) → regning for el, gas eller vand (elregning, gasregning, vandregning; «regningen»); never «forsyningsregning», «nyttefaktura»",
+    "tariff → takst (plural takster; vandtakst, varmetakst), for electricity → elpris / prisaftale; price per unit → pris pr. kWh / pr. m³ (enhedspris); fixed monthly fee of a supplier → abonnement (fast månedligt abonnement); «tarif» only for the grid fee «nettarif»",
+    "subscription as a tariff type (a fixed amount every month, no meter) → fast månedligt beløb; never «abonnement» here, so it is not confused with the supplier fee or Premium",
+    "subscription / plan of the FinMan app itself (Premium) → Premium-abonnement (always with «Premium»), abonnementet",
+    "provider → leverandør (elleverandør, gasleverandør), for water and heating → forsyningsselskab; grid operator → netselskab; never «operatør», «udbyder af hjælpeprogrammer»",
+    "provider's online account (cabinet) → Min side (selvbetjening); never «kabinet», «online konto»",
+    "address (a home whose meters are tracked) → adresse (plural adresser)",
+    "bank statement → kontoudtog; transaction → postering (plural posteringer), «transaktion» acceptable in technical contexts; to import → importere; never «bankerklæring», «bankopgørelse»",
+    "expense, expenses → udgift, udgifter; income → indtægt, indtægter; category → kategori (plural kategorier); never «omkostning» for a household expense, «indkomst» only for salary/tax income",
+    "expense tracker → budgetapp (the product category, as people search it) or udgiftsoversigt (a tool name); never «udgiftssporer»",
+    "fuel receipt → tankkvittering / kvittering for brændstof; pump display → standerens display (tankstanderens display); refuel → tankning, tanke; never «påfyldning», «brændstofkvittering» in UI",
+    "odometer → kilometertæller, as a value «kilometerstand»; cost per km → pris pr. km / kilometerpris; never «odometer», «kilometermåler»",
+    "tenant → lejer; landlord → udlejer; family group → familiegruppe; never «husvært» in UI, «lejer» never for the landlord",
+    "to recognize (a photo by AI) → genkende / aflæse (billedet); AI → AI (kunstig intelligens); never «KI»",
+    "bot → bot (WhatsApp-bot, Telegram-bot); name WhatsApp before Telegram when both are listed and the order is free"
+  ]
+}

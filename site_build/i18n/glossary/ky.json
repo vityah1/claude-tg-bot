@@ -1,0 +1,26 @@
+{
+  "language": "Kyrgyz",
+  "register": "Address the user with the formal «Сиз» (сиздин, сизге; imperatives and possessives with -ңыз/-ңиз/-ңуз/-ңүз: тандаңыз, жөнөтүңүз, эсебиңиз), never «сен»; the same form in every string, also in the bot messages; write in Kyrgyz Cyrillic and always use the letters ө, ү, ң (never replace them with о, у, н), use «guillemets» for quotes, a space as the thousands separator and a comma for decimals (1 250,50 сом).",
+  "terms": [
+    "meter → эсептегич (plural эсептегичтер); meter reading, reading → көрсөткүч (plural көрсөткүчтөр), in full «эсептегичтин көрсөткүчү»; the first one → баштапкы көрсөткүч; never «окуу», «өлчөө», «метр», «счетчик»",
+    "to read a meter → эсептегичтин көрсөткүчүн алуу (жазып алуу); to submit a reading to the provider → көрсөткүчтү жөнөтүү / берүү; never «эсептегичти окуу»",
+    "reading history → көрсөткүчтөрдүн тарыхы",
+    "service (one utility at an address: electricity, gas, water, garbage) → кызмат (plural кызматтар); never «тейлөө», «сервис»",
+    "utilities as the name of the app section or a menu item → Эсептегичтер; as a heading about the costs → Электр, газ, суу (in running text also «коммуналдык кызматтар»); never «Утилиталар», «Пайдалуу кызматтар»",
+    "utility bill (what the app calculates from the reading) → электр, газ же суу үчүн төлөм (төлөнө турган сумма); never «фактура», «эсеп-фактура»",
+    "tariff → тариф; price per unit → бирдиктин баасы (1 кВт·с баасы, 1 м³ баасы); fixed monthly fee of a supplier → абоненттик төлөм",
+    "subscription as a tariff type (a fixed amount every month, no meter) → айлык туруктуу сумма; never «жазылуу», «абонемент»",
+    "subscription / plan of the FinMan app itself (Premium) → жазылуу, «Premium» тарифи",
+    "provider → кызмат көрсөтүүчү (жеткирүүчү); electricity or gas grid operator → тармак оператору (электр тармактарынын ишканасы); never «провайдер»",
+    "provider's online account (cabinet) → жеке кабинет",
+    "address (a home whose meters are tracked) → дарек (plural даректер); never «адрес»",
+    "bank statement → банктык көчүрмө (эсептен көчүрмө); transaction → операция (plural операциялар); to import → импорттоо",
+    "expense, expenses → чыгаша, чыгашалар; income → киреше, кирешелер; category → категория (plural категориялар); never mix «чыгаша» with «чыгым» in the same app",
+    "expense tracker → чыгашаларды эсепке алуу / үй бюджети",
+    "fuel receipt → май куюу чеги (күйүүчү майдын чеги); pump display → колонканын таблосу; refuel → май куюу, май куюп алуу",
+    "odometer → одометр, as a value «жүрүшү» (км); cost per km → 1 км үчүн чыгаша (бир километрдин баасы)",
+    "tenant → ижарачы; landlord → үй ээси (ижарага берүүчү); family group → үй-бүлө тобу",
+    "to recognize (a photo by AI) → таануу (сүрөттү таануу); AI → ЖИ (жасалма интеллект); never «ИИ», «AI» in Kyrgyz text",
+    "bot → бот (WhatsApp боту, Telegram боту); name WhatsApp before Telegram when both are listed and the order is free"
+  ]
+}

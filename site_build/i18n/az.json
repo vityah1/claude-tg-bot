@@ -1,0 +1,298 @@
+{
+ "CARD_ABOUT": {
+  "h": "ddaac89d2b0fc035",
+  "t": "telefondan Claude Code sessiyalarını idarə etməyə imkan verir"
+ },
+ "CARD_CTA_GITHUB": {
+  "h": "a4d03a01460ace48",
+  "t": "GitHub-da bax"
+ },
+ "CARD_CTA_LEARN": {
+  "h": "99cd8deec528c2fd",
+  "t": "Ətraflı öyrənin"
+ },
+ "CARD_FEATURE_1": {
+  "h": "e6022beeac575980",
+  "t": "Müxtəlif layihə qovluqlarında paralel sessiyalar — hər biri öz CLAUDE.md, bacarıqları (skills) və MCP serverləri ilə"
+ },
+ "CARD_FEATURE_2": {
+  "h": "e14cb3bdb7742115",
+  "t": "Claude-un interaktiv suallarına və icazə sorğularına düymələrlə cavab verin"
+ },
+ "CARD_FEATURE_3": {
+  "h": "d441de7aa1c43c16",
+  "t": "Claude Code-un daxili remote control funksiyası təşkilatın siyasəti ilə söndürüldükdə də işləyir"
+ },
+ "CARD_FEATURE_4": {
+  "h": "c941769691e9dc4f",
+  "t": "Dəqiq kontekst, 5 saatlıq və 7 günlük limitlər və sessiyanın dəyəri — heç bir token xərcləmədən"
+ },
+ "CARD_FEATURE_5": {
+  "h": "aabc1c6ca9da70b9",
+  "t": "Telefondan göndərilən fotolar, albomlar və PDF-lər sessiyaya fayl kimi çatır"
+ },
+ "CARD_FEATURE_6": {
+  "h": "15921f5332be2c4a",
+  "t": "Telefondan başlanmış sessiya tarixçəsini Sizin kompüterinizdə saxlayır: onu sonra geri qaytara bilərsiniz və ya Claude tətbiqinə köçürüb geri gətirə bilərsiniz"
+ },
+ "CARD_TAGLINE": {
+  "h": "02ea3e9823c5b653",
+  "t": "Claude Code sessiyalarınızı Telegram-dan idarə edin — Linux və WSL üçün dispetçer"
+ },
+ "CARD_TITLE": {
+  "h": "fa22025178b11f3b",
+  "t": "claude-tg-bot"
+ },
+ "FOOTER_COPY": {
+  "h": "b4f4e3a28885213c",
+  "t": "© 2026 VHWorx"
+ },
+ "FOOTER_PRIVACY": {
+  "h": "f7bc4fbf6ba26695",
+  "t": "Məxfilik siyasəti"
+ },
+ "FOOTER_REFUND": {
+  "h": "bbc9e30bd218c2ea",
+  "t": "Geri qaytarma siyasəti"
+ },
+ "FOOTER_TERMS": {
+  "h": "e1d50f682984c715",
+  "t": "Xidmət şərtləri"
+ },
+ "LANGS_LABEL": {
+  "h": "40b5cfd4f4f99193",
+  "t": "Bu səhifə digər dillərdə:"
+ },
+ "PAGE_COMPARE_1_DESC": {
+  "h": "a1cfcacd08467462",
+  "t": "Satıcı tərəfində heç nə aktivləşdirilməli deyil. Bot kompüterinizdə artıq quraşdırılmış Claude Code CLI ilə işləyir, ona görə də təşkilatın siyasəti daxili kanalları söndürdükdə belə işləməyə davam edir — və rəsmi müştərilərin sonradan nə edəcəyindən asılı olmayaraq eyni şəkildə işləyir."
+ },
+ "PAGE_COMPARE_1_TITLE": {
+  "h": "1b90b67b0581bc89",
+  "t": "Daxili remote control əvəzinə"
+ },
+ "PAGE_COMPARE_2_DESC": {
+  "h": "26066218ea42bbef",
+  "t": "Telefonda terminal tətbiqi sessiyaya çata bilər, lakin vurğulanmış variantlı dialoq pəncərəsinə kiçik klaviaturada cavab vermək məhz burada çətinləşir. Burada variantlar düymələrə çevrilir, geniş diaqram sətri bölmək əvəzinə yan tərəfə sürüşür, Claude-un cavabı isə təmiz, formatlaşdırılmış mətn kimi gəlir."
+ },
+ "PAGE_COMPARE_2_TITLE": {
+  "h": "44ca40ef649ae55a",
+  "t": "Telefondan SSH əvəzinə"
+ },
+ "PAGE_COMPARE_3_DESC": {
+  "h": "859f918b2416603d",
+  "t": "API-obertka modellə əlaqə qurur; claude-tg-bot isə Sizin Claude Code-unuzu idarə edir. Eyni iş qovluğu, eyni CLAUDE.md, bacarıqlar (skills), MCP serverləri və icazə qaydaları, eyni abunəlik kvotası — və telefondan başladılmış sessiya tarixçəsini diskdə saxlayır, ona görə onu geri qaytara və ya Claude tətbiqində davam etdirə bilərsiniz."
+ },
+ "PAGE_COMPARE_3_TITLE": {
+  "h": "e2902f93f4a911d0",
+  "t": "Yalnız API-ni çağıran bot-obertka əvəzinə"
+ },
+ "PAGE_COMPARE_HEADING": {
+  "h": "e14088a6d03df3bd",
+  "t": "Alternativlərdən fərqi"
+ },
+ "PAGE_COMPARE_INTRO": {
+  "h": "67a0729e52071397",
+  "t": "İnsanların bunun əvəzinə müraciət etdiyi üç şey və burada nə dəyişir."
+ },
+ "PAGE_CTA_GITHUB": {
+  "h": "0e7eed36e1331399",
+  "t": "GitHub-da baxın"
+ },
+ "PAGE_CTA_INSTALL": {
+  "h": "e7a20805f48cc94b",
+  "t": "Bir əmrlə quraşdırın"
+ },
+ "PAGE_FEATURE_1": {
+  "h": "be1f45f86fbe93b1",
+  "t": "İnteraktiv suallar və alət icazəsi sorğuları düymələrlə gəlir, çoxaddımlı dialoqlar isə hər dəfə bir sual ilə"
+ },
+ "PAGE_FEATURE_10": {
+  "h": "08bca2c0d92c8286",
+  "t": "Standart olaraq ingilis və ukrayna dilində interfeys, <code>/lang</code> əmri ilə yenidən başlatmadan dəyişdirilir"
+ },
+ "PAGE_FEATURE_11": {
+  "h": "e613795b8d3e710e",
+  "t": "Bütün söhbəti yönləndirin — o, Claude-a mesaj-mesaj deyil, bir sorğu kimi çatır: hər sətirdə kimin yazdığı göstərilir, əlavələr isə gəldikləri sətirlə bağlı qalır"
+ },
+ "PAGE_FEATURE_2": {
+  "h": "7ddbff542e34c125",
+  "t": "İstənilən layihə qovluğunda sessiya başlayın — qovluqların siyahısı Sizin öz sessiya tarixçənizdən götürülür, heç vaxt koda sabit yazılmır"
+ },
+ "PAGE_FEATURE_3": {
+  "h": "cd746b40a8d4806c",
+  "t": "Model, düşünmə səviyyəsi və icazə rejimi birbaşa sessiya kartından dəyişdirilir"
+ },
+ "PAGE_FEATURE_4": {
+  "h": "1d230162315cfede",
+  "t": "Kontekstin dəqiq istifadəsi, 5 saatlıq və 7 günlük limitlər və sessiyanın dəyəri — <code>/usage</code> bunları dərhal göstərir və heç bir tokeni xərcləmir"
+ },
+ "PAGE_FEATURE_5": {
+  "h": "34b9189acafe9d49",
+  "t": "Kontekst və limit həddlərində avtomatik xəbərdarlıqlar — sessiya xəbərdarlıq olmadan limitə çatmır"
+ },
+ "PAGE_FEATURE_6": {
+  "h": "fe71ff15bc980aa6",
+  "t": "Çata göndərilən fotolar, albomlar və PDF-lər saxlanılır və Claude-a fayl yolu kimi ötürülür"
+ },
+ "PAGE_FEATURE_7": {
+  "h": "a850a8541da805fe",
+  "t": "Terminalda işə saldığınız sessiyalar da tarixçədədir və onları telefondan geri qaytara bilərsiniz"
+ },
+ "PAGE_FEATURE_8": {
+  "h": "335736ff91ee5d7b",
+  "t": "Bağlanmış sessiyalar resume ilə geri qayıdır; <code>/clear</code>-dan sonra bot yeni sessiya ID-sini özü izləyir"
+ },
+ "PAGE_FEATURE_9": {
+  "h": "806ecbbbdf0b7c08",
+  "t": "Heç bir xəta səssiz qalmır: işləyicidə və ya izləmə döngüsündəki xəta jurnalda basdırılmır, söhbətə göndərilir"
+ },
+ "PAGE_HERO_LEAD": {
+  "h": "6bfeb8f750a4f64c",
+  "t": "claude-tg-bot Sizin öz Linux və ya WSL kompüterinizdə işləyir və rəsmi Claude Agent SDK vasitəsilə real Claude Code sessiyalarını idarə edir. Telefondan Siz bütün sessiyaları görürsünüz, istənilən layihə qovluğunda yenilərini başladırsınız, bağlanmışları geri qaytarırsınız — və ən əsası, Claude-un interaktiv suallarına düymələrlə cavab verirsiniz."
+ },
+ "PAGE_HERO_TITLE": {
+  "h": "3fdfa3ad7effd1a8",
+  "t": "Claude Code sessiyalarınız Telegram-dan idarə olunur"
+ },
+ "PAGE_LINKS_HEADING": {
+  "h": "75479733485385cf",
+  "t": "Bağlantılar"
+ },
+ "PAGE_LINK_CLAUDE_DESC": {
+  "h": "51b4423261bf70b4",
+  "t": "Bot tərəfindən idarə olunan CLI — tələb olunur və ayrıca quraşdırılır"
+ },
+ "PAGE_LINK_CLAUDE_TITLE": {
+  "h": "2cf2c5ccce56ced8",
+  "t": "Claude Code"
+ },
+ "PAGE_LINK_INSTALL_DESC": {
+  "h": "17a2aa24648af86a",
+  "t": "Repozitoriyanı klonlayın, ./install.sh skriptini işə salın, iki suala cavab verin"
+ },
+ "PAGE_LINK_INSTALL_TITLE": {
+  "h": "a4c4b497f41206d4",
+  "t": "Tez başlanğıc"
+ },
+ "PAGE_LINK_ISSUES_DESC": {
+  "h": "c64346304e552e52",
+  "t": "Xəta barədə məlumat verin və ya funksiya təklif edin — töhfələr xoş qarşılanır"
+ },
+ "PAGE_LINK_ISSUES_TITLE": {
+  "h": "90de2f2136b6bc22",
+  "t": "Problemlər və ideyalar"
+ },
+ "PAGE_LINK_LANG_DESC": {
+  "h": "61e3f493190ffe93",
+  "t": "Yeni interfeys dili üçün heç Python lazım deyil — yalnız tərcümə faylı kifayətdir"
+ },
+ "PAGE_LINK_LANG_TITLE": {
+  "h": "e3a92939556f4e01",
+  "t": "Dil əlavə edin"
+ },
+ "PAGE_LINK_LICENSE_DESC": {
+  "h": "9329fa773081e554",
+  "t": "İstifadə edin, dəyişdirin, paylayın — tələb olunan yalnız müəllifliyin göstərilməsidir"
+ },
+ "PAGE_LINK_LICENSE_TITLE": {
+  "h": "b44f9ed8f7094269",
+  "t": "MIT lisenziyası"
+ },
+ "PAGE_LINK_REPO_DESC": {
+  "h": "9086f15f6b2252f7",
+  "t": "Tam sənədləşməni və quraşdırma skriptini ehtiva edən repozitoriya"
+ },
+ "PAGE_LINK_REPO_TITLE": {
+  "h": "771c1068604f38a6",
+  "t": "Mənbə kodu"
+ },
+ "PAGE_META_DESCRIPTION": {
+  "h": "b2b1a4b550f80421",
+  "t": "Linux və WSL üçün Claude Code sessiyalarının açıq mənbəli Telegram dispetçeri: Claude-un suallarına düymələrlə cavab verin, paralel sessiyalar açın, kontekst və limitlərə baxın. MIT."
+ },
+ "PAGE_META_TITLE": {
+  "h": "ec32d03689518e98",
+  "t": "claude-tg-bot — Claude Code sessiyalarını Telegramdan idarə edin"
+ },
+ "PAGE_REQ_1": {
+  "h": "b013f8e8828593af",
+  "t": "systemd istifadəçi sessiyası olan Linux və ya WSL — yerli Windows işləmir, çünki bot və onun sessiya hostu systemd istifadəçi vahidləri kimi işləyir"
+ },
+ "PAGE_REQ_2": {
+  "h": "e57ca29c17f9d891",
+  "t": "Quraşdırılmış və daxil olunmuş Claude Code və Python 3.12 və ya daha yeni versiya — qalanını quraşdırıcı həll edir"
+ },
+ "PAGE_REQ_3": {
+  "h": "d8961f9fa64474aa",
+  "t": "@BotFather-dən bot tokeni — quraşdırıcı onu dərhal yoxlayır, buna görə səhv bir neçə saniyədə aşkar olunur"
+ },
+ "PAGE_REQ_4": {
+  "h": "fd201afb0f6f0c50",
+  "t": "Başqa heç nə lazım deyil: server, əlavə hesab və abunəlik yoxdur. MIT lisenziyası altında və pulsuzdur — artıq ödədiyiniz Claude Code abunəliyi ilə işləyir."
+ },
+ "PAGE_REQ_HEADING": {
+  "h": "747ea4a8b6bcd3fe",
+  "t": "Nə lazımdır"
+ },
+ "PAGE_REQ_INTRO": {
+  "h": "2024614e55c53ca7",
+  "t": "Bir skript bütün quraşdırmanı edir və nəticənin işlədiyini Telegramda sizə mesaj göndərməklə təsdiqləyir. Onu yenidən işə salmaq yeniləmə yoludur."
+ },
+ "PAGE_WHAT_HEADING": {
+  "h": "83c7f9c96277c493",
+  "t": "Nə əldə edirsiniz"
+ },
+ "PAGE_WHAT_INTRO": {
+  "h": "d4695179340070a4",
+  "t": "Aşağıdakıların hamısı adi Telegram söhbətindən işləyir — telefona heç bir tətbiq quraşdırmaq lazım deyil."
+ },
+ "PAGE_WHY_HEADING": {
+  "h": "2a271ffb31979d5a",
+  "t": "Bu nə üçündür"
+ },
+ "PAGE_WHY_P1": {
+  "h": "699ad9a0b855a7ca",
+  "t": "Claude Code ən yaxşı işini öz repozitoriyanızın daxilində göstərir: həmin layihənin CLAUDE.md faylı, bacarıqları (skills), MCP serverləri, icazə qaydaları ilə. Burada başlatdığınız hər sessiya kompüterinizdəki real qovluqda, bütün bunlar artıq hazır olaraq işləyən sessiyadır — quruluşunuz haqqında heç nə bilməyən ayrıca söhbət deyil."
+ },
+ "PAGE_WHY_P2": {
+  "h": "b2f26ff3a7a96217",
+  "t": "Sessiyalar paralel və müstəqil işləyir. Bir layihədə tapşırıq başladıb, sonra başqa layihəni açmaq birinci sessiyanı dayandırmır — o, işləməyə davam edir və cavabı öz adı ilə etiketlənmiş şəkildə gəlir. Gündəlik ssenari budur: bir repozitoriyada uzun refaktorinq gedərkən, başqasında kiçik düzəlişi nəzərdən keçirmək."
+ },
+ "PAGE_WHY_P3": {
+  "h": "4fc87b9ad97a2a6b",
+  "t": "Və o, məhz ona görə yaranıb ki, daxili kanallar — <code>--remote-control</code>, <code>--channels</code> — bir çox korporativ hesablarda təşkilatın siyasəti ilə söndürülüb. Onlar mövcud olan yerlərdə işləmək üçün tamamilə yaxşı vasitədir. Onlar olmayan yerlərdə isə bu, yeganə yoldur: satıcı tərəfində heç nəyi aktivləşdirmək lazım deyil, çünki iş rəsmi Claude Agent SDK və artıq sahib olduğunuz Claude Code vasitəsilə gedir."
+ },
+ "WHATS_NEW": {
+  "h": "8c14b818a2567033",
+  "t": "Yeniliklər"
+ },
+ "WN_BACK": {
+  "h": "44a0e1c16311d5ca",
+  "t": "← claude-tg-bot haqqında"
+ },
+ "WN_EMPTY": {
+  "h": "6295bfd5d3bdf365",
+  "t": "Hələlik yeniləmə yoxdur."
+ },
+ "WN_LEAD": {
+  "h": "e309605110e5a721",
+  "t": "Yeni imkanlar və dəyişikliklər, ən yenilər əvvəldə."
+ },
+ "WN_META_DESCRIPTION": {
+  "h": "eb8294b0f1aa5b1f",
+  "t": "claude-tg-bot-da yeni imkanlar və dəyişikliklər — Claude Code sessiyaları üçün Telegram dispetçeri."
+ },
+ "WN_META_TITLE": {
+  "h": "8fead0ec94e03da1",
+  "t": "claude-tg-bot-da nə yenidir"
+ },
+ "WN_MONTHS": {
+  "h": "92f38514c97c90c9",
+  "t": "yanvar,fevral,mart,aprel,may,iyun,iyul,avqust,sentyabr,oktyabr,noyabr,dekabr"
+ },
+ "WN_RSS": {
+  "h": "2930ced04937c16d",
+  "t": "RSS lenti"
+ }
+}

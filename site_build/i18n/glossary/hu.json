@@ -1,0 +1,26 @@
+{
+  "language": "Hungarian",
+  "register": "Address the user with informal «te» (küldd, válaszd, a te …), never «Ön/maga»; the same form in every string, also in the bot messages.",
+  "terms": [
+    "meter → mérőóra; meter reading, reading → mérőállás (plural mérőállások); the first one → kezdő mérőállás; never «leolvasás» as the value, never «mérés»",
+    "to read a meter → leolvasni a mérőórát; to submit a reading → mérőállást bejelenteni / diktálni",
+    "reading history → előzmények",
+    "service (one utility at an address: electricity, gas, water, garbage) → közmű (plural közművek); never «szolgáltatás» for this",
+    "utilities as the name of the app section or a menu item → Rezsi; as a heading about the costs → Rezsi (áram, gáz, víz)",
+    "utility bill → rezsiszámla (számla)",
+    "tariff → díjszabás; price per unit → egységár; fixed monthly fee → alapdíj",
+    "subscription as a tariff type (a fixed amount every month, no meter) → havi fix összeg; never «előfizetés» for this",
+    "subscription / plan of the FinMan app itself (Premium) → előfizetés, Premium csomag",
+    "provider → szolgáltató",
+    "provider's online account (cabinet) → online ügyfélszolgálat (ügyfélfiók)",
+    "address (a home whose meters are tracked) → cím",
+    "bank statement → bankszámlakivonat (kivonat); transaction → tranzakció; to import → importálni",
+    "expense, expenses → kiadás, kiadások; income → bevétel, bevételek; category → kategória",
+    "expense tracker → kiadáskövető, háztartási költségvetés",
+    "fuel receipt → tankolási blokk; pump display → kútkijelző; refuel → tankolás, tankolni",
+    "odometer → kilométer-számláló, as a value «kilométeróra-állás»; cost per km → kilométerenkénti költség",
+    "tenant → bérlő; landlord → bérbeadó; family group → családi csoport",
+    "to recognize (a photo by AI) → felismerni; AI → MI",
+    "bot → bot; name WhatsApp before Telegram when both are listed and the order is free"
+  ]
+}

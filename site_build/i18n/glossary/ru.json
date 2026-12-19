@@ -1,0 +1,27 @@
+{
+  "language": "Russian",
+  "register": "Address the user with «вы» (lowercase, вас, ваш), never «ты»; the same form in every string, also in the bot messages.",
+  "terms": [
+    "meter → счётчик; meter reading, reading → показания (plural, «показания счётчика»); one reading as a record → показание; the first one → начальные показания; never «чтение», «замер»",
+    "to read a meter → снять показания; to submit a reading → передать показания",
+    "reading history → история показаний",
+    "service (one utility at an address: electricity, gas, water, garbage) → услуга (plural услуги)",
+    "utilities as the name of the app section or a menu item → Коммунальные; as a heading about the costs → Коммунальные услуги; never «Утилиты»",
+    "utility bill → счёт за коммунальные услуги, квитанция",
+    "tariff → тариф; price per unit → цена за единицу; fixed monthly fee → абонплата",
+    "subscription as a tariff type (a fixed amount every month, no meter) → абонплата; never «подписка» for this",
+    "subscription / plan of the FinMan app itself (Premium) → подписка, тариф Premium",
+    "provider → поставщик; grid operator → облэнерго, сетевая компания",
+    "provider's online account (cabinet) → личный кабинет",
+    "address (a home whose meters are tracked) → адрес",
+    "bank statement → банковская выписка (выписка); transaction → операция; to import → импортировать",
+    "expense, expenses → расход, расходы; income → доход, доходы; category → категория",
+    "expense tracker → учёт расходов, трекер расходов",
+    "fuel receipt → чек с заправки; pump display → табло колонки; refuel → заправка, заправиться",
+    "odometer → одометр, as a value «пробег»; cost per km → стоимость километра",
+    "tenant → арендатор, жилец; landlord → арендодатель; family group → семейная группа",
+    "to recognize (a photo by AI) → распознать; AI → ИИ",
+    "write «ё» where it belongs (счётчик, учёт)",
+    "bot → bot; name WhatsApp before Telegram when both are listed and the order is free"
+  ]
+}

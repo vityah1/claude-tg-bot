@@ -1,0 +1,12 @@
+date = 2026-11-24
+kind = "change"
+audience = "both"
+social = "no"
+
+[en]
+title = "Sessions run through the Claude Agent SDK"
+body = "The bot now holds sessions through the official Claude Agent SDK, so tmux is no longer needed. Questions, permissions and plans arrive as data, and a new Claude Code release does not break the buttons."
+
+[uk]
+title = "Сесії працюють через Claude Agent SDK"
+body = "Бот тепер тримає сесії через офіційний Claude Agent SDK, тож tmux більше не потрібен. Питання, дозволи й плани приходять як дані, і новий випуск Claude Code не ламає кнопки."

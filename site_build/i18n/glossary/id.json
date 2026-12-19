@@ -1,0 +1,26 @@
+{
+  "language": "Indonesian",
+  "register": "Address the user with the polite-neutral «Anda», always capitalized (akun Anda, tagihan Anda), with plain imperatives (kirim, pilih, masukkan, unggah), never «kamu», «-mu», «kau», «lo/gue» or «Bapak/Ibu»; the same form in every string, also in the bot messages. Spelling follows EYD V; money as «Rp1.250.000» (no space after Rp, dot for thousands, comma for decimals: 1.234,56 kWh).",
+  "terms": [
+    "meter → meteran (meteran listrik, meteran air, meteran gas); meter reading, reading → stand meter or angka meter (the number shown); the first one → stand awal (the latest → stand akhir); never «pembacaan», «bacaan», «pengukuran», «nilai meter»",
+    "to read a meter → mencatat meteran / baca meter; to submit a reading to the provider → kirim stand meter / laporkan angka meter (as in PLN Mobile «Baca Meter Mandiri»)",
+    "reading history → riwayat stand meter (short: Riwayat); never «sejarah»",
+    "service (one utility at an address: electricity, gas, water, garbage) → layanan (no plural form: «3 layanan»); never «servis», «jasa», «layanan pelanggan»",
+    "utilities as the name of the app section or a menu item → Meteran; as a heading about the costs → Listrik, gas, air; never «Utilitas», «Fasilitas», «Keperluan rumah»",
+    "utility bill (what the app calculates from the reading) → tagihan listrik, gas, atau air (tagihan); never «faktur», «nota», «tagihan utilitas»",
+    "tariff → tarif; price per unit → tarif per kWh / harga per m³ (generic: harga satuan); fixed monthly fee of a supplier → biaya beban (electricity) / abonemen (water, gas)",
+    "subscription as a tariff type (a fixed amount every month, no meter) → jumlah tetap per bulan; never «langganan», «abonemen», «berlangganan»",
+    "subscription / plan of the FinMan app itself (Premium) → langganan Premium, paket Premium",
+    "provider → penyedia (penyedia listrik, PDAM for water, PGN for gas as real examples); grid operator → operator jaringan; never «provider» (reads as a mobile operator), «pemasok»",
+    "provider's online account (cabinet) → akun pelanggan (in the provider's app or website); never «kabinet», «kantor pribadi»",
+    "address (a home whose meters are tracked) → alamat",
+    "bank statement → mutasi rekening (the file/document: rekening koran, e-Statement); transaction → transaksi; to import → impor (button «Impor», sentence «mengimpor»); never «pernyataan bank»",
+    "expense, expenses → pengeluaran; income → pemasukan; category → kategori; never «biaya» for an expense entry, «penghasilan» for an income entry",
+    "expense tracker → aplikasi catatan keuangan / pencatat pengeluaran (as people search it: «aplikasi keuangan»); never «pelacak pengeluaran»",
+    "fuel receipt → struk BBM (struk bensin); pump display → layar pompa SPBU; refuel → isi bensin / pengisian BBM; never «pengisian bahan bakar ulang»",
+    "odometer → odometer, as a value «angka odometer» / «jarak tempuh»; cost per km → biaya per km",
+    "tenant → penyewa; landlord → pemilik rumah (for a room: pemilik kos); family group → grup keluarga",
+    "to recognize (a photo by AI) → mengenali (button: «Kenali»); AI → AI (in full: kecerdasan buatan); never «KB»",
+    "bot → bot (bot WhatsApp, bot Telegram); name WhatsApp before Telegram when both are listed and the order is free"
+  ]
+}

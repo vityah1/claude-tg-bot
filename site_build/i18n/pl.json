@@ -1,0 +1,298 @@
+{
+ "CARD_ABOUT": {
+  "h": "ddaac89d2b0fc035",
+  "t": "pozwala sterować sesjami Claude Code z telefonu"
+ },
+ "CARD_CTA_GITHUB": {
+  "h": "a4d03a01460ace48",
+  "t": "Zobacz na GitHub"
+ },
+ "CARD_CTA_LEARN": {
+  "h": "99cd8deec528c2fd",
+  "t": "Dowiedz się więcej"
+ },
+ "CARD_FEATURE_1": {
+  "h": "e6022beeac575980",
+  "t": "Równoległe sesje w różnych folderach projektów — każda z własnym CLAUDE.md, skillami i serwerami MCP"
+ },
+ "CARD_FEATURE_2": {
+  "h": "e14cb3bdb7742115",
+  "t": "Odpowiadaj na interaktywne pytania Claude i prośby o uprawnienia przyciskami"
+ },
+ "CARD_FEATURE_3": {
+  "h": "d441de7aa1c43c16",
+  "t": "Działa, gdy wbudowany remote control Claude Code jest wyłączony przez politykę organizacji"
+ },
+ "CARD_FEATURE_4": {
+  "h": "c941769691e9dc4f",
+  "t": "Dokładny kontekst, limity 5-godzinny i 7-dniowy oraz koszt sesji — bez zużywania ani jednego tokena"
+ },
+ "CARD_FEATURE_5": {
+  "h": "aabc1c6ca9da70b9",
+  "t": "Zdjęcia, albumy i pliki PDF wysłane z telefonu trafiają do sesji jako pliki"
+ },
+ "CARD_FEATURE_6": {
+  "h": "15921f5332be2c4a",
+  "t": "Sesja uruchomiona z telefonu zachowuje historię na Twojej maszynie: możesz ją wznowić później albo przenieść do aplikacji Claude i z powrotem"
+ },
+ "CARD_TAGLINE": {
+  "h": "02ea3e9823c5b653",
+  "t": "Steruj sesjami Claude Code z Telegrama — dyspozytor dla Linuksa i WSL"
+ },
+ "CARD_TITLE": {
+  "h": "fa22025178b11f3b",
+  "t": "claude-tg-bot"
+ },
+ "FOOTER_COPY": {
+  "h": "b4f4e3a28885213c",
+  "t": "© 2026 VHWorx"
+ },
+ "FOOTER_PRIVACY": {
+  "h": "f7bc4fbf6ba26695",
+  "t": "Polityka prywatności"
+ },
+ "FOOTER_REFUND": {
+  "h": "bbc9e30bd218c2ea",
+  "t": "Polityka zwrotów"
+ },
+ "FOOTER_TERMS": {
+  "h": "e1d50f682984c715",
+  "t": "Warunki korzystania z usługi"
+ },
+ "LANGS_LABEL": {
+  "h": "40b5cfd4f4f99193",
+  "t": "Ta strona w innych językach:"
+ },
+ "PAGE_COMPARE_1_DESC": {
+  "h": "a1cfcacd08467462",
+  "t": "Nic nie trzeba włączać po stronie dostawcy. Bot łączy się z interfejsem CLI Claude Code zainstalowanym już na Twoim komputerze, więc działa dalej, gdy polityka organizacji wyłącza wbudowane kanały — i działa tak samo, bez względu na to, co zrobią oficjalne klienty dalej."
+ },
+ "PAGE_COMPARE_1_TITLE": {
+  "h": "1b90b67b0581bc89",
+  "t": "Zamiast wbudowanego zdalnego sterowania"
+ },
+ "PAGE_COMPARE_2_DESC": {
+  "h": "26066218ea42bbef",
+  "t": "Aplikacja terminalowa na telefonie może połączyć się z sesją, ale odpowiedź na pytanie z podświetloną opcją na malutkiej klawiaturze to miejsce, w którym wszystko się sypie. Tutaj opcje stają się przyciskami, szeroki diagram przewija się w bok zamiast się zawijać, a odpowiedź Claude'a przychodzi jako czysty, sformatowany tekst."
+ },
+ "PAGE_COMPARE_2_TITLE": {
+  "h": "44ca40ef649ae55a",
+  "t": "Zamiast SSH z telefonu"
+ },
+ "PAGE_COMPARE_3_DESC": {
+  "h": "859f918b2416603d",
+  "t": "Bot-wrapper komunikuje się z modelem; claude-tg-bot steruje Twoim Claude Code. Ten sam katalog roboczy, ten sam CLAUDE.md, skille, serwery MCP i reguły uprawnień, ta sama pula subskrypcji — a sesja uruchomiona z telefonu zachowuje historię na dysku, więc możesz ją wznowić albo kontynuować w aplikacji Claude."
+ },
+ "PAGE_COMPARE_3_TITLE": {
+  "h": "e2902f93f4a911d0",
+  "t": "Zamiast nakładki na API"
+ },
+ "PAGE_COMPARE_HEADING": {
+  "h": "e14088a6d03df3bd",
+  "t": "Porównanie z alternatywami"
+ },
+ "PAGE_COMPARE_INTRO": {
+  "h": "67a0729e52071397",
+  "t": "Trzy rozwiązania, po które ludzie zwykle sięgają zamiast tego, i co się tu zmienia."
+ },
+ "PAGE_CTA_GITHUB": {
+  "h": "0e7eed36e1331399",
+  "t": "Zobacz na GitHub"
+ },
+ "PAGE_CTA_INSTALL": {
+  "h": "e7a20805f48cc94b",
+  "t": "Instalacja jednym poleceniem"
+ },
+ "PAGE_FEATURE_1": {
+  "h": "be1f45f86fbe93b1",
+  "t": "Pytania interaktywne i prośby o uprawnienia do narzędzi przychodzą jako przyciski, a wieloetapowe dialogi po jednym pytaniu naraz"
+ },
+ "PAGE_FEATURE_10": {
+  "h": "08bca2c0d92c8286",
+  "t": "Interfejs po angielsku i ukraińsku od razu, przełączysz go poleceniem <code>/lang</code> bez ponownego uruchamiania"
+ },
+ "PAGE_FEATURE_11": {
+  "h": "e613795b8d3e710e",
+  "t": "Prześlij całą rozmowę, a trafi do Claude jednym promptem, a nie wiadomość po wiadomości. Każdy wiersz wskazuje, kto go napisał, a załączniki pozostają przypisane do wiersza, w którym się pojawiły"
+ },
+ "PAGE_FEATURE_2": {
+  "h": "7ddbff542e34c125",
+  "t": "Uruchom sesję w dowolnym folderze projektu. Lista katalogów pochodzi z historii Twoich własnych sesji, a nie jest wpisana na sztywno w kodzie"
+ },
+ "PAGE_FEATURE_3": {
+  "h": "cd746b40a8d4806c",
+  "t": "Model, poziom wysiłku i tryb uprawnień przełączysz prosto z karty sesji"
+ },
+ "PAGE_FEATURE_4": {
+  "h": "1d230162315cfede",
+  "t": "Dokładne wykorzystanie kontekstu, limity 5-godzinny i 7-dniowy oraz koszt sesji — <code>/usage</code> pokazuje je od razu i nie zużywa tokenów"
+ },
+ "PAGE_FEATURE_5": {
+  "h": "34b9189acafe9d49",
+  "t": "Automatyczne ostrzeżenia przy progach kontekstu i limitów, żeby sesja nie trafiła w ścianę bez zapowiedzi"
+ },
+ "PAGE_FEATURE_6": {
+  "h": "fe71ff15bc980aa6",
+  "t": "Zdjęcia, albumy i pliki PDF wysłane na czat są zapisywane i przekazywane Claude jako ścieżki do plików"
+ },
+ "PAGE_FEATURE_7": {
+  "h": "a850a8541da805fe",
+  "t": "Sesje, które uruchamiałeś w terminalu, też są w historii i możesz je wznowić z telefonu"
+ },
+ "PAGE_FEATURE_8": {
+  "h": "335736ff91ee5d7b",
+  "t": "Zamknięte sesje wracają przez resume, a po <code>/clear</code> bot sam przechodzi na nowe id sesji"
+ },
+ "PAGE_FEATURE_9": {
+  "h": "806ecbbbdf0b7c08",
+  "t": "Żaden błąd nie zostaje po cichu: wyjątek w obsłudze albo w pętli obserwatora trafia na czat, a nie chowa się w logu"
+ },
+ "PAGE_HERO_LEAD": {
+  "h": "6bfeb8f750a4f64c",
+  "t": "claude-tg-bot działa na Twojej maszynie z Linuksem lub WSL i steruje prawdziwymi sesjami Claude Code przez oficjalny Claude Agent SDK. Z telefonu widzisz wszystkie sesje, uruchamiasz nowe w dowolnym folderze projektu, wznawiasz zamknięte — a przede wszystkim odpowiadasz na interaktywne pytania Claude przyciskami."
+ },
+ "PAGE_HERO_TITLE": {
+  "h": "3fdfa3ad7effd1a8",
+  "t": "Twoje sesje Claude Code sterowane z Telegrama"
+ },
+ "PAGE_LINKS_HEADING": {
+  "h": "75479733485385cf",
+  "t": "Odnośniki"
+ },
+ "PAGE_LINK_CLAUDE_DESC": {
+  "h": "51b4423261bf70b4",
+  "t": "Narzędzie CLI, którym steruje bot. Wymagane, instalowane osobno"
+ },
+ "PAGE_LINK_CLAUDE_TITLE": {
+  "h": "2cf2c5ccce56ced8",
+  "t": "Claude Code"
+ },
+ "PAGE_LINK_INSTALL_DESC": {
+  "h": "17a2aa24648af86a",
+  "t": "Sklonuj repozytorium, uruchom ./install.sh, odpowiedz na dwa pytania"
+ },
+ "PAGE_LINK_INSTALL_TITLE": {
+  "h": "a4c4b497f41206d4",
+  "t": "Szybki start"
+ },
+ "PAGE_LINK_ISSUES_DESC": {
+  "h": "c64346304e552e52",
+  "t": "Zgłoś błąd lub zaproponuj funkcję. Wkład w projekt jest mile widziany"
+ },
+ "PAGE_LINK_ISSUES_TITLE": {
+  "h": "90de2f2136b6bc22",
+  "t": "Zgłoszenia i pomysły"
+ },
+ "PAGE_LINK_LANG_DESC": {
+  "h": "61e3f493190ffe93",
+  "t": "Nowy język interfejsu nie wymaga wcale Pythona, wystarczy plik tłumaczenia"
+ },
+ "PAGE_LINK_LANG_TITLE": {
+  "h": "e3a92939556f4e01",
+  "t": "Dodaj język"
+ },
+ "PAGE_LINK_LICENSE_DESC": {
+  "h": "9329fa773081e554",
+  "t": "Używaj, zmieniaj, rozpowszechniaj. Wymagane jest tylko zachowanie informacji o autorze"
+ },
+ "PAGE_LINK_LICENSE_TITLE": {
+  "h": "b44f9ed8f7094269",
+  "t": "Licencja MIT"
+ },
+ "PAGE_LINK_REPO_DESC": {
+  "h": "9086f15f6b2252f7",
+  "t": "Repozytorium z pełną dokumentacją i skryptem instalacyjnym"
+ },
+ "PAGE_LINK_REPO_TITLE": {
+  "h": "771c1068604f38a6",
+  "t": "Kod źródłowy"
+ },
+ "PAGE_META_DESCRIPTION": {
+  "h": "b2b1a4b550f80421",
+  "t": "Telegram-dyspozytor sesji Claude Code z otwartym kodem dla Linuksa i WSL: odpowiadaj na pytania Claude przyciskami, prowadź równoległe sesje, śledź kontekst i limity. Licencja MIT."
+ },
+ "PAGE_META_TITLE": {
+  "h": "ec32d03689518e98",
+  "t": "claude-tg-bot — zarządzaj sesjami Claude Code z Telegrama"
+ },
+ "PAGE_REQ_1": {
+  "h": "b013f8e8828593af",
+  "t": "Linux lub WSL z sesją użytkownika systemd — natywny Windows nie zadziała, bo bot i jego host sesji działają jako jednostki użytkownika systemd"
+ },
+ "PAGE_REQ_2": {
+  "h": "e57ca29c17f9d891",
+  "t": "Zainstalowany Claude Code z zalogowanym kontem oraz Python 3.12 lub nowszy — resztą zajmie się instalator"
+ },
+ "PAGE_REQ_3": {
+  "h": "d8961f9fa64474aa",
+  "t": "Token bota od @BotFather — instalator sprawdza go od razu, więc błąd w znaku wykryje się w ciągu kilku sekund"
+ },
+ "PAGE_REQ_4": {
+  "h": "fd201afb0f6f0c50",
+  "t": "Nic więcej: bez serwera, bez dodatkowego konta i bez subskrypcji. Licencja MIT, za darmo — działa na subskrypcji Claude Code, za którą już płacisz."
+ },
+ "PAGE_REQ_HEADING": {
+  "h": "747ea4a8b6bcd3fe",
+  "t": "Czego potrzebujesz"
+ },
+ "PAGE_REQ_INTRO": {
+  "h": "2024614e55c53ca7",
+  "t": "Jeden skrypt przeprowadza całą instalację i potwierdza, że się udała, wysyłając Ci wiadomość w Telegramie. Ponowne uruchomienie skryptu jest także sposobem na aktualizację."
+ },
+ "PAGE_WHAT_HEADING": {
+  "h": "83c7f9c96277c493",
+  "t": "Co zyskujesz"
+ },
+ "PAGE_WHAT_INTRO": {
+  "h": "d4695179340070a4",
+  "t": "Wszystko poniżej działa ze zwykłego czatu w Telegramie — nie musisz instalować żadnej aplikacji na telefonie."
+ },
+ "PAGE_WHY_HEADING": {
+  "h": "2a271ffb31979d5a",
+  "t": "Do czego to służy"
+ },
+ "PAGE_WHY_P1": {
+  "h": "699ad9a0b855a7ca",
+  "t": "Claude Code najlepiej działa wewnątrz Twojego repozytorium: z plikiem CLAUDE.md danego projektu, jego skillami, serwerami MCP i regułami uprawnień. Każda sesja, którą tu uruchomisz, to sesja w prawdziwym folderze na Twoim komputerze, w którym wszystko to jest już skonfigurowane — a nie odizolowany czat, który nic nie wie o Twoim środowisku."
+ },
+ "PAGE_WHY_P2": {
+  "h": "b2f26ff3a7a96217",
+  "t": "Sesje działają równolegle i niezależnie. Gdy zlecisz zadanie w jednym projekcie, a potem otworzysz inny, pierwsza sesja się nie zatrzymuje — pracuje dalej, a jej odpowiedź przychodzi podpisana własną nazwą. To typowa sytuacja: długi refaktoring w jednym repozytorium, podczas gdy Ty przeglądasz drobną poprawkę w innym."
+ },
+ "PAGE_WHY_P3": {
+  "h": "4fc87b9ad97a2a6b",
+  "t": "A powstał, bo wbudowane kanały — <code>--remote-control</code>, <code>--channels</code> — są wyłączone przez politykę organizacji na wielu kontach firmowych. Tam, gdzie są dostępne, to całkiem dobry sposób pracy. Tam, gdzie nie są, ten bot jest wyjściem: nie trzeba nic włączać po stronie dostawcy, bo działa przez oficjalny Claude Agent SDK i Claude Code, który już masz."
+ },
+ "WHATS_NEW": {
+  "h": "8c14b818a2567033",
+  "t": "Co nowego"
+ },
+ "WN_BACK": {
+  "h": "44a0e1c16311d5ca",
+  "t": "← O claude-tg-bot"
+ },
+ "WN_EMPTY": {
+  "h": "6295bfd5d3bdf365",
+  "t": "Na razie brak aktualizacji."
+ },
+ "WN_LEAD": {
+  "h": "e309605110e5a721",
+  "t": "Nowe funkcje i zmiany, od najnowszych."
+ },
+ "WN_META_DESCRIPTION": {
+  "h": "eb8294b0f1aa5b1f",
+  "t": "Nowe funkcje i zmiany w claude-tg-bot — Telegramowym dyspozytorze sesji Claude Code."
+ },
+ "WN_META_TITLE": {
+  "h": "8fead0ec94e03da1",
+  "t": "Co nowego w claude-tg-bot"
+ },
+ "WN_MONTHS": {
+  "h": "92f38514c97c90c9",
+  "t": "stycznia,lutego,marca,kwietnia,maja,czerwca,lipca,sierpnia,września,października,listopada,grudnia"
+ },
+ "WN_RSS": {
+  "h": "2930ced04937c16d",
+  "t": "Kanał RSS"
+ }
+}

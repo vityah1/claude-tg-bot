@@ -1,0 +1,26 @@
+{
+  "language": "Japanese",
+  "register": "Address the user in the polite です・ます form (〜してください, 〜しました, 〜できます) without any second-person pronoun (never あなた, 君, お客様様, never plain だ・である or casual speech), with buttons and menu items as short nouns or verb stems (保存, 送信, 追加); the same form in every string, also in the bot messages. Japanese typography: full-width 「、」「。」 and 「」 for quotes, no spaces between Japanese words, half-width digits and units (100 kWh, 1,200円), ・ (nakaguro) to list parallel items, and katakana loanwords with the standard long-vowel mark (メーター, ユーザー).",
+  "terms": [
+    "meter → メーター; meter reading, reading → 指示数 (as printed on Japanese bills: 今回指示数, 前回指示数), in casual UI also 検針値; the first one → 初回指示数; never 読み取り値, 読書, リーディング, 測定値",
+    "to read a meter → 検針する (メーターを検針する); to submit a reading to the provider → 指示数を事業者に連絡する / 送信する; never 提出する, メーターを読む",
+    "reading history → 検針履歴",
+    "service (one utility at an address: electricity, gas, water, garbage) → 契約 (電気の契約, ガスの契約) or, as a type label, 種別; never サービス (reads as customer service or a web service), 公共事業",
+    "utilities as the name of the app section or a menu item → メーター; as a heading about the costs → 水道光熱費 (the standard 家計簿 category) or 電気・ガス・水道; never ユーティリティ, 公益事業, 公共料金 as a menu item",
+    "utility bill (what the app calculates from the reading) → 料金 (電気料金・ガス料金・水道料金), the amount due → 請求額; never 公共料金請求書, ユーティリティ請求",
+    "tariff → 料金プラン; price per unit → 従量料金 (単価, e.g. 電力量料金単価); fixed monthly fee of a supplier → 基本料金; never 関税, タリフ",
+    "subscription as a tariff type (a fixed amount every month, no meter) → 月額定額 (定額); never サブスク, サブスクリプション, 購読",
+    "subscription / plan of the FinMan app itself (Premium) → プレミアムプラン, サブスクリプション (Google Play / App Store wording: 定期購入)",
+    "provider → 事業者 (in context 電力会社, ガス会社, 水道局); grid operator → 一般送配電事業者 (送配電事業者); never プロバイダー (means an internet provider), 供給者",
+    "provider's online account (cabinet) → マイページ (会員サイト); never キャビネット, オンラインアカウント",
+    "address (a home whose meters are tracked) → 住所; a rented home as an object → 物件",
+    "bank statement → 入出金明細 (明細); transaction → 取引 (入出金); to import → 取り込む / インポートする; never 銀行声明, 銀行報告書",
+    "expense, expenses → 支出; income → 収入; category → カテゴリ (in 家計簿 context also 費目); never 経費 for household spending (it means business expenses)",
+    "expense tracker → 家計簿アプリ (the product category people search for); never 経費トラッカー, 支出トラッカー",
+    "fuel receipt → 給油レシート; pump display → 給油機の表示; refuel → 給油, 給油する; never 燃料領収書, 燃料補給",
+    "odometer → オドメーター, as a value 走行距離 (総走行距離); cost per km → 1kmあたりの費用",
+    "tenant → 入居者 (in contracts 借主); landlord → 家主 / 大家 (in contracts 貸主); family group → 家族グループ",
+    "to recognize (a photo by AI) → 読み取る / 認識する (AIが写真を読み取ります); AI → AI",
+    "bot → ボット (WhatsAppボット, Telegramボット); name WhatsApp before Telegram when both are listed and the order is free"
+  ]
+}

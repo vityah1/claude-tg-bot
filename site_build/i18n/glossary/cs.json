@@ -1,0 +1,26 @@
+{
+  "language": "Czech",
+  "register": "Address the user with formal vykání (vy, váš, vám; zadejte, odešlete, vyberte), written in lowercase as Czech apps do, never tykání (ty, tvůj, zadej); the same form in every string, also in the bot messages. Czech typography: quotes „takto“, a non-breaking space after the one-letter prepositions and conjunctions v, k, s, z, o, u, a, i, a decimal comma (12,50 Kč), a space as the thousands separator (1 250 Kč), a space before units (150 kWh, 12 m³), and « – » (en dash with spaces) in a sentence, not «—».",
+  "terms": [
+    "meter → měřidlo (plural měřidla), specifically elektroměr, plynoměr, vodoměr; the number on the meter → stav měřidla (stav elektroměru…); a recorded reading → odečet (plural odečty); the first reading → počáteční stav; never «metr», «měřič», «čtení», «měření», «hodnota»",
+    "to read a meter → odečíst stav měřidla, provést odečet; to submit a reading to the provider → nahlásit stav měřidla, odeslat samoodečet",
+    "reading history → historie odečtů",
+    "service (one utility at an address: electricity, gas, water, garbage) → služba (plural služby), e.g. «elektřina», «odpad» as the service name; never «servis», «obsluha», «zákaznická služba»",
+    "utilities as the name of the app section or a menu item → Měřidla; as a heading about the costs → Elektřina, plyn, voda; never «Utility», «Veřejné služby», «Inženýrské sítě», «Služby spojené s bydlením»; «Energie» only when water is not included",
+    "utility bill (what the app calculates from the reading) → náklady za elektřinu, plyn nebo vodu, platba za elektřinu; never «vyúčtování» (that is the supplier's periodic settlement), never «účet» (it means a bank account)",
+    "tariff → tarif (for electricity distribution also distribuční sazba); price per unit → cena za jednotku (cena za kWh, za m³); fixed monthly fee of a supplier → stálý měsíční plat; never «předplatné», «fixní poplatek»",
+    "subscription as a tariff type (a fixed amount every month, no meter) → pevná měsíční částka (paušál); never «předplatné», «abonmá», «subskripce»",
+    "subscription / plan of the FinMan app itself (Premium) → předplatné, tarif Premium",
+    "provider (company that supplies electricity/gas/water) → dodavatel (for water also vodárenská společnost); grid operator → distributor, provozovatel distribuční soustavy; never «poskytovatel», «provider»",
+    "provider's online account (cabinet) → zákaznický portál, zákaznická zóna; never «kabinet», «osobní kabinet»",
+    "address (a home whose meters are tracked) → adresa; the provider's own term for one supply point → odběrné místo",
+    "bank statement → výpis z účtu (bankovní výpis); transaction → transakce, pohyb na účtu; to import → importovat, nahrát; never «prohlášení», «výkaz»",
+    "expense, expenses → výdaj, výdaje; income → příjem, příjmy; category → kategorie; never «výnos», «důchod», «výdělek» for income, never «náklad» for a household expense",
+    "expense tracker → domácí rozpočet (the product category), přehled výdajů (a tool name), aplikace na hlídání výdajů",
+    "fuel receipt → účtenka za tankování; pump display → displej výdejního stojanu; refuel → tankování, natankovat; never «příjmový doklad», «pumpa» in formal text",
+    "odometer → počítadlo kilometrů, as a value «stav tachometru» (najeté kilometry); cost per km → náklady na km; never «tachometr» for the counter itself in formal text, never «odometr»",
+    "tenant → nájemník (legal nájemce); landlord → pronajímatel; family group → rodinná skupina; never «majitel» for landlord",
+    "to recognize (a photo by AI) → rozpoznat; AI → AI (umělá inteligence); never «UI» (confused with user interface), never «poznat»",
+    "bot → bot (WhatsApp bot, bot v Telegramu / telegramový bot); name WhatsApp before Telegram when both are listed and the order is free"
+  ]
+}

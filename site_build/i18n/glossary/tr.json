@@ -1,0 +1,26 @@
+{
+  "language": "Turkish",
+  "register": "Address the user with «siz» in the polite app style (gönderin, seçin, sizin), never «sen»; the same form in every string, also in the bot messages.",
+  "terms": [
+    "meter → sayaç; meter reading, reading → sayaç okuması / endeks (the value: endeks); the first one → ilk endeks; never «okuma» alone",
+    "to read a meter → sayacı okumak; to submit a reading → endeksi bildirmek",
+    "reading history → geçmiş",
+    "service (one utility at an address: electricity, gas, water, garbage) → hizmet (plural hizmetler)",
+    "utilities as the name of the app section or a menu item → Faturalar; as a heading about the costs → Elektrik, doğalgaz, su; never «Yardımcı programlar»",
+    "utility bill → fatura (plural faturalar)",
+    "tariff → tarife; price per unit → birim fiyat; fixed monthly fee → sabit aylık ücret",
+    "subscription as a tariff type (a fixed amount every month, no meter) → sabit aylık tutar; never «abonelik» for this",
+    "subscription / plan of the FinMan app itself (Premium) → abonelik, Premium plan",
+    "provider → sağlayıcı / dağıtım şirketi",
+    "provider's online account (cabinet) → online işlemler hesabı",
+    "address (a home whose meters are tracked) → adres",
+    "bank statement → hesap ekstresi (ekstre); transaction → işlem; to import → içe aktarmak",
+    "expense, expenses → gider, harcama; income → gelir; category → kategori",
+    "expense tracker → gelir gider takibi",
+    "fuel receipt → akaryakıt fişi; pump display → pompa ekranı; refuel → yakıt alımı",
+    "odometer → kilometre sayacı, as a value «kilometre»; cost per km → km başına maliyet",
+    "tenant → kiracı; landlord → ev sahibi; family group → aile grubu",
+    "to recognize (a photo by AI) → tanımak; AI → yapay zekâ",
+    "bot → bot; name WhatsApp before Telegram when both are listed and the order is free"
+  ]
+}

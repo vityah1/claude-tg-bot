@@ -1,0 +1,26 @@
+{
+  "language": "Greek",
+  "register": "Address the user with the formal plural «εσείς» (σας, επιλέξτε, στείλτε, καταχωρίστε), never the singular «εσύ» (σου, επίλεξε), the same form in every string, also in the bot messages; write in the monotonic system with tonos on every stressed syllable of words with two or more syllables, use final «ς», the Greek question mark «;» instead of «?», the ano teleia «·» where needed, and «γωνιώδη εισαγωγικά» for quotes.",
+  "terms": [
+    "meter → μετρητής (plural μετρητές); meter reading, reading → ένδειξη (plural ενδείξεις), in full «ένδειξη μετρητή»; the first one → αρχική ένδειξη; never «ανάγνωση», «διάβασμα», «μέτρηση», «καταμέτρηση» (καταμέτρηση is the utility's own visit)",
+    "to read a meter → καταγράφω την ένδειξη του μετρητή (καταγράψτε την ένδειξη); to submit a reading to the provider → δηλώνω την ένδειξη (δήλωση ένδειξης, «δηλώστε την ένδειξη»)",
+    "reading history → ιστορικό ενδείξεων (short: ιστορικό)",
+    "service (one utility at an address: electricity, gas, water, garbage) → υπηρεσία (plural υπηρεσίες); never «σέρβις», «εξυπηρέτηση» (customer service); «παροχή» only for the supply connection number (αριθμός παροχής)",
+    "utilities as the name of the app section or a menu item → Μετρητές; as a heading about the costs → Ρεύμα, φυσικό αέριο, νερό; never «Βοηθητικά προγράμματα», «Εργαλεία», «Χρησιμότητες»; «κοινής ωφέλειας» only inside «λογαριασμοί κοινής ωφέλειας», never alone as a menu item",
+    "utility bill (what the app calculates from the reading) → λογαριασμός ρεύματος, φυσικού αερίου ή νερού (ο λογαριασμός); never «νομοσχέδιο», never «τιμολόγιο» (that is the tariff)",
+    "tariff → τιμολόγιο (e.g. οικιακό τιμολόγιο, πράσινο τιμολόγιο); price per unit → τιμή ανά μονάδα (τιμή ανά kWh, ανά m³); fixed monthly fee of a supplier → πάγιο (πάγια χρέωση); never «δασμός», «ταρίφα»",
+    "subscription as a tariff type (a fixed amount every month, no meter) → σταθερό μηνιαίο ποσό; never «συνδρομή», «abonnement»",
+    "subscription / plan of the FinMan app itself (Premium) → συνδρομή Premium, πρόγραμμα «Premium»",
+    "provider → πάροχος (plural πάροχοι); legal / formal text → προμηθευτής; grid operator → διαχειριστής δικτύου (ΔΕΔΔΗΕ for electricity, ΔΕΔΑ / ΕΔΑ for gas)",
+    "provider's online account (cabinet) → πύλη πελατών του παρόχου (ηλεκτρονική εξυπηρέτηση, e.g. myDEI); never bare «λογαριασμός», which reads as the bill",
+    "address (a home whose meters are tracked) → διεύθυνση (plural διευθύνσεις); never «ομιλία»",
+    "bank statement → αντίγραφο κίνησης λογαριασμού (short: κινήσεις λογαριασμού); transaction → συναλλαγή (plural συναλλαγές), in bank lists «κίνηση»; to import → εισαγωγή, εισάγω («εισαγάγετε»); never «δήλωση» (tax return) for the statement",
+    "expense, expenses → έξοδο, έξοδα; income → έσοδο, έσοδα; category → κατηγορία (plural κατηγορίες); never «δαπάνες» in UI labels, never «εισόδημα» for a single income entry",
+    "expense tracker → διαχείριση εξόδων / καταγραφή εξόδων (the product category); οικιακός προϋπολογισμός (home budget)",
+    "fuel receipt → απόδειξη καυσίμων (απόδειξη βενζίνης); pump display → οθόνη αντλίας; refuel → ανεφοδιασμός, βάζω καύσιμα («γέμισμα» for a full tank)",
+    "odometer → χιλιομετρητής, as a value «χιλιόμετρα» (ένδειξη χιλιομετρητή); cost per km → κόστος ανά χλμ.; never «οδόμετρο»",
+    "tenant → ενοικιαστής (ενοικιάστρια); landlord → ιδιοκτήτης (legal: εκμισθωτής); family group → οικογενειακή ομάδα",
+    "to recognize (a photo by AI) → αναγνωρίζω (η αναγνώριση); AI → AI or τεχνητή νοημοσύνη in full; never «ΤΝ» alone in UI",
+    "bot → το bot (neuter, plural τα bots: WhatsApp bot, Telegram bot); never «ρομπότ»; name WhatsApp before Telegram when both are listed and the order is free"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "language": "French (France)",
+  "register": "Address the user with «vous» (votre, vos, envoyez), never «tu»; the same form in every string, also in the bot messages. French typography: a non-breaking space before : ; ? ! and inside « guillemets ».",
+  "terms": [
+    "meter → compteur; meter reading, reading → relevé (plural relevés), in full «relevé de compteur»; the number itself → index; the first one → relevé initial; never «lecture», «mesure»",
+    "to read a meter → relever le compteur; to submit a reading to the provider → transmettre le relevé",
+    "reading history → historique",
+    "service (one utility at an address: electricity, gas, water, garbage) → service (plural services)",
+    "utilities as the name of the app section or a menu item → Compteurs; as a heading about the costs → Électricité, gaz, eau; never «Utilitaires», «Services publics», «Charges»",
+    "utility bill → facture d'électricité, de gaz ou d'eau (la facture)",
+    "tariff → tarif; price per unit → prix unitaire; fixed monthly fee of a supplier → abonnement",
+    "subscription as a tariff type (a fixed amount every month, no meter) → montant fixe mensuel",
+    "subscription / plan of the FinMan app itself (Premium) → abonnement Premium, formule Premium",
+    "provider → fournisseur; electricity or gas grid operator → gestionnaire de réseau",
+    "provider's online account (cabinet) → espace client",
+    "address (a home whose meters are tracked) → adresse",
+    "bank statement → relevé bancaire (always with «bancaire», so it is never confused with a meter reading); transaction → opération; to import → importer",
+    "expense, expenses → dépense, dépenses; income → revenu, revenus; category → catégorie",
+    "expense tracker → suivi des dépenses",
+    "fuel receipt → ticket de carburant; pump display → afficheur de la pompe; refuel → plein, faire le plein",
+    "odometer → compteur kilométrique, as a value «kilométrage»; cost per km → coût au km",
+    "tenant → locataire; landlord → propriétaire; family group → groupe familial",
+    "to recognize (a photo by AI) → reconnaître; AI → IA",
+    "bot → bot; name WhatsApp before Telegram when both are listed and the order is free"
+  ]
+}

@@ -1,0 +1,298 @@
+{
+ "CARD_ABOUT": {
+  "h": "ddaac89d2b0fc035",
+  "t": "membolehkan sesi Claude Code dikendalikan dari telefon"
+ },
+ "CARD_CTA_GITHUB": {
+  "h": "a4d03a01460ace48",
+  "t": "Lihat di GitHub"
+ },
+ "CARD_CTA_LEARN": {
+  "h": "99cd8deec528c2fd",
+  "t": "Ketahui lebih lanjut"
+ },
+ "CARD_FEATURE_1": {
+  "h": "e6022beeac575980",
+  "t": "Sesi selari dalam folder projek yang berbeza, masing-masing dengan CLAUDE.md, kemahiran dan pelayan MCP sendiri"
+ },
+ "CARD_FEATURE_2": {
+  "h": "e14cb3bdb7742115",
+  "t": "Jawab soalan interaktif Claude dan permintaan kebenaran dengan butang"
+ },
+ "CARD_FEATURE_3": {
+  "h": "d441de7aa1c43c16",
+  "t": "Berfungsi walaupun remote control terbina dalam Claude Code dimatikan oleh dasar organisasi"
+ },
+ "CARD_FEATURE_4": {
+  "h": "c941769691e9dc4f",
+  "t": "Konteks tepat, had 5 jam dan 7 hari serta kos sesi, tanpa membelanjakan sebarang token"
+ },
+ "CARD_FEATURE_5": {
+  "h": "aabc1c6ca9da70b9",
+  "t": "Foto, album dan PDF daripada telefon sampai ke sesi sebagai fail"
+ },
+ "CARD_FEATURE_6": {
+  "h": "15921f5332be2c4a",
+  "t": "Sesi dari telefon menyimpan sejarahnya pada mesin anda: pulihkan kemudian atau pindahkannya ke aplikasi Claude dan kembali semula"
+ },
+ "CARD_TAGLINE": {
+  "h": "02ea3e9823c5b653",
+  "t": "Kawal sesi Claude Code anda dari Telegram, penghantar untuk Linux dan WSL"
+ },
+ "CARD_TITLE": {
+  "h": "fa22025178b11f3b",
+  "t": "claude-tg-bot"
+ },
+ "FOOTER_COPY": {
+  "h": "b4f4e3a28885213c",
+  "t": "© 2026 VHWorx"
+ },
+ "FOOTER_PRIVACY": {
+  "h": "f7bc4fbf6ba26695",
+  "t": "Dasar Privasi"
+ },
+ "FOOTER_REFUND": {
+  "h": "bbc9e30bd218c2ea",
+  "t": "Dasar Bayaran Balik"
+ },
+ "FOOTER_TERMS": {
+  "h": "e1d50f682984c715",
+  "t": "Syarat Perkhidmatan"
+ },
+ "LANGS_LABEL": {
+  "h": "40b5cfd4f4f99193",
+  "t": "Halaman ini dalam bahasa lain:"
+ },
+ "PAGE_COMPARE_1_DESC": {
+  "h": "a1cfcacd08467462",
+  "t": "Tiada apa-apa yang perlu diaktifkan di pihak vendor. Bot ini berhubung dengan CLI Claude Code yang sudah dipasang pada mesin anda, jadi ia terus berfungsi walaupun dasar organisasi mematikan saluran terbina dalam — dan ia terus berfungsi dengan cara yang sama, tidak kira apa yang dilakukan oleh klien rasmi selepas ini."
+ },
+ "PAGE_COMPARE_1_TITLE": {
+  "h": "1b90b67b0581bc89",
+  "t": "Bukan kawalan jauh terbina dalam"
+ },
+ "PAGE_COMPARE_2_DESC": {
+  "h": "26066218ea42bbef",
+  "t": "Aplikasi terminal pada telefon boleh sampai ke sesi, tetapi menjawab dialog pilihan yang diserlahkan menggunakan papan kekunci kecil ialah bahagian yang sering gagal. Di sini, pilihan bertukar menjadi butang, rajah lebar boleh digulung ke sisi dan bukannya dibalut, dan jawapan Claude tiba sebagai teks yang kemas dan diformatkan."
+ },
+ "PAGE_COMPARE_2_TITLE": {
+  "h": "44ca40ef649ae55a",
+  "t": "Bukan SSH dari telefon"
+ },
+ "PAGE_COMPARE_3_DESC": {
+  "h": "859f918b2416603d",
+  "t": "Pembungkus API berkomunikasi dengan model; claude-tg-bot mengendalikan Claude Code anda. Direktori kerja yang sama, CLAUDE.md yang sama, kemahiran, pelayan MCP dan peraturan kebenaran yang sama, kuota langganan yang sama — dan sesi yang dimulakan dari telefon menyimpan sejarahnya pada cakera, supaya anda boleh memulihkannya atau meneruskannya dalam aplikasi Claude."
+ },
+ "PAGE_COMPARE_3_TITLE": {
+  "h": "e2902f93f4a911d0",
+  "t": "Bukan bot pembungkus API"
+ },
+ "PAGE_COMPARE_HEADING": {
+  "h": "e14088a6d03df3bd",
+  "t": "Perbandingan"
+ },
+ "PAGE_COMPARE_INTRO": {
+  "h": "67a0729e52071397",
+  "t": "Tiga perkara yang biasanya dicari sebagai alternatif, dan apa yang berubah di sini."
+ },
+ "PAGE_CTA_GITHUB": {
+  "h": "0e7eed36e1331399",
+  "t": "Lihat di GitHub"
+ },
+ "PAGE_CTA_INSTALL": {
+  "h": "e7a20805f48cc94b",
+  "t": "Pasang dengan satu arahan"
+ },
+ "PAGE_FEATURE_1": {
+  "h": "be1f45f86fbe93b1",
+  "t": "Soalan interaktif dan permintaan kebenaran alat muncul sebagai butang, dialog berbilang langkah pula datang satu soalan pada satu masa"
+ },
+ "PAGE_FEATURE_10": {
+  "h": "08bca2c0d92c8286",
+  "t": "Antara muka Bahasa Inggeris dan Ukrain sedia ada, ditukar melalui <code>/lang</code> tanpa dimulakan semula"
+ },
+ "PAGE_FEATURE_11": {
+  "h": "e613795b8d3e710e",
+  "t": "Majukan keseluruhan perbualan dan ia sampai kepada Claude sebagai satu gesaan, bukan mesej demi mesej. Setiap baris menyatakan siapa yang menulisnya, dan lampiran kekal berkait dengan baris asalnya"
+ },
+ "PAGE_FEATURE_2": {
+  "h": "7ddbff542e34c125",
+  "t": "Mulakan sesi dalam mana-mana folder projek. Senarai direktori ditemui daripada sejarah sesi anda sendiri, bukan dikodkan secara tetap"
+ },
+ "PAGE_FEATURE_3": {
+  "h": "cd746b40a8d4806c",
+  "t": "Model, tahap usaha dan mod kebenaran ditukar terus dari kad sesi"
+ },
+ "PAGE_FEATURE_4": {
+  "h": "1d230162315cfede",
+  "t": "Penggunaan konteks yang tepat, had 5 jam dan 7 hari serta kos sesi — <code>/usage</code> memaparkannya serta-merta dan tidak menggunakan sebarang token"
+ },
+ "PAGE_FEATURE_5": {
+  "h": "34b9189acafe9d49",
+  "t": "Amaran automatik pada ambang konteks dan had, supaya sesi tidak pernah mencapai had tanpa sebarang makluman"
+ },
+ "PAGE_FEATURE_6": {
+  "h": "fe71ff15bc980aa6",
+  "t": "Foto, album dan fail PDF yang dihantar ke dalam sembang disimpan dan diserahkan kepada Claude sebagai laluan fail"
+ },
+ "PAGE_FEATURE_7": {
+  "h": "a850a8541da805fe",
+  "t": "Sesi yang anda jalankan dalam terminal turut berada dalam sejarah, dan anda boleh memulihkannya dari telefon"
+ },
+ "PAGE_FEATURE_8": {
+  "h": "335736ff91ee5d7b",
+  "t": "Sesi yang ditutup boleh disambung semula dengan resume, dan selepas <code>/clear</code>, bot akan mengikut id sesi baharu secara automatik"
+ },
+ "PAGE_FEATURE_9": {
+  "h": "806ecbbbdf0b7c08",
+  "t": "Tiada kegagalan yang berdiam diri: ralat dalam pengendali atau dalam gelung pemantauan dilaporkan dalam sembang, bukan terkubur dalam log"
+ },
+ "PAGE_HERO_LEAD": {
+  "h": "6bfeb8f750a4f64c",
+  "t": "claude-tg-bot berjalan pada mesin Linux atau WSL anda sendiri dan mengendalikan sesi Claude Code sebenar melalui Claude Agent SDK rasmi. Dari telefon, anda melihat setiap sesi, memulakan sesi baharu dalam mana-mana folder projek, dan memulihkan sesi yang telah ditutup — dan, yang paling penting, menjawab soalan interaktif Claude dengan butang."
+ },
+ "PAGE_HERO_TITLE": {
+  "h": "3fdfa3ad7effd1a8",
+  "t": "Sesi Claude Code anda, dikawal dari Telegram"
+ },
+ "PAGE_LINKS_HEADING": {
+  "h": "75479733485385cf",
+  "t": "Pautan"
+ },
+ "PAGE_LINK_CLAUDE_DESC": {
+  "h": "51b4423261bf70b4",
+  "t": "CLI yang dikawal oleh bot. Diperlukan, dan dipasang secara berasingan"
+ },
+ "PAGE_LINK_CLAUDE_TITLE": {
+  "h": "2cf2c5ccce56ced8",
+  "t": "Claude Code"
+ },
+ "PAGE_LINK_INSTALL_DESC": {
+  "h": "17a2aa24648af86a",
+  "t": "Klon repositori, jalankan ./install.sh, jawab dua soalan"
+ },
+ "PAGE_LINK_INSTALL_TITLE": {
+  "h": "a4c4b497f41206d4",
+  "t": "Permulaan pantas"
+ },
+ "PAGE_LINK_ISSUES_DESC": {
+  "h": "c64346304e552e52",
+  "t": "Laporkan pepijat atau cadangkan ciri. Sumbangan dialu-alukan"
+ },
+ "PAGE_LINK_ISSUES_TITLE": {
+  "h": "90de2f2136b6bc22",
+  "t": "Isu dan idea"
+ },
+ "PAGE_LINK_LANG_DESC": {
+  "h": "61e3f493190ffe93",
+  "t": "Bahasa antara muka baharu tidak memerlukan Python sama sekali, hanya fail terjemahan"
+ },
+ "PAGE_LINK_LANG_TITLE": {
+  "h": "e3a92939556f4e01",
+  "t": "Tambah bahasa"
+ },
+ "PAGE_LINK_LICENSE_DESC": {
+  "h": "9329fa773081e554",
+  "t": "Guna, ubah, edarkan. Yang diminta hanyalah pengiktirafan"
+ },
+ "PAGE_LINK_LICENSE_TITLE": {
+  "h": "b44f9ed8f7094269",
+  "t": "Lesen MIT"
+ },
+ "PAGE_LINK_REPO_DESC": {
+  "h": "9086f15f6b2252f7",
+  "t": "Repositori, dengan dokumentasi lengkap dan skrip pemasangan"
+ },
+ "PAGE_LINK_REPO_TITLE": {
+  "h": "771c1068604f38a6",
+  "t": "Kod sumber"
+ },
+ "PAGE_META_DESCRIPTION": {
+  "h": "b2b1a4b550f80421",
+  "t": "Penghantar Telegram sumber terbuka untuk Claude Code pada Linux dan WSL: jawab soalan Claude dengan butang, jalankan sesi selari, lihat konteks dan had. MIT."
+ },
+ "PAGE_META_TITLE": {
+  "h": "ec32d03689518e98",
+  "t": "claude-tg-bot — kawal sesi Claude Code dari Telegram"
+ },
+ "PAGE_REQ_1": {
+  "h": "b013f8e8828593af",
+  "t": "Linux atau WSL dengan sesi pengguna systemd — Windows asli tidak boleh berfungsi, kerana bot dan hos sesinya berjalan sebagai unit pengguna systemd"
+ },
+ "PAGE_REQ_2": {
+  "h": "e57ca29c17f9d891",
+  "t": "Claude Code yang dipasang dan telah log masuk, serta Python 3.12 atau lebih baharu — pemasang akan menguruskan selebihnya"
+ },
+ "PAGE_REQ_3": {
+  "h": "d8961f9fa64474aa",
+  "t": "Token bot daripada @BotFather — pemasang menyemaknya serta-merta, jadi kesilapan taip dikesan dalam beberapa saat"
+ },
+ "PAGE_REQ_4": {
+  "h": "fd201afb0f6f0c50",
+  "t": "Tiada keperluan lain: tiada pelayan, tiada akaun tambahan, tiada langganan. Sumber terbuka MIT dan percuma — ia berjalan menggunakan langganan Claude Code yang sudah anda bayar."
+ },
+ "PAGE_REQ_HEADING": {
+  "h": "747ea4a8b6bcd3fe",
+  "t": "Apa yang diperlukan"
+ },
+ "PAGE_REQ_INTRO": {
+  "h": "2024614e55c53ca7",
+  "t": "Satu skrip melakukan keseluruhan pemasangan dan membuktikan ia berjaya dengan menghantar mesej kepada anda di Telegram. Menjalankannya semula juga ialah cara untuk mengemas kini."
+ },
+ "PAGE_WHAT_HEADING": {
+  "h": "83c7f9c96277c493",
+  "t": "Apa yang anda dapat"
+ },
+ "PAGE_WHAT_INTRO": {
+  "h": "d4695179340070a4",
+  "t": "Semua yang disenaraikan di bawah berfungsi daripada sembang Telegram biasa — tiada aplikasi perlu dipasang pada telefon."
+ },
+ "PAGE_WHY_HEADING": {
+  "h": "2a271ffb31979d5a",
+  "t": "Kegunaannya"
+ },
+ "PAGE_WHY_P1": {
+  "h": "699ad9a0b855a7ca",
+  "t": "Claude Code berfungsi paling baik di dalam repositori anda: CLAUDE.md projek itu, kemahirannya, pelayan MCP dan peraturan kebenarannya. Setiap sesi yang anda mulakan di sini ialah sesi dalam folder sebenar pada mesin anda, dengan semua itu sudah tersedia — bukan sembang terpisah yang tidak tahu apa-apa tentang persediaan anda."
+ },
+ "PAGE_WHY_P2": {
+  "h": "b2f26ff3a7a96217",
+  "t": "Sesi berjalan secara selari dan bebas. Memulakan tugasan dalam satu projek dan kemudian membuka projek lain tidak menghentikan yang pertama — ia terus berjalan, dan jawapannya tiba dengan nama sesinya sendiri. Itulah situasi harian: refaktor panjang dalam satu repositori sambil anda menyemak pembetulan kecil dalam repositori lain."
+ },
+ "PAGE_WHY_P3": {
+  "h": "4fc87b9ad97a2a6b",
+  "t": "Dan ia wujud kerana saluran terbina dalam — <code>--remote-control</code>, <code>--channels</code> — dimatikan oleh dasar organisasi pada banyak akaun korporat. Di tempat ia tersedia, ia adalah cara kerja yang sangat baik. Di tempat ia tidak tersedia, inilah jalan masuknya: ia tidak memerlukan sebarang tetapan diaktifkan di pihak vendor, kerana ia berfungsi melalui Claude Agent SDK rasmi dan Claude Code yang sudah anda miliki."
+ },
+ "WHATS_NEW": {
+  "h": "8c14b818a2567033",
+  "t": "Apa yang baharu"
+ },
+ "WN_BACK": {
+  "h": "44a0e1c16311d5ca",
+  "t": "← Mengenai claude-tg-bot"
+ },
+ "WN_EMPTY": {
+  "h": "6295bfd5d3bdf365",
+  "t": "Belum ada kemas kini."
+ },
+ "WN_LEAD": {
+  "h": "e309605110e5a721",
+  "t": "Ciri dan perubahan baharu, yang terbaharu dahulu."
+ },
+ "WN_META_DESCRIPTION": {
+  "h": "eb8294b0f1aa5b1f",
+  "t": "Ciri dan perubahan baharu dalam claude-tg-bot, dispatcher Telegram untuk sesi Claude Code."
+ },
+ "WN_META_TITLE": {
+  "h": "8fead0ec94e03da1",
+  "t": "Apa yang baharu dalam claude-tg-bot"
+ },
+ "WN_MONTHS": {
+  "h": "92f38514c97c90c9",
+  "t": "Januari,Februari,Mac,April,Mei,Jun,Julai,Ogos,September,Oktober,November,Disember"
+ },
+ "WN_RSS": {
+  "h": "2930ced04937c16d",
+  "t": "Suapan RSS"
+ }
+}

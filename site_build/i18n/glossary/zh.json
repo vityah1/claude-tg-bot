@@ -1,0 +1,26 @@
+{
+  "language": "Chinese (Simplified)",
+  "register": "Address the user with the polite «您» (您的, 请您…, 请输入, 请选择), never «你», and avoid «亲»; the same form in every string, also in the bot messages. Simplified characters only. Use full-width Chinese punctuation (，。：；？！（）) and “ ” for quotes, never 「」 or straight quotes. The dash is «——», the ellipsis «……». Put no spaces between Chinese characters, and one half-width space between Chinese and Latin words or digits (例如 “导入 PDF”, “共 3 条”). Write amounts as ¥ / 元 with Arabic numerals.",
+  "terms": [
+    "meter → 表 (电表、燃气表、水表); meter reading, reading → 读数 (on electricity bills also 示数); the first one → 初始读数; never 阅读, 计量器, 测量值, 仪表 alone",
+    "to read a meter → 抄表; to submit a reading to the provider → 提交读数 / 自报读数; never 读表, 发送阅读",
+    "reading history → 读数记录; never 阅读历史, 历史阅读",
+    "service (one utility at an address: electricity, gas, water, garbage) → 缴费项目 (short 项目); never 服务, 客服, 公共事业",
+    "utilities as the name of the app section or a menu item → 水电燃气; as a heading about the costs → 水电燃气费 (电费、燃气费、水费); never 公用事业, 实用工具, 工具, 生活服务",
+    "utility bill (what the app calculates from the reading) → 账单, in full 电费 / 燃气费 / 水费账单; never 公用事业账单, 效用账单",
+    "tariff → 收费标准, per utility 电价、气价、水价 (tiered → 阶梯电价); price per unit → 单价 (元/度、元/立方米); fixed monthly fee of a supplier → 月固定费用 / 基本费; never 关税, 资费, 税率",
+    "subscription as a tariff type (a fixed amount every month, no meter) → 每月固定金额 (包月); never 订阅, 会员, 套餐",
+    "subscription / plan of the FinMan app itself (Premium) → Premium 会员 (开通会员、续费会员); “订阅” only in app-store purchase screens",
+    "provider → 缴费单位, concretely 供电公司、燃气公司、自来水公司; grid operator → 电网公司; never 提供商, 服务提供者, 供应者",
+    "provider's online account (cabinet) → 网上营业厅 (or the provider's 官方 App / 公众号); customer account number → 户号; never 内阁, 柜子, 在线账户",
+    "address (a home whose meters are tracked) → 地址; never 住所, 位址",
+    "bank statement → 银行流水 / 交易明细; transaction → 交易 (交易记录); to import → 导入; never 银行声明, 银行陈述, 事务",
+    "expense, expenses → 支出; income → 收入; category → 分类; never 开销 in UI labels, 种类, 范畴",
+    "expense tracker → 记账 App / 记账本; never 费用追踪器, 支出跟踪器",
+    "fuel receipt → 加油小票 (invoice → 加油发票); pump display → 加油机显示屏; refuel → 加油 (一次加油); never 燃料收据, 泵显示, 补充燃料",
+    "odometer → 里程表, as a value 里程数 / 总里程; cost per km → 每公里费用; never 计程器, 里程计",
+    "tenant → 租客; landlord → 房东; family group → 家庭组; never 承租人 / 出租人 in UI, 家族组",
+    "to recognize (a photo by AI) → 识别 (AI 识别、识别照片); AI → AI; never 认出, 辨认, 爱",
+    "bot → 机器人 (WhatsApp 机器人、Telegram 机器人); never 聊天机器人 or bot untranslated in a sentence; name WhatsApp before Telegram when both are listed and the order is free"
+  ]
+}

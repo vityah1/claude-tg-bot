@@ -1,0 +1,26 @@
+{
+  "language": "Finnish",
+  "register": "Address the user with the informal 2nd person singular as Finnish banks and energy companies do (sinä: lähetä, valitse, tilisi, mittarisi – preferably via the possessive suffix rather than the pronoun), never the plural «te» / teitittely (lähettäkää, tilinne); the same form in every string, also in the bot messages; Finnish typography: quotation marks ”…” (the same closing mark on both sides), dash « – » (en dash with spaces), decimal comma, a non-breaking space as the thousands separator and before units and currency (1 250,50 €, 12 kWh, 3,4 m³).",
+  "terms": [
+    "meter → mittari (sähkömittari, kaasumittari, vesimittari); meter reading, reading → mittarilukema, short lukema (plural lukemat); the first one → alkulukema; never «luku», «lukeminen», «mittaus», «lukemus»",
+    "to read a meter → lukea mittari; to submit a reading to the provider → ilmoittaa mittarilukema (the action noun → lukemailmoitus); never «lähettää lukeminen»",
+    "reading history → lukemahistoria",
+    "service (one utility at an address: electricity, gas, water, garbage) → palvelu (plural palvelut); never «asiakaspalvelu», «huolto», «hyödyke»",
+    "utilities as the name of the app section or a menu item → Mittarit; as a heading about the costs → Sähkö, kaasu ja vesi; never «Apuohjelmat», «Hyödykkeet», «Yleishyödylliset palvelut», «Vastike»",
+    "utility bill (what the app calculates from the reading) → sähkö-, kaasu- tai vesilasku (short: lasku); never «hyödykelasku», «käyttölasku»",
+    "tariff → tariffi / hinnoittelu; price per unit → yksikköhinta (energiamaksu for electricity, snt/kWh, €/m³); fixed monthly fee of a supplier → perusmaksu (€/kk)",
+    "subscription as a tariff type (a fixed amount every month, no meter) → kiinteä kuukausimaksu; never «tilaus», «kuukausitilaus», «abonnementti», «liittymä»",
+    "subscription / plan of the FinMan app itself (Premium) → tilaus, Premium-tilaus; never «liittymä», «abonnementti»",
+    "provider → energiayhtiö (electricity seller → sähkönmyyjä, water → vesilaitos); grid operator → verkkoyhtiö (sähköverkkoyhtiö); never «toimittaja» or «tarjoaja» alone",
+    "provider's online account (cabinet) → verkkopalvelu, in full «energiayhtiön verkkopalvelu» (Oma-palvelu); never «kabinetti», «henkilökohtainen tili»",
+    "address (a home whose meters are tracked) → osoite",
+    "bank statement → tiliote; transaction → tilitapahtuma, short tapahtuma; to import → tuoda (tuo tiliote tiedostosta); never «transaktio», «importoida», «maahantuoda»",
+    "expense, expenses → meno, menot; income → tulo, tulot; category → kategoria; never «kulutus» for expenses (it means energy consumption)",
+    "expense tracker → menojen seuranta / budjetointisovellus (the product category as people search it)",
+    "fuel receipt → tankkauskuitti; pump display → pumpun näyttö; refuel → tankkaus, tankata; never «polttoainemittari» (the car's fuel gauge)",
+    "odometer → matkamittari, as a value → kilometrilukema (always «kilometri-» so it is never confused with a utility mittarilukema); cost per km → kustannus per kilometri (€/km)",
+    "tenant → vuokralainen; landlord → vuokranantaja; family group → perheryhmä",
+    "to recognize (a photo by AI) → tunnistaa; AI → tekoäly; never the bare abbreviation «AI» or «TA» in running text",
+    "bot → botti (WhatsApp-botti, Telegram-botti); name WhatsApp before Telegram when both are listed and the order is free"
+  ]
+}

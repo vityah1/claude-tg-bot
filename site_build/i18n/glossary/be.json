@@ -1,0 +1,26 @@
+{
+  "language": "Belarusian",
+  "register": "Address the user with the formal «вы» (ваш, вам; imperatives адпраўце, выберыце, увядзіце), lowercase in interface text, never «ты»; the same form in every string, also in the bot messages; Belarusian Cyrillic in the official orthography (not taraškievica), with і, ў and the apostrophe ’ (never ъ, never Russian и/щ), quotes «ялінкі», dash « — » with spaces, and units written кВт·гадз, м³.",
+  "terms": [
+    "meter → лічыльнік (plural лічыльнікі); meter reading, reading → паказанні (plural only, in full «паказанні лічыльніка»); the first one → пачатковыя паказанні; never «чытанне», «вымярэнне», «паказчык», Russian «показания»",
+    "to read a meter → зняць паказанні (лічыльніка); to submit a reading to the provider → перадаць паказанні; never «прачытаць лічыльнік»",
+    "reading history → гісторыя паказанняў",
+    "service (one utility at an address: electricity, gas, water, garbage) → паслуга (plural паслугі); never «сэрвіс», «служба», «абслугоўванне»",
+    "utilities as the name of the app section or a menu item → Лічыльнікі; as a heading about the costs → Электраэнергія, газ, вада or Камунальныя паслугі; never «Утыліты», «Камунальныя службы», «камуналка»",
+    "utility bill (what the app calculates from the reading) → рахунак за электраэнергію, газ або ваду (рахунак, у сказе «да аплаты»); never «біл», «чэк»",
+    "tariff → тарыф; price per unit → кошт за адзінку (за 1 кВт·гадз, за 1 м³); fixed monthly fee of a supplier → абанентская плата; never «фіксаваны збор»",
+    "subscription as a tariff type (a fixed amount every month, no meter) → фіксаваная сума штомесяц; never «падпіска», «абанемент»",
+    "subscription / plan of the FinMan app itself (Premium) → падпіска Premium, тарыф «Premium»",
+    "provider → пастаўшчык (энергазабеспячальная арганізацыя, газавая служба, водаканал); grid operator → сеткавая арганізацыя; never «правайдар»",
+    "provider's online account (cabinet) → асабісты кабінет; never «акаўнт пастаўшчыка», «онлайн-рахунак»",
+    "address (a home whose meters are tracked) → адрас",
+    "bank statement → выпіска па рахунку (банкаўская выпіска); transaction → аперацыя (plural аперацыі); to import → імпартаваць; never «транзакцыя» in the UI",
+    "expense, expenses → выдатак, выдаткі; income → даход, даходы; category → катэгорыя; never «расход», «расходы», «прыбытак»",
+    "expense tracker → улік выдаткаў (the product category) or хатняя бухгалтэрыя",
+    "fuel receipt → чэк АЗС (чэк за паліва); pump display → табло паліўнай калонкі; refuel → запраўка, заправіцца; never «квітанцыя на бензін»",
+    "odometer → адометр, as a value «прабег»; cost per km → кошт за 1 км",
+    "tenant → наймальнік (colloquially кватарант); landlord → наймадаўца (гаспадар жылля); family group → сямейная група",
+    "to recognize (a photo by AI) → распазнаць; AI → ШІ (штучны інтэлект); never «AI» in running text",
+    "bot → бот (WhatsApp-бот, Telegram-бот); name WhatsApp before Telegram when both are listed and the order is free"
+  ]
+}

@@ -1,0 +1,12 @@
+date = 2026-11-26
+kind = "feature"
+audience = "both"
+social = "no"
+
+[en]
+title = "Sessions continue by themselves after the limit"
+body = "A session the account limit stopped carries on by itself a minute after the limit lifts. After /login to another account it continues as soon as that account lets it through."
+
+[uk]
+title = "Сесії самі продовжують після ліміту"
+body = "Сесія, яку зупинив ліміт акаунта, сама продовжує роботу за хвилину після того, як ліміт знято. Після /login в інший акаунт вона продовжує, щойно цей акаунт її пропускає."

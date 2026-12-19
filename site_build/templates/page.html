@@ -1,0 +1,174 @@
+{% extends "layout.html" %}
+
+{% block head_extra %}
+<link rel="alternate" type="application/rss+xml" title="{{ t.WHATS_NEW }}" href="{{ rss_url }}">
+<script type="application/ld+json">{{ ld_app | safe }}</script>
+<script type="application/ld+json">{{ ld_breadcrumb | safe }}</script>
+{% endblock %}
+
+{% block header_links %}<a href="{{ whats_new_url }}">{{ t.WHATS_NEW }}</a>{% endblock %}
+
+{% block extra_styles %}
+.hub-hero { padding: 64px 0 40px; }
+.hub-hero h1 { font-size: 40px; line-height: 1.15; margin-bottom: 16px; letter-spacing: -0.02em; }
+.hub-hero p.lead { font-size: 18px; color: var(--text-light); max-width: 720px; margin-bottom: 24px; }
+.hub-hero .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+.hub-section { padding: 36px 0 12px; }
+.hub-section h2 { font-size: 24px; margin-bottom: 10px; letter-spacing: -0.01em; }
+.hub-section p.intro { color: var(--text-light); margin-bottom: 20px; max-width: 760px; }
+.hub-story { background: var(--bg-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 56px 0; margin-top: 24px; }
+.hub-story .container { max-width: 760px; }
+.hub-story h2 { font-size: 26px; margin-bottom: 16px; letter-spacing: -0.01em; }
+.hub-story p { font-size: 16px; color: var(--text-light); margin-bottom: 14px; line-height: 1.65; }
+.hub-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.hub-card {
+  border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px;
+  background: var(--bg); transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+  text-decoration: none; color: var(--text); display: block;
+}
+.hub-card:hover { transform: translateY(-2px); border-color: var(--primary-light); box-shadow: 0 8px 24px rgba(29,78,216,0.08); text-decoration: none; }
+.hub-card h3 { font-size: 17px; margin-bottom: 6px; color: var(--text); }
+.hub-card p { font-size: 14px; color: var(--text-light); line-height: 1.5; }
+.hub-card .arrow { color: var(--primary); font-weight: 700; margin-top: 10px; font-size: 14px; }
+
+.feature-list { columns: 2; column-gap: 32px; max-width: 820px; }
+.feature-list li { margin-bottom: 8px; font-size: 15px; break-inside: avoid; }
+
+.compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 4px; }
+.compare-card { border: 1px solid var(--border); border-left: 3px solid var(--primary); border-radius: 12px; padding: 20px 22px; background: var(--bg); }
+.compare-card h3 { font-size: 16px; margin-bottom: 8px; }
+.compare-card p { font-size: 14px; color: var(--text-light); line-height: 1.6; }
+
+.req-list { list-style: none; max-width: 760px; margin-bottom: 20px; }
+.req-list li { padding: 7px 0; font-size: 15px; color: var(--text-light); display: flex; align-items: flex-start; gap: 10px; }
+.req-list li::before { content: "→"; color: var(--primary); font-weight: 700; flex-shrink: 0; }
+
+code { background: var(--bg-alt); border: 1px solid var(--border); border-radius: 4px; padding: 1px 5px; font-size: 0.9em; }
+pre.install {
+  background: #0f172a; color: #e2e8f0; border-radius: 10px; padding: 18px 20px;
+  overflow-x: auto; font-size: 14px; line-height: 1.7; max-width: 760px;
+}
+pre.install code { background: none; border: none; padding: 0; color: inherit; font-size: inherit; }
+
+[dir="rtl"] .compare-card { border-left: 1px solid var(--border); border-right: 3px solid var(--primary); }
+[dir="rtl"] .req-list li::before { content: "←"; }
+[dir="rtl"] .hub-card .arrow { direction: ltr; text-align: right; }
+@media (max-width: 640px) { .feature-list { columns: 1; } .hub-hero h1 { font-size: 30px; } }
+{% endblock %}
+
+{% block content %}
+<section class="hub-hero">
+  <div class="container">
+    <h1>{{ t.PAGE_HERO_TITLE }}</h1>
+    <p class="lead">{{ t.PAGE_HERO_LEAD }}</p>
+    <div class="cta-row">
+      <a href="https://github.com/vityah1/claude-tg-bot" class="btn btn-primary" target="_blank" rel="noopener">{{ t.PAGE_CTA_GITHUB }}</a>
+      <a href="https://github.com/vityah1/claude-tg-bot#quick-start" class="btn btn-outline" target="_blank" rel="noopener">{{ t.PAGE_CTA_INSTALL }}</a>
+    </div>
+  </div>
+</section>
+
+<section class="hub-story">
+  <div class="container">
+    <h2>{{ t.PAGE_WHY_HEADING }}</h2>
+    <p>{{ t.PAGE_WHY_P1 }}</p>
+    <p>{{ t.PAGE_WHY_P2 }}</p>
+    <p>{{ t.PAGE_WHY_P3 | safe }}</p>
+  </div>
+</section>
+
+<section class="hub-section">
+  <div class="container">
+    <h2>{{ t.PAGE_WHAT_HEADING }}</h2>
+    <p class="intro">{{ t.PAGE_WHAT_INTRO }}</p>
+    <ul class="feature-list">
+      <li>{{ t.PAGE_FEATURE_1 }}</li>
+      <li>{{ t.PAGE_FEATURE_2 }}</li>
+      <li>{{ t.PAGE_FEATURE_3 }}</li>
+      <li>{{ t.PAGE_FEATURE_4 }}</li>
+      <li>{{ t.PAGE_FEATURE_5 }}</li>
+      <li>{{ t.PAGE_FEATURE_6 }}</li>
+      <li>{{ t.PAGE_FEATURE_7 }}</li>
+      <li>{{ t.PAGE_FEATURE_8 | safe }}</li>
+      <li>{{ t.PAGE_FEATURE_9 }}</li>
+      <li>{{ t.PAGE_FEATURE_10 | safe }}</li>
+      <li>{{ t.PAGE_FEATURE_11 }}</li>
+    </ul>
+  </div>
+</section>
+
+<section class="hub-section">
+  <div class="container">
+    <h2>{{ t.PAGE_COMPARE_HEADING }}</h2>
+    <p class="intro">{{ t.PAGE_COMPARE_INTRO }}</p>
+    <div class="compare-grid">
+      <div class="compare-card">
+        <h3>{{ t.PAGE_COMPARE_1_TITLE }}</h3>
+        <p>{{ t.PAGE_COMPARE_1_DESC }}</p>
+      </div>
+      <div class="compare-card">
+        <h3>{{ t.PAGE_COMPARE_2_TITLE }}</h3>
+        <p>{{ t.PAGE_COMPARE_2_DESC }}</p>
+      </div>
+      <div class="compare-card">
+        <h3>{{ t.PAGE_COMPARE_3_TITLE }}</h3>
+        <p>{{ t.PAGE_COMPARE_3_DESC }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hub-section">
+  <div class="container">
+    <h2>{{ t.PAGE_REQ_HEADING }}</h2>
+    <p class="intro">{{ t.PAGE_REQ_INTRO }}</p>
+    <pre class="install"><code>git clone https://github.com/vityah1/claude-tg-bot
+cd claude-tg-bot
+./install.sh</code></pre>
+    <ul class="req-list">
+      <li>{{ t.PAGE_REQ_1 }}</li>
+      <li>{{ t.PAGE_REQ_2 }}</li>
+      <li>{{ t.PAGE_REQ_3 }}</li>
+      <li>{{ t.PAGE_REQ_4 }}</li>
+    </ul>
+  </div>
+</section>
+
+<section class="hub-section" style="padding-bottom: 64px;">
+  <div class="container">
+    <h2>{{ t.PAGE_LINKS_HEADING }}</h2>
+    <div class="hub-grid">
+      <a class="hub-card" href="https://github.com/vityah1/claude-tg-bot" target="_blank" rel="noopener">
+        <h3>{{ t.PAGE_LINK_REPO_TITLE }}</h3>
+        <p>{{ t.PAGE_LINK_REPO_DESC }}</p>
+        <div class="arrow">github.com/vityah1/claude-tg-bot →</div>
+      </a>
+      <a class="hub-card" href="https://github.com/vityah1/claude-tg-bot#quick-start" target="_blank" rel="noopener">
+        <h3>{{ t.PAGE_LINK_INSTALL_TITLE }}</h3>
+        <p>{{ t.PAGE_LINK_INSTALL_DESC }}</p>
+        <div class="arrow">README → Quick start →</div>
+      </a>
+      <a class="hub-card" href="https://github.com/vityah1/claude-tg-bot/issues" target="_blank" rel="noopener">
+        <h3>{{ t.PAGE_LINK_ISSUES_TITLE }}</h3>
+        <p>{{ t.PAGE_LINK_ISSUES_DESC }}</p>
+        <div class="arrow">/issues →</div>
+      </a>
+      <a class="hub-card" href="https://github.com/vityah1/claude-tg-bot#adding-a-language" target="_blank" rel="noopener">
+        <h3>{{ t.PAGE_LINK_LANG_TITLE }}</h3>
+        <p>{{ t.PAGE_LINK_LANG_DESC }}</p>
+        <div class="arrow">README → Adding a language →</div>
+      </a>
+      <a class="hub-card" href="https://github.com/vityah1/claude-tg-bot/blob/HEAD/LICENSE" target="_blank" rel="noopener">
+        <h3>{{ t.PAGE_LINK_LICENSE_TITLE }}</h3>
+        <p>{{ t.PAGE_LINK_LICENSE_DESC }}</p>
+        <div class="arrow">LICENSE →</div>
+      </a>
+      <a class="hub-card" href="https://claude.com/product/claude-code" target="_blank" rel="noopener">
+        <h3>{{ t.PAGE_LINK_CLAUDE_TITLE }}</h3>
+        <p>{{ t.PAGE_LINK_CLAUDE_DESC }}</p>
+        <div class="arrow">claude.com →</div>
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}

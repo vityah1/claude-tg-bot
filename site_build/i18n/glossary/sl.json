@@ -1,0 +1,26 @@
+{
+  "language": "Slovenian",
+  "register": "Address the user with the formal «vi» in the 2nd person plural (vnesite, izberite, pošljite, vaš, vam), written in lowercase in UI strings, never «ti» (vnesi, tvoj); the same form in every string, also in the bot messages. Always write č, š, ž (never c, s, z); use the decimal comma (12,50 €) with a space before the currency sign, quotes »…« or „…“, and an en dash with spaces « – » in a sentence, not «—».",
+  "terms": [
+    "meter → števec (plural števci); meter reading, reading → odčitek (plural odčitki); the number on the meter → stanje števca; the first reading → začetno stanje števca; never «branje», «meritev», «merilnik» for the counter itself",
+    "to read a meter → odčitati števec; to submit a reading to the provider → sporočiti stanje števca / posredovati odčitek; never «prebrati števec», «oddati branje»",
+    "reading history → zgodovina odčitkov",
+    "service (one utility at an address: electricity, gas, water, garbage) → storitev (plural storitve); never «servis», «služba», «oskrba» alone",
+    "utilities as the name of the app section or a menu item → Števci; as a heading about the costs → Elektrika, plin, voda; never «Pripomočki», «Javne službe», «Komunalne storitve» (komunala covers only water and garbage), «Utilities»",
+    "utility bill (what the app calculates from the reading) → račun za elektriko, plin ali vodo (račun); never «faktura», «položnica» for the calculated amount",
+    "tariff → tarifa; price per unit → cena na enoto (for electricity cena za kWh); fixed monthly fee of a supplier → fiksni mesečni strošek; never «naročnina», «pristojbina»",
+    "subscription as a tariff type (a fixed amount every month, no meter) → fiksni mesečni znesek (pavšal); never «naročnina», «subskripcija»",
+    "subscription / plan of the FinMan app itself (Premium) → naročnina, paket Premium; never «subskripcija», «tarifa Premium»",
+    "provider → dobavitelj (plural dobavitelji); electricity or gas grid operator → distribucijski operater (operater distribucijskega sistema); never «ponudnik storitev», «izvajalec», «provajder»",
+    "provider's online account (cabinet) → uporabniški portal (spletni portal dobavitelja); never «kabinet», «osebna pisarna»",
+    "address (a home whose meters are tracked) → naslov",
+    "bank statement → bančni izpisek (izpisek); transaction → transakcija (in a bank context also promet); to import → uvoziti; never «izjava», «izvleček»",
+    "expense, expenses → strošek, stroški; income → prihodek, prihodki; category → kategorija; never «izdatek» in menus, never «dohodek» for app income",
+    "expense tracker → spremljanje stroškov (the product category), aplikacija za spremljanje stroškov / gospodinjski proračun; never «sledilnik stroškov», «tracker»",
+    "fuel receipt → račun za gorivo; pump display → zaslon točilnega aparata; refuel → točenje goriva, natočiti gorivo (colloquial tankanje); never «polnjenje»",
+    "odometer → števec prevoženih kilometrov, as a value «prevoženi kilometri» (stanje kilometrov); cost per km → strošek na km; never «odometer», «kilometrski števec»",
+    "tenant → najemnik; landlord → najemodajalec; family group → družinska skupina; never «stanovalec» for tenant, «lastnik» for landlord",
+    "to recognize (a photo by AI) → prepoznati; AI → UI (umetna inteligenca); never «priznati», «AI» in running text",
+    "bot → bot (bot za WhatsApp, bot za Telegram); name WhatsApp before Telegram when both are listed and the order is free"
+  ]
+}

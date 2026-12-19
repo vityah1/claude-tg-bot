@@ -1,0 +1,26 @@
+{
+  "language": "Dutch (Netherlands)",
+  "register": "Address the user with informal «je/jij» (je, jouw), never «u»; the same form in every string, also in the bot messages.",
+  "terms": [
+    "meter → meter; meter reading, reading → meterstand (plural meterstanden); the first one → beginstand; never «lezing», «aflezing» as a noun for the value",
+    "to read a meter → de meter aflezen; to submit a reading → meterstand doorgeven",
+    "reading history → geschiedenis",
+    "service (one utility at an address: electricity, gas, water, garbage) → voorziening (plural voorzieningen); never «dienst», «service»",
+    "utilities as the name of the app section or a menu item → Meters; as a heading about the costs → Energie en water; never «Nutsvoorzieningen», «Utilities»",
+    "utility bill → energierekening / waterrekening (de rekening)",
+    "tariff → tarief; price per unit → prijs per eenheid; fixed monthly fee of a supplier → vaste leveringskosten",
+    "subscription as a tariff type (a fixed amount every month, no meter) → vast bedrag per maand; never «abonnement»",
+    "subscription / plan of the FinMan app itself (Premium) → abonnement, Premium-abonnement",
+    "provider → leverancier; grid operator → netbeheerder",
+    "provider's online account (cabinet) → klantportaal",
+    "address (a home whose meters are tracked) → adres",
+    "bank statement → bankafschrift; transaction → transactie; to import → importeren",
+    "expense, expenses → uitgave, uitgaven; income → inkomsten; category → categorie",
+    "expense tracker → huishoudboekje",
+    "fuel receipt → tankbon; pump display → pompdisplay; refuel → tankbeurt, tanken",
+    "odometer → kilometerteller, as a value «kilometerstand»; cost per km → kosten per km",
+    "tenant → huurder; landlord → verhuurder; family group → gezinsgroep",
+    "to recognize (a photo by AI) → herkennen; AI → AI",
+    "bot → bot; name WhatsApp before Telegram when both are listed and the order is free"
+  ]
+}

@@ -1,0 +1,298 @@
+{
+ "CARD_ABOUT": {
+  "h": "ddaac89d2b0fc035",
+  "t": "lar deg styre Claude Code-økter fra mobilen"
+ },
+ "CARD_CTA_GITHUB": {
+  "h": "a4d03a01460ace48",
+  "t": "Se på GitHub"
+ },
+ "CARD_CTA_LEARN": {
+  "h": "99cd8deec528c2fd",
+  "t": "Les mer"
+ },
+ "CARD_FEATURE_1": {
+  "h": "e6022beeac575980",
+  "t": "Parallelle økter i ulike prosjektmapper – hver med sin egen CLAUDE.md, egne skills og MCP-servere"
+ },
+ "CARD_FEATURE_2": {
+  "h": "e14cb3bdb7742115",
+  "t": "Svar på Claudes interaktive spørsmål og tillatelsesforespørsler med knapper"
+ },
+ "CARD_FEATURE_3": {
+  "h": "d441de7aa1c43c16",
+  "t": "Fungerer når Claude Codes innebygde fjernstyring er slått av av en organisasjonspolicy"
+ },
+ "CARD_FEATURE_4": {
+  "h": "c941769691e9dc4f",
+  "t": "Nøyaktig kontekst, grenser for 5 timer og 7 dager samt kostnad for økten – uten å bruke ett eneste token"
+ },
+ "CARD_FEATURE_5": {
+  "h": "aabc1c6ca9da70b9",
+  "t": "Bilder, album og PDF-filer fra telefonen havner i økten som filer"
+ },
+ "CARD_FEATURE_6": {
+  "h": "15921f5332be2c4a",
+  "t": "En økt startet fra telefonen beholder historikken på maskinen din: hent den tilbake senere, eller flytt den til Claude-appen og tilbake igjen"
+ },
+ "CARD_TAGLINE": {
+  "h": "02ea3e9823c5b653",
+  "t": "Styr Claude Code-øktene dine fra Telegram – en dispatcher for Linux og WSL"
+ },
+ "CARD_TITLE": {
+  "h": "fa22025178b11f3b",
+  "t": "claude-tg-bot"
+ },
+ "FOOTER_COPY": {
+  "h": "b4f4e3a28885213c",
+  "t": "© 2026 VHWorx"
+ },
+ "FOOTER_PRIVACY": {
+  "h": "f7bc4fbf6ba26695",
+  "t": "Personvernerklæring"
+ },
+ "FOOTER_REFUND": {
+  "h": "bbc9e30bd218c2ea",
+  "t": "Retningslinjer for refusjon"
+ },
+ "FOOTER_TERMS": {
+  "h": "e1d50f682984c715",
+  "t": "Vilkår for bruk"
+ },
+ "LANGS_LABEL": {
+  "h": "40b5cfd4f4f99193",
+  "t": "Denne siden på andre språk:"
+ },
+ "PAGE_COMPARE_1_DESC": {
+  "h": "a1cfcacd08467462",
+  "t": "Ingenting må aktiveres hos programvareleverandøren. Boten snakker med Claude Code-CLI-en som allerede er installert på maskinen din, så den fungerer fortsatt når en organisasjonspolicy slår av de innebygde kanalene – og den fungerer på samme måte uansett hva de offisielle klientene gjør videre."
+ },
+ "PAGE_COMPARE_1_TITLE": {
+  "h": "1b90b67b0581bc89",
+  "t": "I stedet for den innebygde fjernstyringen"
+ },
+ "PAGE_COMPARE_2_DESC": {
+  "h": "26066218ea42bbef",
+  "t": "En terminalapp på telefonen kan nå fram til sesjonen, men å svare på en dialog med uthevede valg med et lite tastatur er der det kommer til kort. Her blir valgene til knapper, et bredt diagram ruller sideveis i stedet for å brytes over flere linjer, og svaret fra Claude kommer som ryddig formatert tekst."
+ },
+ "PAGE_COMPARE_2_TITLE": {
+  "h": "44ca40ef649ae55a",
+  "t": "I stedet for SSH fra mobilen"
+ },
+ "PAGE_COMPARE_3_DESC": {
+  "h": "859f918b2416603d",
+  "t": "Et API-omslag snakker med en modell; claude-tg-bot styrer Claude Code-en din. Samme arbeidsmappe, samme CLAUDE.md, ferdigheter, MCP-servere og tillatelsesregler, samme abonnementskvote – og en økt startet fra telefonen beholder historikken på disken, slik at du kan hente den tilbake eller fortsette i Claude-appen."
+ },
+ "PAGE_COMPARE_3_TITLE": {
+  "h": "e2902f93f4a911d0",
+  "t": "I stedet for en bot som pakker inn API-et"
+ },
+ "PAGE_COMPARE_HEADING": {
+  "h": "e14088a6d03df3bd",
+  "t": "Hvordan det sammenlignes"
+ },
+ "PAGE_COMPARE_INTRO": {
+  "h": "67a0729e52071397",
+  "t": "Tre ting folk ofte bruker i stedet, og hva som endrer seg her."
+ },
+ "PAGE_CTA_GITHUB": {
+  "h": "0e7eed36e1331399",
+  "t": "Se på GitHub"
+ },
+ "PAGE_CTA_INSTALL": {
+  "h": "e7a20805f48cc94b",
+  "t": "Installer med én kommando"
+ },
+ "PAGE_FEATURE_1": {
+  "h": "be1f45f86fbe93b1",
+  "t": "Interaktive spørsmål og tillatelsesforespørsler fra Claude kommer som knapper, og flertrinnsdialoger stilles ett spørsmål om gangen"
+ },
+ "PAGE_FEATURE_10": {
+  "h": "08bca2c0d92c8286",
+  "t": "Grensesnitt på engelsk og ukrainsk fra start, byttes med <code>/lang</code> uten omstart"
+ },
+ "PAGE_FEATURE_11": {
+  "h": "e613795b8d3e710e",
+  "t": "Videresend en hel samtale, så går den til Claude som én forespørsel, ikke som én melding om gangen. Hver linje viser hvem som skrev den, og vedlegg holdes knyttet til linjen de kom med"
+ },
+ "PAGE_FEATURE_2": {
+  "h": "7ddbff542e34c125",
+  "t": "Start en økt i hvilken som helst prosjektmappe. Mapplisten hentes fra dine egne øktlogger, ikke hardkodet"
+ },
+ "PAGE_FEATURE_3": {
+  "h": "cd746b40a8d4806c",
+  "t": "Modell, resonneringsnivå og tillatelsesmodus byttes rett fra øktkortet"
+ },
+ "PAGE_FEATURE_4": {
+  "h": "1d230162315cfede",
+  "t": "Nøyaktig kontekstbruk, 5-timers- og 7-dagersgrenser og øktkostnad – <code>/usage</code> viser alt med en gang og bruker ingen tokens"
+ },
+ "PAGE_FEATURE_5": {
+  "h": "34b9189acafe9d49",
+  "t": "Automatiske varsler ved terskler for kontekst og grenser, slik at en økt aldri treffer taket uten forvarsel"
+ },
+ "PAGE_FEATURE_6": {
+  "h": "fe71ff15bc980aa6",
+  "t": "Bilder, album og PDF-filer som sendes i chatten, lagres og overleveres til Claude som filstier"
+ },
+ "PAGE_FEATURE_7": {
+  "h": "a850a8541da805fe",
+  "t": "Økter du kjørte i en terminal ligger også i historikken, og du kan hente dem tilbake fra telefonen"
+ },
+ "PAGE_FEATURE_8": {
+  "h": "335736ff91ee5d7b",
+  "t": "Lukkede sesjoner kan hentes tilbake med resume, og etter <code>/clear</code> følger boten den nye sesjons-ID-en av seg selv"
+ },
+ "PAGE_FEATURE_9": {
+  "h": "806ecbbbdf0b7c08",
+  "t": "Ingen feil forblir stille: en feil i en behandler eller i overvåkingsløkken meldes i chatten, ikke gjemmes i en logg"
+ },
+ "PAGE_HERO_LEAD": {
+  "h": "6bfeb8f750a4f64c",
+  "t": "claude-tg-bot kjører på din egen Linux- eller WSL-maskin og styrer ekte Claude Code-økter gjennom det offisielle Claude Agent SDK. Fra telefonen ser du alle økter, starter nye i en hvilken som helst prosjektmappe og henter lukkede tilbake – og framfor alt svarer du på Claudes interaktive spørsmål med knapper."
+ },
+ "PAGE_HERO_TITLE": {
+  "h": "3fdfa3ad7effd1a8",
+  "t": "Dine Claude Code-økter, styrt fra Telegram"
+ },
+ "PAGE_LINKS_HEADING": {
+  "h": "75479733485385cf",
+  "t": "Lenker"
+ },
+ "PAGE_LINK_CLAUDE_DESC": {
+  "h": "51b4423261bf70b4",
+  "t": "CLI-en boten styrer – kreves og installeres separat"
+ },
+ "PAGE_LINK_CLAUDE_TITLE": {
+  "h": "2cf2c5ccce56ced8",
+  "t": "Claude Code"
+ },
+ "PAGE_LINK_INSTALL_DESC": {
+  "h": "17a2aa24648af86a",
+  "t": "Klon repositoriet, kjør ./install.sh og svar på to spørsmål"
+ },
+ "PAGE_LINK_INSTALL_TITLE": {
+  "h": "a4c4b497f41206d4",
+  "t": "Hurtigstart"
+ },
+ "PAGE_LINK_ISSUES_DESC": {
+  "h": "c64346304e552e52",
+  "t": "Meld fra om en feil eller foreslå en funksjon – bidrag er velkomne"
+ },
+ "PAGE_LINK_ISSUES_TITLE": {
+  "h": "90de2f2136b6bc22",
+  "t": "Saker og ideer"
+ },
+ "PAGE_LINK_LANG_DESC": {
+  "h": "61e3f493190ffe93",
+  "t": "Et nytt grensesnittspråk krever ingen Python i det hele tatt – bare en oversettelsesfil"
+ },
+ "PAGE_LINK_LANG_TITLE": {
+  "h": "e3a92939556f4e01",
+  "t": "Legg til et språk"
+ },
+ "PAGE_LINK_LICENSE_DESC": {
+  "h": "9329fa773081e554",
+  "t": "Bruk den, endre den, videredistribuer den – eneste krav er navngivelse"
+ },
+ "PAGE_LINK_LICENSE_TITLE": {
+  "h": "b44f9ed8f7094269",
+  "t": "MIT-lisens"
+ },
+ "PAGE_LINK_REPO_DESC": {
+  "h": "9086f15f6b2252f7",
+  "t": "Repositoriet, med full dokumentasjon og installasjonsskriptet"
+ },
+ "PAGE_LINK_REPO_TITLE": {
+  "h": "771c1068604f38a6",
+  "t": "Kildekode"
+ },
+ "PAGE_META_DESCRIPTION": {
+  "h": "b2b1a4b550f80421",
+  "t": "Telegram-dispatcher med åpen kildekode for Claude Code på Linux og WSL: svar med knapper, kjør parallelle økter, se kontekst og grenser. MIT."
+ },
+ "PAGE_META_TITLE": {
+  "h": "ec32d03689518e98",
+  "t": "claude-tg-bot – styr Claude Code-økter fra Telegram"
+ },
+ "PAGE_REQ_1": {
+  "h": "b013f8e8828593af",
+  "t": "Linux eller WSL med en systemd-brukerøkt – native Windows fungerer ikke, fordi boten og vertsprosessen for øktene kjører som systemd-brukerenheter"
+ },
+ "PAGE_REQ_2": {
+  "h": "e57ca29c17f9d891",
+  "t": "Claude Code installert og innlogget, og Python 3.12 eller nyere – installasjonsprogrammet ordner resten"
+ },
+ "PAGE_REQ_3": {
+  "h": "d8961f9fa64474aa",
+  "t": "Et bot-token fra @BotFather – installasjonsprogrammet validerer det med en gang, så en skrivefeil oppdages på sekunder"
+ },
+ "PAGE_REQ_4": {
+  "h": "fd201afb0f6f0c50",
+  "t": "Ingenting annet: ingen server, ingen egen konto, ingen abonnement. MIT-lisensiert og gratis – den kjører på Claude Code-abonnementet du allerede betaler for."
+ },
+ "PAGE_REQ_HEADING": {
+  "h": "747ea4a8b6bcd3fe",
+  "t": "Dette trenger du"
+ },
+ "PAGE_REQ_INTRO": {
+  "h": "2024614e55c53ca7",
+  "t": "Ett skript gjør hele installasjonen og bekrefter at den virker ved å sende deg en melding i Telegram. Å kjøre det på nytt er også veien til oppdatering."
+ },
+ "PAGE_WHAT_HEADING": {
+  "h": "83c7f9c96277c493",
+  "t": "Dette får du"
+ },
+ "PAGE_WHAT_INTRO": {
+  "h": "d4695179340070a4",
+  "t": "Alt nedenfor fungerer fra en vanlig Telegram-chat – det er ingen app å installere på telefonen."
+ },
+ "PAGE_WHY_HEADING": {
+  "h": "2a271ffb31979d5a",
+  "t": "Hva det er til"
+ },
+ "PAGE_WHY_P1": {
+  "h": "699ad9a0b855a7ca",
+  "t": "Claude Code gjør sitt beste arbeid inne i repositoryet ditt: prosjektets CLAUDE.md, skillene, MCP-serverne og tillatelsesreglene. Hver økt du starter her er en økt i en ekte mappe på maskinen din, med alt dette allerede på plass – ikke en frakoblet chat som ikke vet noe om oppsettet ditt."
+ },
+ "PAGE_WHY_P2": {
+  "h": "b2f26ff3a7a96217",
+  "t": "Økter kjører parallelt og uavhengig av hverandre. Hvis du starter en oppgave i ett prosjekt og deretter åpner et annet, stopper du ikke den første – den fortsetter å kjøre, og svaret kommer merket med sitt eget navn. Det er hverdagen: en lang refaktorering i ett repositorium mens du gjennomgår en liten retting i et annet."
+ },
+ "PAGE_WHY_P3": {
+  "h": "4fc87b9ad97a2a6b",
+  "t": "Og den finnes fordi de innebygde kanalene – <code>--remote-control</code>, <code>--channels</code> – er slått av av en organisasjonspolicy på mange bedriftskontoer. Der de er tilgjengelige, er de en helt god måte å jobbe på. Der de ikke er det, er dette veien inn: det må ikke aktiveres noe hos leverandøren, fordi boten fungerer gjennom det offisielle Claude Agent SDK og Claude Code du allerede har."
+ },
+ "WHATS_NEW": {
+  "h": "8c14b818a2567033",
+  "t": "Hva er nytt"
+ },
+ "WN_BACK": {
+  "h": "44a0e1c16311d5ca",
+  "t": "← Om claude-tg-bot"
+ },
+ "WN_EMPTY": {
+  "h": "6295bfd5d3bdf365",
+  "t": "Ingen oppdateringer ennå."
+ },
+ "WN_LEAD": {
+  "h": "e309605110e5a721",
+  "t": "Nye funksjoner og endringer, nyeste først."
+ },
+ "WN_META_DESCRIPTION": {
+  "h": "eb8294b0f1aa5b1f",
+  "t": "Nye funksjoner og endringer i claude-tg-bot, Telegram-dispatcheren for Claude Code-økter."
+ },
+ "WN_META_TITLE": {
+  "h": "8fead0ec94e03da1",
+  "t": "Hva er nytt i claude-tg-bot"
+ },
+ "WN_MONTHS": {
+  "h": "92f38514c97c90c9",
+  "t": "januar,februar,mars,april,mai,juni,juli,august,september,oktober,november,desember"
+ },
+ "WN_RSS": {
+  "h": "2930ced04937c16d",
+  "t": "RSS-strøm"
+ }
+}

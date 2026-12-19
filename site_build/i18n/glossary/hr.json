@@ -1,0 +1,26 @@
+{
+  "language": "Croatian",
+  "register": "Address the user with the formal «Vi», capitalized in direct address (Vi, Vaš, Vam; imperatives pošaljite, odaberite, unesite), never «ti»; use the same form in every string, also in the bot messages, and write in standard ijekavian Croatian, Latin script with č, ć, đ, š, ž, quotation marks „ ”, a decimal comma and the amount before the currency (1.234,56 €).",
+  "terms": [
+    "meter → brojilo (plural brojila), for water also vodomjer, for gas plinomjer; meter reading, reading → očitanje (plural očitanja), the number on the meter → stanje brojila; the first one → početno stanje; never «metar», «mjerač», «čitanje», «mjerenje»",
+    "to read a meter → očitati brojilo; to submit a reading to the provider → dojaviti stanje brojila (samoočitanje); never «poslati čitanje»",
+    "reading history → povijest očitanja",
+    "service (one utility at an address: electricity, gas, water, garbage) → usluga (plural usluge); never «servis»",
+    "utilities as the name of the app section or a menu item → Brojila; as a heading about the costs → Režije (struja, plin, voda); never «Komunalije», «Uslužni programi», «Pomoćni programi»",
+    "utility bill (what the app calculates from the reading) → račun za struju, plin ili vodu (račun); never «komunalni račun», «račun za režijske usluge»",
+    "tariff → tarifa (tarifni model); price per unit → jedinična cijena (cijena po kWh, po m³); fixed monthly fee of a supplier → fiksna mjesečna naknada",
+    "subscription as a tariff type (a fixed amount every month, no meter) → paušal, fiksni mjesečni iznos; never «pretplata», «abonman»",
+    "subscription / plan of the FinMan app itself (Premium) → pretplata, paket Premium",
+    "provider → opskrbljivač; grid operator → operator distribucijskog sustava; never «provajder», «pružatelj», «dobavljač»",
+    "provider's online account (cabinet) → korisnički portal; never «kabinet», «osobni kabinet»",
+    "address (a home whose meters are tracked) → adresa",
+    "bank statement → izvadak (plural izvaci), in full «bankovni izvadak»; transaction → transakcija; to import → uvesti, uvoz; never «izjava», «importirati»",
+    "expense, expenses → trošak, troškovi; income → prihod, prihodi; category → kategorija; never «izdatak», «trošenje»",
+    "expense tracker → praćenje troškova (the product category) or kućni budžet",
+    "fuel receipt → račun za gorivo; pump display → zaslon aparata za točenje; refuel → točenje goriva, natočiti gorivo; never «punjenje» (that is EV charging), «priznanica»",
+    "odometer → brojač kilometara, as a value «kilometraža»; cost per km → trošak po km; never «odometar»",
+    "tenant → podstanar (in contracts najmoprimac); landlord → stanodavac (in contracts najmodavac); family group → obiteljska grupa",
+    "to recognize (a photo by AI) → prepoznati; AI → umjetna inteligencija, short form AI; never «UI» (read as user interface)",
+    "bot → bot (WhatsApp bot, Telegram bot); name WhatsApp before Telegram when both are listed and the order is free"
+  ]
+}

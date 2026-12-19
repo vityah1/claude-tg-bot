@@ -1,0 +1,14 @@
+date = 2026-12-19
+kind = "feature"
+audience = "both"
+social = "no"
+
+[en]
+title = "Move a session to the Claude app and back"
+body = "«📱 To the Claude app» on a session's card opens it in the official Claude app on the phone or claude.ai/code; «↩️ Back to Telegram» returns it. /app sets folders where the app can start sessions itself."
+where = "Session card → «📱 To the Claude app»"
+
+[uk]
+title = "Сесію можна перенести в додаток Claude і назад"
+body = "«📱 У додаток Claude» на картці сесії відкриває її в офіційному додатку Claude на телефоні чи claude.ai/code, «↩️ Повернути в Telegram» повертає. /app задає теки, де додаток сам запускає сесії."
+where = "Картка сесії → «📱 У додаток Claude»"

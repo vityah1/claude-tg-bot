@@ -1,0 +1,26 @@
+{
+  "language": "Brazilian Portuguese",
+  "register": "Address the user with «você» (never «tu», never «o senhor»); the same form in every string, also in the bot messages. Brazilian spelling and vocabulary (tela, celular, arquivo), not European Portuguese.",
+  "terms": [
+    "meter → medidor; meter reading, reading → leitura (plural leituras), in full «leitura do medidor»; the first one → leitura inicial; never «medição», «registro»",
+    "to read a meter → fazer a leitura; to submit a reading to the provider → enviar / informar a leitura",
+    "reading history → histórico",
+    "service (one utility at an address: electricity, gas, water, garbage) → serviço (plural serviços)",
+    "utilities as the name of the app section or a menu item → Medidores; as a heading about the costs → Luz, gás e água; never «Utilidades», «Serviços públicos»",
+    "utility bill → conta de luz, gás ou água (a conta); never «fatura de utilidades»",
+    "tariff → tarifa; price per unit → preço por unidade; fixed monthly fee of a supplier → taxa fixa",
+    "subscription as a tariff type (a fixed amount every month, no meter) → valor fixo mensal; never «assinatura»",
+    "subscription / plan of the FinMan app itself (Premium) → assinatura, plano Premium",
+    "provider → fornecedor; electricity or gas distribution company → distribuidora, concessionária",
+    "provider's online account (cabinet) → área do cliente",
+    "address (a home whose meters are tracked) → endereço",
+    "bank statement → extrato bancário (o extrato); transaction → lançamento; to import → importar",
+    "expense, expenses → gasto, gastos; income → receita, receitas; category → categoria",
+    "expense tracker → controle de gastos",
+    "fuel receipt → cupom do posto; pump display → visor da bomba; refuel → abastecimento, abastecer",
+    "odometer → hodômetro, as a value «quilometragem»; cost per km → custo por km",
+    "tenant → inquilino; landlord → proprietário; family group → grupo familiar",
+    "to recognize (a photo by AI) → reconhecer; AI → IA",
+    "bot → bot; name WhatsApp before Telegram when both are listed and the order is free"
+  ]
+}

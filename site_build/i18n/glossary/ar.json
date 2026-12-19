@@ -1,0 +1,26 @@
+{
+  "language": "Arabic (Modern Standard)",
+  "register": "Address the user in the 2nd person masculine singular as the generic form (أنت، أدخِل، اختَر، أرسِل، حسابك), never the plural «أنتم / أدخِلوا» and never mixed with the feminine or impersonal forms; the same form in every string, also in the bot messages. Arabic script, right-to-left: use Arabic punctuation «،» «؛» «؟», Western digits 0–9 for amounts, readings and dates (as Gulf bank and utility apps do), units written as «كيلوواط ساعة» / «م³», no tatweel (ـ), correct hamza (إدخال، قراءة), and diacritics only where a word would otherwise be ambiguous (عدّاد).",
+  "terms": [
+    "meter → عدّاد (plural عدّادات); meter reading, reading → قراءة العدّاد, short «القراءة» (plural قراءات); the first one → القراءة الأولى; never «مقياس», «متر», «قياس», «عدّاد القياس»",
+    "to read a meter → قراءة العدّاد (verb: اقرأ العدّاد); to submit a reading to the provider → إرسال القراءة (أرسِل قراءة العدّاد); never «تقديم القراءة», «رفع القراءة»",
+    "reading history → سجلّ القراءات; never «تاريخ القراءات»",
+    "service (one utility at an address: electricity, gas, water, garbage) → خدمة (plural خدمات), e.g. «خدمة الكهرباء»; never «خدمة العملاء», «مرفق»",
+    "utilities as the name of the app section or a menu item → العدّادات; as a heading about the costs → الكهرباء والغاز والمياه; never «المرافق», «المنافع», «الأدوات», «الخدمات العامة» as a menu item",
+    "utility bill (what the app calculates from the reading) → فاتورة الكهرباء أو الغاز أو المياه (الفاتورة, plural فواتير); never «فاتورة المرافق», «فاتورة المنافع»",
+    "tariff → تعرفة (plural تعرفات), «تعرفة الاستهلاك»; price per unit → سعر الوحدة (e.g. سعر الكيلوواط ساعة); fixed monthly fee of a supplier → الرسم الشهري الثابت; never «تعريفة جمركية», «سعر الوحدة الثابت»",
+    "subscription as a tariff type (a fixed amount every month, no meter) → مبلغ شهري ثابت; never «اشتراك» (on utility bills «الاشتراك / رقم الاشتراك» means the service account itself)",
+    "subscription / plan of the FinMan app itself (Premium) → اشتراك «Premium»، باقة «Premium»; never «عضوية», «خطة مدفوعة»",
+    "provider (company that supplies electricity/gas/water) → الشركة المزوّدة, in full «شركة الكهرباء / الغاز / المياه»; grid operator → مشغّل الشبكة (شركة التوزيع); never «المورّد», «البائع»",
+    "provider's online account (cabinet) → الحساب الإلكتروني (حسابي على موقع الشركة / الخدمات الإلكترونية); never «كابينة», «خزانة», «مكتب شخصي»",
+    "address (a home whose meters are tracked) → عنوان (plural عناوين); never «موقع», «مسكن»",
+    "bank statement → كشف الحساب البنكي (short «كشف الحساب»); transaction → عملية (plural عمليات); to import → استيراد (استورِد); never «بيان بنكي», «صفقة», «معاملة تجارية»",
+    "expense, expenses → مصروف، مصروفات; income → دخل (plural «الإيرادات» in totals); category → فئة (plural فئات); never «نفقة» mixed with «مصروف», never «صنف», «كاتيجوري»",
+    "expense tracker → تتبّع المصروفات / تطبيق إدارة المصروفات (as people search it, also «مدير المصاريف»); never «متتبّع النفقات»",
+    "fuel receipt → إيصال الوقود; pump display → شاشة مضخة الوقود; refuel → تعبئة الوقود (عبِّئ الوقود); never «إعادة التزوّد بالوقود»",
+    "odometer → عدّاد المسافات, as a value «المسافة المقطوعة» (كم); cost per km → التكلفة لكل كيلومتر; never «أودوميتر», «عدّاد السرعة»",
+    "tenant → مستأجر; landlord → المؤجّر (المالك); family group → مجموعة العائلة; never «ساكن», «صاحب البيت»",
+    "to recognize (a photo by AI) → التعرّف على (يتعرّف الذكاء الاصطناعي على الصورة); AI → الذكاء الاصطناعي; never «يعترف», «يميّز», «AI» in Latin script",
+    "bot → بوت (بوت واتساب، بوت تيليجرام), brand names in Arabic script «واتساب», «تيليجرام»; never «روبوت»; name WhatsApp before Telegram when both are listed and the order is free"
+  ]
+}

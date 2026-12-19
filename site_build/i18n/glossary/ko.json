@@ -1,0 +1,26 @@
+{
+  "language": "Korean",
+  "register": "Address the user in the polite 해요체 (입력해 주세요, 선택하세요, 저장했어요) with no second-person pronoun (never 당신, 너, 귀하), never 반말 and never the stiff 하십시오체 (합니다, 하십시오), the same form in every string, also in the bot messages; write in Hangul with standard 띄어쓰기, amounts as «12,300원», units as «kWh», «m³», no space before punctuation, and «·» between short list items (전기·가스·수도).",
+  "terms": [
+    "meter → 계량기 (전기 계량기, 가스 계량기, 수도 계량기); meter reading, reading → 검침값; the number shown on the meter → 지침 (as on bills: 전월 지침, 당월 지침); the first one → 최초 검침값; never 판독, 읽기, 측정값, 계기",
+    "to read a meter → 검침하다 (계량기를 검침하다); to submit a reading to the provider → 검침값 입력 / 검침값 보내기, self-reading → 자가검침; never 계량기를 읽다, 제출하다",
+    "reading history → 검침 내역; never 읽기 기록, 히스토리",
+    "service (one utility at an address: electricity, gas, water, garbage) → 항목 (전기, 가스, 수도, 쓰레기); never 서비스, 고객 서비스, 용역",
+    "utilities as the name of the app section or a menu item → 계량기; as a heading about the costs → 공과금 or 전기·가스·수도 요금; never 유틸리티, 공공 서비스, 관리비 (= apartment maintenance fee, a different cost)",
+    "utility bill (what the app calculates from the reading) → 요금 (전기요금, 가스요금, 수도요금), an estimate → 예상 요금; the paper bill from the provider → 고지서; never 계산서, 청구 계산, 빌",
+    "tariff → 요금제; price per unit → 단가 (kWh당 단가, m³당 단가); fixed monthly fee of a supplier → 기본요금; never 관세, 타리프",
+    "subscription as a tariff type (a fixed amount every month, no meter) → 월 정액 (정액제); never 구독, 정기 결제",
+    "subscription / plan of the FinMan app itself (Premium) → 구독, 프리미엄 플랜 (Premium 플랜)",
+    "provider (company that supplies electricity/gas/water) → 공급사 (e.g. 한전, 도시가스사, 상수도사업본부); grid operator → 전력망 운영사; never 제공자, 프로바이더, 공급자 as a person",
+    "provider's online account (cabinet) → 공급사 홈페이지·앱의 마이페이지; never 캐비닛, 개인 사무실, 계정실",
+    "address (a home whose meters are tracked) → 주소",
+    "bank statement → 거래내역 (계좌 거래내역, file → 거래내역 파일); transaction → 거래; to import → 가져오기 / 불러오기; never 은행 성명서, 명세서 alone, 임포트",
+    "expense, expenses → 지출; income → 수입; category → 카테고리; never 비용 as the tracker term, 소득 for a single income entry",
+    "expense tracker → 가계부 (가계부 앱); never 지출 추적기, 비용 트래커",
+    "fuel receipt → 주유 영수증; pump display → 주유기 화면; refuel → 주유, 주유하다; never 급유, 연료 충전 (충전 = EV charging)",
+    "odometer → 주행거리계, as a value → 누적 주행거리 (주행거리); cost per km → km당 비용; never 오도미터, 거리계",
+    "tenant → 세입자 (legal: 임차인); landlord → 집주인 (legal: 임대인); family group → 가족 그룹; never 테넌트, 지주, 소작인",
+    "to recognize (a photo by AI) → 인식하다 (사진을 인식했어요); AI → AI; never 인정하다, 알아보다",
+    "bot → 봇 (왓츠앱 봇, 텔레그램 봇); name 왓츠앱 before 텔레그램 when both are listed and the order is free"
+  ]
+}

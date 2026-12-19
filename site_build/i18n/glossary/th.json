@@ -1,0 +1,26 @@
+{
+  "language": "Thai",
+  "register": "Address the user in neutral polite Thai that avoids pronouns, using «คุณ» (ของคุณ) only where a pronoun is unavoidable and polite imperatives such as «กรุณา…», «โปรด…», «เลือก…», «ส่ง…», never «เธอ», «แก», «ท่าน» and never gendered particles «ครับ»/«ค่ะ» (also no «นะ», «จ้า»), the same form in every string, also in the bot messages; write Thai script without spaces between words, use a single space only to separate phrases, sentences or list items, use Arabic digits (not ๐–๙) and «บาท» or «฿» for money, and follow Royal Institute spelling for loanwords (แพ็กเกจ, แอป, บอท).",
+  "terms": [
+    "meter → มิเตอร์ (มิเตอร์ไฟฟ้า, มิเตอร์น้ำ; the water bill also says มาตรวัดน้ำ); meter reading, reading → เลขมิเตอร์ (on bills «เลขอ่านครั้งนี้» / «เลขอ่านครั้งก่อน», consumption «หน่วยที่ใช้»); the first one → เลขมิเตอร์เริ่มต้น; never «การอ่าน», «การวัด», «ค่าการวัด»",
+    "to read a meter → จดเลขมิเตอร์ (colloquially จดมิเตอร์; in Thailand the utility's staff read it); to submit a reading to the provider → ส่งเลขมิเตอร์ให้ผู้ให้บริการ; never «อ่านเมตร», «ยื่นการอ่าน»",
+    "reading history → ประวัติเลขมิเตอร์ (short: ประวัติ)",
+    "service (one utility at an address: electricity, gas, water, garbage) → บริการ (ไฟฟ้า น้ำประปา แก๊ส เก็บขยะ); never «ฝ่ายบริการลูกค้า», «เซอร์วิส»",
+    "utilities as the name of the app section or a menu item → มิเตอร์; as a heading about the costs → ค่าไฟ ค่าน้ำ ค่าแก๊ส; never «ยูทิลิตี้», «เครื่องมือ», «สาธารณูปโภค» as a menu item",
+    "utility bill (what the app calculates from the reading) → ค่าไฟฟ้า / ค่าน้ำประปา, the document → บิลค่าไฟ / บิลค่าน้ำ (official: ใบแจ้งค่าไฟฟ้า); never «ใบเสร็จ» (that is the receipt after payment)",
+    "tariff → อัตราค่าไฟฟ้า / อัตราค่าน้ำ (generic: อัตราค่าบริการ); price per unit → ราคาต่อหน่วย (บาท/หน่วย); fixed monthly fee of a supplier → ค่าบริการรายเดือน; never «ภาษีศุลกากร», «พิกัดอัตรา»",
+    "subscription as a tariff type (a fixed amount every month, no meter) → เหมาจ่ายรายเดือน; never «สมัครสมาชิก», «ซับสคริปชัน», «การบอกรับ»",
+    "subscription / plan of the FinMan app itself (Premium) → แพ็กเกจ Premium, to buy it → สมัคร Premium (การสมัครสมาชิก Premium)",
+    "provider → ผู้ให้บริการ (e.g. การไฟฟ้าส่วนภูมิภาค / การไฟฟ้านครหลวง, การประปา); grid operator → การไฟฟ้า (ผู้ดูแลระบบจำหน่ายไฟฟ้า); never «ผู้จัดหา», «ซัพพลายเออร์»",
+    "provider's online account (cabinet) → บัญชีออนไลน์ของผู้ให้บริการ (or the provider's app); never «ตู้», «คณะรัฐมนตรี», «ห้องส่วนตัว»",
+    "address (a home whose meters are tracked) → ที่อยู่ (bills: สถานที่ใช้ไฟฟ้า / สถานที่ใช้น้ำ); never «แอดเดรส»",
+    "bank statement → รายการเดินบัญชี (Statement); transaction → รายการ (formal: ธุรกรรม); to import → นำเข้า; never «คำแถลง», «ใบแจ้งยอด» for a debit account (that is a credit-card statement)",
+    "expense, expenses → รายจ่าย; income → รายรับ (always paired รายรับ–รายจ่าย); category → หมวดหมู่; never «รายได้» paired with รายจ่าย in the tracker, never «ประเภท» for category",
+    "expense tracker → แอปบันทึกรายรับรายจ่าย (search phrase), short: แอปจดรายจ่าย",
+    "fuel receipt → ใบเสร็จค่าน้ำมัน; pump display → หน้าจอตู้จ่ายน้ำมัน; refuel → เติมน้ำมัน (one refuel: การเติมน้ำมัน); never «เติมเชื้อเพลิง», «ใบรับเชื้อเพลิง»",
+    "odometer → เรือนไมล์, as a value → เลขไมล์ (used even though the unit is km); cost per km → ค่าใช้จ่ายต่อกิโลเมตร (บาท/กม.); never «มาตรระยะทาง»",
+    "tenant → ผู้เช่า; landlord → ผู้ให้เช่า (colloquial เจ้าของห้อง / เจ้าของบ้าน); family group → กลุ่มครอบครัว",
+    "to recognize (a photo by AI) → อ่านข้อมูลจากรูป / สแกน; AI → AI (ระบบ AI); never «จดจำ», «จำได้», «ปัญญาประดิษฐ์» in UI strings",
+    "bot → บอท (บอท WhatsApp, บอท Telegram); name WhatsApp before Telegram when both are listed and the order is free"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "language": "Latvian",
+  "register": "Address the user with the polite plural «Jūs» (Jūsu, Jums; imperative in 2nd person plural: ievadiet, nosūtiet, izvēlieties), never «tu» (tavs, ievadi); the same form in every string, also in the bot messages; always write the full diacritics ā, č, ē, ģ, ī, ķ, ļ, ņ, š, ž (never ASCII substitutes), use the quotation marks „…”, a decimal comma (12,50 €) and « – » (en dash with spaces) in a sentence.",
+  "terms": [
+    "meter → skaitītājs (plural skaitītāji); meter reading, reading → rādījums (plural rādījumi), in full «skaitītāja rādījums»; the first one → sākotnējais rādījums; never «lasījums», «nolasījums», «mērījums»",
+    "to read a meter → nolasīt skaitītāja rādījumu; to submit a reading to the provider → nodot rādījumu (rādījumu nodošana); never «nosūtīt lasījumu», «iesniegt mērījumu»",
+    "reading history → rādījumu vēsture",
+    "service (one utility at an address: electricity, gas, water, garbage) → pakalpojums (plural pakalpojumi); never «serviss», «dienests»",
+    "utilities as the name of the app section or a menu item → Skaitītāji; as a heading about the costs → Komunālie maksājumi (or Elektrība, gāze, ūdens); never «Utilītas», «Komunālās iestādes», «Labierīcības»",
+    "utility bill (what the app calculates from the reading) → rēķins (rēķins par elektrību, gāzi vai ūdeni); in a list → komunālo pakalpojumu rēķins; never «bilance», «likums»",
+    "tariff → tarifs; price per unit → vienības cena (cena par kWh, par m³); fixed monthly fee of a supplier → fiksētā mēneša maksa",
+    "subscription as a tariff type (a fixed amount every month, no meter) → fiksēta summa mēnesī; never «abonements», «abonēšana»",
+    "subscription / plan of the FinMan app itself (Premium) → abonements, plāns „Premium” (Premium abonements)",
+    "provider → piegādātājs (for water and garbage also «pakalpojuma sniedzējs»); grid operator → sadales sistēmas operators; never «provaiders», «nodrošinātājs»",
+    "provider's online account (cabinet) → klientu portāls (pašapkalpošanās portāls); never «kabinets», «personīgais kabinets»",
+    "address (a home whose meters are tracked) → adrese; never «objekts» in user-facing text unless quoting the supplier",
+    "bank statement → konta izraksts; transaction → darījums (plural darījumi); to import → importēt; never «transakcija», «bankas paziņojums»",
+    "expense, expenses → izdevums, izdevumi; income → ienākumi (singular ienākums); category → kategorija; never «izmaksas» for household expenses, never «ieņēmumi», «peļņa» for private income",
+    "expense tracker → izdevumu uzskaite (the product category) or budžeta plānotājs; never «izdevumu trekeris», «izdevumu izsekotājs»",
+    "fuel receipt → degvielas čeks; pump display → degvielas sūkņa displejs; refuel → uzpilde, uzpildīt degvielu; never colloquial «tankot» in UI",
+    "odometer → odometrs, as a value «nobraukums» (km); cost per km → izmaksas par 1 km; never «spidometrs», «kilometrāža»",
+    "tenant → īrnieks; landlord → izīrētājs; family group → ģimenes grupa; never «saimnieks», «nomnieks» for a flat",
+    "to recognize (a photo by AI) → atpazīt; AI → MI (mākslīgais intelekts); never «AI» in running text, never «identificēt», «atzīt»",
+    "bot → bots (WhatsApp bots, Telegram bots); name WhatsApp before Telegram when both are listed and the order is free"
+  ]
+}

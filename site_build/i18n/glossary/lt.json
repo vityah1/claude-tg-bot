@@ -1,0 +1,26 @@
+{
+  "language": "Lithuanian",
+  "register": "Address the user formally with «jūs» (2nd person plural: pasirinkite, įveskite, pateikite, jūsų), never «tu» (pasirink, tavo); the same form in every string, also in the bot messages. Always keep the diacritics ą č ę ė į š ų ū ž, use „lietuviškas kabutes“, a decimal comma (12,50 €), and « – » (en dash with spaces) for a dash in a sentence.",
+  "terms": [
+    "meter → skaitiklis (plural skaitikliai); meter reading, reading → rodmenys (usually plural, singular rodmuo), in full «skaitiklio rodmenys»; the first one → pradiniai rodmenys; never «skaitymas», «nuskaitymas», «matavimas», «parodymai»",
+    "to read a meter → nurašyti skaitiklio rodmenis; to submit a reading to the provider → deklaruoti rodmenis (or pateikti rodmenis); never «nuskaityti skaitiklį»",
+    "reading history → rodmenų istorija",
+    "service (one utility at an address: electricity, gas, water, garbage) → paslauga (plural paslaugos); never «servisas», «aptarnavimas»",
+    "utilities as the name of the app section or a menu item → Skaitikliai; as a heading about the costs → Elektra, dujos, vanduo; never «Komunalinės paslaugos» as a menu item, «Įrankiai», «Utilitos»",
+    "utility bill (what the app calculates from the reading) → sąskaita už elektrą, dujas ar vandenį (sąskaita); never «komunalinių paslaugų sąskaita» for a single service",
+    "tariff → tarifas; price per unit → vieneto kaina (kaina už kWh, už m³); fixed monthly fee of a supplier → fiksuotas mėnesio mokestis; never «abonentinis mokestis»",
+    "subscription as a tariff type (a fixed amount every month, no meter) → fiksuota mėnesio suma; never «prenumerata», «abonementas»",
+    "subscription / plan of the FinMan app itself (Premium) → prenumerata, planas „Premium“",
+    "provider → tiekėjas; electricity or gas grid operator → skirstomųjų tinklų operatorius (tinklų operatorius)",
+    "provider's online account (cabinet) → savitarna (savitarnos svetainė); never «kabinetas», «asmeninis kabinetas»",
+    "address (a home whose meters are tracked) → adresas",
+    "bank statement → banko sąskaitos išrašas (išrašas); transaction → operacija (plural operacijos); to import → importuoti; never «transakcija»",
+    "expense, expenses → išlaida, išlaidos; income → pajamos (plural only); category → kategorija",
+    "expense tracker → išlaidų apskaita (the product category) or išlaidų sekimo programėlė (as people search it)",
+    "fuel receipt → degalų čekis; pump display → degalų kolonėlės ekranas; refuel → pildymasis, įsipilti degalų; never «kuras», «benzino kvitas»",
+    "odometer → odometras, as a value «rida»; cost per km → kaina už kilometrą (kaina už km)",
+    "tenant → nuomininkas; landlord → nuomotojas (do not swap these two similar words); family group → šeimos grupė",
+    "to recognize (a photo by AI) → atpažinti; AI → DI (dirbtinis intelektas); never «AI»",
+    "bot → botas (WhatsApp botas, Telegram botas); name WhatsApp before Telegram when both are listed and the order is free"
+  ]
+}

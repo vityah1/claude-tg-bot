@@ -1,0 +1,26 @@
+{
+  "language": "Estonian",
+  "register": "Address the user with the informal 2nd person singular (sina/sa, sinu/su, imperatives vali, sisesta, saada, teata), never «teie» or plural forms (valige, teie), and write sinu/sa in lowercase; the same form in every string, also in the bot messages; keep õ, ä, ö, ü, š and ž, quote with „…“, use a decimal comma (12,50 €), a space as the thousands separator, and « – » (en dash with spaces) as the dash in a sentence.",
+  "terms": [
+    "meter → arvesti (plural arvestid; elektriarvesti, gaasiarvesti, veearvesti); meter reading, reading → näit (plural näidud), in full «arvesti näit»; the first one → algnäit; never «lugem», «lugemine», «mõõtmine», «loendur», «mõõtja»",
+    "to read a meter → lugeda arvesti näitu, võtta näit; to submit a reading to the provider → teatada näit, edastada näit (näidu teatamine)",
+    "reading history → näitude ajalugu",
+    "service (one utility at an address: electricity, gas, water, garbage) → teenus (plural teenused); never «klienditeenindus», «hooldus», «teenindus»",
+    "utilities as the name of the app section or a menu item → Arvestid; as a heading about the costs → Elekter, gaas, vesi; never «Utiliidid», «Abiprogrammid», «Kommunaalteenused» as a menu item",
+    "utility bill (what the app calculates from the reading) → arve (elektriarve, gaasiarve, veearve), «arve elektri, gaasi või vee eest»; never «utiliidiarve», «kommunaalarve»",
+    "tariff → tariif (for electricity also «pakett»); price per unit → ühiku hind (e.g. kWh hind); fixed monthly fee of a supplier → kuutasu; never «abonenttasu»",
+    "subscription as a tariff type (a fixed amount every month, no meter) → kindel kuumakse, fikseeritud summa kuus; never «tellimus», «abonement», «püsitellimus»",
+    "subscription / plan of the FinMan app itself (Premium) → tellimus, Premium-pakett",
+    "provider → teenusepakkuja; electricity or gas seller → müüja (elektrimüüja, gaasimüüja); grid operator → võrguettevõtja; never «varustaja», «operaator» alone",
+    "provider's online account (cabinet) → iseteenindus; never «kabinet», «isiklik kabinet», «veebikonto»",
+    "address (a home whose meters are tracked) → aadress (plural aadressid)",
+    "bank statement → konto väljavõte (pangaväljavõte); transaction → tehing (plural tehingud); to import → importida; never «pangaaruanne», «transaktsioon»",
+    "expense, expenses → kulu, kulud; income → tulu, tulud (in bank-style lists also «sissetulekud»); category → kategooria; never «kulutused ja tulemused»",
+    "expense tracker → kodueelarve (the product category as people search it) or kulude jälgimise rakendus (a tool name); never «kulujälgija»",
+    "fuel receipt → kütusetšekk, tankimise tšekk; pump display → tankuri näidik; refuel → tankimine, tankida; never «kütusekviitung», «pumba ekraan»",
+    "odometer → läbisõidumõõdik, as a value «läbisõit»; cost per km → kulu kilomeetri kohta (€/km); never «odomeeter», «kilometraaž»",
+    "tenant → üürnik; landlord → üürileandja; family group → peregrupp; never «rentnik», «majaperemees»",
+    "to recognize (a photo by AI) → tuvastada; AI → tehisintellekt, short TI; never «KI», «tunnustada», «ära tunda» for photo processing",
+    "bot → bot (WhatsAppi bot, Telegrami bot); name WhatsApp before Telegram when both are listed and the order is free"
+  ]
+}

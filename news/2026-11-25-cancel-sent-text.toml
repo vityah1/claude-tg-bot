@@ -1,0 +1,14 @@
+date = 2026-11-25
+kind = "feature"
+audience = "both"
+social = "no"
+
+[en]
+title = "Take back a message sent to a busy session"
+body = "A message sent while Claude is working comes with «↩️ Cancel». Until the session takes it in, one tap takes it back."
+where = "«↩️ Cancel» under the sent message"
+
+[uk]
+title = "Повідомлення зайнятій сесії можна забрати назад"
+body = "Повідомлення, надіслане, поки Claude працює, приходить з кнопкою «↩️ Скасувати». Доки сесія його не взяла, один тап забирає його назад."
+where = "«↩️ Скасувати» під надісланим повідомленням"

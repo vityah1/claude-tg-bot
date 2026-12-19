@@ -1,0 +1,298 @@
+{
+ "CARD_ABOUT": {
+  "h": "ddaac89d2b0fc035",
+  "t": "antaa ohjata Claude Code -istuntoja puhelimesta"
+ },
+ "CARD_CTA_GITHUB": {
+  "h": "a4d03a01460ace48",
+  "t": "Katso GitHubissa"
+ },
+ "CARD_CTA_LEARN": {
+  "h": "99cd8deec528c2fd",
+  "t": "Lue lisää"
+ },
+ "CARD_FEATURE_1": {
+  "h": "e6022beeac575980",
+  "t": "Rinnakkaiset istunnot eri projektikansioissa, kussakin omat CLAUDE.md-tiedosto, taidot ja MCP-palvelimet"
+ },
+ "CARD_FEATURE_2": {
+  "h": "e14cb3bdb7742115",
+  "t": "Vastaa Clauden interaktiivisiin kysymyksiin ja käyttöoikeuskyselyihin painikkeilla"
+ },
+ "CARD_FEATURE_3": {
+  "h": "d441de7aa1c43c16",
+  "t": "Toimii silloinkin, kun organisaatio on poistanut Claude Coden sisäänrakennetun etäohjauksen käytöstä"
+ },
+ "CARD_FEATURE_4": {
+  "h": "c941769691e9dc4f",
+  "t": "Tarkat kontekstin, 5 tunnin ja 7 päivän rajojen sekä istunnon kustannuksen arvot – kuluttamatta yhtään tokenia"
+ },
+ "CARD_FEATURE_5": {
+  "h": "aabc1c6ca9da70b9",
+  "t": "Puhelimen kuvat, albumit ja PDF-tiedostot tulevat istuntoon tiedostoina"
+ },
+ "CARD_FEATURE_6": {
+  "h": "15921f5332be2c4a",
+  "t": "Puhelimesta aloitettu sessio säilyttää historiansa omalla koneellasi: voit palauttaa sen myöhemmin tai siirtää Claude-sovellukseen ja takaisin"
+ },
+ "CARD_TAGLINE": {
+  "h": "02ea3e9823c5b653",
+  "t": "Ohjaa Claude Code -istuntojasi Telegramista – ohjain Linuxille ja WSL:lle"
+ },
+ "CARD_TITLE": {
+  "h": "fa22025178b11f3b",
+  "t": "claude-tg-bot"
+ },
+ "FOOTER_COPY": {
+  "h": "b4f4e3a28885213c",
+  "t": "© 2026 VHWorx"
+ },
+ "FOOTER_PRIVACY": {
+  "h": "f7bc4fbf6ba26695",
+  "t": "Tietosuojakäytäntö"
+ },
+ "FOOTER_REFUND": {
+  "h": "bbc9e30bd218c2ea",
+  "t": "Palautuskäytäntö"
+ },
+ "FOOTER_TERMS": {
+  "h": "e1d50f682984c715",
+  "t": "Käyttöehdot"
+ },
+ "LANGS_LABEL": {
+  "h": "40b5cfd4f4f99193",
+  "t": "Tämä sivu muilla kielillä:"
+ },
+ "PAGE_COMPARE_1_DESC": {
+  "h": "a1cfcacd08467462",
+  "t": "Mitään ei tarvitse ottaa käyttöön valmistajan puolella. Botti käyttää koneellesi jo asennettua Claude Code -CLI:tä, joten se toimii edelleen silloinkin, kun organisaation käytäntö kytkee sisäänrakennetut kanavat pois – ja toimii samalla tavalla riippumatta siitä, mitä virallisille asiakkaille tehdään seuraavaksi."
+ },
+ "PAGE_COMPARE_1_TITLE": {
+  "h": "1b90b67b0581bc89",
+  "t": "Sisäänrakennetun etäohjauksen sijaan"
+ },
+ "PAGE_COMPARE_2_DESC": {
+  "h": "26066218ea42bbef",
+  "t": "Puhelimen terminaalisovellus tavoittaa session, mutta korostetun vaihtoehdon valintaikkunaan vastaaminen pienellä näppäimistöllä on kohta, jossa kaikki hajoaa. Täällä vaihtoehdot ovat painikkeita, leveä kaavio vierii sivusuunnassa eikä rivity, ja Clauden vastaus tulee siististi muotoiltuna tekstinä."
+ },
+ "PAGE_COMPARE_2_TITLE": {
+  "h": "44ca40ef649ae55a",
+  "t": "Puhelimen SSH-yhteyden sijaan"
+ },
+ "PAGE_COMPARE_3_DESC": {
+  "h": "859f918b2416603d",
+  "t": "API-kääre puhuu mallille; claude-tg-bot ohjaa Claude Codea. Sama työhakemisto, sama CLAUDE.md, taidot, MCP-palvelimet ja käyttöoikeussäännöt, sama tilauksen kiintiö – ja puhelimesta aloitettu sessio säilyttää historiansa levyllä, joten voit palauttaa sen tai jatkaa sitä Claude-sovelluksessa."
+ },
+ "PAGE_COMPARE_3_TITLE": {
+  "h": "e2902f93f4a911d0",
+  "t": "API:a kääräisevän botin sijaan"
+ },
+ "PAGE_COMPARE_HEADING": {
+  "h": "e14088a6d03df3bd",
+  "t": "Vertailu muihin ratkaisuihin"
+ },
+ "PAGE_COMPARE_INTRO": {
+  "h": "67a0729e52071397",
+  "t": "Kolme asiaa, joihin ihmiset tarttuvat sen sijaan – ja mikä täällä muuttuu."
+ },
+ "PAGE_CTA_GITHUB": {
+  "h": "0e7eed36e1331399",
+  "t": "Katso GitHubissa"
+ },
+ "PAGE_CTA_INSTALL": {
+  "h": "e7a20805f48cc94b",
+  "t": "Asenna yhdellä komennolla"
+ },
+ "PAGE_FEATURE_1": {
+  "h": "be1f45f86fbe93b1",
+  "t": "Interaktiiviset kysymykset ja työkalun käyttölupapyynnöt tulevat painikkeina, monivaiheiset keskustelut yksi kysymys kerrallaan"
+ },
+ "PAGE_FEATURE_10": {
+  "h": "08bca2c0d92c8286",
+  "t": "Englanninkielinen ja ukrainankielinen käyttöliittymä valmiina, vaihtuu komennolla <code>/lang</code> ilman uudelleenkäynnistystä"
+ },
+ "PAGE_FEATURE_11": {
+  "h": "e613795b8d3e710e",
+  "t": "Välitä koko keskustelu – se menee Claudelle yhtenä kehotteena, ei viesti kerrallaan: jokaisella rivillä lukee, kuka sen kirjoitti, ja liitteet pysyvät siinä rivissä, jonka kanssa tulivat"
+ },
+ "PAGE_FEATURE_2": {
+  "h": "7ddbff542e34c125",
+  "t": "Aloita sessio missä tahansa projektikansiossa – kansioluettelo haetaan omasta sessiohistoriastasi, ei kovakoodata"
+ },
+ "PAGE_FEATURE_3": {
+  "h": "cd746b40a8d4806c",
+  "t": "Malli, päättelyn taso ja lupatila vaihtuvat suoraan sessiokortista"
+ },
+ "PAGE_FEATURE_4": {
+  "h": "1d230162315cfede",
+  "t": "Tarkka kontekstin käyttö, 5 tunnin ja 7 päivän rajat sekä istunnon kustannus – <code>/usage</code> näyttää ne heti eikä kuluta tokeneita"
+ },
+ "PAGE_FEATURE_5": {
+  "h": "34b9189acafe9d49",
+  "t": "Automaattiset varoitukset kontekstin ja rajojen kynnysarvoilla, joten sessio ei koskaan törmää seinään ilman ilmoitusta"
+ },
+ "PAGE_FEATURE_6": {
+  "h": "fe71ff15bc980aa6",
+  "t": "Chattiin lähetetyt valokuvat, albumit ja PDF-tiedostot tallennetaan ja annetaan Claudelle tiedostopolkuina"
+ },
+ "PAGE_FEATURE_7": {
+  "h": "a850a8541da805fe",
+  "t": "Terminaalissa ajamasi sessiot ovat myös historiassa, ja voit palauttaa ne puhelimesta"
+ },
+ "PAGE_FEATURE_8": {
+  "h": "335736ff91ee5d7b",
+  "t": "Suljetut sessiot palautuvat resumella, ja <code>/clear</code>-komennon jälkeen botti siirtyy uuteen sessio-id:hen itsekseen"
+ },
+ "PAGE_FEATURE_9": {
+  "h": "806ecbbbdf0b7c08",
+  "t": "Yksikään virhe ei jää huomaamatta: käsittelijän tai tarkkailusilmukan virhe ilmoitetaan chatissa eikä jää piiloon lokiin"
+ },
+ "PAGE_HERO_LEAD": {
+  "h": "6bfeb8f750a4f64c",
+  "t": "claude-tg-bot toimii omalla Linux- tai WSL-koneellasi ja ohjaa oikeita Claude Code -sessioita virallisen Claude Agent SDK:n kautta. Puhelimesta näet kaikki sessiot, aloitat uusia missä tahansa projektikansiossa, palautat suljettuja – ja mikä tärkeintä, vastaat Clauden interaktiivisiin kysymyksiin painikkeilla."
+ },
+ "PAGE_HERO_TITLE": {
+  "h": "3fdfa3ad7effd1a8",
+  "t": "Ohjaa Claude Code -sessioitasi Telegramista"
+ },
+ "PAGE_LINKS_HEADING": {
+  "h": "75479733485385cf",
+  "t": "Linkit"
+ },
+ "PAGE_LINK_CLAUDE_DESC": {
+  "h": "51b4423261bf70b4",
+  "t": "CLI, jota botti ohjaa – vaaditaan ja asennetaan erikseen"
+ },
+ "PAGE_LINK_CLAUDE_TITLE": {
+  "h": "2cf2c5ccce56ced8",
+  "t": "Claude Code"
+ },
+ "PAGE_LINK_INSTALL_DESC": {
+  "h": "17a2aa24648af86a",
+  "t": "Kloonaa repositorio, suorita ./install.sh ja vastaa kahteen kysymykseen"
+ },
+ "PAGE_LINK_INSTALL_TITLE": {
+  "h": "a4c4b497f41206d4",
+  "t": "Pikaopas"
+ },
+ "PAGE_LINK_ISSUES_DESC": {
+  "h": "c64346304e552e52",
+  "t": "Ilmoita virheestä tai ehdota ominaisuutta – panoksesi ovat tervetulleita"
+ },
+ "PAGE_LINK_ISSUES_TITLE": {
+  "h": "90de2f2136b6bc22",
+  "t": "Ongelmat ja ideat"
+ },
+ "PAGE_LINK_LANG_DESC": {
+  "h": "61e3f493190ffe93",
+  "t": "Uusi käyttöliittymän kieli ei vaadi lainkaan Pythonia, vain käännöstiedoston"
+ },
+ "PAGE_LINK_LANG_TITLE": {
+  "h": "e3a92939556f4e01",
+  "t": "Lisää kieli"
+ },
+ "PAGE_LINK_LICENSE_DESC": {
+  "h": "9329fa773081e554",
+  "t": "Käytä, muokkaa, levitä – ainoa vaatimus on tekijän mainitseminen"
+ },
+ "PAGE_LINK_LICENSE_TITLE": {
+  "h": "b44f9ed8f7094269",
+  "t": "MIT-lisenssi"
+ },
+ "PAGE_LINK_REPO_DESC": {
+  "h": "9086f15f6b2252f7",
+  "t": "Repositorio, jossa on koko dokumentaatio ja asennusskripti"
+ },
+ "PAGE_LINK_REPO_TITLE": {
+  "h": "771c1068604f38a6",
+  "t": "Lähdekoodi"
+ },
+ "PAGE_META_DESCRIPTION": {
+  "h": "b2b1a4b550f80421",
+  "t": "Avoimen lähdekoodin Telegram-ohjain Claude Coden istuntoihin Linuxissa ja WSL:ssä. Vastaa kysymyksiin painikkeilla, aja istuntoja rinnakkain. MIT."
+ },
+ "PAGE_META_TITLE": {
+  "h": "ec32d03689518e98",
+  "t": "claude-tg-bot – ohjaa Claude Code -istuntoja Telegramista"
+ },
+ "PAGE_REQ_1": {
+  "h": "b013f8e8828593af",
+  "t": "Linux tai WSL, jossa on systemd-käyttäjäistunto – natiivi Windows ei käy, koska botti ja sen sessiohost toimivat systemd-käyttäjäyksikköinä"
+ },
+ "PAGE_REQ_2": {
+  "h": "e57ca29c17f9d891",
+  "t": "Asennettu ja kirjautunut Claude Code sekä Python 3.12 tai uudempi – asennusohjelma hoitaa loput"
+ },
+ "PAGE_REQ_3": {
+  "h": "d8961f9fa64474aa",
+  "t": "Botin tunnus @BotFather-botilta – asennusohjelma tarkistaa sen heti, joten kirjoitusvirhe huomataan sekunneissa"
+ },
+ "PAGE_REQ_4": {
+  "h": "fd201afb0f6f0c50",
+  "t": "Ei mitään muuta: ei palvelinta, ei erillistä tiliä, ei tilausta. MIT-lisenssi ja ilmainen – toimii sillä Claude Coden tilauksella, josta jo maksat."
+ },
+ "PAGE_REQ_HEADING": {
+  "h": "747ea4a8b6bcd3fe",
+  "t": "Mitä tarvitset"
+ },
+ "PAGE_REQ_INTRO": {
+  "h": "2024614e55c53ca7",
+  "t": "Yksi skripti hoitaa koko asennuksen ja varmistaa tuloksen lähettämällä sinulle viestin Telegramiin. Uudelleen ajaminen on myös päivitystapa."
+ },
+ "PAGE_WHAT_HEADING": {
+  "h": "83c7f9c96277c493",
+  "t": "Mitä saat"
+ },
+ "PAGE_WHAT_INTRO": {
+  "h": "d4695179340070a4",
+  "t": "Kaikki alla oleva toimii tavallisesta Telegram-keskustelusta – puhelimeen ei tarvitse asentaa sovellusta."
+ },
+ "PAGE_WHY_HEADING": {
+  "h": "2a271ffb31979d5a",
+  "t": "Mihin tätä käytetään"
+ },
+ "PAGE_WHY_P1": {
+  "h": "699ad9a0b855a7ca",
+  "t": "Claude Code toimii parhaiten repositoriosi sisällä: sen projektin CLAUDE.md-tiedoston, taitojen, MCP-palvelinten ja käyttöoikeussääntöjen kanssa. Jokainen täältä käynnistämäsi istunto on istunto oikeassa kansiossa koneellasi, ja kaikki tämä on jo paikallaan – ei irrallinen keskustelu, joka ei tiedä mitään asetuksistasi."
+ },
+ "PAGE_WHY_P2": {
+  "h": "b2f26ff3a7a96217",
+  "t": "Istunnot toimivat rinnakkain ja toisistaan riippumatta. Kun aloitat tehtävän yhdessä projektissa ja avaat sitten toisen, ensimmäinen ei pysähdy – se jatkaa työtään, ja sen vastaus saapuu omalla nimellään varustettuna. Tavallinen tilanne on tämä: pitkä refaktorointi yhdessä repositoriossa, kun tarkistat pientä korjausta toisessa."
+ },
+ "PAGE_WHY_P3": {
+  "h": "4fc87b9ad97a2a6b",
+  "t": "Ja se on olemassa siksi, että sisäänrakennetut kanavat – <code>--remote-control</code>, <code>--channels</code> – on monilla yritystileillä organisaation käytännöllä kytketty pois päältä. Missä ne ovat käytettävissä, ne ovat ihan hyvä tapa työskennellä. Missä eivät ole, tämä on sisääntulo: mitään ei tarvitse ottaa käyttöön palveluntarjoajan puolella, koska se toimii virallisen Claude Agent SDK:n kautta ja sinulla jo olevan Claude Coden kanssa."
+ },
+ "WHATS_NEW": {
+  "h": "8c14b818a2567033",
+  "t": "Mitä uutta"
+ },
+ "WN_BACK": {
+  "h": "44a0e1c16311d5ca",
+  "t": "← Tietoa claude-tg-bot-botista"
+ },
+ "WN_EMPTY": {
+  "h": "6295bfd5d3bdf365",
+  "t": "Päivityksiä ei ole vielä."
+ },
+ "WN_LEAD": {
+  "h": "e309605110e5a721",
+  "t": "Uudet ominaisuudet ja muutokset, uusimmat ensin."
+ },
+ "WN_META_DESCRIPTION": {
+  "h": "eb8294b0f1aa5b1f",
+  "t": "Uudet ominaisuudet ja muutokset claude-tg-bot-botissa, Telegram-botissa Claude Code -sessioiden hallintaan."
+ },
+ "WN_META_TITLE": {
+  "h": "8fead0ec94e03da1",
+  "t": "Mitä uutta claude-tg-bot-botissa"
+ },
+ "WN_MONTHS": {
+  "h": "92f38514c97c90c9",
+  "t": "tammikuuta,helmikuuta,maaliskuuta,huhtikuuta,toukokuuta,kesäkuuta,heinäkuuta,elokuuta,syyskuuta,lokakuuta,marraskuuta,joulukuuta"
+ },
+ "WN_RSS": {
+  "h": "2930ced04937c16d",
+  "t": "RSS-syöte"
+ }
+}

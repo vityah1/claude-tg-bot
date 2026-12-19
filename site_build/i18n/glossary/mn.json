@@ -1,0 +1,26 @@
+{
+  "language": "Mongolian (Cyrillic script)",
+  "register": "Address the user with the polite «Та» (Таны, Танд, Таныг) and polite request forms (оруулна уу, сонгоно уу, илгээнэ үү), never «чи» (чиний) or bare imperatives such as «оруул», «сонго»; the same form in every string, also in the bot messages. Write in Mongolian Cyrillic with the proper letters Ө ө and Ү ү (never Latin o/y, Ӧ ӧ or ɵ as look-alikes), attach case suffixes to Latin words, abbreviations and numbers with a hyphen (Premium-ийн, км-ийн, 5-ны), and use «guillemets» for quotes.",
+  "terms": [
+    "meter → тоолуур; meter reading, reading → тоолуурын заалт, short «заалт» (plural заалтууд); the first one → эхний заалт (the latest one → сүүлийн заалт); never «уншилт», «хэмжилт», «үзүүлэлт»",
+    "to read a meter → тоолуурын заалт авах; to submit a reading to the provider → заалт илгээх / заалтаа өгөх; never «тоолуур унших»",
+    "reading history → заалтын түүх",
+    "service (one utility at an address: electricity, gas, water, garbage) → үйлчилгээ (plural үйлчилгээнүүд); never «сервис», «хэрэглэгчийн үйлчилгээ»",
+    "utilities as the name of the app section or a menu item → Тоолуур; as a heading about the costs → Цахилгаан, хий, ус; never «Хэрэгслүүд», «Хэрэгсэл», «Нийтийн аж ахуй»",
+    "utility bill (what the app calculates from the reading) → цахилгаан, хий, усны төлбөр (short «төлбөр»); the document from the provider → төлбөрийн нэхэмжлэх; never «билл», «тооцоо хуудас»",
+    "tariff → тариф; price per unit → нэгжийн үнэ; fixed monthly fee of a supplier → суурь хураамж",
+    "subscription as a tariff type (a fixed amount every month, no meter) → сарын тогтмол төлбөр; never «захиалга», «абонемент», «абонент»",
+    "subscription / plan of the FinMan app itself (Premium) → захиалга, «Premium» багц",
+    "provider → нийлүүлэгч (in full «ханган нийлүүлэгч байгууллага»); grid operator → түгээх сүлжээний компани; never «провайдер», «үйлчилгээ үзүүлэгч» for a utility",
+    "provider's online account (cabinet) → нийлүүлэгчийн цахим бүртгэл (хэрэглэгчийн цахим хэсэг); never «кабинет», «хувийн кабинет»",
+    "address (a home whose meters are tracked) → хаяг",
+    "bank statement → дансны хуулга; transaction → гүйлгээ; to import → импортлох (from a file → файлаас оруулах); never «банкны мэдэгдэл», «транзакц»",
+    "expense, expenses → зарлага (plural зарлагууд), as a cost amount «зардал»; income → орлого; category → ангилал; never «төсөв» for an expense, never «категори»",
+    "expense tracker → зардлын бүртгэл / өрхийн төсөв (the product category people search as «мөнгөний хяналт», «төсвийн апп»)",
+    "fuel receipt → шатахууны баримт (e-баримт); pump display → шатахуун түгээгүүрийн дэлгэц; refuel → шатахуун авах, a single refuel → шатахуун авалт; never «түлш дүүргэх»",
+    "odometer → гүйлтийн тоолуур, as a value «гүйлт» (машины гүйлт, км); cost per km → 1 км-ийн зардал; never «одометр» in UI text",
+    "tenant → түрээслэгч; landlord → түрээслүүлэгч (байрны эзэн); family group → гэр бүлийн бүлэг",
+    "to recognize (a photo by AI) → таних (зургийг таних); AI → хиймэл оюун ухаан, short «AI»; never «ХОУ» alone without the full form first",
+    "bot → бот (WhatsApp бот, Telegram бот); name WhatsApp before Telegram when both are listed and the order is free"
+  ]
+}

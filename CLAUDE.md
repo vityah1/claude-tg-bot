@@ -43,13 +43,41 @@ messages and cards. The long "why" lives in `README.md` — don't duplicate it.
   (pinned: an upgrade means a host restart). Dev: `requirements-dev.txt` (ruff,
   basedpyright, Babel — Babel only for translations).
 - 🔴 **`bin/check.sh` before committing** (ruff → basedpyright → import check →
-  locales); also the pre-commit hook (`git config core.hooksPath bin/githooks`
+  product-page tests → locales); also the pre-commit hook (`git config core.hooksPath bin/githooks`
   after a clone). Keep it green; fix causes instead of `# noqa`.
-- No test directory: checks are scripts outside the repo. Live data:
+- The bot has no tests (checks are scripts outside the repo); `tests/` covers only the
+  product page below (`.venv/bin/python -m pytest`). Live data:
   `/service`, `~/.local/share/ccbot/host.db` (sessions, event journal),
   `~/.local/share/ccbot/state.db`, `~/.claude/projects/*/<uuid>.jsonl`.
 - 🔴 **Several agents work in this repo at once.** Before committing, look at
   `git log --oneline -3` and `git status`.
+
+## Product page, card and news (vhworx.com/claude-tg-bot)
+
+Everything public about the product lives here, not in FinMan or the hub
+(2026-12-19): `site_build/` builds the static page in every language, the card
+`product.json` the vhworx.com index shows, `news.json` / `news.rss` and the
+what's-new pages from `news/`, the sitemap, and ships this site's own nginx
+rules (`deploy/nginx/vhworx-mount.conf`). `.github/workflows/site.yml` builds,
+tests and sends it to `deploy/receive.sh` on the server (setup: `deploy/SERVER.md`).
+
+- 🔴 **Languages are never reduced**: all 54 of `site_build/langs.json`
+  (FinMan's "world" list), each at its own address (English without a prefix).
+  A text missing in any language fails the build; the nginx language regex
+  must list the same codes (a test checks).
+- **Texts**: `site_build/i18n/` in the shared translator's format (global skill
+  `site-translate`, module `site_build/sitetr.py` — a verbatim copy): `_keys.json`
+  (key → context for the translator, `draft`), `en.json` and `uk.json` by hand,
+  every other language `{key: {"t", "h"}}` made only by
+  `.venv/bin/python -m site_build.sitetr site_build/i18n` (Claude Haiku through
+  the subscription) in the same commit; `bin/check.sh` runs `--check`. `WN_*` (the
+  what's-new page) are required only in the news languages, en/uk.
+  Check: `.venv/bin/python -m site_build.build --out /tmp/x`.
+- 🔴 **A news entry** (`news/`, skill `product-news`, module
+  `site_build/news.py` — a verbatim copy) is only a new or changed capability a
+  user notices, written en + uk in the same commit as the change.
+- The page's own wording describes the product: when a capability changes
+  (as tmux → Agent SDK did), the texts change too.
 
 ## Architecture
 

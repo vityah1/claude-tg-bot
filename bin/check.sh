@@ -53,6 +53,14 @@ INNER
 echo "── import"
 "$PY" -c "import main, host_main, ccbot.bot, ccbot.bridge, ccbot.watcher, ccbot.state" || fail=1
 
+# The product page (site_build/, deploy/): every language builds, the feed and card are valid,
+# the deploy receiver refuses bad archives. The nginx test skips itself without docker.
+echo "── page texts (every language translated from the current English)"
+"$PY" -m site_build.sitetr site_build/i18n --check || fail=1
+
+echo "── tests (product page)"
+"$PY" -m pytest -q -p no:cacheprovider tests || fail=1
+
 # The bot reads the compiled .mo, never the .po a human edited. An edited .po
 # left uncompiled is therefore invisible until someone switches language and
 # sees the old wording, which is exactly the kind of silence to catch here.

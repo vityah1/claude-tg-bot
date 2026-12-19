@@ -1,0 +1,26 @@
+{
+  "language": "Norwegian (Bokmål)",
+  "register": "Address the user with the informal «du» (deg, din, ditt, dine; imperative: send, velg, legg til), never the formal «De/Dem/Deres»; use the same form in every string, also in the bot messages, and follow Bokmål typography: «guillemets» for quotes, an en dash with spaces « – » rather than «—», a decimal comma (12,50), a space as the thousands separator (1 250 kr), «kr» after the amount, lowercase month and weekday names, and hyphenated compounds with brand names (WhatsApp-bot, Premium-abonnement).",
+  "terms": [
+    "meter → måler (plural målere), e.g. strømmåler, gassmåler, vannmåler; meter reading, reading → målerstand (plural målerstander); the first one → første målerstand (startstand); never «teller», «lesing», «måling», «meteravlesning»",
+    "to read a meter → lese av måleren; to submit a reading to the provider → registrere / sende inn målerstand (måleravlesning is the act, not the number)",
+    "reading history → historikk (in full: historikk for målerstander)",
+    "service (one utility at an address: electricity, gas, water, garbage) → tjeneste (plural tjenester); never «service», «ytelse», «kundeservice»",
+    "utilities as the name of the app section or a menu item → Målere; as a heading about the costs → Strøm, gass, vann; never «Verktøy», «Nyttetjenester», «Forsyningstjenester», «Fellesutgifter»",
+    "utility bill (what the app calculates from the reading) → regning for strøm, gass eller vann (strømregning, vannregning; regningen); never «nytteregning», «forsyningsregning»",
+    "tariff → tariff (for electricity often «strømavtale»); price per unit → pris per enhet (pris per kWh, kWh-pris); fixed monthly fee of a supplier → fastbeløp (månedsbeløp), in grid rent «fastledd»; never «takst»",
+    "subscription as a tariff type (a fixed amount every month, no meter) → fast beløp per måned; never «abonnement»",
+    "subscription / plan of the FinMan app itself (Premium) → abonnement, Premium-abonnement, «Premium»",
+    "provider → leverandør (strømleverandør, gassleverandør); grid operator → nettselskap; never «operatør», «tilbyder», «nettoperatør»",
+    "provider's online account (cabinet) → Min side (Mine sider); never «kabinett», «personlig kontor»",
+    "address (a home whose meters are tracked) → adresse",
+    "bank statement → kontoutskrift; transaction → transaksjon; to import → importere; never «bankuttalelse», «bankerklæring»",
+    "expense, expenses → utgift, utgifter; income → inntekt, inntekter; category → kategori",
+    "expense tracker → budsjettapp (the product category) or utgiftsoversikt (a tool name); never «utgiftssporer», «utgiftstracker»",
+    "fuel receipt → drivstoffkvittering (kvittering for drivstoff); pump display → displayet på pumpen; refuel → fylling, fylle drivstoff (fylle bensin / diesel)",
+    "odometer → kilometerteller, as a value «kilometerstand»; cost per km → kostnad per km; never «odometer», «speedometer»",
+    "tenant → leietaker; landlord → utleier; family group → familiegruppe; never «leier» for tenant (ambiguous), «huseier» for landlord",
+    "to recognize (a photo by AI) → gjenkjenne; AI → KI",
+    "bot → bot (WhatsApp-bot, Telegram-bot); name WhatsApp before Telegram when both are listed and the order is free"
+  ]
+}
