@@ -3,7 +3,8 @@
 Two things live here, both plain processes under systemd, no Telegram code:
 
 * A *handoff*: a managed session leaves the session host and runs as
-  `claude --resume <id> --remote-control` in a detached tmux (the CLI needs
+  `claude --resume <id> --remote-control` (`--session-id` while it has no
+  transcript yet) in a detached tmux (the CLI needs
   a terminal), inside a transient user unit `ccbot-rc-<sid8>`. A unit of its
   own because a child of the bot or host unit dies with that unit's cgroup;
   this one outlives both. What the CLI is doing is read from the file it
@@ -46,6 +47,8 @@ _TMUX = "/usr/bin/tmux"
 _READY_TIMEOUT = 60.0
 # How long `/exit` gets before the unit is stopped outright.
 _EXIT_GRACE = 10.0
+# Characters of a TUI frame or menu: a pane line with one is not an error text.
+_FRAME = "│╭╮╰╯─❯▐▛▜▝▘█"
 
 
 class RcError(Exception):
@@ -103,8 +106,18 @@ def url_of(bridge_id: str) -> str:
     return f"https://claude.ai/code/{bridge_id}"
 
 
-async def spawn(cwd: str, session_id: str, label: str, unit: str) -> None:
-    """Start `claude --resume … --remote-control` in its own unit."""
+async def spawn(cwd: str, session_id: str, label: str, unit: str,
+                fresh: bool = False) -> None:
+    """Start `claude --resume … --remote-control` in its own unit.
+
+    *fresh*: the session has no transcript yet (launched, never written to),
+    so `--resume` would fail with "No conversation found"; `--session-id`
+    starts it under the same id instead.
+
+    The pane stays after the CLI exits (`remain-on-exit`) until
+    `wait_ready` sees it up: a CLI that quits at once leaves its last words
+    there instead of taking them with it.
+    """
     exe = claude_bin()
     if not exe:
         raise RcError("no_claude")
@@ -113,7 +126,8 @@ async def spawn(cwd: str, session_id: str, label: str, unit: str) -> None:
     # Left behind by an earlier run that failed: systemd refuses the name.
     await _run("systemctl", "--user", "reset-failed", f"{unit}.service")
     cmd = "exec " + " ".join(shlex.quote(x) for x in (
-        exe, "--resume", session_id, "--remote-control", label))
+        exe, "--session-id" if fresh else "--resume", session_id,
+        "--remote-control", label))
     code, out = await _run(
         "systemd-run", "--user", f"--unit={unit}", "--collect",
         "-p", "Type=forking", "-p", "KillMode=control-group",
@@ -121,7 +135,7 @@ async def spawn(cwd: str, session_id: str, label: str, unit: str) -> None:
         "-p", f"WorkingDirectory={cwd}",
         "-E", f"PATH={os.environ.get('PATH', '/usr/bin:/bin')}",
         _TMUX, "-L", unit, "-f", "/dev/null", "new-session", "-d", "-s", "rc",
-        "-x", "200", "-y", "50", cmd)
+        "-x", "200", "-y", "50", cmd, ";", "set-option", "-t", "rc", "remain-on-exit", "on")
     if code != 0:
         raise RcError("spawn_failed", out[-300:])
     log.info("rc spawned unit=%s sid=%s cwd=%s", unit, session_id[:8], cwd)
@@ -171,6 +185,27 @@ async def live(unit: str) -> Live | None:
                 url=url_of(bridge) if bridge else "")
 
 
+async def _last_words(unit: str) -> str | None:
+    """What a CLI that already exited left in its pane; None while it runs."""
+    try:
+        _code, dead = await _run(_TMUX, "-L", unit, "display", "-p", "-t", "rc",
+                                 "#{pane_dead}", timeout=5)
+        if dead != "1":
+            return None
+        # With the history: the "Pane is dead" line lands on the visible
+        # screen and can cover the CLI's last line there.
+        _code, text = await _run(_TMUX, "-L", unit, "capture-pane", "-p", "-t", "rc",
+                                 "-S", "-", timeout=5)
+    except (RcError, OSError):
+        return None
+    # A dialog left on screen (the trust question Esc answered by quitting)
+    # is box drawing, not words: those runs give "", and the caller's hint.
+    lines = [x.strip() for x in text.splitlines()
+             if x.strip() and not x.strip().startswith("Pane is dead")
+             and not any(c in x for c in _FRAME)]
+    return " ".join(lines[-3:])[-300:]
+
+
 async def _keys(unit: str, *keys: str) -> None:
     await _run(_TMUX, "-L", unit, "send-keys", "-t", "rc", *keys, timeout=5)
 
@@ -180,13 +215,20 @@ async def wait_ready(unit: str, timeout: float = _READY_TIMEOUT) -> Live:
 
     A dialog the CLI opens on its own (a first-run announcement) holds the
     prompt; Esc closes it. A dialog that Esc answers by quitting (the trust
-    question) ends the unit, which is reported as "died".
+    question) ends the CLI, which is reported as "died" with what it printed.
+    Once up, the pane goes back to closing with the CLI: the unit's end is
+    how the bot learns the session left the app.
     """
     deadline = time.monotonic() + timeout
     escapes = 0
     while time.monotonic() < deadline:
         if await alive(unit) is False:
             raise RcError("died")
+        words = await _last_words(unit)
+        if words is not None:
+            log.warning("rc %s: the CLI exited at start: %s", unit, words)
+            await _run("systemctl", "--user", "stop", f"{unit}.service", timeout=30)
+            raise RcError("died", words)
         info = await live(unit)
         if info is not None:
             if info.status == "waiting" and info.waiting_for == "dialog open" \
@@ -195,7 +237,17 @@ async def wait_ready(unit: str, timeout: float = _READY_TIMEOUT) -> Live:
                 log.info("rc %s: closing a startup dialog", unit)
                 await _keys(unit, "Escape")
             elif info.url and info.status == "idle":
-                return info
+                # Left on, a CLI that ends later keeps the unit up and the
+                # session would never be seen leaving the app: only a
+                # confirmed "off" counts as ready, else the next tick retries.
+                try:
+                    code, out = await _run(_TMUX, "-L", unit, "set-option", "-t", "rc",
+                                           "remain-on-exit", "off", timeout=5)
+                except (RcError, OSError) as exc:
+                    code, out = 1, str(exc)
+                if code == 0:
+                    return info
+                log.warning("rc %s: remain-on-exit not cleared: %s", unit, out[:200])
         await asyncio.sleep(1.0)
     raise RcError("timeout")
 

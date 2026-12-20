@@ -1855,9 +1855,12 @@ class CCBot:
             msg_id = await self._rc_say(chat_id, None, _(
                 "⏳ Moving <b>{name}</b> to the Claude app…").format(name=name), mgd)
             unit = remote.unit_for(sid)
+            # Never written to: nothing on disk to resume, nothing to recap.
+            fresh = await asyncio.to_thread(transcript.find_transcript, sid) is None
             # Written before anything runs: a restart halfway finds it (`_rc_loop`).
             hand = {"unit": unit, "state": "starting", "since": time.time(),
-                    "boot": remote.boot_id(), "chat": chat_id, "msg": msg_id}
+                    "boot": remote.boot_id(), "chat": chat_id, "msg": msg_id,
+                    "fresh": fresh}
             self.store.set_rc(sid, hand)
             log.info("rc handoff start id=%s unit=%s", sid[:8], unit)
             try:
@@ -1874,7 +1877,7 @@ class CCBot:
             if self.bridge.bg_due.pop(mgd.name, None) is not None:
                 self.bridge._save_bg()
             try:
-                await remote.spawn(mgd.cwd, sid, mgd.label[:60], unit)
+                await remote.spawn(mgd.cwd, sid, mgd.label[:60], unit, fresh=fresh)
             except (remote.RcError, OSError) as exc:
                 log.warning("rc handoff failed id=%s: %s", sid[:8], exc)
                 await self._rc_fail_back(mgd, hand, exc)
@@ -1896,11 +1899,21 @@ class CCBot:
             return
         hand.update(state="active", url=live.url, sid_now=live.session_id)
         self.store.set_rc(sid, hand)
+        log.info("rc handoff done id=%s url=%s fresh=%s", sid[:8], live.url,
+                 bool(hand.get("fresh")))
+        if hand.get("fresh"):
+            await self._rc_say(chat_id, msg_id, _(
+                "📱 <b>{name}</b> is in the Claude app\n\n"
+                "Open the app and pick this session, or follow the link:\n"
+                "{url}\n\n"
+                "Messages sent here do not reach it until you bring it back."
+            ).format(name=html.escape(mgd.full_label), url=html.escape(live.url)), mgd,
+                app_kb(sid, live.url))
+            return
         try:
             await remote.type_prompt(unit, transcript.RC_RECAP_PROMPT)
         except (remote.RcError, OSError) as exc:
             log.warning("rc recap prompt not typed id=%s: %s", sid[:8], exc)
-        log.info("rc handoff done id=%s url=%s", sid[:8], live.url)
         await self._rc_say(chat_id, msg_id, _(
             "📱 <b>{name}</b> is in the Claude app\n\n"
             "Open the app and pick this session, or follow the link:\n"
@@ -1919,7 +1932,10 @@ class CCBot:
         and «↩️ Back to Telegram» tries again.
         """
         code = getattr(exc, "code", "")
-        reason = {
+        detail = getattr(exc, "detail", "")
+        reason = _("Claude stopped right after the start: {detail}").format(
+            detail=detail[:200]) if code == "died" and detail else None
+        reason = reason or {
             "timeout": _("the app did not connect in time"),
             "died": _("Claude stopped right after the start (the folder may not be "
                       "trusted yet, or the login lacks a subscription)"),

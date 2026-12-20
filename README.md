@@ -1009,14 +1009,20 @@ on its way):
 2. `claude --resume <id> --remote-control "<label>"` starts in a detached
    tmux (the CLI wants a terminal) inside a transient user unit
    `ccbot-rc-<sid8>` (`systemd-run --user`): a child of the bot or host unit
-   would die with that unit, this one outlives restarts of both;
+   would die with that unit, this one outlives restarts of both. A session
+   never written to has no transcript, and `--resume` fails with "No
+   conversation found", so it starts with `--session-id <id>` instead (the
+   host does the same on its side: `actor.has_transcript`). Until the CLI is
+   up the pane stays after it exits (`remain-on-exit`), so a CLI that quits
+   at once is reported with its own last line;
 3. the bot reads what the CLI writes about itself in
    `~/.claude/sessions/<pid>.json` — `bridgeSessionId` gives the link
    `https://claude.ai/code/session_…`, `status` idle/busy, `sessionId`
    (new after a /clear in the app). A first-run announcement dialog
    (`waitingFor: "dialog open"`) is closed with Esc;
 4. the app does not show a resumed conversation's earlier messages, so the
-   bot types a prompt asking for a short recap (`transcript.RC_RECAP_PROMPT`,
+   bot types a prompt asking for a short recap (not for a session never
+   written to: nothing to recap) (`transcript.RC_RECAP_PROMPT`,
    opened by the fixed marker `[ccbot:rc-recap]`, which keeps it out of
    captions and «📜 Where it stopped»);
 5. the chat gets the link with «↩️ Back to Telegram» and «🔗 Open in the

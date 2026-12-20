@@ -60,6 +60,19 @@ _TEXT_LIMIT = 60_000
 _STDERR_KEEP = 30
 
 
+def has_transcript(sid: str) -> bool:
+    """Whether the CLI has written the session to disk yet.
+
+    It writes nothing until the first prompt: `--resume` of a session that
+    was only launched fails with "No conversation found" (2026-12-20, a
+    fresh session handed to the Claude app could not come back). A file with
+    only the CLI's own records (mode, owner, bridge) resumes fine, checked
+    both ways on 2.1.353, so existence is the CLI's own test. The bot's
+    `transcript.find_transcript` globs the same way; the host keeps its own.
+    """
+    return any((Path.home() / ".claude" / "projects").glob(f"*/{sid}.jsonl"))
+
+
 def claude_bin() -> str | None:
     """The system `claude`, so the CLI on disk (and its updates) is the one run.
 
@@ -233,6 +246,11 @@ class SessionActor:
     async def start(self, resume: bool, model: str | None = None,
                     mode: str | None = None, effort: str | None = None) -> None:
         self.effort = effort
+        if resume and not has_transcript(self.sid):
+            # Nothing to resume yet: the same id started afresh is the same session.
+            log.info("[%s] no transcript for %s yet, starting it fresh", self.name,
+                     self.sid[:8])
+            resume = False
         self.task = asyncio.create_task(self._run(resume, model, mode),
                                         name=f"actor:{self.name}")
         try:
