@@ -1768,6 +1768,13 @@ class CCBot:
             if not mgd:
                 return True
             session_id = mgd.session_id
+        return await self._close_locked(session_id)
+
+    async def _close_locked(self, session_id: str) -> bool:
+        """`_close` once no handoff or return is under way (or under its lock)."""
+        mgd = self.store.get(session_id)
+        if not mgd:
+            return True
         if mgd.in_app:
             # Its Claude runs for the app, not in the host: that one ends first.
             try:
@@ -1775,14 +1782,15 @@ class CCBot:
             except (remote.RcError, OSError) as exc:
                 log.warning("close: app process not stopped id=%s: %s", session_id[:8], exc)
                 return False
-            self.store.set_rc(session_id, None)
         try:
             await self.bridge.close(mgd)
         except HostError as exc:
             # The row stays: the process may well still be running, and a
-            # session the chat no longer knows would ask into the void.
+            # session the chat no longer knows would ask into the void. An
+            # app session keeps its handoff, so `_rc_tick` still owns it.
             log.warning("close failed id=%s: %s", session_id[:8], exc)
             return False
+        self.store.set_rc(session_id, None)
         self.store.remove(session_id)
         setup = self.setups.pop(session_id, None)
         if setup is not None:
@@ -2131,6 +2139,14 @@ class CCBot:
             state = hand.get("state")
             if state == "back_failed":
                 continue        # waits for «↩️ Back to Telegram»
+            # Before the process check: archived and then gone is still
+            # archived, never brought back to Telegram.
+            if state == "active" and await asyncio.to_thread(
+                    transcript.rc_ended_at, str(hand.get("sid_now") or mgd.session_id),
+                    float(hand.get("since") or 0)):
+                async with self._rc_lock(mgd):
+                    await self._rc_archived(mgd, hand)
+                continue
             alive = await remote.alive(unit)
             if alive is None:
                 continue
@@ -2163,6 +2179,38 @@ class CCBot:
                       else _("it was closed in the app, or it ended"))
             log.info("rc process gone id=%s unit=%s", mgd.session_id[:8], unit)
             await self._from_app(int(hand.get("chat") or self.cfg.owner), mgd, gone=reason)
+
+    async def _rc_archived(self, mgd, hand: dict) -> None:
+        """The app archived (or ended) the session: end it here too.
+
+        Its CLI keeps running, cut off from the app, so the process check
+        never sees it go; archiving is the user's "done", so the session is
+        closed like «🚪 End», not brought back. A failed close is retried on
+        the next tick. Called under the session's rc lock.
+        """
+        mgd = self.store.get(mgd.session_id)
+        if mgd is None or not mgd.in_app:
+            return          # brought back or ended while the lock was awaited
+        hand = mgd.handoff
+        name = mgd.full_label
+        log.info("rc archived in the app id=%s unit=%s", mgd.session_id[:8], hand.get("unit"))
+        # A /clear in the app gave the work a new id: the transcript to keep
+        # (and bring back from 🕘) is that one.
+        now = str(hand.get("sid_now") or "")
+        if now and now != mgd.session_id and \
+                await asyncio.to_thread(transcript.find_transcript, now) is not None:
+            self.store.rebind(mgd.session_id, now)
+            mgd = self.store.get(now) or mgd
+        if not await self._close_locked(mgd.session_id):
+            log.warning("rc archived: close failed id=%s, retried next tick",
+                        mgd.session_id[:8])
+            return
+        await self.bot.send_message(
+            int(hand.get("chat") or self.cfg.owner),
+            _("<b>📦 Session {name} was archived in the Claude app</b>\n\n"
+              "It has ended here too. The transcript stays — it can be brought "
+              "back from 🕘 in the list.").format(name=html.escape(name)),
+            parse_mode="HTML")
 
     async def _rc_session_action(self, c: CallbackQuery, mgd, action: str) -> None:
         chat_id = c.message.chat.id if c.message else self.cfg.owner

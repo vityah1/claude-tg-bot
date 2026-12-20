@@ -305,7 +305,9 @@ is restarted after a schema change.
   `Managed.rc` is written before the handoff runs; the unit name is stored,
   never recomputed from the id (a /clear in the app changes the id); the
   host row stays `closed` until `_from_app` resumes it; a failed
-  `remote.alive` check (None) is never a death. Every send path stops at
+  `remote.alive` check (None) is never a death. Archived in the app = ended
+  here (`_rc_archived`): the CLI only writes a `system` record with
+  "(code 4090)" and keeps running, so only the transcript tells. Every send path stops at
   `_dispatch` / the `k:` `cfg:` `set:` guards for `in_app`.
 - 🔴 **UI strings only through gettext** (`_()`, `ngettext()` with a number;
   then `pybabel extract` → `update` → translate → `compile`, README "Adding a

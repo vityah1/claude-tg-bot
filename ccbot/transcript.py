@@ -277,3 +277,43 @@ def last_version(session_id: str) -> str:
         return ""
     found = _VERSION_RE.findall(tail)
     return found[-1] if found else ""
+
+
+# The Claude app's server closes a Remote Control connection with 4090 when
+# the session is archived or ended on another device; the CLI keeps running,
+# cut off, and writes this record (seen on 2.1.345, 2026-12-19 and -20).
+_RC_ENDED_CODE = "(code 4090)"
+_RC_SCAN_BYTES = 256 * 1024
+
+
+def rc_ended_at(session_id: str, since: float) -> float:
+    """When the app archived or ended the session after *since*; 0 if it did not.
+
+    Only the CLI's own `system` record counts: the same words quoted in a tool
+    result (a grep, this very code) are not an archive.
+    """
+    path = find_transcript(session_id)
+    if path is None:
+        return 0.0
+    try:
+        with path.open("rb") as fh:
+            size = path.stat().st_size
+            fh.seek(max(0, size - _RC_SCAN_BYTES))
+            tail = fh.read().decode("utf-8", "replace")
+    except OSError:
+        return 0.0
+    for raw in reversed(tail.splitlines()):
+        if _RC_ENDED_CODE not in raw:
+            continue
+        try:
+            rec = json.loads(raw)
+        except ValueError:
+            continue
+        if rec.get("type") != "system" or rec.get("subtype") != "informational":
+            continue
+        if _RC_ENDED_CODE not in str(rec.get("content") or ""):
+            continue
+        at = _record_time(raw)
+        if at >= since:
+            return at
+    return 0.0

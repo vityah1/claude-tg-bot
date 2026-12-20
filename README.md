@@ -1049,6 +1049,16 @@ restarted) is noticed by `_rc_loop` (every 10 s, two confirmed misses; a
 failed `systemctl` check is never a death) and the session comes back to
 the host by itself, without changing the active session.
 
+**Archived (or ended) in the app**, the session ends here too, like 🚪 End.
+The app's server cuts the connection with code 4090 and the CLI keeps
+running, cut off, so the process check never sees it go; what it does is
+write a `system` record «Remote Control disconnected — this session was
+ended or archived from another device or app (code 4090)» into the
+transcript. `_rc_loop` looks for that record (newer than the handoff,
+`transcript.rc_ended_at`), stops the process, closes the session (it moves
+to 🕘, where it can be brought back) and says «📦 Session … was archived
+in the Claude app». A failed close is tried again on the next tick.
+
 **/app** (also «📱 Claude app» under /sessions) lists folders where the app
 can start sessions: each is `claude remote-control` in a unit file
 `~/.config/systemd/user/ccbot-app-<dir_key>.service`, enabled so it comes back
