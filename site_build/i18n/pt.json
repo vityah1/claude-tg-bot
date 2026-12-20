@@ -12,28 +12,32 @@
   "t": "Saiba mais"
  },
  "CARD_FEATURE_1": {
-  "h": "e6022beeac575980",
-  "t": "Sessões paralelas em pastas de projetos diferentes, cada uma com o seu próprio CLAUDE.md, skills e servidores MCP"
+  "h": "3fc4564107cfe95b",
+  "t": "Inicie uma nova sessão pelo celular em qualquer pasta do seu computador — no app do Claude, essa pasta precisa ser aberta antes no computador"
  },
  "CARD_FEATURE_2": {
-  "h": "e14cb3bdb7742115",
-  "t": "Responda às perguntas interativas do Claude e aos pedidos de permissão com botões"
+  "h": "b6710bfccc81dd20",
+  "t": "Responda às perguntas interativas do Claude e às solicitações de permissão com botões"
  },
  "CARD_FEATURE_3": {
-  "h": "d441de7aa1c43c16",
-  "t": "Funciona mesmo quando o remote control nativo do Claude Code está desativado por uma política da organização"
+  "h": "7fa50c27ac08796f",
+  "t": "Funciona mesmo quando o controle remoto nativo do Claude Code está desativado por uma política da organização"
  },
  "CARD_FEATURE_4": {
-  "h": "c941769691e9dc4f",
-  "t": "Dados exatos do contexto, dos limites de 5 horas e de 7 dias e do custo da sessão — sem gastar nenhum token"
+  "h": "e2668b41c3ef7c6b",
+  "t": "Contexto exato, limites de 5 horas e de 7 dias e custo da sessão — sem gastar nenhum token"
  },
  "CARD_FEATURE_5": {
-  "h": "aabc1c6ca9da70b9",
-  "t": "Fotos, álbuns e PDFs enviados do celular chegam à sessão como arquivos"
+  "h": "22950d445fa119dc",
+  "t": "Fotos, álbuns e PDFs enviados pelo celular chegam à sessão como arquivos"
  },
  "CARD_FEATURE_6": {
-  "h": "15921f5332be2c4a",
-  "t": "Uma sessão iniciada pelo celular mantém o histórico na sua máquina: você pode retomá-la depois ou levá-la para o app Claude e voltar"
+  "h": "b2b558b9a821fd62",
+  "t": "Uma sessão iniciada pelo celular guarda o histórico na sua máquina: você pode retomá-la depois ou movê-la para o app do Claude e voltar"
+ },
+ "CARD_FEATURE_7": {
+  "h": "ea684972beb24214",
+  "t": "Sessões paralelas em pastas de projetos diferentes, cada uma com seu próprio CLAUDE.md, skills e servidores MCP"
  },
  "CARD_TAGLINE": {
   "h": "02ea3e9823c5b653",
@@ -64,8 +68,8 @@
   "t": "Esta página em outros idiomas:"
  },
  "PAGE_COMPARE_1_DESC": {
-  "h": "a1cfcacd08467462",
-  "t": "Nada precisa ser ativado do lado do fornecedor. O bot se comunica com o Claude Code CLI já instalado na sua máquina, então continua funcionando quando uma política da organização desativa os canais integrados — e funciona da mesma forma, independentemente do que os clientes oficiais fizerem depois."
+  "h": "889d1bf21db3d589",
+  "t": "No app do Claude, uma nova sessão pelo celular só começa em uma pasta que você abriu antes no computador e deixou com <code>claude remote-control</code> em execução. Aqui você escolhe qualquer pasta pelo celular e a sessão começa nela, sem nada iniciado antes. Também não é preciso ativar nada do lado do fornecedor: o bot se comunica com o CLI do Claude Code já instalado na sua máquina, então continua funcionando quando uma política da organização desliga os canais nativos."
  },
  "PAGE_COMPARE_1_TITLE": {
   "h": "1b90b67b0581bc89",
@@ -116,8 +120,8 @@
   "t": "Encaminhe uma conversa inteira e ela chega ao Claude como um único prompt, não uma mensagem por vez. Cada linha mostra quem a escreveu, e os anexos continuam vinculados à linha a que pertencem"
  },
  "PAGE_FEATURE_2": {
-  "h": "7ddbff542e34c125",
-  "t": "Inicie uma sessão em qualquer pasta de projeto. A lista de pastas é obtida do seu próprio histórico de sessões, nunca fixada no código"
+  "h": "cf95d64f0ed46553",
+  "t": "Inicie uma sessão em qualquer pasta direto pelo celular, sem abrir nada antes no computador — as pastas vêm do histórico das suas próprias sessões, e qualquer outra pode ser adicionada pelo caminho em <code>/dirs</code>"
  },
  "PAGE_FEATURE_3": {
   "h": "cd746b40a8d4806c",
@@ -148,8 +152,8 @@
   "t": "Nenhuma falha passa em silêncio: erro em um handler ou no loop de monitoramento chega ao chat, não fica escondido em um log"
  },
  "PAGE_HERO_LEAD": {
-  "h": "6bfeb8f750a4f64c",
-  "t": "O claude-tg-bot roda na sua própria máquina Linux ou WSL e controla sessões reais do Claude Code pelo SDK oficial do Claude Agent SDK. Pelo celular, você vê todas as sessões, inicia novas em qualquer pasta de projeto, retoma as encerradas — e, acima de tudo, responde às perguntas interativas do Claude com botões."
+  "h": "358221182ef89bee",
+  "t": "O claude-tg-bot roda na sua própria máquina com Linux ou WSL e controla sessões reais do Claude Code pelo Claude Agent SDK oficial. Pelo celular, você vê todas as sessões, inicia novas em qualquer pasta sem precisar mexer no computador e retoma as que foram encerradas — e, acima de tudo, responde às perguntas interativas do Claude com botões."
  },
  "PAGE_HERO_TITLE": {
   "h": "3fdfa3ad7effd1a8",
@@ -208,8 +212,8 @@
   "t": "Código-fonte"
  },
  "PAGE_META_DESCRIPTION": {
-  "h": "b2b1a4b550f80421",
-  "t": "Despachante de código aberto para Telegram que controla o Claude Code no Linux e no WSL: responda às perguntas do Claude com botões, rode sessões em paralelo e veja contexto e limites. MIT."
+  "h": "96e5d16f09439d92",
+  "t": "Despachante Telegram de código aberto para Claude Code em Linux e WSL: inicie sessões em qualquer pasta pelo celular e responda às perguntas do Claude com botões. MIT."
  },
  "PAGE_META_TITLE": {
   "h": "ec32d03689518e98",

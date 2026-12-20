@@ -12,28 +12,32 @@
   "t": "Daha fazla bilgi"
  },
  "CARD_FEATURE_1": {
-  "h": "e6022beeac575980",
-  "t": "Farklı proje klasörlerinde paralel oturumlar — her birinin kendi CLAUDE.md, beceri ve MCP sunucularıyla"
+  "h": "3fc4564107cfe95b",
+  "t": "Telefonunuzdan bilgisayarınızdaki istediğiniz klasörde yeni bir oturum başlatın — Claude uygulaması için önce o klasörün bilgisayarda açılmış olması gerekir"
  },
  "CARD_FEATURE_2": {
-  "h": "e14cb3bdb7742115",
-  "t": "Claude'un interaktif sorularını ve izin isteklerini düğmelerle yanıtlayın"
+  "h": "b6710bfccc81dd20",
+  "t": "Claude'un etkileşimli sorularını ve izin isteklerini düğmelerle yanıtlayın"
  },
  "CARD_FEATURE_3": {
-  "h": "d441de7aa1c43c16",
-  "t": "Claude Code'un yerleşik uzaktan kontrolü kuruluş politikasıyla kapalı olsa da çalışır"
+  "h": "7fa50c27ac08796f",
+  "t": "Bir kuruluş politikası Claude Code'un yerleşik uzaktan kontrolünü devre dışı bıraksa bile çalışır"
  },
  "CARD_FEATURE_4": {
-  "h": "c941769691e9dc4f",
-  "t": "Bağlam, 5 saatlik ve 7 günlük limitler ile oturum maliyeti — tek bir token harcamadan, anlık olarak"
+  "h": "e2668b41c3ef7c6b",
+  "t": "Bağlam, 5 saatlik ve 7 günlük limitler ile oturum maliyeti — tek bir token harcamadan, tam olarak"
  },
  "CARD_FEATURE_5": {
-  "h": "aabc1c6ca9da70b9",
-  "t": "Telefonunuzdan gönderdiğiniz fotoğraflar, albümler ve PDF'ler oturuma dosya olarak ulaşır"
+  "h": "22950d445fa119dc",
+  "t": "Telefondaki fotoğraflar, albümler ve PDF'ler dosya olarak oturuma iletilir"
  },
  "CARD_FEATURE_6": {
-  "h": "15921f5332be2c4a",
-  "t": "Telefondan başlatılan bir oturum geçmişini makinenizde saklar: daha sonra geri getirebilir ya da Claude uygulamasına taşıyıp geri alabilirsiniz"
+  "h": "b2b558b9a821fd62",
+  "t": "Telefondan başlatılan bir oturum geçmişini kendi makinenizde tutar: daha sonra geri getirebilir veya Claude uygulamasına taşıyıp geri alabilirsiniz"
+ },
+ "CARD_FEATURE_7": {
+  "h": "ea684972beb24214",
+  "t": "Farklı proje klasörlerinde paralel oturumlar, her birinin kendi CLAUDE.md, skill ve MCP sunucularıyla"
  },
  "CARD_TAGLINE": {
   "h": "02ea3e9823c5b653",
@@ -64,8 +68,8 @@
   "t": "Bu sayfa başka dillerde:"
  },
  "PAGE_COMPARE_1_DESC": {
-  "h": "a1cfcacd08467462",
-  "t": "Sağlayıcı tarafında hiçbir şeyi etkinleştirmeniz gerekmez. Bot, makinenizde zaten kurulu olan Claude Code CLI ile çalışır; bu sayede bir kurum politikası yerleşik kanalları kapatsa bile çalışmaya devam eder ve resmi istemcilerde sonradan ne değişirse değişsin aynı şekilde çalışır."
+  "h": "889d1bf21db3d589",
+  "t": "Claude uygulamasında telefondan başlatılan yeni bir oturum, yalnızca önce bilgisayarda açtığınız ve içinde <code>claude remote-control</code> komutunu çalışır durumda bıraktığınız klasörde başlar. Burada telefondan istediğiniz klasörü seçersiniz ve oturum önceden hiçbir şey başlatılmadan o klasörde açılır. Sağlayıcı tarafında da bir şeyi etkinleştirmeniz gerekmez: bot, makinenizde zaten kurulu olan Claude Code CLI ile çalışır; bu yüzden bir kuruluş politikası yerleşik kanalları kapattığında da çalışmaya devam eder."
  },
  "PAGE_COMPARE_1_TITLE": {
   "h": "1b90b67b0581bc89",
@@ -116,8 +120,8 @@
   "t": "Tüm bir sohbet yazışmasını iletin; bir mesaj yerine tek bir istem olarak Claude'a ulaşır. Her satırda kimin yazdığı belirtilir ve ekler geldikleri satıra bağlı kalır"
  },
  "PAGE_FEATURE_2": {
-  "h": "7ddbff542e34c125",
-  "t": "Herhangi bir proje klasöründe oturum başlatın — dizin listesi kodda sabit yazılmaz, sizin kendi oturum geçmişinizden alınır"
+  "h": "cf95d64f0ed46553",
+  "t": "Bilgisayarda önceden hiçbir şey açmadan, doğrudan telefonunuzdan istediğiniz klasörde bir oturum başlatın — klasörler kendi oturum geçmişinizden gelir, başka bir klasörü ise <code>/dirs</code> ile yolunu vererek ekleyebilirsiniz"
  },
  "PAGE_FEATURE_3": {
   "h": "cd746b40a8d4806c",
@@ -148,8 +152,8 @@
   "t": "Hiçbir hata sessiz kalmaz: işleyicideki veya izleme döngüsündeki bir hata günlüğe gömülmek yerine sohbete bildirilir"
  },
  "PAGE_HERO_LEAD": {
-  "h": "6bfeb8f750a4f64c",
-  "t": "claude-tg-bot, kendi Linux ya da WSL makinenizde çalışır ve resmî Claude Agent SDK üzerinden gerçek Claude Code oturumlarını yönetir. Telefondan her oturumu görür, herhangi bir proje klasöründe yenilerini başlatır, kapatılmış oturumları geri getirirsiniz — ve en önemlisi, Claude'un etkileşimli sorularını düğmelerle yanıtlarsınız."
+  "h": "358221182ef89bee",
+  "t": "claude-tg-bot, kendi Linux veya WSL makinenizde çalışır ve resmi Claude Agent SDK aracılığıyla gerçek Claude Code oturumlarını yönetir. Telefonunuzdan tüm oturumları görür, bilgisayarın başına geçmeden istediğiniz klasörde yeni oturumlar başlatır, kapanmış olanları geri getirirsiniz — ve en önemlisi, Claude'un etkileşimli sorularını düğmelerle yanıtlarsınız."
  },
  "PAGE_HERO_TITLE": {
   "h": "3fdfa3ad7effd1a8",
@@ -208,8 +212,8 @@
   "t": "Kaynak kodu"
  },
  "PAGE_META_DESCRIPTION": {
-  "h": "b2b1a4b550f80421",
-  "t": "Linux ve WSL için açık kaynaklı Telegram botu: Claude Code oturumlarını düğmelerle yanıtlayın, paralel çalıştırın, bağlam ve limitleri görün. MIT."
+  "h": "96e5d16f09439d92",
+  "t": "Linux ve WSL için açık kaynaklı Telegram Claude Code yöneticisi: telefondan istediğiniz klasörde oturum başlatın, Claude'un sorularını düğmelerle yanıtlayın. MIT."
  },
  "PAGE_META_TITLE": {
   "h": "ec32d03689518e98",

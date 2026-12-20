@@ -12,28 +12,32 @@
   "t": "Köp maglumat"
  },
  "CARD_FEATURE_1": {
-  "h": "e6022beeac575980",
-  "t": "Taslama papkalarynda parallel sessiýalar, her biri öz CLAUDE.md, skillary we MCP serwerleri bilen"
+  "h": "3fc4564107cfe95b",
+  "t": "Telefondan kompýuteriňizdäki islendik papkada täze sessiýa başlaň — Claude programmasynda bu papka ilki kompýuterde açylmalydyr"
  },
  "CARD_FEATURE_2": {
-  "h": "e14cb3bdb7742115",
-  "t": "Claude-yň interaktiw soraglaryna we rugsat soraglaryna düwmeler bilen jogap beriň"
+  "h": "b6710bfccc81dd20",
+  "t": "Claude-iň interaktiw soraglaryna we rugsat sorawlaryna düwmeler bilen jogap beriň"
  },
  "CARD_FEATURE_3": {
-  "h": "d441de7aa1c43c16",
-  "t": "Claude Code-yň içgurluşly remote control aýratynlygy guramanyň syýasaty bilen öçürilende işleýär"
+  "h": "7fa50c27ac08796f",
+  "t": "Guramanyň syýasaty Claude Code-yň gurnalan remote control aýratynlygyny öçürse-de, işleýär"
  },
  "CARD_FEATURE_4": {
-  "h": "c941769691e9dc4f",
-  "t": "Takyk kontekst, 5 sagatlyk we 7 günlük çäkler we sessiýanyň bahasy — tokeni harçlamazdan"
+  "h": "e2668b41c3ef7c6b",
+  "t": "Takyk kontekst, 5 sagatlyk we 7 günlük çäkler hem sessiýanyň bahasy — bir token-da harçlamazdan"
  },
  "CARD_FEATURE_5": {
-  "h": "aabc1c6ca9da70b9",
+  "h": "22950d445fa119dc",
   "t": "Telefondan suratlar, albomlar we PDF-ler faýl hökmünde sessiýa gelýär"
  },
  "CARD_FEATURE_6": {
-  "h": "15921f5332be2c4a",
-  "t": "Telefondan açylan sessiýa taryhyny öz kompýuteriňizde saklaýar: ony soň yzyna getirip bilersiňiz ýa-da Claude programmasyna geçirip, yzyna gaýtarып bilersiňiz"
+  "h": "b2b558b9a821fd62",
+  "t": "Telefondan başlanan sessiýa taryhyny siziň enjamyňyzda saklaýar: soň ony yzyna getirip bilersiňiz ýa-da Claude programmasyna geçirip, yzyna gaýtaryp bilersiňiz"
+ },
+ "CARD_FEATURE_7": {
+  "h": "ea684972beb24214",
+  "t": "Dürli taslama papkalarynda parallel sessiýalar, her biri öz CLAUDE.md, skill-leri we MCP serwerleri bilen"
  },
  "CARD_TAGLINE": {
   "h": "02ea3e9823c5b653",
@@ -64,8 +68,8 @@
   "t": "Bu sahypa beýleki dillerde:"
  },
  "PAGE_COMPARE_1_DESC": {
-  "h": "a1cfcacd08467462",
-  "t": "Üpjün ediji tarapda hiç zat açmak gerek däl. Bot siziň enjamyňyzda eýýäm gurnalan Claude Code CLI bilen işleýär, şonuň üçin guramanyň syýasaty girizilen kanallary öçürse-de, işlemegini dowam etdirýär — we resmi müşderiler näme etse-de, şol bir ýol bilen işleýär."
+  "h": "889d1bf21db3d589",
+  "t": "Claude programmasynda telefondan täze sessiýa diňe kompýuterde ilki açyp, <code>claude remote-control</code> işlände goýan papkaňyzda başlaýar. Bu ýerde telefondan islendik papkany saýlaýarsyňyz we sessiýa hiç zat öňünden işletmezdenem şol papkada başlaýar. Üpjün ediji tarapynda hem bir zat işleklemek gerek däl: bot siziň enjamyňyzda eýýäm gurnalan Claude Code CLI bilen işleýär, şonuň üçin guramanyň syýasaty gurnalan kanallary öçürse-de, dowam edýär."
  },
  "PAGE_COMPARE_1_TITLE": {
   "h": "1b90b67b0581bc89",
@@ -116,8 +120,8 @@
   "t": "Bütin söhbeti iberiň — ol Claude-a bir prompt hökmünde gelýär, aýry-aýry habarlar bolup däl: her setir kimiň ýazanyny görkezýär, goşmaçalar bolsa olar gelen setir bilen baglanyşykly galýar"
  },
  "PAGE_FEATURE_2": {
-  "h": "7ddbff542e34c125",
-  "t": "Islendik proýekt papkasynda sessiýa başladyň — papkalaryň sanawy siziň öz sessiýa taryhyňyzdan alynýar, kodda hasaplanmaýar"
+  "h": "cf95d64f0ed46553",
+  "t": "Sessiýany islendik papkada göni telefondan başlaň, kompýuterde öňünden hiç zat açman — papkalar öz sessiýa taryhyňyzdan alynýar, başga islendik papkany bolsa <code>/dirs</code> içinde ýoly boýunça goşup bilersiňiz"
  },
  "PAGE_FEATURE_3": {
   "h": "cd746b40a8d4806c",
@@ -148,8 +152,8 @@
   "t": "Hiç bir säwlik ses-tynsyz galmaýar: işleýjidäki ýa-da synlaýjy siklindäki ýalňyşlyk çata habar berilýär, logda gizlenmeýär"
  },
  "PAGE_HERO_LEAD": {
-  "h": "6bfeb8f750a4f64c",
-  "t": "claude-tg-bot öz kompýuteriňizde, Linux ýa-da WSL-de işleýär we resmi Claude Agent SDK arkaly hakyky Claude Code sessiýalaryny dolandyrýar. Telefondan ähli sessiýalary görýärsiňiz, islendik taslama papkasynda täze sessiýalary başlaýarsyňyz, ýapylanlaryny yzyna getirýärsiňiz — we iň esasysy, Claude-yň interaktiw soraglaryna düwmeler bilen jogap berýärsiňiz."
+  "h": "358221182ef89bee",
+  "t": "claude-tg-bot siziň Linux ýa-da WSL enjamyňyzda işleýär we resmi Claude Agent SDK arkaly hakyky Claude Code sessiýalaryny dolandyrýar. Telefondan ähli sessiýalary görýärsiňiz, islendik papkada kompýuterə degmezden täze sessiýalar başlaýarsyňyz we ýapylanlaryny yzyna getirýärsiňiz — iň esasysy, Claude-iň interaktiw soraglaryna düwmeler bilen jogap berýärsiňiz."
  },
  "PAGE_HERO_TITLE": {
   "h": "3fdfa3ad7effd1a8",
@@ -208,8 +212,8 @@
   "t": "Çeşme kody"
  },
  "PAGE_META_DESCRIPTION": {
-  "h": "b2b1a4b550f80421",
-  "t": "Linux we WSL üçin açyk çeşmeli Telegram dispetçeri: Claude Code-y dolandyryň, soraglara düwmeler bilen jogap beriň, parallel sessiýalary işlediň. MIT."
+  "h": "96e5d16f09439d92",
+  "t": "Linux we WSL üçin Claude Code-yň açyk çeşmeli Telegram dispetçeri: telefondan islendik papkada sessiýalar, Claude-iň soraglaryna düwmeler bilen jogap. MIT."
  },
  "PAGE_META_TITLE": {
   "h": "ec32d03689518e98",

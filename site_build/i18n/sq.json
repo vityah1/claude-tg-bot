@@ -12,28 +12,32 @@
   "t": "Mësoni më shumë"
  },
  "CARD_FEATURE_1": {
-  "h": "e6022beeac575980",
-  "t": "Sesione paralele në dosje të ndryshme projektesh, secila me CLAUDE.md, skill-et dhe serverët MCP të veta"
+  "h": "3fc4564107cfe95b",
+  "t": "Filloni një sesion të ri nga telefoni në çdo dosje të kompjuterit tuaj — aplikacioni Claude kërkon që ajo dosje të hapet më parë në kompjuter"
  },
  "CARD_FEATURE_2": {
-  "h": "e14cb3bdb7742115",
+  "h": "b6710bfccc81dd20",
   "t": "Përgjigjuni pyetjeve interaktive të Claude dhe kërkesave për leje me butona"
  },
  "CARD_FEATURE_3": {
-  "h": "d441de7aa1c43c16",
-  "t": "Punon kur remote control i Claude Code është çaktivizuar nga politika e organizatës"
+  "h": "7fa50c27ac08796f",
+  "t": "Funksionon kur remote control i integruar i Claude Code është çaktivizuar nga politika e organizatës"
  },
  "CARD_FEATURE_4": {
-  "h": "c941769691e9dc4f",
-  "t": "Cifra të sakta për kontekstin, limitet 5-orëshe dhe 7-ditore dhe koston e sesionit — pa shpenzuar asnjë token"
+  "h": "e2668b41c3ef7c6b",
+  "t": "Konteksti i saktë, kufijtë e 5 orëve dhe 7 ditëve dhe kostoja e sesionit — pa shpenzuar asnjë token"
  },
  "CARD_FEATURE_5": {
-  "h": "aabc1c6ca9da70b9",
+  "h": "22950d445fa119dc",
   "t": "Fotot, albumet dhe PDF-të nga telefoni arrijnë në sesion si skedarë"
  },
  "CARD_FEATURE_6": {
-  "h": "15921f5332be2c4a",
-  "t": "Një sesion nga telefoni e ruan historikun në makinën tuaj: rikthejeni më vonë, ose kaloni në aplikacionin Claude dhektheni përsëri"
+  "h": "b2b558b9a821fd62",
+  "t": "Sesioni i nisur nga telefoni e ruan historikun në makinën tuaj: mund ta ktheni më vonë ose ta zhvendosni në aplikacionin Claude dhe mbrapsht"
+ },
+ "CARD_FEATURE_7": {
+  "h": "ea684972beb24214",
+  "t": "Sesione paralele në dosje të ndryshme projektesh, secila me CLAUDE.md, skills dhe serverët MCP të vet"
  },
  "CARD_TAGLINE": {
   "h": "02ea3e9823c5b653",
@@ -64,8 +68,8 @@
   "t": "Kjo faqe në gjuhë të tjera:"
  },
  "PAGE_COMPARE_1_DESC": {
-  "h": "a1cfcacd08467462",
-  "t": "Nuk duhet të aktivizohet asgjë nga ana e ofruesit. Boti punon me Claude Code CLI të instaluar tashmë në kompjuterin tuaj, prandaj vazhdon të funksionojë edhe kur politika e organizatës i çaktivizon kanalet e integruara — dhe funksionon në të njëjtën mënyrë, pavarësisht se çfarë bëjnë më pas klientët zyrtarë."
+  "h": "889d1bf21db3d589",
+  "t": "Në aplikacionin Claude, një sesion i ri nga telefoni fillon vetëm në një dosje që keni hapur më parë në kompjuter dhe në të cilën lini të punojë <code>claude remote-control</code>. Këtu zgjidhni nga telefoni çdo dosje dhe sesioni fillon në të, pa asnjë përgatitje më parë. Nga ana e ofruesit nuk duhet të aktivizoni asgjë edhe: boti punon me CLI-in e Claude Code të instaluar tashmë në makinën tuaj, prandaj vazhdon të funksionojë kur politika e organizatës i çaktivizon kanalet e integruara."
  },
  "PAGE_COMPARE_1_TITLE": {
   "h": "1b90b67b0581bc89",
@@ -116,8 +120,8 @@
   "t": "Përcilleni një bisedë të tërë — arrin te Claude si një kërkesë e vetme, jo mesazh pas mesazhi: çdo rresht tregon kush e ka shkruar, dhe bashkëngjitjet mbeten të lidhura me rreshtin ku kanë ardhur"
  },
  "PAGE_FEATURE_2": {
-  "h": "7ddbff542e34c125",
-  "t": "Nisni një sesion në çdo dosje projekti — lista e direktorive merret nga historiku juaj i sesioneve, kurrë e fiksuar në kod"
+  "h": "cf95d64f0ed46553",
+  "t": "Filloni një sesion në çdo dosje direkt nga telefoni, pa hapur asgjë më parë në kompjuter — dosjet merren nga historiku juaj i sesioneve, kurse çdo tjetër shtohet me rrugën e saj në <code>/dirs</code>"
  },
  "PAGE_FEATURE_3": {
   "h": "cd746b40a8d4806c",
@@ -148,8 +152,8 @@
   "t": "Asnjë dështim nuk heshtet: një gabim në trajtues ose në ciklin e vëzhgimit i raportohet në bisedë, jo i fshehur në regjistër"
  },
  "PAGE_HERO_LEAD": {
-  "h": "6bfeb8f750a4f64c",
-  "t": "claude-tg-bot funksionon në makinën tuaj me Linux ose WSL dhe drejton sesione të vërteta të Claude Code përmes Claude Agent SDK zyrtare. Nga telefoni shihni çdo sesion, nisni të reja në çdo dosje projekti, rikthejeni ato të mbyllura — dhe, mbi të gjitha, u përgjigjeni pyetjeve interaktive të Claude me butona."
+  "h": "358221182ef89bee",
+  "t": "claude-tg-bot punon në makinën tuaj me Linux ose WSL dhe drejton sesione të vërteta të Claude Code përmes Claude Agent SDK zyrtare. Nga telefoni shihni çdo sesion, nisni të reja në çdo dosje pa prekur kompjuterin, ktheni ato të mbyllura — dhe, mbi të gjitha, u përgjigjeni pyetjeve interaktive të Claude me butona."
  },
  "PAGE_HERO_TITLE": {
   "h": "3fdfa3ad7effd1a8",
@@ -208,8 +212,8 @@
   "t": "Kodi burimor"
  },
  "PAGE_META_DESCRIPTION": {
-  "h": "b2b1a4b550f80421",
-  "t": "Dispeçer Telegram me burim të hapur për Claude Code në Linux dhe WSL: përgjigjuni me butona, punoni në sesione paralele, shihni kontekstin dhe limitet. MIT."
+  "h": "96e5d16f09439d92",
+  "t": "Dispatcher me kod të hapur për Telegram, për sesionet Claude Code në Linux dhe WSL: sesione në çdo dosje nga telefoni, pyetjet e Claude me butona. MIT."
  },
  "PAGE_META_TITLE": {
   "h": "ec32d03689518e98",

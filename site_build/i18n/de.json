@@ -12,28 +12,32 @@
   "t": "Mehr erfahren"
  },
  "CARD_FEATURE_1": {
-  "h": "e6022beeac575980",
-  "t": "Parallele Sitzungen in verschiedenen Projektordnern – jede mit eigener CLAUDE.md, eigenen Skills und MCP-Servern"
+  "h": "3fc4564107cfe95b",
+  "t": "Starten Sie eine neue Sitzung vom Smartphone aus in jedem Ordner Ihres Computers – die Claude-App benötigt dafür zuerst, dass dieser Ordner auf dem Computer geöffnet ist"
  },
  "CARD_FEATURE_2": {
-  "h": "e14cb3bdb7742115",
-  "t": "Beantworten Sie interaktive Fragen von Claude und Berechtigungsabfragen per Schaltfläche"
+  "h": "b6710bfccc81dd20",
+  "t": "Beantworten Sie Claudes interaktive Fragen und Berechtigungsabfragen mit Schaltflächen"
  },
  "CARD_FEATURE_3": {
-  "h": "d441de7aa1c43c16",
-  "t": "Funktioniert auch, wenn das eingebaute Remote-Control von Claude Code durch eine Richtlinie der Organisation deaktiviert ist"
+  "h": "7fa50c27ac08796f",
+  "t": "Funktioniert auch dann, wenn die integrierte Fernsteuerung von Claude Code durch eine Richtlinie Ihrer Organisation deaktiviert ist"
  },
  "CARD_FEATURE_4": {
-  "h": "c941769691e9dc4f",
-  "t": "Genauer Kontextstand, 5-Stunden- und 7-Tage-Limit sowie Sitzungskosten – ohne einen einzigen Token zu verbrauchen"
+  "h": "e2668b41c3ef7c6b",
+  "t": "Genauer Kontextstand, Limits für 5 Stunden und 7 Tage sowie die Kosten der Sitzung – ohne dafür einen Token zu verbrauchen"
  },
  "CARD_FEATURE_5": {
-  "h": "aabc1c6ca9da70b9",
-  "t": "Fotos, Alben und PDFs vom Telefon landen als Dateien in der Sitzung"
+  "h": "22950d445fa119dc",
+  "t": "Fotos, Alben und PDFs vom Smartphone gelangen als Dateien in die Sitzung"
  },
  "CARD_FEATURE_6": {
-  "h": "15921f5332be2c4a",
-  "t": "Eine Session vom Telefon speichert ihren Verlauf auf Ihrem Rechner: Sie holen sie später zurück oder wechseln mit ihr in die Claude-App und wieder zurück."
+  "h": "b2b558b9a821fd62",
+  "t": "Eine Sitzung vom Smartphone speichert ihren Verlauf auf Ihrem Rechner: Sie können sie später wieder aufrufen oder in die Claude-App verschieben und zurückholen"
+ },
+ "CARD_FEATURE_7": {
+  "h": "ea684972beb24214",
+  "t": "Parallele Sitzungen in verschiedenen Projektordnern, jeweils mit eigener CLAUDE.md, eigenen Skills und eigenen MCP-Servern"
  },
  "CARD_TAGLINE": {
   "h": "02ea3e9823c5b653",
@@ -64,8 +68,8 @@
   "t": "Diese Seite in anderen Sprachen:"
  },
  "PAGE_COMPARE_1_DESC": {
-  "h": "a1cfcacd08467462",
-  "t": "Auf Seiten des Anbieters muss nichts aktiviert werden. Der Bot arbeitet mit der Claude-Code-CLI, die bereits auf Ihrem Rechner installiert ist, und funktioniert daher auch dann weiter, wenn eine Unternehmensrichtlinie die eingebauten Kanäle abschaltet – und zwar unabhängig davon, was die offiziellen Clients als Nächstes tun."
+  "h": "889d1bf21db3d589",
+  "t": "In der Claude-App startet eine neue Sitzung vom Smartphone nur in einem Ordner, den Sie zuvor auf dem Computer geöffnet und in dem Sie <code>claude remote-control</code> laufen gelassen haben. Hier wählen Sie vom Smartphone aus einen beliebigen Ordner, und die Sitzung startet darin, ohne dass vorher etwas gestartet werden muss. Auch auf Seiten des Anbieters muss nichts aktiviert werden: Der Bot kommuniziert mit der Claude-Code-CLI, die bereits auf Ihrem Rechner installiert ist. Er funktioniert daher weiter, wenn eine Richtlinie Ihrer Organisation die integrierten Kanäle abschaltet."
  },
  "PAGE_COMPARE_1_TITLE": {
   "h": "1b90b67b0581bc89",
@@ -116,8 +120,8 @@
   "t": "Senden Sie eine ganze Unterhaltung weiter. Sie erreicht Claude als ein einziger Prompt, nicht Nachricht für Nachricht. Jede Zeile zeigt, wer sie geschrieben hat, und Anhänge bleiben der Zeile zugeordnet, zu der sie gehören"
  },
  "PAGE_FEATURE_2": {
-  "h": "7ddbff542e34c125",
-  "t": "Starten Sie eine Sitzung in einem beliebigen Projektordner. Die Liste der Verzeichnisse wird aus Ihrem eigenen Sitzungsverlauf ermittelt und nicht fest im Code hinterlegt"
+  "h": "cf95d64f0ed46553",
+  "t": "Starten Sie eine Sitzung in jedem beliebigen Ordner direkt vom Smartphone aus, ohne auf dem Computer vorher etwas zu öffnen – die Ordner stammen aus Ihrem eigenen Sitzungsverlauf, und jeden anderen Ordner fügen Sie über seinen Pfad mit <code>/dirs</code> hinzu"
  },
  "PAGE_FEATURE_3": {
   "h": "cd746b40a8d4806c",
@@ -148,8 +152,8 @@
   "t": "Kein Fehler bleibt stumm: Ein Fehler im Handler oder in der Überwachungsschleife wird im Chat gemeldet und nicht im Protokoll vergraben"
  },
  "PAGE_HERO_LEAD": {
-  "h": "6bfeb8f750a4f64c",
-  "t": "claude-tg-bot läuft auf Ihrem eigenen Linux- oder WSL-Rechner und steuert echte Claude-Code-Sessions über das offizielle Claude Agent SDK. Vom Telefon aus sehen Sie jede Session, starten neue in beliebigen Projektordnern und holen geschlossene zurück – und vor allem beantworten Sie Claudes interaktive Fragen mit Schaltflächen."
+  "h": "358221182ef89bee",
+  "t": "claude-tg-bot läuft auf Ihrem eigenen Linux- oder WSL-Rechner und steuert echte Claude-Code-Sitzungen über das offizielle Claude Agent SDK. Vom Smartphone aus sehen Sie jede Sitzung, starten neue in jedem beliebigen Ordner, ohne den Computer zu berühren, und holen geschlossene Sitzungen zurück – vor allem aber beantworten Sie Claudes interaktive Fragen mit Schaltflächen."
  },
  "PAGE_HERO_TITLE": {
   "h": "3fdfa3ad7effd1a8",
@@ -208,8 +212,8 @@
   "t": "Quellcode"
  },
  "PAGE_META_DESCRIPTION": {
-  "h": "b2b1a4b550f80421",
-  "t": "Telegram-Dispatcher für Claude Code auf Linux und WSL, Open Source: Fragen von Claude per Schaltfläche beantworten, parallele Sitzungen führen, Kontext und Limits im Blick behalten. MIT."
+  "h": "96e5d16f09439d92",
+  "t": "Open-Source-Telegram-Dispatcher für Claude Code auf Linux und WSL: Sitzungen in jedem Ordner vom Smartphone starten, Claudes Fragen per Schaltfläche beantworten. MIT."
  },
  "PAGE_META_TITLE": {
   "h": "ec32d03689518e98",

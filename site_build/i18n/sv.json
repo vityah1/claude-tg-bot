@@ -12,28 +12,32 @@
   "t": "Läs mer"
  },
  "CARD_FEATURE_1": {
-  "h": "e6022beeac575980",
-  "t": "Parallella sessioner i olika projektmappar, var och en med sin egen CLAUDE.md, sina skills och MCP-servrar"
+  "h": "3fc4564107cfe95b",
+  "t": "Starta en ny session från mobilen i valfri mapp på datorn – i Claude-appen måste mappen först öppnas på datorn"
  },
  "CARD_FEATURE_2": {
-  "h": "e14cb3bdb7742115",
-  "t": "Svara på Claudes interaktiva frågor och behörighetsfrågor med knappar"
+  "h": "b6710bfccc81dd20",
+  "t": "Svara på Claudes interaktiva frågor och behörighetsförfrågningar med knappar"
  },
  "CARD_FEATURE_3": {
-  "h": "d441de7aa1c43c16",
-  "t": "Fungerar när Claude Codes inbyggda fjärrstyrning är avstängd av en organisationspolicy"
+  "h": "7fa50c27ac08796f",
+  "t": "Fungerar även när Claude Codes inbyggda fjärrstyrning är avstängd av en organisations policy"
  },
  "CARD_FEATURE_4": {
-  "h": "c941769691e9dc4f",
-  "t": "Exakt kontext, gränser för 5 timmar och 7 dagar samt sessionskostnad – utan att använda en enda token"
+  "h": "e2668b41c3ef7c6b",
+  "t": "Exakt kontext, gränser för 5 timmar och 7 dagar samt sessionens kostnad – utan att förbruka en enda token"
  },
  "CARD_FEATURE_5": {
-  "h": "aabc1c6ca9da70b9",
-  "t": "Foton, album och PDF-filer från telefonen når sessionen som filer"
+  "h": "22950d445fa119dc",
+  "t": "Foton, album och PDF-filer från mobilen når sessionen som filer"
  },
  "CARD_FEATURE_6": {
-  "h": "15921f5332be2c4a",
-  "t": "En session som startas från telefonen sparar sin historik på din dator: du kan återuppta den senare eller flytta den till Claude-appen och tillbaka"
+  "h": "b2b558b9a821fd62",
+  "t": "En session startad från mobilen sparar sin historik på din maskin: återuppta den senare eller flytta den till Claude-appen och tillbaka"
+ },
+ "CARD_FEATURE_7": {
+  "h": "ea684972beb24214",
+  "t": "Parallella sessioner i olika projektmappar, var och en med egen CLAUDE.md, skills och MCP-servrar"
  },
  "CARD_TAGLINE": {
   "h": "02ea3e9823c5b653",
@@ -64,8 +68,8 @@
   "t": "Den här sidan på andra språk:"
  },
  "PAGE_COMPARE_1_DESC": {
-  "h": "a1cfcacd08467462",
-  "t": "Ingenting behöver aktiveras hos leverantören. Boten använder Claude Code-CLI:n som redan är installerad på din dator, så den fortsätter fungera när en organisationspolicy stänger av de inbyggda kanalerna – och den fungerar på samma sätt oavsett vad de officiella klienterna gör härnäst."
+  "h": "889d1bf21db3d589",
+  "t": "I Claude-appen startar en ny session från mobilen bara i en mapp som du först öppnat på datorn och lämnat med <code>claude remote-control</code> igång. Här väljer du vilken mapp som helst från mobilen, och sessionen startar i den utan att något förberetts. Inget behöver heller aktiveras hos leverantören: boten arbetar med Claude Code CLI som redan är installerat på din maskin, så den fortsätter fungera när en organisations policy stänger av de inbyggda kanalerna."
  },
  "PAGE_COMPARE_1_TITLE": {
   "h": "1b90b67b0581bc89",
@@ -116,8 +120,8 @@
   "t": "Vidarebefordra en hel konversation så går den till Claude som en enda prompt, inte ett meddelande i taget – varje rad anger vem som skrev den, och bilagor förblir kopplade till raden de kom med"
  },
  "PAGE_FEATURE_2": {
-  "h": "7ddbff542e34c125",
-  "t": "Starta en session i valfri projektmapp – kataloglistan hämtas från din egna sessionshistorik, aldrig hårdkodad"
+  "h": "cf95d64f0ed46553",
+  "t": "Starta en session i valfri mapp direkt från mobilen, utan att något behöver öppnas på datorn i förväg – mapparna hämtas från din egen sessionshistorik, och andra lägger du till med sökvägen i <code>/dirs</code>"
  },
  "PAGE_FEATURE_3": {
   "h": "cd746b40a8d4806c",
@@ -148,8 +152,8 @@
   "t": "Inget fel förblir tyst: ett fel i en hanterare eller i bevakningsloopen rapporteras i chatten, inte begravs i en logg"
  },
  "PAGE_HERO_LEAD": {
-  "h": "6bfeb8f750a4f64c",
-  "t": "claude-tg-bot körs på din egen Linux- eller WSL-dator och styr riktiga Claude Code-sessioner via det officiella Claude Agent SDK. Från telefonen ser du alla sessioner, startar nya i valfri projektmapp och återupptar avslutade – och framför allt svarar du på Claudes interaktiva frågor med knappar."
+  "h": "358221182ef89bee",
+  "t": "claude-tg-bot körs på din egen Linux- eller WSL-maskin och styr riktiga Claude Code-sessioner via det officiella Claude Agent SDK. Från mobilen ser du alla sessioner, startar nya i valfri mapp utan att behöva röra datorn och återupptar avslutade – och framför allt svarar du på Claudes interaktiva frågor med knappar."
  },
  "PAGE_HERO_TITLE": {
   "h": "3fdfa3ad7effd1a8",
@@ -208,8 +212,8 @@
   "t": "Källkod"
  },
  "PAGE_META_DESCRIPTION": {
-  "h": "b2b1a4b550f80421",
-  "t": "Telegram-dispatcher med öppen källkod för Claude Code på Linux och WSL: svara med knappar, kör parallella sessioner, se kontext och gränser. MIT."
+  "h": "96e5d16f09439d92",
+  "t": "Öppen källkod: Telegram-styrning av Claude Code på Linux och WSL. Starta sessioner i valfri mapp från mobilen och svara på Claudes frågor med knappar. MIT."
  },
  "PAGE_META_TITLE": {
   "h": "ec32d03689518e98",

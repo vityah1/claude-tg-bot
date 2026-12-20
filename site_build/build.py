@@ -41,7 +41,7 @@ PRODUCT_SCHEMA = 1
 RTL = frozenset({"ar", "fa", "he", "ur"})
 # Texts only the news languages need (the what's-new page and its feed).
 NEWS_ONLY_PREFIX = "WN_"
-CARD_FEATURES = 6
+CARD_FEATURES = 7
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent

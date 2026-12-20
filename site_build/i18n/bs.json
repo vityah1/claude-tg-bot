@@ -12,28 +12,32 @@
   "t": "Saznajte više"
  },
  "CARD_FEATURE_1": {
-  "h": "e6022beeac575980",
-  "t": "Paralelne sesije u različitim fasciklama projekata — svaka sa svojim CLAUDE.md, vještinama i MCP serverima"
+  "h": "3fc4564107cfe95b",
+  "t": "Pokrenite novu sesiju sa telefona u bilo kojem folderu na računaru – aplikacija Claude prvo traži da se taj folder otvori na samom računaru"
  },
  "CARD_FEATURE_2": {
-  "h": "e14cb3bdb7742115",
-  "t": "Odgovarajte na Claudeova interaktivna pitanja i zahtjeve za dozvole dugmadima"
+  "h": "b6710bfccc81dd20",
+  "t": "Odgovarajte na interaktivna pitanja i zahtjeve za dozvolu koje postavlja Claude, pomoću dugmadi"
  },
  "CARD_FEATURE_3": {
-  "h": "d441de7aa1c43c16",
-  "t": "Radi kada je ugrađeni remote control Claude Code-a isključen politikom organizacije"
+  "h": "7fa50c27ac08796f",
+  "t": "Radi i kada je ugrađena daljinska kontrola Claude Code isključena pravilima organizacije"
  },
  "CARD_FEATURE_4": {
-  "h": "c941769691e9dc4f",
-  "t": "Tačne vrijednosti konteksta, limita za 5 sati i 7 dana te troška sesije – bez potrošnje nijednog tokena"
+  "h": "e2668b41c3ef7c6b",
+  "t": "Tačan kontekst, ograničenja za 5 sati i 7 dana te trošak sesije – bez potrošnje nijednog tokena"
  },
  "CARD_FEATURE_5": {
-  "h": "aabc1c6ca9da70b9",
-  "t": "Fotografije, albumi i PDF datoteke s telefona stižu u sesiju kao datoteke"
+  "h": "22950d445fa119dc",
+  "t": "Fotografije, albumi i PDF-ovi sa telefona stižu u sesiju kao datoteke"
  },
  "CARD_FEATURE_6": {
-  "h": "15921f5332be2c4a",
-  "t": "Sesija pokrenuta sa telefona čuva historiju na Vašoj mašini: možete je kasnije vratiti ili je prenijeti u aplikaciju Claude i nazad"
+  "h": "b2b558b9a821fd62",
+  "t": "Sesija pokrenuta sa telefona čuva historiju na vašem računaru: možete je vratiti kasnije ili je prebaciti u aplikaciju Claude i obratno"
+ },
+ "CARD_FEATURE_7": {
+  "h": "ea684972beb24214",
+  "t": "Paralelne sesije u različitim folderima projekata, svaka sa vlastitim CLAUDE.md, skillovima i MCP serverima"
  },
  "CARD_TAGLINE": {
   "h": "02ea3e9823c5b653",
@@ -64,8 +68,8 @@
   "t": "Ova stranica na drugim jezicima:"
  },
  "PAGE_COMPARE_1_DESC": {
-  "h": "a1cfcacd08467462",
-  "t": "Ništa ne mora biti omogućeno na strani dobavljača. Bot komunicira sa Claude Code CLI-jem koji je već instaliran na vašem računaru, pa nastavlja raditi kada korporativna politika isključi ugrađene kanale — i radi na isti način bez obzira na to šta official klijenti rade dalje."
+  "h": "889d1bf21db3d589",
+  "t": "U aplikaciji Claude nova sesija sa telefona pokreće se samo u folderu koji ste prvo otvorili na računaru i u kojem ste ostavili da radi <code>claude remote-control</code>. Ovdje s telefona birate bilo koji folder, a sesija se u njemu pokreće bez ikakve prethodne pripreme. Ni sa strane proizvođača ništa ne treba uključivati: bot radi sa Claude Code CLI-jem koji je već instaliran na vašem računaru, pa nastavlja raditi i kada pravila organizacije isključe ugrađene kanale."
  },
  "PAGE_COMPARE_1_TITLE": {
   "h": "1b90b67b0581bc89",
@@ -116,8 +120,8 @@
   "t": "Prosljedite cijeli razgovor i on stiže Claude-u kao jedan upit, a ne poruku po poruku – svaki red kaže ko ga je napisao, a prilozi ostaju vezani za red u kojem su stigli"
  },
  "PAGE_FEATURE_2": {
-  "h": "7ddbff542e34c125",
-  "t": "Pokrenite sesiju u bilo kojoj fascikli projekta – lista direktorijuma se preuzima iz historije vaših vlastitih sesija, a ne unosi ručno u kod"
+  "h": "cf95d64f0ed46553",
+  "t": "Sesiju u bilo kojem folderu pokrećete direktno sa telefona, bez ikakve prethodne pripreme na računaru – folderi se uzimaju iz historije vaših sesija, a bilo koji drugi dodajete unosom putanje u <code>/dirs</code>"
  },
  "PAGE_FEATURE_3": {
   "h": "cd746b40a8d4806c",
@@ -148,8 +152,8 @@
   "t": "Nijedan kvar ne prolazi nezapaženo: greška u rukovaocu ili u petlji praćenja prijavljuje se u chatu, a ne skriva u logu"
  },
  "PAGE_HERO_LEAD": {
-  "h": "6bfeb8f750a4f64c",
-  "t": "claude-tg-bot radi na Vašoj mašini sa Linuxom ili WSL-om i upravlja pravim sesijama Claude Code putem zvaničnog Claude Agent SDK-a. Sa telefona vidite sve sesije, pokrećete nove u bilo kojoj fascikli projekta, vraćate zatvorene — i, što je najvažnije, odgovarate na interaktivna pitanja Claudea pomoću dugmadi."
+  "h": "358221182ef89bee",
+  "t": "claude-tg-bot radi na vašem Linux ili WSL računaru i upravlja pravim sesijama Claude Code-a preko zvaničnog Claude Agent SDK-a. Sa telefona vidite svaku sesiju, pokrećete nove u bilo kojem folderu bez dodirivanja računara i vraćate zatvorene. I, što je najvažnije, odgovarate na interaktivna pitanja Claude-a pomoću dugmadi."
  },
  "PAGE_HERO_TITLE": {
   "h": "3fdfa3ad7effd1a8",
@@ -208,8 +212,8 @@
   "t": "Izvorni kod"
  },
  "PAGE_META_DESCRIPTION": {
-  "h": "b2b1a4b550f80421",
-  "t": "Telegram dispečer otvorenog koda za Claude Code na Linuxu i WSL-u: odgovarajte na Claudeova pitanja dugmadima, vodite paralelne sesije, pratite kontekst i limite. MIT."
+  "h": "96e5d16f09439d92",
+  "t": "Telegram dispečer otvorenog koda za Claude Code na Linux i WSL-u: sesije u bilo kojem folderu sa telefona, pitanja Claudea dugmadima. MIT."
  },
  "PAGE_META_TITLE": {
   "h": "ec32d03689518e98",

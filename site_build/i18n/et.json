@@ -12,28 +12,32 @@
   "t": "Loe lähemalt"
  },
  "CARD_FEATURE_1": {
-  "h": "e6022beeac575980",
-  "t": "Paralleelsed sessioonid erinevates projektikaustades, igaüks oma CLAUDE.md, oskuste ja MCP-serveritega"
+  "h": "3fc4564107cfe95b",
+  "t": "Alusta uut sessiooni telefonist mis tahes kaustas oma arvutis – Claude'i rakendusega tuleb kaust kõigepealt arvutis avada"
  },
  "CARD_FEATURE_2": {
-  "h": "e14cb3bdb7742115",
-  "t": "Vasta Claude'i interaktiivsetele küsimustele ja loavaliku päringutele nuppudega"
+  "h": "b6710bfccc81dd20",
+  "t": "Vasta Claude'i interaktiivsetele küsimustele ja loataotlustele nuppude abil"
  },
  "CARD_FEATURE_3": {
-  "h": "d441de7aa1c43c16",
-  "t": "Töötab ka siis, kui Claude Code'i sisseehitatud kaugjuhtimine on organisatsiooni poliitikaga välja lülitatud"
+  "h": "7fa50c27ac08796f",
+  "t": "Töötab ka siis, kui organisatsiooni poliitika on Claude Code'i sisseehitatud kaugjuhtimise keelanud"
  },
  "CARD_FEATURE_4": {
-  "h": "c941769691e9dc4f",
-  "t": "Täpsed näitajad, 5-tunnine ja 7-päevane limiit ning seansi maksumus – ilma ühtegi tokenit kulutamata"
+  "h": "e2668b41c3ef7c6b",
+  "t": "Täpne kontekst, 5-tunni ja 7-päeva limiidid ning sessiooni maksumus – ilma ühtegi tokenit kulutamata"
  },
  "CARD_FEATURE_5": {
-  "h": "aabc1c6ca9da70b9",
-  "t": "Fotod, albumid ja PDF-failid, mille saadad telefonist vestlusesse, jõuavad seansi failidena"
+  "h": "22950d445fa119dc",
+  "t": "Fotod, albumid ja PDF-id telefonist jõuavad sessiooni failidena"
  },
  "CARD_FEATURE_6": {
-  "h": "15921f5332be2c4a",
-  "t": "Telefonist alustatud sessioon säilitab ajaloo sinu masinas: selle võid hiljem uuesti avada või viia Claude'i rakendusse ja tagasi"
+  "h": "b2b558b9a821fd62",
+  "t": "Telefonist alustatud sessioon hoiab ajalugu sinu masinas: hiljem saad selle tagasi tuua või viia Claude'i rakendusse ja tagasi"
+ },
+ "CARD_FEATURE_7": {
+  "h": "ea684972beb24214",
+  "t": "Paralleelsed sessioonid erinevates projektikaustades, igaühel oma CLAUDE.md, skillid ja MCP-serverid"
  },
  "CARD_TAGLINE": {
   "h": "02ea3e9823c5b653",
@@ -64,8 +68,8 @@
   "t": "Sama leht teistes keeltes:"
  },
  "PAGE_COMPARE_1_DESC": {
-  "h": "a1cfcacd08467462",
-  "t": "Teenusepakkuja poolel pole midagi lubada. Bot suhtleb sinu masinasse juba paigaldatud Claude Code CLI-ga, seega töötab edasi ka siis, kui organisatsiooni poliitika sisseehitatud kanalid välja lülitab – ja töötab samamoodi, olenemata sellest, mida ametlikud kliendid edaspidi teevad."
+  "h": "889d1bf21db3d589",
+  "t": "Claude'i rakenduses algab uus sessioon telefonist ainult kaustas, mille oled kõigepealt arvutis avanud ja kus jätsid töötama <code>claude remote-control</code>. Siin valid telefonist mis tahes kausta ja sessioon algab seal, ilma et midagi eelnevalt käivitataks. Ka tarnija poolel ei pea midagi lubama: bot suhtleb sinu masinasse juba paigaldatud Claude Code CLI-ga, seega töötab ka siis, kui organisatsiooni poliitika lülitab sisseehitatud kanalid välja."
  },
  "PAGE_COMPARE_1_TITLE": {
   "h": "1b90b67b0581bc89",
@@ -116,8 +120,8 @@
   "t": "Edasta terve vestlus – see jõuab Claude'ile ühe päringuna, mitte sõnumite kaupa: iga rida näitab, kes selle kirjutas, ja manused jäävad oma reaga seotuks"
  },
  "PAGE_FEATURE_2": {
-  "h": "7ddbff542e34c125",
-  "t": "Alusta seanssi mis tahes projektikaustas – kaustade loend võetakse sinu enda seansiajaloost, seda pole koodi sisse kirjutatud"
+  "h": "cf95d64f0ed46553",
+  "t": "Sessiooni saad alustada mis tahes kaustas otse telefonist, arvutis midagi eelnevalt avamata – kaustad tulevad sinu enda sessioonide ajaloost ning mis tahes muu lisad selle asukoha järgi käsuga <code>/dirs</code>"
  },
  "PAGE_FEATURE_3": {
   "h": "cd746b40a8d4806c",
@@ -148,8 +152,8 @@
   "t": "Ükski tõrge ei jää vaikseks: käsitleja või jälgimistsükli viga tuleb vestlusse, mitte ei jää logisse peidetuks"
  },
  "PAGE_HERO_LEAD": {
-  "h": "6bfeb8f750a4f64c",
-  "t": "claude-tg-bot töötab sinu enda masinas, kus on Linux või WSL, ning juhib päris Claude Code'i sessioone ametliku Claude Agent SDK kaudu. Telefonist näed kõiki sessioone, alustad uusi suvalises projektikaustas ja avad suletud sessioone uuesti – ning mis kõige tähtsam, vastad Claude'i interaktiivsetele küsimustele nuppudega."
+  "h": "358221182ef89bee",
+  "t": "claude-tg-bot töötab sinu enda Linux- või WSL-masinas ja juhib tõelisi Claude Code sessioone läbi ametliku Claude Agent SDK. Telefonist näed kõiki sessioone, alustad uusi mis tahes kaustas ilma arvutit puudutamata ning toob tagasi suletud – ja mis kõige tähtsam, vastad Claude'i interaktiivsetele küsimustele nuppude abil."
  },
  "PAGE_HERO_TITLE": {
   "h": "3fdfa3ad7effd1a8",
@@ -208,8 +212,8 @@
   "t": "Lähtekood"
  },
  "PAGE_META_DESCRIPTION": {
-  "h": "b2b1a4b550f80421",
-  "t": "Avatud lähtekoodiga Telegrami dispetšer Claude Code'i sessioonidele Linuxis ja WSL-is: vasta nuppudega, käivita sessioone paralleelselt, jälgi limiite. MIT."
+  "h": "96e5d16f09439d92",
+  "t": "Avatud lähtekoodiga Telegrami bot Claude Code'ile Linuxis ja WSL-is: sessioonid igas kaustas telefonist, Claude'i küsimused nuppudega. MIT."
  },
  "PAGE_META_TITLE": {
   "h": "ec32d03689518e98",

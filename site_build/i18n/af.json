@@ -12,28 +12,32 @@
   "t": "Lees meer"
  },
  "CARD_FEATURE_1": {
-  "h": "e6022beeac575980",
-  "t": "Parallelle sessies in verskillende projekgidse, elk met sy eie CLAUDE.md, vaardighede en MCP-bedieners"
+  "h": "3fc4564107cfe95b",
+  "t": "Begin 'n nuwe sessie vanaf u foon in enige gids op u rekenaar; die Claude-app vereis dat die gids eers op die rekenaar oopgemaak word"
  },
  "CARD_FEATURE_2": {
-  "h": "e14cb3bdb7742115",
-  "t": "Antwoord op Claude se interaktiewe vrae en toestemmingsversoeke met knoppies"
+  "h": "b6710bfccc81dd20",
+  "t": "Beantwoord Claude se interaktiewe vrae en toestemmingsversoeke met knoppe"
  },
  "CARD_FEATURE_3": {
-  "h": "d441de7aa1c43c16",
-  "t": "Werk wanneer Claude Code se ingeboude afstandbeheer deur 'n organisasiebeleid afgeskakel is"
+  "h": "7fa50c27ac08796f",
+  "t": "Werk wanneer Claude Code se ingeboude afstandbeheer deur 'n organisasiebeleid gedeaktiveer is"
  },
  "CARD_FEATURE_4": {
-  "h": "c941769691e9dc4f",
-  "t": "Presiese konteks, 5-uur- en 7-dag-limiete en sessiekoste — sonder om 'n token te spandeer"
+  "h": "e2668b41c3ef7c6b",
+  "t": "Presiese konteks, 5-uur- en 7-dag-limiete en sessiekoste, sonder om een token te verbruik"
  },
  "CARD_FEATURE_5": {
-  "h": "aabc1c6ca9da70b9",
+  "h": "22950d445fa119dc",
   "t": "Foto's, albums en PDF's vanaf die foon bereik die sessie as lêers"
  },
  "CARD_FEATURE_6": {
-  "h": "15921f5332be2c4a",
-  "t": "'n Sessie vanaf die foon hou sy geskiedenis op u masjien: haal dit later terug of skuif dit na die Claude-app en terug"
+  "h": "b2b558b9a821fd62",
+  "t": "'n Sessie vanaf die foon hou sy geskiedenis op u masjien: u kan dit later terughaal of na die Claude-app skuif en weer terug"
+ },
+ "CARD_FEATURE_7": {
+  "h": "ea684972beb24214",
+  "t": "Parallelle sessies in verskillende projekgidse, elk met sy eie CLAUDE.md, vaardighede en MCP-bedieners"
  },
  "CARD_TAGLINE": {
   "h": "02ea3e9823c5b653",
@@ -64,8 +68,8 @@
   "t": "Hierdie bladsy in ander tale:"
  },
  "PAGE_COMPARE_1_DESC": {
-  "h": "a1cfcacd08467462",
-  "t": "Niks hoef aan die verskaffer se kant geaktiveer te word nie. Die bot praat met die Claude Code-CLI wat reeds op u masjien geïnstalleer is, so dit bly werk wanneer 'n organisasiebeleid die ingeboude kanale afskakel — en dit werk op dieselfde manier, ongeag wat die amptelike kliënte daarna doen."
+  "h": "889d1bf21db3d589",
+  "t": "In die Claude-app begin 'n nuwe sessie vanaf die foon net in 'n gids wat u eers op die rekenaar oopgemaak het en waarin <code>claude remote-control</code> nog loop. Hier kies u enige gids vanaf die foon, en die sessie begin daarin sonder dat iets vooraf geloods word. Niks hoef ook aan die verskaffer se kant aangeskakel te word nie: die bot praat met die Claude Code CLI wat reeds op u masjien geïnstalleer is, so dit werk steeds wanneer 'n organisasiebeleid die ingeboude kanale afskakel."
  },
  "PAGE_COMPARE_1_TITLE": {
   "h": "1b90b67b0581bc89",
@@ -116,8 +120,8 @@
   "t": "Stuur 'n hele gesprek deur — dit bereik Claude as een prompt, nie een boodskap op 'n keer nie: elke reël wys wie dit geskryf het, en aanhangsels bly by die reël waarmee hulle gekom het"
  },
  "PAGE_FEATURE_2": {
-  "h": "7ddbff542e34c125",
-  "t": "Begin 'n sessie in enige projekgids — die lys van gidse word uit u eie sessiegeskiedenis ontdek, nooit vasgekodeer nie"
+  "h": "cf95d64f0ed46553",
+  "t": "Begin 'n sessie in enige gids reguit vanaf die foon, sonder dat iets vooraf op die rekenaar geloods word. Gidse kom uit u eie sessiegeskiedenis, en enige ander gids voeg u by met die pad in <code>/dirs</code>."
  },
  "PAGE_FEATURE_3": {
   "h": "cd746b40a8d4806c",
@@ -148,8 +152,8 @@
   "t": "Geen fout bly stil nie: 'n fout in 'n hanteerder of in die waarnemerlus word in die klets gemeld, nie in 'n logboek begrawe nie"
  },
  "PAGE_HERO_LEAD": {
-  "h": "6bfeb8f750a4f64c",
-  "t": "claude-tg-bot loop op u eie Linux- of WSL-masjien en stuur werklike Claude Code-sessies aan deur die amptelike Claude Agent SDK. Vanaf die foon sien u elke sessie, begin nuwe in enige projekgids, haal gesluite sessies terug — en, bo alles, antwoord u Claude se interaktiewe vrae met knoppies."
+  "h": "358221182ef89bee",
+  "t": "claude-tg-bot werk op u eie Linux- of WSL-masjien en beheer werklike Claude Code-sessies deur die amptelike Claude Agent SDK. Vanaf die foon sien u elke sessie, begin nuwe in enige gids sonder om die rekenaar aan te raak, en haal afgesluitde sessies terug. En, bo alles, beantwoord u Claude se interaktiewe vrae met knoppe."
  },
  "PAGE_HERO_TITLE": {
   "h": "3fdfa3ad7effd1a8",
@@ -208,8 +212,8 @@
   "t": "Bronkode"
  },
  "PAGE_META_DESCRIPTION": {
-  "h": "b2b1a4b550f80421",
-  "t": "Oopbron-Telegram-verdeler vir Claude Code op Linux en WSL: beantwoord Claude se vrae met knoppies, laat parallelle sessies loop, sien konteks en limiete. MIT."
+  "h": "96e5d16f09439d92",
+  "t": "Oopbron-Telegram-dispatcher vir Claude Code op Linux en WSL: begin sessies in enige gids vanaf u foon, beantwoord Claude se vrae met knoppe. MIT."
  },
  "PAGE_META_TITLE": {
   "h": "ec32d03689518e98",

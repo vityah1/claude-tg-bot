@@ -263,3 +263,11 @@ def test_sitetr_is_the_skills_reference_verbatim():
     if not reference.is_file():
         pytest.skip("the skill's reference copy is not on this machine")
     assert (build.HERE / "sitetr.py").read_bytes() == reference.read_bytes()
+
+
+def test_no_markup_shows_as_text_in_any_language(files):
+    # A text holding <code> printed without `| safe` reached the page escaped: the visitor
+    # read "<code>/usage</code>" literally.
+    for code in CODES:
+        html = _page(files, code)
+        assert "&lt;code&gt;" not in html and "&lt;/code&gt;" not in html, code

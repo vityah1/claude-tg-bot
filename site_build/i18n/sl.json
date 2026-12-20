@@ -12,28 +12,32 @@
   "t": "Izvedite več"
  },
  "CARD_FEATURE_1": {
-  "h": "e6022beeac575980",
-  "t": "Vzporedne seje v različnih mapah projektov, vsaka s svojim CLAUDE.md, skili in strežniki MCP"
+  "h": "3fc4564107cfe95b",
+  "t": "Novo sejo začnite s telefona v kateri koli mapi računalnika – v aplikaciji Claude je treba to mapo najprej odpreti na računalniku"
  },
  "CARD_FEATURE_2": {
-  "h": "e14cb3bdb7742115",
-  "t": "Odgovarjajte na interaktivna vprašanja Clauda in pozive za dovoljenja z gumbi"
+  "h": "b6710bfccc81dd20",
+  "t": "Na interaktivna vprašanja in pozive za dovoljenja, ki jih postavi Claude, odgovarjajte z gumbi"
  },
  "CARD_FEATURE_3": {
-  "h": "d441de7aa1c43c16",
-  "t": "Deluje, kadar je vgrajeni oddaljeni nadzor Claude Code onemogočen s politiko organizacije"
+  "h": "7fa50c27ac08796f",
+  "t": "Deluje tudi takrat, ko pravilnik organizacije onemogoči vgrajeni oddaljeni nadzor (remote control) v Claude Code"
  },
  "CARD_FEATURE_4": {
-  "h": "c941769691e9dc4f",
-  "t": "Natančni podatki o kontekstu, omejitvah za 5 ur in 7 dni ter stroških seje – brez porabe niti enega žetona"
+  "h": "e2668b41c3ef7c6b",
+  "t": "Natančen kontekst, omejitve za 5 ur in 7 dni ter strošek seje – brez porabe niti enega tokena"
  },
  "CARD_FEATURE_5": {
-  "h": "aabc1c6ca9da70b9",
-  "t": "Fotografije, albumi in PDF-ji s telefona pridejo v sejo kot datoteke"
+  "h": "22950d445fa119dc",
+  "t": "Fotografije, albume in PDF-je s telefona sejo prejme kot datoteke"
  },
  "CARD_FEATURE_6": {
-  "h": "15921f5332be2c4a",
-  "t": "Seja, začeta z telefona, hrani zgodovino na vašem računalniku: lahko se kasneje vrnete k njej ali jo prenesete v aplikacijo Claude in nazaj"
+  "h": "b2b558b9a821fd62",
+  "t": "Seja, začeta s telefona, hrani zgodovino na vašem računalniku: kasneje jo lahko obnovite ali prenesete v aplikacijo Claude in nazaj"
+ },
+ "CARD_FEATURE_7": {
+  "h": "ea684972beb24214",
+  "t": "Vzporedne seje v različnih mapah projektov, vsaka z lastno datoteko CLAUDE.md, skills in strežniki MCP"
  },
  "CARD_TAGLINE": {
   "h": "02ea3e9823c5b653",
@@ -64,8 +68,8 @@
   "t": "Ta stran v drugih jezikih:"
  },
  "PAGE_COMPARE_1_DESC": {
-  "h": "a1cfcacd08467462",
-  "t": "Pri ponudniku ničesar ni treba omogočiti. Bot komunicira z vmesnikom Claude Code CLI, ki je že nameščen v vašem računalniku, zato deluje tudi takrat, ko pravilnik organizacije vgrajene kanale izklopi – in deluje enako, ne glede na to, kaj uradni odjemalci nato spremenijo."
+  "h": "889d1bf21db3d589",
+  "t": "V aplikaciji Claude se nova seja s telefona zažene le v mapi, ki ste jo najprej odprli na računalniku in v njej pustili teči <code>claude remote-control</code>. Tu s telefona izberete poljubno mapo in seja se v njej zažene brez kakršne koli predhodne priprave. Tudi na strani proizvajalca ni treba ničesar vklopiti: bot deluje s CLI orodjem Claude Code, ki je že nameščeno na vašem računalniku, zato tudi takrat, ko pravilnik organizacije izklopi vgrajene kanale, ne neha delovati."
  },
  "PAGE_COMPARE_1_TITLE": {
   "h": "1b90b67b0581bc89",
@@ -116,8 +120,8 @@
   "t": "Preposljite celoten pogovor – do Claude pride kot en poziv, ne sporočilo za sporočilom. Vsaka vrstica pove, kdo jo je napisal, priloge pa ostanejo povezane s svojo vrstico"
  },
  "PAGE_FEATURE_2": {
-  "h": "7ddbff542e34c125",
-  "t": "Sejo zaženete v poljubni mapi projekta – seznam map se pridobi iz vaše lastne zgodovine sej, nikoli ni trdo zapisan v kodi"
+  "h": "cf95d64f0ed46553",
+  "t": "Sejo v poljubni mapi zaženete kar s telefona, na računalniku pa ni treba ničesar predhodno odpreti – mape so vzete iz zgodovine vaših sej, katero koli drugo pa lahko dodate s potjo v <code>/dirs</code>"
  },
  "PAGE_FEATURE_3": {
   "h": "cd746b40a8d4806c",
@@ -148,8 +152,8 @@
   "t": "Nobena napaka ne ostane tiha: napaka v obdelovalniku ali v zanki spremljanja se prikaže v klepetu, ne pa skrita v dnevniku"
  },
  "PAGE_HERO_LEAD": {
-  "h": "6bfeb8f750a4f64c",
-  "t": "claude-tg-bot deluje na vašem računalniku z Linuxom ali WSL in upravlja prave seje Claude Code prek uradnega Claude Agent SDK-ja. Z telefona vidite vse seje, zaženete nove v poljubni mapi projekta, vrnete zaprte – in, kar je najpomembneje, na vprašanja Clauda odgovarjate s gumbi."
+  "h": "358221182ef89bee",
+  "t": "claude-tg-bot deluje na vašem računalniku z Linuxom ali WSL in prek uradnega Claude Agent SDK upravlja prave seje Claude Code. S telefona vidite vse seje, nove zaženete v poljubni mapi, ne da bi se dotaknili računalnika, zaprte pa obnovite – in, kar je najpomembnejše, na interaktivna vprašanja, ki jih postavi Claude, odgovarjate z gumbi."
  },
  "PAGE_HERO_TITLE": {
   "h": "3fdfa3ad7effd1a8",
@@ -208,8 +212,8 @@
   "t": "Izvorna koda"
  },
  "PAGE_META_DESCRIPTION": {
-  "h": "b2b1a4b550f80421",
-  "t": "Telegram-dispečer sej Claude Code z odprto kodo za Linux in WSL: odgovori na vprašanja s gumbi, vzporedne seje, kontekst in omejitve. MIT."
+  "h": "96e5d16f09439d92",
+  "t": "Odprtokodni Telegram-dispečer sej Claude Code za Linux in WSL: seje v poljubni mapi s telefona, odgovori na vprašanja z gumbi. MIT."
  },
  "PAGE_META_TITLE": {
   "h": "ec32d03689518e98",

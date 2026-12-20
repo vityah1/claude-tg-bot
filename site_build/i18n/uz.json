@@ -12,28 +12,32 @@
   "t": "Batafsil"
  },
  "CARD_FEATURE_1": {
-  "h": "e6022beeac575980",
-  "t": "Turli loyiha papkalarida parallel sessiyalar — har birida oʻz CLAUDE.md, skillari va MCP-serverlari"
+  "h": "3fc4564107cfe95b",
+  "t": "Telefondan kompyuteringizning istalgan papkasida yangi sessiya boshlang. Claude ilovasida esa bu papka avval kompyuterda ochilgan boʻlishi kerak"
  },
  "CARD_FEATURE_2": {
-  "h": "e14cb3bdb7742115",
-  "t": "Claude ning interaktiv savollari va ruxsat soʻrovlariga tugmalar bilan javob bering"
+  "h": "b6710bfccc81dd20",
+  "t": "Claude ning interaktiv savollariga va ruxsat soʻrovlariga tugmalar bilan javob bering"
  },
  "CARD_FEATURE_3": {
-  "h": "d441de7aa1c43c16",
-  "t": "Claude Code ning oʻrnatilgan remote control funksiyasi tashkilot siyosati bilan oʻchirilgan boʻlsa ham ishlaydi"
+  "h": "7fa50c27ac08796f",
+  "t": "Tashkilot siyosati Claude Code ichidagi remote control funksiyasini oʻchirib qoʻygan boʻlsa ham ishlaydi"
  },
  "CARD_FEATURE_4": {
-  "h": "c941769691e9dc4f",
-  "t": "Aniq kontekst, 5 soatlik va 7 kunlik limitlar hamda seans narxi — bitta tokenni sarflamasdan"
+  "h": "e2668b41c3ef7c6b",
+  "t": "Aniq kontekst, 5 soatlik va 7 kunlik limitlar hamda sessiya narxi, bitta tokenni ham sarflamasdan"
  },
  "CARD_FEATURE_5": {
-  "h": "aabc1c6ca9da70b9",
-  "t": "Telefondan chatga yuborilgan fotosuratlar, albomlar va PDF fayllar saqlanadi hamda Claude'ga fayl yoʻli sifatida uzatiladi"
+  "h": "22950d445fa119dc",
+  "t": "Telefondan yuborilgan foto, albom va PDF-fayllar sessiyaga fayl sifatida yetib boradi"
  },
  "CARD_FEATURE_6": {
-  "h": "15921f5332be2c4a",
-  "t": "Telefondagi sessiya tarixini mashinangizda saqlaydi: uni keyinroq qaytarishingiz yoki Claude ilovasiga oʻtkazib, yana qaytarishingiz mumkin"
+  "h": "b2b558b9a821fd62",
+  "t": "Telefondan boshlangan sessiya tarixini mashinangizda saqlaydi: uni keyinroq qaytarish yoki Claude ilovasiga oʻtkazib, yana qaytarish mumkin"
+ },
+ "CARD_FEATURE_7": {
+  "h": "ea684972beb24214",
+  "t": "Turli loyiha papkalarida parallel sessiyalar, har birida oʻz CLAUDE.md, skillar va MCP-serverlari bilan"
  },
  "CARD_TAGLINE": {
   "h": "02ea3e9823c5b653",
@@ -64,8 +68,8 @@
   "t": "Bu sahifa boshqa tillarda:"
  },
  "PAGE_COMPARE_1_DESC": {
-  "h": "a1cfcacd08467462",
-  "t": "Sotuvchi tomonida hech narsani yoqish shart emas. Bot sizning kompyuteringizda oʻrnatilgan Claude Code CLI bilan ishlaydi, shuning uchun tashkilot siyosati oʻrnatilgan kanallarni oʻchirib qoʻysa ham ishlashda davom etadi — rasmiy mijozlar keyin nima qilishidan qatʼiy nazar, bir xil ishlaydi."
+  "h": "889d1bf21db3d589",
+  "t": "Claude ilovasida telefondan yangi sessiya faqat kompyuterda avval ochilgan va <code>claude remote-control</code> ishlab turgan papkada boshlanadi. Bu yerda esa telefondan istalgan papkani tanlaysiz va sessiya oldindan hech narsa ishga tushirilmasdan oʻsha papkada boshlanadi. Ishlab chiqaruvchi tomonida ham hech narsa yoqish shart emas: bot kompyuteringizda allaqachon oʻrnatilgan Claude Code CLI bilan ishlaydi, shuning uchun tashkilot siyosati oʻrnatilgan kanallarni oʻchirib qoʻysa ham ishlashda davom etadi."
  },
  "PAGE_COMPARE_1_TITLE": {
   "h": "1b90b67b0581bc89",
@@ -116,8 +120,8 @@
   "t": "Butun suhbatni yuboring — u Claude’ga bitta so‘rov sifatida yetib boradi, har bir qator kim yozganini ko‘rsatadi, ilova esa o‘z qatoriga bog‘langan holda qoladi"
  },
  "PAGE_FEATURE_2": {
-  "h": "7ddbff542e34c125",
-  "t": "Istalgan loyiha papkasida sessiya boshlang — papkalar ro‘yxati sizning o‘z sessiyalaringiz tarixidan olinadi, kodga qattiq yozilmagan"
+  "h": "cf95d64f0ed46553",
+  "t": "Sessiyani istalgan papkada bevosita telefondan boshlaysiz, kompyuterda oldindan hech narsa ochmasdan. Papkalar sizning sessiyalar tarixingizdan olinadi, boshqa papkani esa <code>/dirs</code> orqali yoʻli bilan qoʻshish mumkin"
  },
  "PAGE_FEATURE_3": {
   "h": "cd746b40a8d4806c",
@@ -148,8 +152,8 @@
   "t": "Hech bir xato jim qolmaydi: ishlovchidagi yoki kuzatuv siklidagi xato jurnalga yashirilmay, chatga yuboriladi"
  },
  "PAGE_HERO_LEAD": {
-  "h": "6bfeb8f750a4f64c",
-  "t": "claude-tg-bot sizning shaxsiy Linux yoki WSL mashinangizda ishlaydi va rasmiy Claude Agent SDK orqali haqiqiy Claude Code sessiyalarini boshqaradi. Telefondan barcha sessiyalarni koʻrasiz, istalgan loyiha papkasida yangi sessiyalar boshlaysiz, yopilganlarini qaytarasiz — eng asosiysi, Claude’ning interaktiv savollariga tugmalar orqali javob berasiz."
+  "h": "358221182ef89bee",
+  "t": "claude-tg-bot sizning Linux yoki WSL mashinangizda ishlaydi va rasmiy Claude Agent SDK orqali haqiqiy Claude Code sessiyalarini boshqaradi. Telefondan barcha sessiyalarni koʻrasiz, istalgan papkada kompyuterga yaqinlashmasdan yangi sessiyalar boshlaysiz va yopilganlarini qaytarasiz. Eng asosiysi, Claude interaktiv savollariga tugmalar bilan javob berasiz."
  },
  "PAGE_HERO_TITLE": {
   "h": "3fdfa3ad7effd1a8",
@@ -208,8 +212,8 @@
   "t": "Manba kodi"
  },
  "PAGE_META_DESCRIPTION": {
-  "h": "b2b1a4b550f80421",
-  "t": "Linux va WSL uchun ochiq kodli Telegram dispetcher Claude Code: Claude savollariga tugmalar orqali javob bering, parallel sessiyalarni ishga tushiring, kontekst va limitlarni koʻring. MIT."
+  "h": "96e5d16f09439d92",
+  "t": "Linux/WSL uchun ochiq kodli Telegram-dispetcher: Claude Code sessiyalarini telefondan istalgan papkada boshlang, savollarga tugmalar bilan javob bering. MIT."
  },
  "PAGE_META_TITLE": {
   "h": "ec32d03689518e98",

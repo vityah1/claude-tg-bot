@@ -9,22 +9,25 @@
   "context": "Product card of claude-tg-bot on the vhworx.com home page: first button, opens the product page (short)"
  },
  "CARD_FEATURE_1": {
-  "context": "Product card of claude-tg-bot on the vhworx.com home page: feature line 1 of 6 (also in the page's structured data featureList). Max 200 characters"
+  "context": "Product card of claude-tg-bot on the vhworx.com home page: feature line 1 of 7 (also in the page's structured data featureList). Max 200 characters"
  },
  "CARD_FEATURE_2": {
-  "context": "Product card of claude-tg-bot on the vhworx.com home page: feature line 2 of 6 (also in the page's structured data featureList). Max 200 characters"
+  "context": "Product card of claude-tg-bot on the vhworx.com home page: feature line 2 of 7 (also in the page's structured data featureList). Max 200 characters"
  },
  "CARD_FEATURE_3": {
-  "context": "Product card of claude-tg-bot on the vhworx.com home page: feature line 3 of 6 (also in the page's structured data featureList). Max 200 characters"
+  "context": "Product card of claude-tg-bot on the vhworx.com home page: feature line 3 of 7 (also in the page's structured data featureList). Max 200 characters"
  },
  "CARD_FEATURE_4": {
-  "context": "Product card of claude-tg-bot on the vhworx.com home page: feature line 4 of 6 (also in the page's structured data featureList). Max 200 characters"
+  "context": "Product card of claude-tg-bot on the vhworx.com home page: feature line 4 of 7 (also in the page's structured data featureList). Max 200 characters"
  },
  "CARD_FEATURE_5": {
-  "context": "Product card of claude-tg-bot on the vhworx.com home page: feature line 5 of 6 (also in the page's structured data featureList). Max 200 characters"
+  "context": "Product card of claude-tg-bot on the vhworx.com home page: feature line 5 of 7 (also in the page's structured data featureList). Max 200 characters"
  },
  "CARD_FEATURE_6": {
-  "context": "Product card of claude-tg-bot on the vhworx.com home page: feature line 6 of 6 (also in the page's structured data featureList). Max 200 characters"
+  "context": "Product card of claude-tg-bot on the vhworx.com home page: feature line 6 of 7 (also in the page's structured data featureList). Max 200 characters"
+ },
+ "CARD_FEATURE_7": {
+  "context": "Product card of claude-tg-bot on the vhworx.com home page: feature line 7 of 7 (also in the page's structured data featureList). Max 200 characters"
  },
  "CARD_TAGLINE": {
   "context": "Product card of claude-tg-bot on the vhworx.com home page: one-sentence description under the title, max 200 characters"
@@ -48,7 +51,7 @@
   "context": "Label above the list of links to the same page in other languages"
  },
  "PAGE_COMPARE_1_DESC": {
-  "context": "claude-tg-bot product page (vhworx.com/claude-tg-bot): paragraph of comparison card 1 of 3"
+  "context": "claude-tg-bot product page (vhworx.com/claude-tg-bot): paragraph of comparison card 1 of 3; keep <code> commands as they are; «Claude app» is the official Claude mobile/desktop app"
  },
  "PAGE_COMPARE_1_TITLE": {
   "context": "claude-tg-bot product page (vhworx.com/claude-tg-bot): title of comparison card 1 of 3 («Instead of …»)"

@@ -83,9 +83,9 @@ pre.install code { background: none; border: none; padding: 0; color: inherit; f
     <p class="intro">{{ t.PAGE_WHAT_INTRO }}</p>
     <ul class="feature-list">
       <li>{{ t.PAGE_FEATURE_1 }}</li>
-      <li>{{ t.PAGE_FEATURE_2 }}</li>
+      <li>{{ t.PAGE_FEATURE_2 | safe }}</li>
       <li>{{ t.PAGE_FEATURE_3 }}</li>
-      <li>{{ t.PAGE_FEATURE_4 }}</li>
+      <li>{{ t.PAGE_FEATURE_4 | safe }}</li>
       <li>{{ t.PAGE_FEATURE_5 }}</li>
       <li>{{ t.PAGE_FEATURE_6 }}</li>
       <li>{{ t.PAGE_FEATURE_7 }}</li>
@@ -104,7 +104,7 @@ pre.install code { background: none; border: none; padding: 0; color: inherit; f
     <div class="compare-grid">
       <div class="compare-card">
         <h3>{{ t.PAGE_COMPARE_1_TITLE }}</h3>
-        <p>{{ t.PAGE_COMPARE_1_DESC }}</p>
+        <p>{{ t.PAGE_COMPARE_1_DESC | safe }}</p>
       </div>
       <div class="compare-card">
         <h3>{{ t.PAGE_COMPARE_2_TITLE }}</h3>

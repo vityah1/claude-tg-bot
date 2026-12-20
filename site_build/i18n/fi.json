@@ -12,28 +12,32 @@
   "t": "Lue lisää"
  },
  "CARD_FEATURE_1": {
-  "h": "e6022beeac575980",
-  "t": "Rinnakkaiset istunnot eri projektikansioissa, kussakin omat CLAUDE.md-tiedosto, taidot ja MCP-palvelimet"
+  "h": "3fc4564107cfe95b",
+  "t": "Aloita uusi sessio puhelimesta mihin tahansa tietokoneesi kansioon – Claude-sovelluksessa kansio täytyy ensin avata tietokoneella"
  },
  "CARD_FEATURE_2": {
-  "h": "e14cb3bdb7742115",
-  "t": "Vastaa Clauden interaktiivisiin kysymyksiin ja käyttöoikeuskyselyihin painikkeilla"
+  "h": "b6710bfccc81dd20",
+  "t": "Vastaa Clauden interaktiivisiin kysymyksiin ja lupapyyntöihin painikkeilla"
  },
  "CARD_FEATURE_3": {
-  "h": "d441de7aa1c43c16",
-  "t": "Toimii silloinkin, kun organisaatio on poistanut Claude Coden sisäänrakennetun etäohjauksen käytöstä"
+  "h": "7fa50c27ac08796f",
+  "t": "Toimii silloinkin, kun organisaation käytäntö on poistanut Claude Coden sisäänrakennetun etäohjauksen käytöstä"
  },
  "CARD_FEATURE_4": {
-  "h": "c941769691e9dc4f",
-  "t": "Tarkat kontekstin, 5 tunnin ja 7 päivän rajojen sekä istunnon kustannuksen arvot – kuluttamatta yhtään tokenia"
+  "h": "e2668b41c3ef7c6b",
+  "t": "Tarkat kontekstin, 5 tunnin ja 7 päivän rajat sekä session kustannukset – kuluttamatta yhtäkään tokenia"
  },
  "CARD_FEATURE_5": {
-  "h": "aabc1c6ca9da70b9",
-  "t": "Puhelimen kuvat, albumit ja PDF-tiedostot tulevat istuntoon tiedostoina"
+  "h": "22950d445fa119dc",
+  "t": "Puhelimesta lähetetyt kuvat, albumit ja PDF-tiedostot siirtyvät sessioon tiedostoina"
  },
  "CARD_FEATURE_6": {
-  "h": "15921f5332be2c4a",
-  "t": "Puhelimesta aloitettu sessio säilyttää historiansa omalla koneellasi: voit palauttaa sen myöhemmin tai siirtää Claude-sovellukseen ja takaisin"
+  "h": "b2b558b9a821fd62",
+  "t": "Puhelimesta aloitettu sessio säilyttää historiansa omalla koneellasi: palauta se myöhemmin tai siirrä Claude-sovellukseen ja takaisin"
+ },
+ "CARD_FEATURE_7": {
+  "h": "ea684972beb24214",
+  "t": "Rinnakkaiset sessiot eri projektikansioissa, kullakin oma CLAUDE.md, skillit ja MCP-palvelimet"
  },
  "CARD_TAGLINE": {
   "h": "02ea3e9823c5b653",
@@ -64,8 +68,8 @@
   "t": "Tämä sivu muilla kielillä:"
  },
  "PAGE_COMPARE_1_DESC": {
-  "h": "a1cfcacd08467462",
-  "t": "Mitään ei tarvitse ottaa käyttöön valmistajan puolella. Botti käyttää koneellesi jo asennettua Claude Code -CLI:tä, joten se toimii edelleen silloinkin, kun organisaation käytäntö kytkee sisäänrakennetut kanavat pois – ja toimii samalla tavalla riippumatta siitä, mitä virallisille asiakkaille tehdään seuraavaksi."
+  "h": "889d1bf21db3d589",
+  "t": "Claude-sovelluksessa uusi sessio puhelimesta käynnistyy vain kansiossa, jonka avasit ensin tietokoneella ja jossa jätit <code>claude remote-control</code>-komennon käyntiin. Täällä valitset puhelimesta minkä tahansa kansion, ja sessio käynnistyy siihen ilman mitään etukäteisvalmistelua. Palvelun puolella ei myöskään tarvitse ottaa mitään käyttöön: botti käyttää koneellasi jo asennettua Claude Code CLI:tä, joten se toimii edelleen silloinkin, kun organisaation käytäntö kytkee sisäänrakennetut kanavat pois päältä."
  },
  "PAGE_COMPARE_1_TITLE": {
   "h": "1b90b67b0581bc89",
@@ -116,8 +120,8 @@
   "t": "Välitä koko keskustelu – se menee Claudelle yhtenä kehotteena, ei viesti kerrallaan: jokaisella rivillä lukee, kuka sen kirjoitti, ja liitteet pysyvät siinä rivissä, jonka kanssa tulivat"
  },
  "PAGE_FEATURE_2": {
-  "h": "7ddbff542e34c125",
-  "t": "Aloita sessio missä tahansa projektikansiossa – kansioluettelo haetaan omasta sessiohistoriastasi, ei kovakoodata"
+  "h": "cf95d64f0ed46553",
+  "t": "Aloita sessio mihin tahansa kansioon suoraan puhelimesta, ilman että tietokoneella on avattu mitään etukäteen – kansiot tulevat omasta sessiohistoriastasi, ja mikä tahansa muu lisätään polun perusteella komennolla <code>/dirs</code>"
  },
  "PAGE_FEATURE_3": {
   "h": "cd746b40a8d4806c",
@@ -148,8 +152,8 @@
   "t": "Yksikään virhe ei jää huomaamatta: käsittelijän tai tarkkailusilmukan virhe ilmoitetaan chatissa eikä jää piiloon lokiin"
  },
  "PAGE_HERO_LEAD": {
-  "h": "6bfeb8f750a4f64c",
-  "t": "claude-tg-bot toimii omalla Linux- tai WSL-koneellasi ja ohjaa oikeita Claude Code -sessioita virallisen Claude Agent SDK:n kautta. Puhelimesta näet kaikki sessiot, aloitat uusia missä tahansa projektikansiossa, palautat suljettuja – ja mikä tärkeintä, vastaat Clauden interaktiivisiin kysymyksiin painikkeilla."
+  "h": "358221182ef89bee",
+  "t": "claude-tg-bot toimii omalla Linux- tai WSL-koneellasi ja ohjaa oikeita Claude Code -sessioita virallisen Claude Agent SDK:n kautta. Puhelimesta näet kaikki sessiot, aloitat uusia mihin tahansa kansioon koskematta tietokoneeseen ja palautat suljetut – ja ennen kaikkea vastaat Clauden interaktiivisiin kysymyksiin painikkeilla."
  },
  "PAGE_HERO_TITLE": {
   "h": "3fdfa3ad7effd1a8",
@@ -208,8 +212,8 @@
   "t": "Lähdekoodi"
  },
  "PAGE_META_DESCRIPTION": {
-  "h": "b2b1a4b550f80421",
-  "t": "Avoimen lähdekoodin Telegram-ohjain Claude Coden istuntoihin Linuxissa ja WSL:ssä. Vastaa kysymyksiin painikkeilla, aja istuntoja rinnakkain. MIT."
+  "h": "96e5d16f09439d92",
+  "t": "Avoin Telegram-ohjain Claude Codelle Linuxille ja WSL:lle: aloita sessiot mihin tahansa kansioon puhelimesta, vastaa Clauden kysymyksiin painikkeilla. MIT."
  },
  "PAGE_META_TITLE": {
   "h": "ec32d03689518e98",

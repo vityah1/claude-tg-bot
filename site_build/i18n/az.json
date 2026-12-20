@@ -12,28 +12,32 @@
   "t": "Ətraflı öyrənin"
  },
  "CARD_FEATURE_1": {
-  "h": "e6022beeac575980",
-  "t": "Müxtəlif layihə qovluqlarında paralel sessiyalar — hər biri öz CLAUDE.md, bacarıqları (skills) və MCP serverləri ilə"
+  "h": "3fc4564107cfe95b",
+  "t": "Kompüterinizin istənilən qovluğunda telefonunuzdan yeni sessiya başladın — Claude tətbiqində həmin qovluq əvvəlcə kompüterdə açılmalıdır"
  },
  "CARD_FEATURE_2": {
-  "h": "e14cb3bdb7742115",
+  "h": "b6710bfccc81dd20",
   "t": "Claude-un interaktiv suallarına və icazə sorğularına düymələrlə cavab verin"
  },
  "CARD_FEATURE_3": {
-  "h": "d441de7aa1c43c16",
-  "t": "Claude Code-un daxili remote control funksiyası təşkilatın siyasəti ilə söndürüldükdə də işləyir"
+  "h": "7fa50c27ac08796f",
+  "t": "Təşkilatın siyasəti Claude Code-un daxili remote control funksiyasını söndürdükdə də işləyir"
  },
  "CARD_FEATURE_4": {
-  "h": "c941769691e9dc4f",
-  "t": "Dəqiq kontekst, 5 saatlıq və 7 günlük limitlər və sessiyanın dəyəri — heç bir token xərcləmədən"
+  "h": "e2668b41c3ef7c6b",
+  "t": "Dəqiq kontekst, 5 saatlıq və 7 günlük limitlər və sessiyanın dəyəri — heç bir tokeni sərf etmədən"
  },
  "CARD_FEATURE_5": {
-  "h": "aabc1c6ca9da70b9",
+  "h": "22950d445fa119dc",
   "t": "Telefondan göndərilən fotolar, albomlar və PDF-lər sessiyaya fayl kimi çatır"
  },
  "CARD_FEATURE_6": {
-  "h": "15921f5332be2c4a",
-  "t": "Telefondan başlanmış sessiya tarixçəsini Sizin kompüterinizdə saxlayır: onu sonra geri qaytara bilərsiniz və ya Claude tətbiqinə köçürüb geri gətirə bilərsiniz"
+  "h": "b2b558b9a821fd62",
+  "t": "Telefondan başladılan sessiya tarixçəsini öz maşınınızda saxlayır: sonra onu geri qaytara və ya Claude tətbiqinə köçürüb geri gətirə bilərsiniz"
+ },
+ "CARD_FEATURE_7": {
+  "h": "ea684972beb24214",
+  "t": "Müxtəlif layihə qovluqlarında paralel sessiyalar — hər birinin öz CLAUDE.md, skill-ləri və MCP serverləri var"
  },
  "CARD_TAGLINE": {
   "h": "02ea3e9823c5b653",
@@ -64,8 +68,8 @@
   "t": "Bu səhifə digər dillərdə:"
  },
  "PAGE_COMPARE_1_DESC": {
-  "h": "a1cfcacd08467462",
-  "t": "Satıcı tərəfində heç nə aktivləşdirilməli deyil. Bot kompüterinizdə artıq quraşdırılmış Claude Code CLI ilə işləyir, ona görə də təşkilatın siyasəti daxili kanalları söndürdükdə belə işləməyə davam edir — və rəsmi müştərilərin sonradan nə edəcəyindən asılı olmayaraq eyni şəkildə işləyir."
+  "h": "889d1bf21db3d589",
+  "t": "Claude tətbiqində telefondan yeni sessiya yalnız əvvəlcə kompüterdə açdığınız və içində <code>claude remote-control</code> işlətdiyiniz qovluqda başlayır. Burada isə telefondan istənilən qovluğu seçirsiniz və sessiya heç nə əvvəlcədən işə salınmadan həmin qovluqda başlayır. Təchizatçı tərəfində də heç nəyi aktivləşdirmək lazım deyil: bot maşınınızda artıq quraşdırılmış Claude Code CLI ilə işləyir, ona görə təşkilatın siyasəti daxili kanalları söndürdükdə də işləməyə davam edir."
  },
  "PAGE_COMPARE_1_TITLE": {
   "h": "1b90b67b0581bc89",
@@ -116,8 +120,8 @@
   "t": "Bütün söhbəti yönləndirin — o, Claude-a mesaj-mesaj deyil, bir sorğu kimi çatır: hər sətirdə kimin yazdığı göstərilir, əlavələr isə gəldikləri sətirlə bağlı qalır"
  },
  "PAGE_FEATURE_2": {
-  "h": "7ddbff542e34c125",
-  "t": "İstənilən layihə qovluğunda sessiya başlayın — qovluqların siyahısı Sizin öz sessiya tarixçənizdən götürülür, heç vaxt koda sabit yazılmır"
+  "h": "cf95d64f0ed46553",
+  "t": "Sessiyanı telefondan birbaşa istənilən qovluqda başladın, kompüterdə əvvəlcədən heç nə açmadan — qovluqlar öz sessiya tarixçənizdən götürülür, digər qovluqları isə <code>/dirs</code> ilə yolunu göstərərək əlavə edə bilərsiniz"
  },
  "PAGE_FEATURE_3": {
   "h": "cd746b40a8d4806c",
@@ -148,8 +152,8 @@
   "t": "Heç bir xəta səssiz qalmır: işləyicidə və ya izləmə döngüsündəki xəta jurnalda basdırılmır, söhbətə göndərilir"
  },
  "PAGE_HERO_LEAD": {
-  "h": "6bfeb8f750a4f64c",
-  "t": "claude-tg-bot Sizin öz Linux və ya WSL kompüterinizdə işləyir və rəsmi Claude Agent SDK vasitəsilə real Claude Code sessiyalarını idarə edir. Telefondan Siz bütün sessiyaları görürsünüz, istənilən layihə qovluğunda yenilərini başladırsınız, bağlanmışları geri qaytarırsınız — və ən əsası, Claude-un interaktiv suallarına düymələrlə cavab verirsiniz."
+  "h": "358221182ef89bee",
+  "t": "claude-tg-bot öz maşınınızda Linux və ya WSL üzərində işləyir və rəsmi Claude Agent SDK vasitəsilə həqiqi Claude Code sessiyalarını idarə edir. Telefondan bütün sessiyaları görür, kompüterə yaxınlaşmadan istənilən qovluqda yeni sessiyalar başladır, bağlanmış sessiyaları geri qaytara bilərsiniz — və ən əsası, Claude-un interaktiv suallarına düymələrlə cavab verə bilərsiniz."
  },
  "PAGE_HERO_TITLE": {
   "h": "3fdfa3ad7effd1a8",
@@ -208,8 +212,8 @@
   "t": "Mənbə kodu"
  },
  "PAGE_META_DESCRIPTION": {
-  "h": "b2b1a4b550f80421",
-  "t": "Linux və WSL üçün Claude Code sessiyalarının açıq mənbəli Telegram dispetçeri: Claude-un suallarına düymələrlə cavab verin, paralel sessiyalar açın, kontekst və limitlərə baxın. MIT."
+  "h": "96e5d16f09439d92",
+  "t": "Linux və WSL üçün açıq mənbəli Telegram dispetçeri Claude Code üçün: telefonunuzdan istənilən qovluqda sessiyalar başladın, Claude-un suallarına düymələrlə cavab verin. MIT."
  },
  "PAGE_META_TITLE": {
   "h": "ec32d03689518e98",

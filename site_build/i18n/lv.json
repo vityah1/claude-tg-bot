@@ -12,28 +12,32 @@
   "t": "Uzzināt vairāk"
  },
  "CARD_FEATURE_1": {
-  "h": "e6022beeac575980",
-  "t": "Paralēlas sesijas dažādās projektu mapēs – katrai savs CLAUDE.md, skili un MCP serveri"
+  "h": "3fc4564107cfe95b",
+  "t": "Sāciet jaunu sesiju no telefona jebkurā datora mapē — Claude lietotnē šī mape vispirms jāatver pašā datorā"
  },
  "CARD_FEATURE_2": {
-  "h": "e14cb3bdb7742115",
+  "h": "b6710bfccc81dd20",
   "t": "Atbildiet uz Claude interaktīvajiem jautājumiem un atļauju pieprasījumiem ar pogām"
  },
  "CARD_FEATURE_3": {
-  "h": "d441de7aa1c43c16",
-  "t": "Darbojas, kad Claude Code iebūvētā attālinātā vadība ir izslēgta ar organizācijas politiku"
+  "h": "7fa50c27ac08796f",
+  "t": "Darbojas arī tad, kad organizācijas politika izslēdz Claude Code iebūvēto attālinātās vadības funkciju"
  },
  "CARD_FEATURE_4": {
-  "h": "c941769691e9dc4f",
-  "t": "Precīza konteksta informācija, 5 stundu un 7 dienu limiti un sesijas izmaksas – neiztērējot nevienu tokenu"
+  "h": "e2668b41c3ef7c6b",
+  "t": "Precīzs konteksts, 5 stundu un 7 dienu limiti un sesijas izmaksas — neiztērējot nevienu žetonu"
  },
  "CARD_FEATURE_5": {
-  "h": "aabc1c6ca9da70b9",
-  "t": "Fotogrāfijas, albumi un PDF faili no tālruņa nonāk sesijā kā faili"
+  "h": "22950d445fa119dc",
+  "t": "Fotogrāfijas, albumi un PDF no telefona sesijā nonāk kā faili"
  },
  "CARD_FEATURE_6": {
-  "h": "15921f5332be2c4a",
-  "t": "Sesija no tālruņa saglabā savu vēsturi jūsu datorā: to var atjaunot vēlāk vai pārcelt uz Claude lietotni un atpakaļ"
+  "h": "b2b558b9a821fd62",
+  "t": "Sesija, kas sākta telefonā, glabā vēsturi jūsu datorā: vēlāk to var atgriezt vai pārnest uz Claude lietotni un atpakaļ"
+ },
+ "CARD_FEATURE_7": {
+  "h": "ea684972beb24214",
+  "t": "Paralēlas sesijas dažādās projektu mapēs, katrā ar savu CLAUDE.md, skilliem un MCP serveriem"
  },
  "CARD_TAGLINE": {
   "h": "02ea3e9823c5b653",
@@ -64,8 +68,8 @@
   "t": "Šī lapa citās valodās:"
  },
  "PAGE_COMPARE_1_DESC": {
-  "h": "a1cfcacd08467462",
-  "t": "Izstrādātāja pusē nekas nav jāiespējo. Bots sadarbojas ar Claude Code CLI, kas jau ir uzstādīts jūsu datorā, tāpēc tas turpina darboties arī tad, ja organizācijas politika izslēdz iebūvētos kanālus – un darbojas vienādi neatkarīgi no tā, ko oficiālie klienti darīs tālāk."
+  "h": "889d1bf21db3d589",
+  "t": "Claude lietotnē nova sesija no telefona sākas tikai tajā mapē, ko iepriekš atvērāt datorā un kurā ir palaista <code>claude remote-control</code>. Šeit no telefona izvēlaties jebkuru mapi, un sesija sākas tajā bez nekādas iepriekšējas sagatavošanas. Arī no pakalpojuma sniedzēja puses nekas nav jāieslēdz: bots sadarbojas ar jūsu datorā jau uzstādīto Claude Code CLI, tāpēc turpina darboties arī tad, kad organizācijas politika izslēdz iebūvētos kanālus."
  },
  "PAGE_COMPARE_1_TITLE": {
   "h": "1b90b67b0581bc89",
@@ -116,8 +120,8 @@
   "t": "Pārsūtiet visu sarunu — tā nonāk pie Claude vienā uzvednē, nevis pa vienam ziņojumam: katrā rindiņā norādīts, kas to rakstīja, un pielikumi paliek piesaistīti rindiņai, ar kuru tie tika nosūtīti"
  },
  "PAGE_FEATURE_2": {
-  "h": "7ddbff542e34c125",
-  "t": "Sāciet sesiju jebkurā projekta mapē — mapju saraksts tiek atrasts jūsu pašu sesiju vēsturē, nevis ierakstīts cietā kodā"
+  "h": "cf95d64f0ed46553",
+  "t": "Sesiju jebkurā mapē var sākt tieši no telefona, datorā neko iepriekš neatverot — mapes ņem no jūsu sesiju vēstures, bet jebkuru citu var pievienot pēc ceļa ar <code>/dirs</code>"
  },
  "PAGE_FEATURE_3": {
   "h": "cd746b40a8d4806c",
@@ -148,8 +152,8 @@
   "t": "Neviena kļūda nepaliek nepamanīta: kļūda apstrādātājā vai novērošanas cilpā tiek ziņota tērzēšanā, nevis paslēpta žurnālā"
  },
  "PAGE_HERO_LEAD": {
-  "h": "6bfeb8f750a4f64c",
-  "t": "claude-tg-bot darbojas jūsu pašu Linux vai WSL datorā un vada īstas Claude Code sesijas, izmantojot oficiālo Claude Agent SDK. No tālruņa jūs redzat visas sesijas, sākat jaunas jebkurā projekta mapē, atjaunojat slēgtās — un, pats galvenais, atbildat uz Claude interaktīvajiem jautājumiem ar pogām."
+  "h": "358221182ef89bee",
+  "t": "claude-tg-bot darbojas jūsu datorā ar Linux vai WSL un vada īstas Claude Code sesijas caur oficiālo Claude Agent SDK. No telefona redzat visas sesijas, sākat jaunas jebkurā mapē, neejot pie datora, atgriežat slēgtas — un, pats galvenais, atbildat uz Claude interaktīvajiem jautājumiem ar pogām."
  },
  "PAGE_HERO_TITLE": {
   "h": "3fdfa3ad7effd1a8",
@@ -208,8 +212,8 @@
   "t": "Pirmkods"
  },
  "PAGE_META_DESCRIPTION": {
-  "h": "b2b1a4b550f80421",
-  "t": "Atvērtā koda Telegram dispečers Claude Code (Linux, WSL): atbildes uz Claude jautājumiem pogās, paralēlas sesijas, konteksts un limiti. MIT."
+  "h": "96e5d16f09439d92",
+  "t": "Atvērtā koda Telegram dispečers Claude Code sesijām Linux un WSL: sesijas jebkurā mapē no telefona, Claude jautājumi — ar pogām. MIT."
  },
  "PAGE_META_TITLE": {
   "h": "ec32d03689518e98",

@@ -12,28 +12,32 @@
   "t": "Tudj meg többet"
  },
  "CARD_FEATURE_1": {
-  "h": "e6022beeac575980",
-  "t": "Párhuzamos munkamenetek különböző projektmappákban, mindegyik saját CLAUDE.md-vel, skillekkel és MCP-szerverekkel"
+  "h": "3fc4564107cfe95b",
+  "t": "Új munkamenetet indíthatsz a telefonodról a számítógéped bármelyik mappájában — az Claude alkalmazásban a mappát előbb a számítógépen kell megnyitni"
  },
  "CARD_FEATURE_2": {
-  "h": "e14cb3bdb7742115",
-  "t": "Claude interaktív kérdéseire és jogosultság-kérdéseire gombokkal válaszolhatsz"
+  "h": "b6710bfccc81dd20",
+  "t": "Claude interaktív kérdéseire és engedélykéréseire gombokkal válaszolhatsz"
  },
  "CARD_FEATURE_3": {
-  "h": "d441de7aa1c43c16",
-  "t": "Működik akkor is, ha a Claude Code beépített távvezérlését szervezeti szabályzat kikapcsolta"
+  "h": "7fa50c27ac08796f",
+  "t": "Akkor is működik, ha a szervezet szabályzata letiltja a Claude Code beépített távvezérlését"
  },
  "CARD_FEATURE_4": {
-  "h": "c941769691e9dc4f",
+  "h": "e2668b41c3ef7c6b",
   "t": "Pontos kontextus, 5 órás és 7 napos limitek és a munkamenet költsége — token elköltése nélkül"
  },
  "CARD_FEATURE_5": {
-  "h": "aabc1c6ca9da70b9",
-  "t": "A telefonról küldött fotók, albumok és PDF-fájlok fájlként jutnak el a munkamenetbe"
+  "h": "22950d445fa119dc",
+  "t": "A telefonról küldött fotók, albumok és PDF-ek fájlként jutnak el a munkamenetbe"
  },
  "CARD_FEATURE_6": {
-  "h": "15921f5332be2c4a",
-  "t": "Egy telefonról indított munkamenet az előzményeit a gépeden tárolja: később visszahozhatod, vagy átviheted a Claude alkalmazásba, majd vissza"
+  "h": "b2b558b9a821fd62",
+  "t": "A telefonról indított munkamenet előzményeit a saját gépeden tárolja: később visszahozhatod, vagy átviheted a Claude alkalmazásba és vissza"
+ },
+ "CARD_FEATURE_7": {
+  "h": "ea684972beb24214",
+  "t": "Párhuzamos munkamenetek különböző projektmappákban, mindegyik saját CLAUDE.md-vel, skillekkel és MCP-szerverekkel"
  },
  "CARD_TAGLINE": {
   "h": "02ea3e9823c5b653",
@@ -64,8 +68,8 @@
   "t": "Ez az oldal más nyelveken:"
  },
  "PAGE_COMPARE_1_DESC": {
-  "h": "a1cfcacd08467462",
-  "t": "Nem kell semmit engedélyezni a szolgáltató oldalán. A bot a gépeden már telepített Claude Code CLI-vel dolgozik, így akkor is működik, ha egy szervezeti szabályzat kikapcsolja a beépített csatornákat — és a hivatalos kliensek későbbi változásaitól függetlenül ugyanúgy működik tovább."
+  "h": "889d1bf21db3d589",
+  "t": "A Claude alkalmazásban a telefonról indított új munkamenet csak olyan mappában indul, amelyet előbb a számítógépen megnyitottál, és ahol a <code>claude remote-control</code> fut. Itt a telefonról bármelyik mappát kiválaszthatod, és a munkamenet azonnal abban indul, előzetes indítás nélkül. A szolgáltató oldalán sem kell semmit engedélyezni: a bot a gépeden már telepített Claude Code CLI-vel működik, így akkor is működik, ha a szervezet szabályzata kikapcsolja a beépített csatornákat."
  },
  "PAGE_COMPARE_1_TITLE": {
   "h": "1b90b67b0581bc89",
@@ -116,8 +120,8 @@
   "t": "Továbbíts egy teljes beszélgetést: egyetlen promptként jut el a Claude-hoz, nem üzenetenként — minden sor megmutatja, ki írta, a mellékletek pedig a sorukhoz kötve maradnak"
  },
  "PAGE_FEATURE_2": {
-  "h": "7ddbff542e34c125",
-  "t": "Munkamenet indítása bármelyik projektmappában — a mappalista a saját munkamenet-előzményeidből származik, nincs beégetve"
+  "h": "cf95d64f0ed46553",
+  "t": "Munkamenetet bármelyik mappában közvetlenül a telefonodról indíthatsz, a számítógépen előzetesen semmit sem kell megnyitni — a mappák a saját munkamenet-előzményeidből érkeznek, bármely más mappát pedig az elérési útjával adhatsz hozzá a <code>/dirs</code> paranccsal"
  },
  "PAGE_FEATURE_3": {
   "h": "cd746b40a8d4806c",
@@ -148,8 +152,8 @@
   "t": "Egyetlen hiba sem marad néma: a kezelőben vagy a figyelőciklusban felmerülő hiba a csetbe érkezik, nem a naplóban vész el"
  },
  "PAGE_HERO_LEAD": {
-  "h": "6bfeb8f750a4f64c",
-  "t": "A claude-tg-bot a saját Linux- vagy WSL-gépeden fut, és az official Claude Agent SDK-n keresztül valódi Claude Code-munkameneteket vezérel. Telefonról látod az összes munkamenetet, új munkamenetet indítasz bármelyik projektmappában, a lezártakat pedig visszahozhatod – és ami a legfontosabb, gombokkal válaszolhatsz Claude interaktív kérdéseire."
+  "h": "358221182ef89bee",
+  "t": "A claude-tg-bot a saját Linux- vagy WSL-gépeden fut, és a hivatalos Claude Agent SDK-n keresztül valódi Claude Code munkameneteket vezérel. A telefonodról látod az összes munkamenetet, bármelyik mappában új munkamenetet indíthatsz a számítógéphez nyúlás nélkül, a lezártakat pedig visszahozhatod — és ami a legfontosabb, gombokkal válaszolhatsz Claude interaktív kérdéseire."
  },
  "PAGE_HERO_TITLE": {
   "h": "3fdfa3ad7effd1a8",
@@ -208,8 +212,8 @@
   "t": "Forráskód"
  },
  "PAGE_META_DESCRIPTION": {
-  "h": "b2b1a4b550f80421",
-  "t": "Nyílt forráskódú Telegram-diszpécser Claude Code-hoz Linuxon és WSL-en: válaszolj Claude kérdéseire gombokkal, futtass párhuzamos munkameneteket, lásd a kontextust és a limiteket. MIT."
+  "h": "96e5d16f09439d92",
+  "t": "Nyílt forráskódú Telegram-diszpécser Claude Code-hoz Linuxon és WSL-en: munkamenetek bármelyik mappában a telefonodról, Claude kérdéseire gombokkal válaszolva. MIT."
  },
  "PAGE_META_TITLE": {
   "h": "ec32d03689518e98",

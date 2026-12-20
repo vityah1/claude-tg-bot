@@ -12,28 +12,32 @@
   "t": "Meer informatie"
  },
  "CARD_FEATURE_1": {
-  "h": "e6022beeac575980",
-  "t": "Parallelle sessies in verschillende projectmappen, elk met een eigen CLAUDE.md, skills en MCP-servers"
+  "h": "3fc4564107cfe95b",
+  "t": "Start vanaf je telefoon een nieuwe sessie in elke map op je computer — de Claude-app vereist dat die map eerst op de computer is geopend"
  },
  "CARD_FEATURE_2": {
-  "h": "e14cb3bdb7742115",
-  "t": "Beantwoord de interactieve vragen van Claude en de toestemmingsverzoeken met knoppen"
+  "h": "b6710bfccc81dd20",
+  "t": "Beantwoord Claudes interactieve vragen en toestemmingsverzoeken met knoppen"
  },
  "CARD_FEATURE_3": {
-  "h": "d441de7aa1c43c16",
-  "t": "Werkt ook wanneer de ingebouwde remote control van Claude Code door een beleid van de organisatie is uitgeschakeld"
+  "h": "7fa50c27ac08796f",
+  "t": "Werkt ook wanneer de ingebouwde remote control van Claude Code door een organisatiebeleid is uitgeschakeld"
  },
  "CARD_FEATURE_4": {
-  "h": "c941769691e9dc4f",
-  "t": "Exacte context, limieten van 5 uur en 7 dagen en sessiekosten, zonder ook maar één token te gebruiken"
+  "h": "e2668b41c3ef7c6b",
+  "t": "Exacte context, limieten van 5 uur en 7 dagen en sessiekosten — zonder één token te verbruiken"
  },
  "CARD_FEATURE_5": {
-  "h": "aabc1c6ca9da70b9",
-  "t": "Foto's, albums en PDF's van je telefoon belanden als bestanden in de sessie"
+  "h": "22950d445fa119dc",
+  "t": "Foto's, albums en pdf's die je vanaf je telefoon stuurt, komen in de sessie aan als bestanden"
  },
  "CARD_FEATURE_6": {
-  "h": "15921f5332be2c4a",
-  "t": "Een sessie die je vanaf de telefoon start, bewaart de geschiedenis op je eigen machine: je haalt die later terug of zet hem over naar de Claude-app en weer terug"
+  "h": "b2b558b9a821fd62",
+  "t": "Een sessie die je vanaf je telefoon start, bewaart de geschiedenis op je eigen machine: je haalt haar later terug of zet haar over naar de Claude-app en weer terug"
+ },
+ "CARD_FEATURE_7": {
+  "h": "ea684972beb24214",
+  "t": "Parallelle sessies in verschillende projectmappen, elk met een eigen CLAUDE.md, skills en MCP-servers"
  },
  "CARD_TAGLINE": {
   "h": "02ea3e9823c5b653",
@@ -64,8 +68,8 @@
   "t": "Deze pagina in andere talen:"
  },
  "PAGE_COMPARE_1_DESC": {
-  "h": "a1cfcacd08467462",
-  "t": "Aan de kant van de aanbieder hoeft niets ingeschakeld te worden. De bot praat met de Claude Code CLI die al op je computer is geïnstalleerd, dus die blijft werken wanneer een organisatiebeleid de ingebouwde kanalen uitschakelt — en hij blijft op dezelfde manier werken, wat de officiële clients ook daarna doen."
+  "h": "889d1bf21db3d589",
+  "t": "In de Claude-app start een nieuwe sessie vanaf je telefoon alleen in een map die je eerst op de computer hebt geopend en waarin je <code>claude remote-control</code> hebt laten draaien. Hier kies je vanaf je telefoon elke gewenste map, en de sessie start daarin zonder dat er vooraf iets hoeft te worden opgestart. Ook aan de kant van de leverancier hoeft niets te worden ingeschakeld: de bot praat met de Claude Code CLI die al op je machine is geïnstalleerd, dus die blijft werken wanneer een organisatiebeleid de ingebouwde kanalen uitschakelt."
  },
  "PAGE_COMPARE_1_TITLE": {
   "h": "1b90b67b0581bc89",
@@ -116,8 +120,8 @@
   "t": "Stuur een hele chat door en Claude ontvangt hem als één prompt, niet als losse berichten — elke regel vermeldt wie hem schreef, en bijlagen blijven gekoppeld aan de regel waarbij ze hoorden"
  },
  "PAGE_FEATURE_2": {
-  "h": "7ddbff542e34c125",
-  "t": "Start een sessie in elke projectmap — de lijst met mappen wordt gehaald uit je eigen sessiegeschiedenis en is nooit vastgelegd in de code"
+  "h": "cf95d64f0ed46553",
+  "t": "Start vanaf je telefoon direct een sessie in elke map, zonder dat er vooraf iets op de computer hoeft te worden geopend — de mappen komen uit je eigen sessiegeschiedenis, en elke andere map voeg je toe via het pad met <code>/dirs</code>"
  },
  "PAGE_FEATURE_3": {
   "h": "cd746b40a8d4806c",
@@ -148,8 +152,8 @@
   "t": "Geen fout blijft stil: een storing in een handler of in de watcher-lus komt in de chat, niet verborgen in een logbestand"
  },
  "PAGE_HERO_LEAD": {
-  "h": "6bfeb8f750a4f64c",
-  "t": "claude-tg-bot draait op je eigen Linux- of WSL-machine en stuurt echte Claude Code-sessies aan via de officiële Claude Agent SDK. Vanaf je telefoon zie je elke sessie, start je nieuwe in elke projectmap en haal je gesloten sessies terug, en vooral: je beantwoordt Claudes interactieve vragen met knoppen."
+  "h": "358221182ef89bee",
+  "t": "claude-tg-bot draait op je eigen machine met Linux of WSL en stuurt echte Claude Code-sessies aan via de officiële Claude Agent SDK. Vanaf je telefoon zie je elke sessie, start je nieuwe in elke map zonder de computer aan te raken, en haal je gesloten sessies terug — en, het allerbelangrijkste, beantwoord je Claudes interactieve vragen met knoppen."
  },
  "PAGE_HERO_TITLE": {
   "h": "3fdfa3ad7effd1a8",
@@ -208,8 +212,8 @@
   "t": "Broncode"
  },
  "PAGE_META_DESCRIPTION": {
-  "h": "b2b1a4b550f80421",
-  "t": "Open-source Telegram-dispatcher voor Claude Code op Linux en WSL: beantwoord vragen van Claude met knoppen, draai parallelle sessies, zie context en limieten. MIT."
+  "h": "96e5d16f09439d92",
+  "t": "Open-source Telegram-dispatcher voor Claude Code op Linux en WSL: start sessies in elke map vanaf je telefoon, beantwoord Claudes vragen met knoppen. MIT."
  },
  "PAGE_META_TITLE": {
   "h": "ec32d03689518e98",

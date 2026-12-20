@@ -12,28 +12,32 @@
   "t": "Scopri di più"
  },
  "CARD_FEATURE_1": {
-  "h": "e6022beeac575980",
-  "t": "Sessioni parallele in cartelle di progetti diverse, ciascuna con il proprio CLAUDE.md, le proprie skill e i propri server MCP"
+  "h": "3fc4564107cfe95b",
+  "t": "Avvia una nuova sessione dal telefono in qualsiasi cartella del tuo computer: con l'app Claude la cartella va prima aperta sul computer"
  },
  "CARD_FEATURE_2": {
-  "h": "e14cb3bdb7742115",
-  "t": "Rispondi con i pulsanti alle domande interattive di Claude e alle richieste di permesso"
+  "h": "b6710bfccc81dd20",
+  "t": "Rispondi alle domande interattive di Claude e alle richieste di permesso con i pulsanti"
  },
  "CARD_FEATURE_3": {
-  "h": "d441de7aa1c43c16",
-  "t": "Funziona anche quando il controllo remoto integrato di Claude Code è disattivato da una policy dell'organizzazione"
+  "h": "7fa50c27ac08796f",
+  "t": "Funziona anche quando il controllo remoto integrato di Claude Code è disattivato dalla policy di un'organizzazione"
  },
  "CARD_FEATURE_4": {
-  "h": "c941769691e9dc4f",
-  "t": "Contesto esatto, limiti di 5 ore e 7 giorni e costo della sessione, senza spendere nemmeno un token"
+  "h": "e2668b41c3ef7c6b",
+  "t": "Contesto esatto, limiti di 5 ore e 7 giorni e costo della sessione — senza consumare nemmeno un token"
  },
  "CARD_FEATURE_5": {
-  "h": "aabc1c6ca9da70b9",
-  "t": "Foto, album e PDF dal telefono arrivano alla sessione come file"
+  "h": "22950d445fa119dc",
+  "t": "Foto, album e PDF inviati dal telefono arrivano alla sessione come file"
  },
  "CARD_FEATURE_6": {
-  "h": "15921f5332be2c4a",
-  "t": "Una sessione dal telefono conserva la cronologia sulla tua macchina: puoi riprenderla più tardi oppure spostarla nell'app Claude e riportarla indietro"
+  "h": "b2b558b9a821fd62",
+  "t": "Una sessione avviata dal telefono conserva la cronologia sulla tua macchina: puoi riprenderla più tardi o spostarla nell'app Claude e tornare indietro"
+ },
+ "CARD_FEATURE_7": {
+  "h": "ea684972beb24214",
+  "t": "Sessioni parallele in cartelle di progetto diverse, ognuna con il proprio CLAUDE.md, le proprie skill e i propri server MCP"
  },
  "CARD_TAGLINE": {
   "h": "02ea3e9823c5b653",
@@ -64,8 +68,8 @@
   "t": "Questa pagina in altre lingue:"
  },
  "PAGE_COMPARE_1_DESC": {
-  "h": "a1cfcacd08467462",
-  "t": "Dal lato del fornitore non c'è nulla da attivare. Il bot si collega alla CLI di Claude Code già installata sul tuo computer, quindi continua a funzionare anche quando una policy aziendale disattiva i canali integrati, e funziona allo stesso modo qualunque cosa facciano dopo i client ufficiali."
+  "h": "889d1bf21db3d589",
+  "t": "Nell'app Claude, una nuova sessione dal telefono parte solo in una cartella che hai prima aperto sul computer e lasciato in esecuzione con <code>claude remote-control</code>. Qui scegli dal telefono una cartella qualsiasi e la sessione parte al suo interno, senza nulla da avviare in anticipo. Non serve attivare nulla lato fornitore: il bot dialoga con la CLI di Claude Code già installata sulla tua macchina, quindi continua a funzionare anche quando la policy di un'organizzazione disattiva i canali integrati."
  },
  "PAGE_COMPARE_1_TITLE": {
   "h": "1b90b67b0581bc89",
@@ -116,8 +120,8 @@
   "t": "Inoltra un'intera conversazione: arriva a Claude come un unico prompt, non messaggio per messaggio. Ogni riga indica chi l'ha scritta e gli allegati restano collegati alla riga a cui appartengono"
  },
  "PAGE_FEATURE_2": {
-  "h": "7ddbff542e34c125",
-  "t": "Avvia una sessione in qualsiasi cartella di progetto: l'elenco delle cartelle viene ricavato dalla cronologia delle tue sessioni, non è scritto nel codice"
+  "h": "cf95d64f0ed46553",
+  "t": "Avvia una sessione in qualsiasi cartella direttamente dal telefono, senza aver aperto nulla prima sul computer: le cartelle vengono dalla cronologia delle tue sessioni, e qualsiasi altra si aggiunge indicandone il percorso in <code>/dirs</code>"
  },
  "PAGE_FEATURE_3": {
   "h": "cd746b40a8d4806c",
@@ -148,8 +152,8 @@
   "t": "Nessun errore passa inosservato: un problema in un gestore o nel ciclo di monitoraggio viene segnalato in chat, non nascosto in un log"
  },
  "PAGE_HERO_LEAD": {
-  "h": "6bfeb8f750a4f64c",
-  "t": "claude-tg-bot funziona sulla tua macchina Linux o WSL e pilota vere sessioni di Claude Code tramite il Claude Agent SDK ufficiale. Dal telefono vedi ogni sessione, ne avvii di nuove in qualsiasi cartella di progetto, riprendi quelle chiuse — e, soprattutto, rispondi con i pulsanti alle domande interattive di Claude."
+  "h": "358221182ef89bee",
+  "t": "claude-tg-bot funziona sulla tua macchina Linux o WSL e controlla sessioni reali di Claude Code tramite il Claude Agent SDK ufficiale. Dal telefono vedi tutte le sessioni, avvii nuove sessioni in qualsiasi cartella senza toccare il computer e riprendi quelle chiuse — e, soprattutto, rispondi alle domande interattive di Claude con i pulsanti."
  },
  "PAGE_HERO_TITLE": {
   "h": "3fdfa3ad7effd1a8",
@@ -208,8 +212,8 @@
   "t": "Codice sorgente"
  },
  "PAGE_META_DESCRIPTION": {
-  "h": "b2b1a4b550f80421",
-  "t": "Dispatcher Telegram open source per Claude Code su Linux e WSL: rispondi alle domande con i pulsanti, sessioni parallele, contesto e limiti. MIT."
+  "h": "96e5d16f09439d92",
+  "t": "Dispatcher Telegram open source per Claude Code su Linux e WSL: avvia sessioni in qualsiasi cartella dal telefono, rispondi alle domande di Claude con i pulsanti. MIT."
  },
  "PAGE_META_TITLE": {
   "h": "ec32d03689518e98",

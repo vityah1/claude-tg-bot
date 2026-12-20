@@ -12,28 +12,32 @@
   "t": "Află mai multe"
  },
  "CARD_FEATURE_1": {
-  "h": "e6022beeac575980",
-  "t": "Sesiuni paralele în dosare de proiecte diferite, fiecare cu propriul CLAUDE.md, skill-uri și servere MCP"
+  "h": "3fc4564107cfe95b",
+  "t": "Pornești o sesiune nouă de pe telefon în orice folder al computerului tău — aplicația Claude trebuie mai întâi să deschidă acel folder pe computer"
  },
  "CARD_FEATURE_2": {
-  "h": "e14cb3bdb7742115",
-  "t": "Răspunde la întrebările interactive ale lui Claude și la cererile de permisiuni prin butoane"
+  "h": "b6710bfccc81dd20",
+  "t": "Răspunde la întrebările interactive ale lui Claude și la cererile de permisiune cu butoane"
  },
  "CARD_FEATURE_3": {
-  "h": "d441de7aa1c43c16",
-  "t": "Funcționează chiar când remote control-ul integrat al Claude Code este dezactivat prin politica organizației"
+  "h": "7fa50c27ac08796f",
+  "t": "Funcționează și atunci când remote control-ul integrat al Claude Code este dezactivat de politica unei organizații"
  },
  "CARD_FEATURE_4": {
-  "h": "c941769691e9dc4f",
-  "t": "Context exact, limitele de 5 ore și 7 zile și costul sesiunii — fără să cheltui niciun token"
+  "h": "e2668b41c3ef7c6b",
+  "t": "Contextul exact, limitele de 5 ore și de 7 zile și costul sesiunii — fără să consumi niciun token"
  },
  "CARD_FEATURE_5": {
-  "h": "aabc1c6ca9da70b9",
-  "t": "Fotografiile, albumele și fișierele PDF trimise din telefon ajung în sesiune ca fișiere"
+  "h": "22950d445fa119dc",
+  "t": "Fotografiile, albumele și PDF-urile de pe telefon ajung în sesiune ca fișiere"
  },
  "CARD_FEATURE_6": {
-  "h": "15921f5332be2c4a",
+  "h": "b2b558b9a821fd62",
   "t": "O sesiune pornită de pe telefon își păstrează istoricul pe mașina ta: o poți readuce mai târziu sau o poți muta în aplicația Claude și înapoi"
+ },
+ "CARD_FEATURE_7": {
+  "h": "ea684972beb24214",
+  "t": "Sesiuni paralele în foldere de proiect diferite, fiecare cu propriul CLAUDE.md, propriile skill-uri și propriile servere MCP"
  },
  "CARD_TAGLINE": {
   "h": "02ea3e9823c5b653",
@@ -64,8 +68,8 @@
   "t": "Această pagină în alte limbi:"
  },
  "PAGE_COMPARE_1_DESC": {
-  "h": "a1cfcacd08467462",
-  "t": "Nu trebuie activat nimic din partea furnizorului. Botul lucrează cu Claude Code CLI deja instalat pe calculatorul tău, așa că funcționează în continuare atunci când politica unei organizații dezactivează canalele integrate — și funcționează la fel, indiferent ce fac ulterior clienții oficiali."
+  "h": "889d1bf21db3d589",
+  "t": "În aplicația Claude, o sesiune nouă de pe telefon pornește doar într-un folder pe care l-ai deschis mai întâi pe computer și în care ai lăsat <code>claude remote-control</code> pornit. Aici alegi orice folder de pe telefon, iar sesiunea pornește în el, fără să fie nevoie de nicio pregătire prealabilă. Nu trebuie activat nimic nici din partea furnizorului: botul comunică cu Claude Code CLI deja instalat pe mașina ta, așa că funcționează în continuare chiar și atunci când politica unei organizații dezactivează canalele integrate."
  },
  "PAGE_COMPARE_1_TITLE": {
   "h": "1b90b67b0581bc89",
@@ -116,8 +120,8 @@
   "t": "Trimite înainte o conversație întreagă și ajunge la Claude ca un singur prompt, nu mesaj cu mesaj. Fiecare rând arată cine l-a scris, iar atașamentele rămân legate de rândul lor"
  },
  "PAGE_FEATURE_2": {
-  "h": "7ddbff542e34c125",
-  "t": "Pornește o sesiune în orice folder de proiect. Lista de directoare se află din istoricul tău de sesiuni, nu este scrisă fix în cod"
+  "h": "cf95d64f0ed46553",
+  "t": "Pornești o sesiune în orice folder direct de pe telefon, fără să deschizi nimic în prealabil pe computer — folderele sunt preluate din istoricul tău de sesiuni, iar orice alt folder poate fi adăugat după cale, prin <code>/dirs</code>"
  },
  "PAGE_FEATURE_3": {
   "h": "cd746b40a8d4806c",
@@ -148,8 +152,8 @@
   "t": "Niciun eșec nu rămâne tăcut: o eroare într-un handler sau în bucla de monitorizare ajunge în chat, nu se ascunde într-un jurnal"
  },
  "PAGE_HERO_LEAD": {
-  "h": "6bfeb8f750a4f64c",
-  "t": "claude-tg-bot rulează pe mașina ta cu Linux sau WSL și controlează sesiuni reale de Claude Code prin Claude Agent SDK-ul oficial. De pe telefon vezi fiecare sesiune, pornești altele noi în orice director de proiect, readuci cele închise — și, mai ales, răspunzi la întrebările interactive ale lui Claude cu butoane."
+  "h": "358221182ef89bee",
+  "t": "claude-tg-bot rulează pe mașina ta cu Linux sau WSL și controlează sesiuni reale Claude Code prin Claude Agent SDK oficial. De pe telefon vezi fiecare sesiune, pornești altele noi în orice folder fără să te atingi de computer și readuci sesiunile închise — și, mai ales, răspunzi cu butoane la întrebările interactive ale lui Claude."
  },
  "PAGE_HERO_TITLE": {
   "h": "3fdfa3ad7effd1a8",
@@ -208,8 +212,8 @@
   "t": "Codul sursă"
  },
  "PAGE_META_DESCRIPTION": {
-  "h": "b2b1a4b550f80421",
-  "t": "Dispecer Telegram open-source pentru Claude Code pe Linux și WSL: răspunde la întrebările lui Claude cu butoane, rulează sesiuni în paralel, vezi contextul și limitele. MIT."
+  "h": "96e5d16f09439d92",
+  "t": "Dispecer Telegram open-source pentru Claude Code pe Linux și WSL: sesiuni în orice folder de pe telefon, întrebările lui Claude cu butoane. MIT."
  },
  "PAGE_META_TITLE": {
   "h": "ec32d03689518e98",

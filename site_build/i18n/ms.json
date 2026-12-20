@@ -12,28 +12,32 @@
   "t": "Ketahui lebih lanjut"
  },
  "CARD_FEATURE_1": {
-  "h": "e6022beeac575980",
-  "t": "Sesi selari dalam folder projek yang berbeza, masing-masing dengan CLAUDE.md, kemahiran dan pelayan MCP sendiri"
+  "h": "3fc4564107cfe95b",
+  "t": "Mulakan sesi baharu dari telefon anda dalam mana-mana folder pada komputer anda. Aplikasi Claude memerlukan folder itu dibuka dahulu pada komputer."
  },
  "CARD_FEATURE_2": {
-  "h": "e14cb3bdb7742115",
-  "t": "Jawab soalan interaktif Claude dan permintaan kebenaran dengan butang"
+  "h": "b6710bfccc81dd20",
+  "t": "Jawab soalan interaktif Claude dan gesaan kebenaran dengan butang"
  },
  "CARD_FEATURE_3": {
-  "h": "d441de7aa1c43c16",
-  "t": "Berfungsi walaupun remote control terbina dalam Claude Code dimatikan oleh dasar organisasi"
+  "h": "7fa50c27ac08796f",
+  "t": "Berfungsi apabila kawalan jauh (remote control) terbina dalam Claude Code dilumpuhkan oleh dasar organisasi"
  },
  "CARD_FEATURE_4": {
-  "h": "c941769691e9dc4f",
-  "t": "Konteks tepat, had 5 jam dan 7 hari serta kos sesi, tanpa membelanjakan sebarang token"
+  "h": "e2668b41c3ef7c6b",
+  "t": "Konteks yang tepat, had 5 jam dan 7 hari serta kos sesi, tanpa menggunakan sebarang token"
  },
  "CARD_FEATURE_5": {
-  "h": "aabc1c6ca9da70b9",
+  "h": "22950d445fa119dc",
   "t": "Foto, album dan PDF daripada telefon sampai ke sesi sebagai fail"
  },
  "CARD_FEATURE_6": {
-  "h": "15921f5332be2c4a",
-  "t": "Sesi dari telefon menyimpan sejarahnya pada mesin anda: pulihkan kemudian atau pindahkannya ke aplikasi Claude dan kembali semula"
+  "h": "b2b558b9a821fd62",
+  "t": "Sesi dari telefon menyimpan sejarahnya pada mesin anda: bawa semula kemudian atau pindahkan ke aplikasi Claude dan kembali semula"
+ },
+ "CARD_FEATURE_7": {
+  "h": "ea684972beb24214",
+  "t": "Sesi selari dalam folder projek yang berbeza, setiap satu dengan CLAUDE.md, skil dan pelayan MCP sendiri"
  },
  "CARD_TAGLINE": {
   "h": "02ea3e9823c5b653",
@@ -64,8 +68,8 @@
   "t": "Halaman ini dalam bahasa lain:"
  },
  "PAGE_COMPARE_1_DESC": {
-  "h": "a1cfcacd08467462",
-  "t": "Tiada apa-apa yang perlu diaktifkan di pihak vendor. Bot ini berhubung dengan CLI Claude Code yang sudah dipasang pada mesin anda, jadi ia terus berfungsi walaupun dasar organisasi mematikan saluran terbina dalam — dan ia terus berfungsi dengan cara yang sama, tidak kira apa yang dilakukan oleh klien rasmi selepas ini."
+  "h": "889d1bf21db3d589",
+  "t": "Dalam aplikasi Claude, sesi baharu dari telefon hanya dimulakan dalam folder yang anda buka dahulu pada komputer dan biarkan <code>claude remote-control</code> berjalan di dalamnya. Di sini anda memilih mana-mana folder dari telefon dan sesi dimulakan dalam folder itu, tanpa sebarang persediaan awal. Anda juga tidak perlu mengaktifkan apa-apa di pihak pembekal: bot ini berhubung dengan CLI Claude Code yang telah dipasang pada mesin anda, jadi ia terus berfungsi apabila dasar organisasi mematikan saluran terbina dalam."
  },
  "PAGE_COMPARE_1_TITLE": {
   "h": "1b90b67b0581bc89",
@@ -116,8 +120,8 @@
   "t": "Majukan keseluruhan perbualan dan ia sampai kepada Claude sebagai satu gesaan, bukan mesej demi mesej. Setiap baris menyatakan siapa yang menulisnya, dan lampiran kekal berkait dengan baris asalnya"
  },
  "PAGE_FEATURE_2": {
-  "h": "7ddbff542e34c125",
-  "t": "Mulakan sesi dalam mana-mana folder projek. Senarai direktori ditemui daripada sejarah sesi anda sendiri, bukan dikodkan secara tetap"
+  "h": "cf95d64f0ed46553",
+  "t": "Mulakan sesi dalam mana-mana folder terus dari telefon, tanpa membuka apa-apa pada komputer terlebih dahulu. Folder diambil daripada sejarah sesi anda sendiri, dan folder lain boleh ditambah melalui laluannya dalam <code>/dirs</code>"
  },
  "PAGE_FEATURE_3": {
   "h": "cd746b40a8d4806c",
@@ -148,8 +152,8 @@
   "t": "Tiada kegagalan yang berdiam diri: ralat dalam pengendali atau dalam gelung pemantauan dilaporkan dalam sembang, bukan terkubur dalam log"
  },
  "PAGE_HERO_LEAD": {
-  "h": "6bfeb8f750a4f64c",
-  "t": "claude-tg-bot berjalan pada mesin Linux atau WSL anda sendiri dan mengendalikan sesi Claude Code sebenar melalui Claude Agent SDK rasmi. Dari telefon, anda melihat setiap sesi, memulakan sesi baharu dalam mana-mana folder projek, dan memulihkan sesi yang telah ditutup — dan, yang paling penting, menjawab soalan interaktif Claude dengan butang."
+  "h": "358221182ef89bee",
+  "t": "claude-tg-bot berjalan pada mesin Linux atau WSL anda sendiri dan mengendalikan sesi Claude Code sebenar melalui Claude Agent SDK rasmi. Dari telefon, anda melihat setiap sesi, memulakan sesi baharu dalam mana-mana folder tanpa menyentuh komputer, dan membawa semula sesi yang telah ditutup. Yang paling penting, anda menjawab soalan interaktif Claude dengan butang."
  },
  "PAGE_HERO_TITLE": {
   "h": "3fdfa3ad7effd1a8",
@@ -208,8 +212,8 @@
   "t": "Kod sumber"
  },
  "PAGE_META_DESCRIPTION": {
-  "h": "b2b1a4b550f80421",
-  "t": "Penghantar Telegram sumber terbuka untuk Claude Code pada Linux dan WSL: jawab soalan Claude dengan butang, jalankan sesi selari, lihat konteks dan had. MIT."
+  "h": "96e5d16f09439d92",
+  "t": "Bot Telegram sumber terbuka untuk Claude Code pada Linux dan WSL: mulakan sesi dalam mana-mana folder dari telefon, jawab soalan Claude dengan butang. MIT."
  },
  "PAGE_META_TITLE": {
   "h": "ec32d03689518e98",

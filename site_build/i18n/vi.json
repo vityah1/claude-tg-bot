@@ -12,28 +12,32 @@
   "t": "Tìm hiểu thêm"
  },
  "CARD_FEATURE_1": {
-  "h": "e6022beeac575980",
-  "t": "Phiên song song trong các thư mục dự án khác nhau, mỗi phiên có CLAUDE.md, skill và máy chủ MCP riêng"
+  "h": "3fc4564107cfe95b",
+  "t": "Bắt đầu một phiên mới từ điện thoại trong thư mục bất kỳ trên máy tính — ứng dụng Claude cần mở thư mục đó trên máy tính trước."
  },
  "CARD_FEATURE_2": {
-  "h": "e14cb3bdb7742115",
-  "t": "Trả lời câu hỏi tương tác và yêu cầu cấp quyền của Claude bằng nút bấm"
+  "h": "b6710bfccc81dd20",
+  "t": "Trả lời câu hỏi tương tác và yêu cầu cấp quyền của Claude bằng nút bấm."
  },
  "CARD_FEATURE_3": {
-  "h": "d441de7aa1c43c16",
-  "t": "Hoạt động khi remote control tích hợp của Claude Code bị tắt theo chính sách của tổ chức"
+  "h": "7fa50c27ac08796f",
+  "t": "Vẫn hoạt động khi chính sách của tổ chức tắt tính năng điều khiển từ xa tích hợp sẵn của Claude Code."
  },
  "CARD_FEATURE_4": {
-  "h": "c941769691e9dc4f",
-  "t": "Số liệu chính xác về ngữ cảnh, giới hạn 5 giờ và 7 ngày, cùng chi phí phiên — không tốn một token nào"
+  "h": "e2668b41c3ef7c6b",
+  "t": "Thông tin chính xác về ngữ cảnh, giới hạn 5 giờ và 7 ngày, cùng chi phí phiên — không tốn token nào."
  },
  "CARD_FEATURE_5": {
-  "h": "aabc1c6ca9da70b9",
-  "t": "Ảnh, album và tệp PDF từ điện thoại được chuyển vào phiên làm việc dưới dạng tệp"
+  "h": "22950d445fa119dc",
+  "t": "Ảnh, album và PDF gửi từ điện thoại được chuyển vào phiên dưới dạng tệp."
  },
  "CARD_FEATURE_6": {
-  "h": "15921f5332be2c4a",
-  "t": "Phiên làm việc từ điện thoại được lưu lịch sử trên máy của bạn: bạn có thể đưa lại sau hoặc chuyển sang ứng dụng Claude rồi quay lại"
+  "h": "b2b558b9a821fd62",
+  "t": "Phiên khởi tạo từ điện thoại lưu lịch sử trên máy của bạn: có thể mở lại sau này hoặc chuyển sang ứng dụng Claude rồi quay lại."
+ },
+ "CARD_FEATURE_7": {
+  "h": "ea684972beb24214",
+  "t": "Phiên chạy song song trong các thư mục dự án khác nhau, mỗi phiên có CLAUDE.md, skill và máy chủ MCP riêng."
  },
  "CARD_TAGLINE": {
   "h": "02ea3e9823c5b653",
@@ -64,8 +68,8 @@
   "t": "Trang này bằng ngôn ngữ khác:"
  },
  "PAGE_COMPARE_1_DESC": {
-  "h": "a1cfcacd08467462",
-  "t": "Không cần bật bất kỳ thứ gì phía nhà cung cấp. Bot làm việc với CLI Claude Code đã được cài sẵn trên máy bạn, nên vẫn hoạt động khi chính sách của tổ chức tắt các kênh tích hợp sẵn — và hoạt động giống nhau bất kể các ứng dụng chính thức sẽ thay đổi thế nào sau này."
+  "h": "889d1bf21db3d589",
+  "t": "Trong ứng dụng Claude, phiên mới từ điện thoại chỉ khởi động được trong thư mục bạn đã mở trước trên máy tính và để chạy <code>claude remote-control</code>. Ở đây, bạn chọn bất kỳ thư mục nào từ điện thoại và phiên sẽ khởi chạy trong đó, không cần chuẩn bị gì trước. Phía nhà cung cấp cũng không cần bật gì: bot làm việc với CLI Claude Code đã cài sẵn trên máy bạn, nên vẫn hoạt động khi chính sách của tổ chức tắt các kênh tích hợp sẵn."
  },
  "PAGE_COMPARE_1_TITLE": {
   "h": "1b90b67b0581bc89",
@@ -116,8 +120,8 @@
   "t": "Chuyển tiếp cả một cuộc trò chuyện và nó sẽ gửi đến Claude thành một prompt duy nhất, không phải từng tin nhắn một. Mỗi dòng ghi rõ ai đã viết, còn tệp đính kèm vẫn gắn với dòng mà nó đi kèm"
  },
  "PAGE_FEATURE_2": {
-  "h": "7ddbff542e34c125",
-  "t": "Khởi động phiên trong bất kỳ thư mục dự án nào. Danh sách thư mục được lấy từ lịch sử phiên của chính bạn, không được mã hóa cứng"
+  "h": "cf95d64f0ed46553",
+  "t": "Khởi chạy phiên trong bất kỳ thư mục nào ngay từ điện thoại, không cần mở gì trước trên máy tính — các thư mục được lấy từ lịch sử phiên của bạn, còn thư mục khác có thể thêm bằng đường dẫn qua <code>/dirs</code>."
  },
  "PAGE_FEATURE_3": {
   "h": "cd746b40a8d4806c",
@@ -148,8 +152,8 @@
   "t": "Không có lỗi nào bị im lặng: lỗi trong trình xử lý hay trong vòng lặp theo dõi đều được gửi vào chat, không chôn trong nhật ký"
  },
  "PAGE_HERO_LEAD": {
-  "h": "6bfeb8f750a4f64c",
-  "t": "claude-tg-bot chạy trên máy Linux hoặc WSL của riêng bạn và điều khiển các phiên Claude Code thực sự thông qua Claude Agent SDK chính thức. Từ điện thoại, bạn thấy mọi phiên làm việc, khởi chạy phiên mới trong bất kỳ thư mục dự án nào, đưa lại những phiên đã đóng — và quan trọng nhất là trả lời các câu hỏi tương tác của Claude bằng nút bấm."
+  "h": "358221182ef89bee",
+  "t": "claude-tg-bot chạy trên máy Linux hoặc WSL của bạn và điều khiển các phiên Claude Code thật thông qua Claude Agent SDK chính thức. Từ điện thoại, bạn thấy mọi phiên, khởi tạo phiên mới trong bất kỳ thư mục nào mà không cần chạm vào máy tính, mở lại các phiên đã đóng — và quan trọng nhất là trả lời câu hỏi tương tác của Claude bằng nút bấm."
  },
  "PAGE_HERO_TITLE": {
   "h": "3fdfa3ad7effd1a8",
@@ -208,8 +212,8 @@
   "t": "Mã nguồn"
  },
  "PAGE_META_DESCRIPTION": {
-  "h": "b2b1a4b550f80421",
-  "t": "Điều khiển phiên Claude Code từ Telegram, mã nguồn mở cho Linux và WSL: trả lời Claude bằng nút bấm, chạy song song, xem ngữ cảnh và giới hạn. MIT."
+  "h": "96e5d16f09439d92",
+  "t": "Bot Telegram mã nguồn mở cho Claude Code trên Linux và WSL: phiên trong mọi thư mục từ điện thoại, trả lời Claude bằng nút bấm. MIT."
  },
  "PAGE_META_TITLE": {
   "h": "ec32d03689518e98",

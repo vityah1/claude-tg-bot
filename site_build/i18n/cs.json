@@ -12,28 +12,32 @@
   "t": "Zjistit více"
  },
  "CARD_FEATURE_1": {
-  "h": "e6022beeac575980",
-  "t": "Paralelní relace v různých složkách projektů, každá se svým CLAUDE.md, skilly a MCP servery"
+  "h": "3fc4564107cfe95b",
+  "t": "Spusťte novou relaci z telefonu v libovolné složce počítače — aplikace Claude vyžaduje, aby byla tato složka nejprve otevřena na počítači"
  },
  "CARD_FEATURE_2": {
-  "h": "e14cb3bdb7742115",
-  "t": "Odpovídejte na interaktivní dotazy Clauda a žádosti o oprávnění tlačítky"
+  "h": "b6710bfccc81dd20",
+  "t": "Odpovídejte na interaktivní otázky Claude a žádosti o oprávnění tlačítky"
  },
  "CARD_FEATURE_3": {
-  "h": "d441de7aa1c43c16",
-  "t": "Funguje i tehdy, když je vestavěné vzdálené ovládání Claude Code vypnuté zásadami organizace"
+  "h": "7fa50c27ac08796f",
+  "t": "Funguje i tehdy, když zásady organizace vypínají vestavěné vzdálené ovládání Claude Code"
  },
  "CARD_FEATURE_4": {
-  "h": "c941769691e9dc4f",
-  "t": "Přesné údaje o kontextu, limitech na 5 hodin a 7 dní a nákladech na relaci – bez spotřeby jediného tokenu"
+  "h": "e2668b41c3ef7c6b",
+  "t": "Přesný kontext, pětihodinový a sedmidenní limit a náklady relace — bez spotřeby jediného tokenu"
  },
  "CARD_FEATURE_5": {
-  "h": "aabc1c6ca9da70b9",
-  "t": "Fotky, alba a PDF z telefonu se do relace dostanou jako soubory"
+  "h": "22950d445fa119dc",
+  "t": "Fotografie, alba a PDF z telefonu přicházejí do relace jako soubory"
  },
  "CARD_FEATURE_6": {
-  "h": "15921f5332be2c4a",
-  "t": "Relace z telefonu si uchovává historii na vašem počítači: můžete ji později obnovit nebo ji přenést do aplikace Claude a zpět"
+  "h": "b2b558b9a821fd62",
+  "t": "Relace z telefonu uchovává historii na vašem počítači: můžete se k ní později vrátit, nebo ji přenést do aplikace Claude a zpět"
+ },
+ "CARD_FEATURE_7": {
+  "h": "ea684972beb24214",
+  "t": "Paralelní relace v různých složkách projektů, každá s vlastním CLAUDE.md, dovednostmi (skills) a MCP servery"
  },
  "CARD_TAGLINE": {
   "h": "02ea3e9823c5b653",
@@ -64,8 +68,8 @@
   "t": "Tato stránka v dalších jazycích:"
  },
  "PAGE_COMPARE_1_DESC": {
-  "h": "a1cfcacd08467462",
-  "t": "Na straně výrobce není nutné nic zapínat. Bot komunikuje s rozhraním CLI Claude Code, které už máte nainstalované v počítači, takže funguje i tehdy, když zásady organizace vypnou vestavěné kanály, a funguje stejně bez ohledu na to, co dělají oficiální klienti dál."
+  "h": "889d1bf21db3d589",
+  "t": "V aplikaci Claude se nová relace z telefonu spustí jen ve složce, kterou jste nejprve otevřeli na počítači a v níž necháte běžet <code>claude remote-control</code>. Zde si z telefonu vyberete libovolnou složku a relace se v ní spustí bez jakékoli předchozí přípravy. Ani na straně dodavatele není třeba nic zapínat: bot komunikuje s CLI Claude Code, které je už nainstalované na vašem počítači, takže funguje i tehdy, když zásady organizace vypnou vestavěné kanály."
  },
  "PAGE_COMPARE_1_TITLE": {
   "h": "1b90b67b0581bc89",
@@ -116,8 +120,8 @@
   "t": "Přeposlete celou konverzaci a dorazí k Claude jako jeden prompt, ne po zprávách – každý řádek říká, kdo ho napsal, a přílohy zůstávají připojené ke svému řádku"
  },
  "PAGE_FEATURE_2": {
-  "h": "7ddbff542e34c125",
-  "t": "Spusťte relaci v libovolné složce projektu – seznam adresářů se načítá z vaší vlastní historie relací, není napevno zakódovaný"
+  "h": "cf95d64f0ed46553",
+  "t": "Relaci v libovolné složce spustíte přímo z telefonu, aniž byste cokoli předem otevírali na počítači — složky se berou z historie vašich relací a jakoukoli jinou lze přidat zadáním její cesty v <code>/dirs</code>"
  },
  "PAGE_FEATURE_3": {
   "h": "cd746b40a8d4806c",
@@ -148,8 +152,8 @@
   "t": "Žádná chyba nezůstane bez povšimnutí: chyba v obslužné rutině nebo ve smyčce sledování se ohlásí v chatu, nezapadne do logu"
  },
  "PAGE_HERO_LEAD": {
-  "h": "6bfeb8f750a4f64c",
-  "t": "claude-tg-bot běží na vašem vlastním počítači s Linuxem nebo WSL a řídí skutečné relace Claude Code prostřednictvím oficiálního Claude Agent SDK. Z telefonu vidíte všechny relace, spouštíte nové v libovolné složce projektu, obnovujete uzavřené – a hlavně odpovídáte na interaktivní dotazy Claude pomocí tlačítek."
+  "h": "358221182ef89bee",
+  "t": "claude-tg-bot běží na vašem počítači s Linuxem nebo WSL a ovládá skutečné relace Claude Code přes oficiální Claude Agent SDK. Z telefonu vidíte všechny relace, spouštíte nové v libovolné složce, aniž byste se museli dotknout počítače, a vracíte uzavřené relace. A hlavně odpovídáte na interaktivní otázky Claude tlačítky."
  },
  "PAGE_HERO_TITLE": {
   "h": "3fdfa3ad7effd1a8",
@@ -208,8 +212,8 @@
   "t": "Zdrojový kód"
  },
  "PAGE_META_DESCRIPTION": {
-  "h": "b2b1a4b550f80421",
-  "t": "Dispatcher pro Telegram k Claude Code na Linuxu a WSL s otevřeným kódem: odpovídejte na dotazy Clauda tlačítky, paralelní relace, kontext a limity. MIT."
+  "h": "96e5d16f09439d92",
+  "t": "Open-source Telegram dispečer pro Claude Code na Linuxu a WSL: relace v libovolné složce spouštíte z telefonu, na dotazy Claude odpovídáte tlačítky. MIT."
  },
  "PAGE_META_TITLE": {
   "h": "ec32d03689518e98",

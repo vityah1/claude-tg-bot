@@ -12,28 +12,32 @@
   "t": "Sužinoti daugiau"
  },
  "CARD_FEATURE_1": {
-  "h": "e6022beeac575980",
-  "t": "Lygiagrečios sesijos skirtinguose projektų aplankuose, kiekviena su savo CLAUDE.md, skilais ir MCP serveriais"
+  "h": "3fc4564107cfe95b",
+  "t": "Pradėkite naują sesiją iš telefono bet kuriame kompiuterio aplanke — Claude programėlėje tą aplanką pirma reikia atidaryti pačiame kompiuteryje"
  },
  "CARD_FEATURE_2": {
-  "h": "e14cb3bdb7742115",
-  "t": "Atsakykite į interaktyvius Claude klausimus ir leidimų prašymus mygtukais"
+  "h": "b6710bfccc81dd20",
+  "t": "Atsakykite į interaktyvius Claude klausimus ir leidimų užklausas mygtukais"
  },
  "CARD_FEATURE_3": {
-  "h": "d441de7aa1c43c16",
-  "t": "Veikia, kai Claude Code įmontuotas nuotolinis valdymas išjungtas organizacijos politika"
+  "h": "7fa50c27ac08796f",
+  "t": "Veikia, kai organizacijos politika išjungia įmontuotą Claude Code nuotolinio valdymo funkciją"
  },
  "CARD_FEATURE_4": {
-  "h": "c941769691e9dc4f",
-  "t": "Tiksli konteksto užimtis, 5 valandų ir 7 dienų limitai bei sesijos kaina – be nė vieno išleisto žetono"
+  "h": "e2668b41c3ef7c6b",
+  "t": "Tikslus konteksto, 5 valandų ir 7 dienų limitų bei sesijos kainos rodmuo — be jokio išeikvoto žetono"
  },
  "CARD_FEATURE_5": {
-  "h": "aabc1c6ca9da70b9",
-  "t": "Nuotraukos, albumai ir PDF iš telefono patenka į sesiją kaip failai"
+  "h": "22950d445fa119dc",
+  "t": "Nuotraukos, albumai ir PDF failai iš telefono patenka į sesiją kaip failai"
  },
  "CARD_FEATURE_6": {
-  "h": "15921f5332be2c4a",
-  "t": "Sesija iš telefono išsaugo savo istoriją jūsų kompiuteryje: vėliau ją galite grąžinti arba perkelti į Claude programėlę ir atgal"
+  "h": "b2b558b9a821fd62",
+  "t": "Sesija, pradėta iš telefono, išsaugo savo istoriją jūsų kompiuteryje: ją galite vėliau atkurti arba perkelti į Claude programėlę ir atgal"
+ },
+ "CARD_FEATURE_7": {
+  "h": "ea684972beb24214",
+  "t": "Lygiagrečios sesijos skirtinguose projektų aplankuose, kiekviena su savo CLAUDE.md, įgūdžiais (skills) ir MCP serveriais"
  },
  "CARD_TAGLINE": {
   "h": "02ea3e9823c5b653",
@@ -64,8 +68,8 @@
   "t": "Šis puslapis kitomis kalbomis:"
  },
  "PAGE_COMPARE_1_DESC": {
-  "h": "a1cfcacd08467462",
-  "t": "Tiekėjo pusėje nieko įjungti nereikia. Botas veikia su Claude Code CLI, jau įdiegtu jūsų kompiuteryje, todėl tebeveikia, kai organizacijos politika išjungia integruotus kanalus, ir veikia taip pat, nepriklausomai nuo to, ką oficialūs klientai darys toliau."
+  "h": "889d1bf21db3d589",
+  "t": "Claude programėlėje nauja sesija iš telefono startuoja tik aplanke, kurį pirma atidarėte kompiuteryje ir kuriame paliekate veikiantį <code>claude remote-control</code>. Čia telefone pasirenkate bet kurį aplanką, ir sesija startuoja jame be jokio išankstinio paleidimo. Iš tiesų tiekėjo pusėje nieko įjungti nereikia: botas bendrauja su jūsų mašinoje jau įdiegta Claude Code CLI, todėl veikia toliau tada, kai organizacijos politika išjungia įmontuotus kanalus."
  },
  "PAGE_COMPARE_1_TITLE": {
   "h": "1b90b67b0581bc89",
@@ -116,8 +120,8 @@
   "t": "Perduokite visą pokalbį – jis pasiekia Claude vienu užklausos tekstu, o ne po žinutę. Kiekvienoje eilutėje nurodyta, kas ją parašė, o priedai lieka susieti su eilute, kurioje buvo pridėti."
  },
  "PAGE_FEATURE_2": {
-  "h": "7ddbff542e34c125",
-  "t": "Pradėkite sesiją bet kuriame projekto aplanke – katalogų sąrašas sudaromas iš jūsų pačių sesijų istorijos, o ne įrašytas į kodą."
+  "h": "cf95d64f0ed46553",
+  "t": "Sesiją bet kuriame aplanke pradedate tiesiai iš telefono, nieko iš anksto neatidarę kompiuteryje — aplankai imami iš jūsų sesijų istorijos, o bet kurį kitą galite pridėti pagal kelią su <code>/dirs</code>"
  },
  "PAGE_FEATURE_3": {
   "h": "cd746b40a8d4806c",
@@ -148,8 +152,8 @@
   "t": "Nė vienas gedimas neliks nepastebėtas: klaida apdorojime ar stebėjimo cikle pateikiama pokalbyje, o ne paslepiama žurnale."
  },
  "PAGE_HERO_LEAD": {
-  "h": "6bfeb8f750a4f64c",
-  "t": "claude-tg-bot veikia jūsų kompiuteryje su Linux arba WSL ir valdo tikras Claude Code sesijas per oficialų Claude Agent SDK. Iš telefono matote visas sesijas, pradedate naujas bet kuriame projekto aplanke, grąžinate uždarytas – ir, svarbiausia, atsakote į interaktyvius Claude klausimus mygtukais."
+  "h": "358221182ef89bee",
+  "t": "claude-tg-bot veikia jūsų pačių Linux arba WSL mašinoje ir valdo tikras Claude Code sesijas per oficialų Claude Agent SDK. Iš telefono matote visas sesijas, pradedate naujas bet kuriame aplanke nesiartindami prie kompiuterio ir atkuriate uždarytas — o svarbiausia, atsakote į interaktyvius Claude klausimus mygtukais."
  },
  "PAGE_HERO_TITLE": {
   "h": "3fdfa3ad7effd1a8",
@@ -208,8 +212,8 @@
   "t": "Šaltinio kodas"
  },
  "PAGE_META_DESCRIPTION": {
-  "h": "b2b1a4b550f80421",
-  "t": "Atvirasis Telegram dispečeris Claude Code (Linux, WSL): atsakykite į klausimus mygtukais, vykdykite lygiagrečias sesijas, matykite kontekstą ir ribas. MIT."
+  "h": "96e5d16f09439d92",
+  "t": "Atvirojo kodo Telegram dispečeris Claude Code Linux ir WSL sistemoms: sesijos bet kuriame aplanke iš telefono, Claude klausimai — mygtukais. MIT."
  },
  "PAGE_META_TITLE": {
   "h": "ec32d03689518e98",
