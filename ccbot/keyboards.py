@@ -175,19 +175,49 @@ def session_kb(v: SessionView, asking: bool = False,
     if has_transcript:
         kb.row(InlineKeyboardButton(text=_("📜 Where it stopped"),
                                     callback_data=f"k:{s}:recap"))
-    kb.row(InlineKeyboardButton(text=_("📱 To the Claude app"), callback_data=f"k:{s}:app"))
-    kb.row(InlineKeyboardButton(text="⏸ Esc", callback_data=f"k:{s}:esc"),
-           InlineKeyboardButton(text=_("📊 Limits"), callback_data=f"k:{s}:usage"))
-    kb.row(InlineKeyboardButton(text="🧹 /clear", callback_data=f"k:{s}:clear"),
-           InlineKeyboardButton(text="🗜 /compact", callback_data=f"k:{s}:compact"),
-           InlineKeyboardButton(text=_("🔁 Restart"), callback_data=f"k:{s}:restart"))
-    kb.row(InlineKeyboardButton(text=_("🧠 Model"), callback_data=f"cfg:{s}:model"),
-           InlineKeyboardButton(text=_("◉ Effort"), callback_data=f"cfg:{s}:effort"),
-           InlineKeyboardButton(text=_("🔐 Mode"), callback_data=f"cfg:{s}:mode"))
     kb.row(InlineKeyboardButton(text=_("✏️ Rename"), callback_data=f"ren:{s}"),
-           InlineKeyboardButton(text=_("🔑 Other account"), callback_data=f"k:{s}:login"),
-           InlineKeyboardButton(text=_("🚪 End"), callback_data=f"k:{s}:close"))
-    kb.row(InlineKeyboardButton(text=_("⬅️ Sessions"), callback_data="ls"))
+           InlineKeyboardButton(text=_("🧠 Model"), callback_data=f"cfg:{s}:model"),
+           InlineKeyboardButton(text=_("◉ Effort"), callback_data=f"cfg:{s}:effort"))
+    kb.row(InlineKeyboardButton(text=_("🚪 End"), callback_data=f"k:{s}:close"))
+    kb.row(InlineKeyboardButton(text=_("🛠 More…"), callback_data=f"k:{s}:more"),
+           InlineKeyboardButton(text=_("⬅️ Sessions"), callback_data="ls"))
+    return kb.as_markup()
+
+
+def more_kb(session_id: str, working: bool) -> InlineKeyboardMarkup:
+    """The card's second screen: whatever cuts the session's work short.
+
+    A card sits in a chat that keeps growing under it — a new message pushes
+    it up just as a finger comes down, and a tap meant for «📜 Where it
+    stopped» landed on «🔁 Restart» (2026-12-18, 2026-12-20). So these live
+    one tap away, and each still asks (`confirm_kb`) before it acts.
+    """
+    s = sid8(session_id)
+    kb = InlineKeyboardBuilder()
+    if working:
+        # Idle, there is nothing for Esc to stop.
+        kb.row(InlineKeyboardButton(text=_("⏸ Esc — interrupt"),
+                                    callback_data=f"k:{s}:esc"))
+    kb.row(InlineKeyboardButton(text=_("🔁 Restart"), callback_data=f"k:{s}:restart"))
+    kb.row(InlineKeyboardButton(text="🧹 /clear", callback_data=f"k:{s}:clear"),
+           InlineKeyboardButton(text="🗜 /compact", callback_data=f"k:{s}:compact"))
+    kb.row(InlineKeyboardButton(text=_("📱 To the Claude app"), callback_data=f"k:{s}:app"))
+    kb.row(InlineKeyboardButton(text=_("🔐 Mode"), callback_data=f"cfg:{s}:mode"),
+           InlineKeyboardButton(text=_("🔑 Other account"), callback_data=f"k:{s}:login"))
+    kb.row(InlineKeyboardButton(text=_("⬅️ Back"), callback_data=f"sc:{s}"))
+    return kb.as_markup()
+
+
+def confirm_kb(session_id: str, action: str, label: str, back: str) -> InlineKeyboardMarkup:
+    """Yes for one action of a session, or back where the tap came from.
+
+    The yes carries `<action>.ok`, a payload no card ever printed: an old
+    card's «🔁 Restart» comes here too instead of acting at once.
+    """
+    s = sid8(session_id)
+    kb = InlineKeyboardBuilder()
+    kb.row(InlineKeyboardButton(text=label, callback_data=f"k:{s}:{action}.ok"))
+    kb.row(InlineKeyboardButton(text=_("⬅️ Back"), callback_data=back))
     return kb.as_markup()
 
 

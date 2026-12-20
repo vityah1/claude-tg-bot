@@ -81,6 +81,7 @@ from .keyboards import (
     choice_kb,
     chosen_model,
     closed_kb,
+    confirm_kb,
     dirs_kb,
     done_kb,
     has_ask,
@@ -91,6 +92,7 @@ from .keyboards import (
     lang_kb,
     later_running_kb,
     latest_models,
+    more_kb,
     project_dirs_kb,
     recap_kb,
     reroute_kb,
@@ -105,6 +107,7 @@ from .keyboards import (
     sessions_kb,
     setup_effort_kb,
     setup_models_kb,
+    sid8,
     update_kb,
     without_ask,
 )
@@ -170,6 +173,9 @@ _ASK_MARKS = "ask_buttons"
 _ASK_MARKS_CAP = 8
 # Taps that leave the card under them as it was: it stays on the list above.
 _CARD_KEEPING = frozenset({"ask", "recap", "screen", "usage"})
+# Session actions that ask first (`CCBot._confirm_action`) — and «🚪 End» when
+# the session is working: each cuts its work short or hands it away.
+_CONFIRMED = frozenset({"esc", "restart", "clear", "compact", "app"})
 
 # Text held back because the session had a question open: how often the
 # "send after the answer" wait looks, and how long the session has to stand
@@ -1577,8 +1583,8 @@ class CCBot:
                 return
             mgd = self.store.get(self.store.follow(t.session_id))
             if mgd is not None:
-                await self._activate(chat_id, msg, mgd)
-                await self._send_session_card(msg, mgd)
+                await self._send_session_card(
+                    msg, mgd, tail=self._activate(chat_id, mgd))
             else:
                 log.info("claude-later task=%s resume sid=%s kind=%s",
                          t.id, t.session_id[:8], t.kind)
@@ -3027,22 +3033,23 @@ class CCBot:
                  chat_id, mgd.full_label, mgd.session_id[:8])
         return True
 
-    async def _activate(self, chat_id: int, msg: Message, mgd) -> None:
-        """Make *mgd* active from a list or a card, said at the bottom of the chat.
+    def _activate(self, chat_id: int, mgd) -> str:
+        """Make *mgd* active from a list or a claude-later report; the line
+        saying where text goes now, "" when it already went there.
 
-        The list being redrawn may be far up the chat; the line saying where
-        text goes now is a new message, where the next one will be typed.
+        The line belongs in the card the tap draws, never in a message of its
+        own: posted under the card, it pushed the card up the screen just as
+        the next tap came down, and «📜 Where it stopped» became «🔁 Restart»
+        (2026-12-18, 2026-12-20).
         """
         previous = self.store.get_active(chat_id)
         if previous == mgd.session_id:
-            return
+            return ""
         self.store.set_active(chat_id, mgd.session_id)
         log.info("active switched by pick: chat=%s -> %s (%s)",
                  chat_id, mgd.full_label, mgd.session_id[:8])
         prev = self.store.get(previous) if previous else None
-        with contextlib.suppress(Exception):
-            note = await msg.answer(_switch_note(mgd, prev), parse_mode="HTML")
-            self.store.remember_message(note.message_id, mgd.session_id)
+        return _switch_note(mgd, prev)
 
     async def _say_focused(self, msg, mgd) -> None:
         """Tell the chat where its text goes now. Silence here is a trap."""
@@ -4724,9 +4731,9 @@ class CCBot:
             if not mgd:
                 await c.answer(_("That session is gone"), show_alert=True)
                 return
-            await self._activate(chat_id, msg, mgd)
+            switched = self._activate(chat_id, mgd)
             await c.answer(_("Active: {name}").format(name=mgd.full_label))
-            await self._show_session_card(c, mgd)
+            await self._show_session_card(c, mgd, tail=switched)
             return
 
         if data.startswith("sc:"):
@@ -5193,7 +5200,10 @@ class CCBot:
         return text, session_kb(view, self._asking(mgd), path is not None,
                                 app_url=str(mgd.handoff.get("url") or ""))
 
-    async def _show_session_card(self, c: CallbackQuery, mgd) -> None:
+    async def _show_session_card(self, c: CallbackQuery, mgd, tail: str = "",
+                                 more: bool = False) -> None:
+        """The card over the tapped message; *more* swaps its buttons for
+        «🛠 More…»'s (`more_kb`), the text staying the card's."""
         msg = _editable(c)
         if msg is None:
             await c.answer(_stale_card("/sessions"), show_alert=True)
@@ -5202,6 +5212,10 @@ class CCBot:
         if card is None:
             return
         text, kb = card
+        if more:
+            kb = more_kb(mgd.session_id, self._working(mgd))
+        if tail:
+            text += "\n\n" + tail
         try:
             await self._safe_edit(msg, text, reply_markup=kb, parse_mode="HTML")
             shown = msg
@@ -5212,7 +5226,8 @@ class CCBot:
         self.store.remember_message(shown.message_id, mgd.session_id)
         await self._mark_ask(mgd, shown, kb)
 
-    async def _send_session_card(self, m: Message, mgd, note: str = "") -> None:
+    async def _send_session_card(self, m: Message, mgd, note: str = "",
+                                 tail: str = "") -> None:
         """The same card as a new message — the way /menu opens the controls.
 
         Registered like every other outgoing message: the card belongs to one
@@ -5224,6 +5239,8 @@ class CCBot:
             await m.answer(_("That session has already ended — see /sessions"))
             return
         text, kb = card
+        if tail:
+            text += "\n\n" + tail
         msg = await m.answer(text, reply_markup=kb, parse_mode="HTML")
         if msg:
             self.store.remember_message(msg.message_id, mgd.session_id)
@@ -5239,12 +5256,89 @@ class CCBot:
             return False
         return True
 
+    def _working(self, mgd) -> bool:
+        """Whether ending or restarting *mgd* would cut work short: a turn, an
+        open question, a start, or background tasks (a Monitor, a build)."""
+        if self.bridge.state(mgd) in ("busy", "waiting", "starting"):
+            return True
+        rt = self.bridge.info(mgd)
+        return bool(rt and rt.info.get("background"))
+
+    async def _confirm_action(self, c: CallbackQuery, mgd, action: str) -> None:
+        """Ask before an action that cuts the session's work short, in place.
+
+        Whatever the tap came from — «🛠 More…», a card from before it, «🚪
+        End» on a working session — the action waits for its `.ok`.
+        """
+        msg = _editable(c)
+        if msg is None:
+            await c.answer(_stale_card("/sessions"), show_alert=True)
+            return
+        name = html.escape(mgd.full_label)
+        working = self._working(mgd)
+        cut = _("What it is doing now will be interrupted.") if working else ""
+        if action == "esc":
+            text = _("<b>⏸ Interrupt {name}?</b>\n\n"
+                     "Claude stops what it is doing now.").format(name=name)
+            label = _("⏸ Yes, interrupt")
+        elif action == "restart":
+            text = _("<b>🔁 Restart {name}?</b>\n\n"
+                     "It starts again with the same conversation.").format(name=name)
+            label = _("🔁 Yes, restart")
+        elif action == "clear":
+            text = _("<b>🧹 Clear the context of {name}?</b>\n\n"
+                     "Claude forgets this conversation and starts from scratch."
+                     ).format(name=name)
+            label = _("🧹 Yes, clear")
+        elif action == "compact":
+            text = _("<b>🗜 Compact the context of {name}?</b>\n\n"
+                     "Claude replaces the conversation with a short summary; "
+                     "small details may be lost.").format(name=name)
+            label = _("🗜 Yes, compact")
+        elif action == "app":
+            text = _("<b>📱 Move {name} to the Claude app?</b>\n\n"
+                     "It cannot be written to here until it is brought back."
+                     ).format(name=name)
+            label = _("📱 Yes, move it")
+        else:   # "close" on a working session
+            text = _("<b>🚪 End {name}?</b>\n\n"
+                     "The conversation stays — it can be brought back from 🕘 "
+                     "in the list.").format(name=name)
+            label = _("🚪 Yes, end it")
+        if cut and action != "esc":
+            text += "\n" + cut
+        back = f"sc:{sid8(mgd.session_id)}" if action == "close" \
+            else f"k:{sid8(mgd.session_id)}:more"
+        await c.answer()
+        await self._safe_edit(msg, text, parse_mode="HTML",
+                              reply_markup=confirm_kb(mgd.session_id, action, label, back))
+        self.store.remember_message(msg.message_id, mgd.session_id)
+
     async def _session_action(self, c: CallbackQuery, mgd, action: str) -> None:
+        confirmed = action.endswith(".ok")
+        action = action.removesuffix(".ok")
+        if not confirmed and (action in _CONFIRMED
+                              or (action == "close" and self._working(mgd))):
+            if mgd.in_app and action != "close":
+                await c.answer(_in_app_alert(mgd), show_alert=True)
+                return
+            await self._confirm_action(c, mgd, action)
+            return
+        if confirmed and action in _CONFIRMED:
+            # The yes must not stay tappable: a stray tap on it later would
+            # act again with no question. «🚪 End» redraws the list instead.
+            here = _editable(c)
+            if here is not None:
+                await self._mark(here, _("✅ Confirmed"))
         if action in ("app", "home", "homenow"):
             await self._rc_session_action(c, mgd, action)
             return
         if mgd.in_app and action not in ("recap", "screen", "usage", "close", "quit"):
             await c.answer(_in_app_alert(mgd), show_alert=True)
+            return
+        if action == "more":
+            await c.answer()
+            await self._show_session_card(c, mgd, more=True)
             return
         if action == "recap":
             await c.answer()

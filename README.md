@@ -325,8 +325,8 @@ Sessions live independently: starting a task in `finman` and then opening
 `7loc` does not stop the first one — it keeps working, and its answers arrive
 captioned with its own name.
 
-The **active** one is whichever you last created, resumed, or opened with the
-"▶️ Open" button. Ordinary text goes there, and the list marks it `🟢`.
+The **active** one is whichever you last created, resumed, or picked in
+`/sessions`. Ordinary text goes there, and the list marks it `🟢`.
 
 A launch — ➕ new, ▶️ resume from 🕘 history or a search — answers with the
 same card a row of `/sessions` opens: «▶️ Active session», the controls,
@@ -375,7 +375,7 @@ has to be typed by hand.
 | `/rename` | your own name for a session (`/rename -` gives the automatic one back) |
 | `/lang` | interface language (`en` and `uk` for now) |
 | `/update` | which Claude Code each session runs, which one is on disk, and a restart that keeps the context |
-| `/login` | logs Claude in to another account (also «🔑 Other account» on the session card): the sign-in link comes to the chat, the code goes back as a message |
+| `/login` | logs Claude in to another account (also «🔑 Other account» under the session card's «🛠 More…»): the sign-in link comes to the chat, the code goes back as a message |
 | `/exit` | **ends the session**: the host shuts its Claude down |
 | `/service`, `/restart` | the bot itself — see [Driving it from the phone](#driving-it-from-the-phone) |
 
@@ -392,10 +392,10 @@ and 7-day quota is spent, how full the context is, plus model, effort and cost.
 It is instant, costs no tokens and does not disturb the session. `/context` is
 Claude Code's own breakdown of what is filling the window (system prompt,
 tools, MCP, memory files, messages), sent into the session like any other
-command; its answer comes back as the turn's result. The card's "🗜 /compact"
-runs `/compact`: the conversation is summed up and the session carries on with
+command; its answer comes back as the turn's result. "🗜 /compact" under the
+card's «🛠 More…» runs `/compact`: the conversation is summed up and the session carries on with
 the summary instead of the history, keeping its id and its name, and the chat
-is told «🗜 Context compacted» when it is done. "🔁 Restart" next to it is the
+is told «🗜 Context compacted» when it is done. "🔁 Restart" beside it is the
 restart `/update` offers (below), for one session and whatever version it is
 on.
 
@@ -465,8 +465,8 @@ versions on the session card, and the disk version in `/service`.
 
 ## Logging in to another account
 
-When one account's limits run out, `/login` — or «🔑 Other account» on the
-session card — switches the machine to another without going to it. The bot
+When one account's limits run out, `/login` — or «🔑 Other account» under the
+session card's «🛠 More…» — switches the machine to another without going to it. The bot
 runs `claude auth login` under a pseudo-terminal and sends the sign-in link it
 prints as a button. The page it opens shows a code (`<code>#<state>`), which
 goes back as an ordinary message: the bot deletes the message, enters the code,
@@ -525,33 +525,41 @@ the previous run's account.
 ## The session card
 
 A button caption is a single line, so the full name and path do not fit there.
-Picking a session from the list therefore opens a card with every known
-attribute first, and only the "▶️ Open" button makes the session active. The
-list headers say as much — "a tap shows the details; whether to open it is
-decided there" — so that tapping never feels irreversible:
+A tap on a row of the list therefore turns it into the session's card — every
+known attribute first — and makes the session active at once:
 
 ```
-▶️ claude-tg-bot-b7e1
+▶️ Active session: Billing audit
+~/dev/billing
+Status: free
+🧠 Opus 5.5 · ◉ high · 🔐 auto · ctx 23%
+👤 Account: someone@example.com
 
-📁 /home/user/dev/claude-tg-bot
-📊 Status: idle
-🧠 Opus 5 (1M context) · ◉ xhigh · 🔐 auto
-📈 Context: 5% (46,864 tokens)
-    5 hours: 27% · resets today 15:10
-    7 days: 24% · resets Fri 22:00
-💵 Session cost: $0.21
-🕘 Created: 23.08 12:09
-🔑 6789ea9b-2bcc-4626-8e9e-97ee33c717dc
+🟢 Text now goes to billing · Billing audit
 
-[▶️ Open]  [⬅️ Back]
+[📜 Where it stopped]
+[✏️ Rename] [🧠 Model] [◉ Effort]
+[🚪 End]
+[🛠 More…] [⬅️ Sessions]
 ```
 
 The controls under an opened session: «🔔 Show the question» (only while a
 question card stands — it posts that card again at the bottom of the chat, for
-when it has scrolled far up), «📜 Where it stopped», ⏸ Esc, 📊 Limits,
-🧹 /clear, 🗜 /compact, 🔁 Restart, 🧠 Model, ◉ Effort, 🔐 Mode, ✏️ Rename,
-🔑 Other account and 🚪 End, plus «📱 To the Claude app» (see
-[The Claude app](#the-claude-app-remote-control)).
+when it has scrolled far up), «📜 Where it stopped», ✏️ Rename, 🧠 Model,
+◉ Effort, 🚪 End and «🛠 More…». A tap on a row of `/sessions` puts
+«🟢 Text now goes to …» into the card itself, under its text.
+
+Everything that cuts a session's work short sits one tap away, under «🛠 More…»
+(the same message, «⬅️ Back» returns): ⏸ Esc (only while it works),
+🔁 Restart, 🧹 /clear, 🗜 /compact, «📱 To the Claude app» (see
+[The Claude app](#the-claude-app-remote-control)), 🔐 Mode and 🔑 Other
+account. Each of the first five asks once more before it acts, and so does
+🚪 End while the session is working (a turn, a question, background tasks);
+an idle session ends at once — its transcript stays in 🕘. A card keeps
+growing chat under it: a new message pushes it up just as the finger comes
+down, and a tap meant for «📜 Where it stopped» landed on «🔁 Restart» twice in
+December 2026. A card printed before this layout asks too — its old buttons
+lead to the same question.
 
 A closed session gets a card of its own — full name, path, time of last
 activity, the first prompt (when the name came from an AI title), transcript
@@ -568,7 +576,7 @@ level and the session cost. Three ways to see them, because each one alone has
 a flaw: showing it constantly is noise, showing it only on request means
 remembering to ask, and thresholds alone never answer "how much right now?".
 
-1. **On request** — `/usage`, or the "📊 Limits" button: context as a percentage
+1. **On request** — `/usage`: context as a percentage
    and as tokens out of the window size, every limit with its reset time, plus
    the model, the effort level and the session cost.
 2. **Automatically at thresholds** — context at 60/75/85/95 %, limits at

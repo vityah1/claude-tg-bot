@@ -209,9 +209,17 @@ is restarted after a schema change.
   untracks it (`_unmark_tapped`) — a stale button read as a new question
   (2026-12-18).
 - 🔴 **A row of /sessions makes its session active at once** (`sp:` →
-  `_activate`, the line saying so posted at the bottom): the old «▶️ Open» step
-  drew its button on the list far up the chat and the next text went to the
-  previous session (2026-11-25). `s:` is the pickers' «⬅️ Back»: card only.
+  `_activate`, its «🟢 Text now goes to …» put into the card the tap draws):
+  the old «▶️ Open» step drew its button on the list far up the chat and the
+  next text went to the previous session (2026-11-25). Never a message of its
+  own under the card: it pushed the card up mid-tap (2026-12-20). `s:` is the
+  pickers' «⬅️ Back»: card only.
+- 🔴 **Nothing that cuts a session's work short sits on its card** (2026-12-20:
+  a new message moved the card, «📜 Where it stopped» hit «🔁 Restart»). Esc,
+  Restart, /clear, /compact and «📱 To the Claude app» live under «🛠 More…»
+  (`more_kb`) and ask first (`_CONFIRMED` → `_confirm_action`, the yes is
+  `<action>.ok`, so old cards' direct buttons ask too); «🚪 End» asks only
+  while `_working`. A new dangerous action joins `_CONFIRMED`.
 - 🔴 **A launch ends on the session's own card** (`_create` → `_launch_card`:
   the picked name, «🟢 Text now goes to …», the previous active session named),
   card and settled picker both registered (2026-10-03).
