@@ -1010,7 +1010,16 @@ on its way):
 
 1. the host lets the session go (`close`; its host row is `closed`, so
    nothing can wake it there);
-2. `claude --resume <id> --remote-control "<label>"` starts in a detached
+2. the folder is made trusted if it is not yet (`remote.ensure_trusted`):
+   a CLI started by hand asks "Trust this folder?" before anything else and
+   waits — the SDK sessions of the host never ask, so a folder used only
+   from the bot has never been asked about, and the parent folder's trust
+   does not count. A throwaway interactive CLI in tmux gets "Yes, I trust
+   this folder" (the pointer is read from the screen) and is killed once
+   `~/.claude.json` records the answer or the question is gone (one run per
+   folder at a time). The bot already runs Claude in that folder with the
+   same rights;
+3. `claude --resume <id> --remote-control "<label>"` starts in a detached
    tmux (the CLI wants a terminal) inside a transient user unit
    `ccbot-rc-<sid8>` (`systemd-run --user`): a child of the bot or host unit
    would die with that unit, this one outlives restarts of both. A session
@@ -1019,17 +1028,22 @@ on its way):
    host does the same on its side: `actor.has_transcript`). Until the CLI is
    up the pane stays after it exits (`remain-on-exit`), so a CLI that quits
    at once is reported with its own last line;
-3. the bot reads what the CLI writes about itself in
+4. the bot reads what the CLI writes about itself in
    `~/.claude/sessions/<pid>.json` — `bridgeSessionId` gives the link
    `https://claude.ai/code/session_…`, `status` idle/busy, `sessionId`
    (new after a /clear in the app). A first-run announcement dialog
-   (`waitingFor: "dialog open"`) is closed with Esc;
-4. the app does not show a resumed conversation's earlier messages, so the
+   (`waitingFor: "dialog open"`) is closed with Esc. The question which of
+   the folder's `.mcp.json` servers to enable (asked before the file is
+   written, like trust) is never answered by the bot — which servers may run
+   is the owner's call: the handoff stops at once naming them
+   (`RcError("mcp_ask")`). Nothing there within a minute is reported with
+   the last lines of the CLI's screen;
+5. the app does not show a resumed conversation's earlier messages, so the
    bot types a prompt asking for a short recap (not for a session never
    written to: nothing to recap) (`transcript.RC_RECAP_PROMPT`,
    opened by the fixed marker `[ccbot:rc-recap]`, which keeps it out of
    captions and «📜 Where it stopped»);
-5. the chat gets the link with «↩️ Back to Telegram» and «🔗 Open in the
+6. the chat gets the link with «↩️ Back to Telegram» and «🔗 Open in the
    app». The state is the `rc` JSON column of `managed`
    (`Managed.handoff` / `in_app`), written before anything runs.
 
@@ -1063,7 +1077,8 @@ in the Claude app». A failed close is tried again on the next tick.
 can start sessions: each is `claude remote-control` in a unit file
 `~/.config/systemd/user/ccbot-app-<dir_key>.service`, enabled so it comes back
 with the machine (lingering is on), `--remote-control-session-name-prefix`
-the folder name. ▶️ Start / ⏹ Stop / 🔄 Restart, «🌿 Each session in its own
+the folder name; the folder is made trusted first, as for a handoff (the
+server has no terminal to ask in and would wait silently). ▶️ Start / ⏹ Stop / 🔄 Restart, «🌿 Each session in its own
 worktree» (`--spawn worktree` vs `same-dir`), 🗑 Remove (disables and deletes
 the unit). The chosen folders are `meta.app_folders`. Sessions started in the
 app are not adopted by the bot: the folder card counts them (the server's

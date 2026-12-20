@@ -20,6 +20,7 @@ Verified on Claude Code 2.1.345 (2026-12-18): the unit survives restarts of
 both bot units, `/exit` typed into the pane ends it, `--resume` keeps the id,
 a first-run announcement dialog shows as `waitingFor: "dialog open"` and Esc
 closes it, and the app does not show the conversation's earlier messages.
+Both kinds need the folder trusted first (`ensure_trusted`).
 """
 
 from __future__ import annotations
@@ -29,6 +30,7 @@ import contextlib
 import json
 import logging
 import os
+import re
 import shlex
 import time
 from dataclasses import dataclass
@@ -47,6 +49,15 @@ _TMUX = "/usr/bin/tmux"
 _READY_TIMEOUT = 60.0
 # How long `/exit` gets before the unit is stopped outright.
 _EXIT_GRACE = 10.0
+# The CLI's folder trust question (`ensure_trusted`) and its yes option.
+_TRUST_ASK = "Trust this folder?"
+_TRUST_YES = "Yes, I trust this folder"
+# The CLI's question about a folder's `.mcp.json` servers: never answered by
+# the bot (which servers may run is the owner's call), only reported.
+_MCP_ASK = "MCP servers may execute code"
+_MCP_ROW = re.compile(r"\[[✔ ]\]\s+(\S+)")
+# How long the throwaway CLI may take to ask it and store the answer.
+_TRUST_TIMEOUT = 30.0
 # Characters of a TUI frame or menu: a pane line with one is not an error text.
 _FRAME = "│╭╮╰╯─❯▐▛▜▝▘█"
 
@@ -123,6 +134,7 @@ async def spawn(cwd: str, session_id: str, label: str, unit: str,
         raise RcError("no_claude")
     if not Path(_TMUX).exists():
         raise RcError("no_tmux")
+    await ensure_trusted(cwd)
     # Left behind by an earlier run that failed: systemd refuses the name.
     await _run("systemctl", "--user", "reset-failed", f"{unit}.service")
     cmd = "exec " + " ".join(shlex.quote(x) for x in (
@@ -185,6 +197,27 @@ async def live(unit: str) -> Live | None:
                 url=url_of(bridge) if bridge else "")
 
 
+def _words(text: str, lines: int = 3) -> str:
+    """The last words of a pane: its text lines, without frames and menus.
+
+    A dialog is box drawing, not words: a screen of nothing else gives "".
+    """
+    kept = [x.strip() for x in text.splitlines()
+            if x.strip() and not x.strip().startswith("Pane is dead")
+            and not any(c in x for c in _FRAME)]
+    return " ".join(kept[-lines:])[-300:]
+
+
+async def _screen(unit: str) -> str | None:
+    """The pane's visible text; None once the pane (or its tmux) is gone."""
+    try:
+        code, text = await _run(_TMUX, "-L", unit, "capture-pane", "-p", "-t", "rc",
+                                timeout=5)
+    except (RcError, OSError):
+        return None
+    return text if code == 0 else None
+
+
 async def _last_words(unit: str) -> str | None:
     """What a CLI that already exited left in its pane; None while it runs."""
     try:
@@ -198,24 +231,123 @@ async def _last_words(unit: str) -> str | None:
                                  "-S", "-", timeout=5)
     except (RcError, OSError):
         return None
-    # A dialog left on screen (the trust question Esc answered by quitting)
-    # is box drawing, not words: those runs give "", and the caller's hint.
-    lines = [x.strip() for x in text.splitlines()
-             if x.strip() and not x.strip().startswith("Pane is dead")
-             and not any(c in x for c in _FRAME)]
-    return " ".join(lines[-3:])[-300:]
+    return _words(text)
 
 
 async def _keys(unit: str, *keys: str) -> None:
     await _run(_TMUX, "-L", unit, "send-keys", "-t", "rc", *keys, timeout=5)
 
 
+# -- folder trust -------------------------------------------------------------
+def _trusted(cwd: str) -> bool:
+    """Whether the CLI recorded the folder's trust question as answered yes."""
+    try:
+        d = json.loads((Path.home() / ".claude.json").read_text())
+    except (OSError, ValueError):
+        return False
+    projects = d.get("projects") or {}
+    for path in dict.fromkeys((cwd, os.path.realpath(cwd))):
+        entry = projects.get(path)
+        if isinstance(entry, dict) and entry.get("hasTrustDialogAccepted") is True:
+            return True
+    return False
+
+
+# One throwaway CLI per folder at a time: two would share its tmux socket.
+_trust_locks: dict[str, asyncio.Lock] = {}
+
+
+async def ensure_trusted(cwd: str) -> None:
+    """Have the CLI trust *cwd*, answering its question once; RcError("untrusted").
+
+    A CLI started by hand (a handoff, a folder server) asks "Trust this
+    folder?" in a folder nobody trusted yet, before it writes its session
+    file, and waits; the SDK sessions the host runs never ask. Unanswered,
+    the handoff read nothing for a minute and said "the app did not connect
+    in time" (2026-12-20, my-assets); a folder server, with no terminal for
+    the question, prints nothing at all. The bot already runs Claude in this
+    folder with the same rights, so a throwaway interactive CLI answers yes —
+    the CLI stores the answer itself — and quits. The parent folder's trust
+    does not count (Claude Code 2.1.353: /home/vik/dev trusted, my-assets
+    still asked).
+    """
+    if await asyncio.to_thread(_trusted, cwd):
+        return
+    lock = _trust_locks.setdefault(cwd, asyncio.Lock())
+    async with lock:
+        if await asyncio.to_thread(_trusted, cwd):
+            return
+        await _answer_trust(cwd)
+
+
+async def _answer_trust(cwd: str) -> None:
+    exe = claude_bin()
+    if not exe:
+        raise RcError("no_claude")
+    if not Path(_TMUX).exists():
+        raise RcError("no_tmux")
+    sock = f"ccbot-trust-{dir_key(cwd)}"
+    await _run(_TMUX, "-L", sock, "kill-server", timeout=5)  # an earlier run's leftover
+    # remain-on-exit: a CLI that quits at once leaves its words (as in spawn).
+    code, out = await _run(_TMUX, "-L", sock, "-f", "/dev/null", "new-session", "-d",
+                           "-s", "rc", "-c", cwd, "-x", "200", "-y", "50",
+                           "exec " + shlex.quote(exe), ";",
+                           "set-option", "-t", "rc", "remain-on-exit", "on")
+    if code != 0:
+        raise RcError("spawn_failed", out[-300:])
+    seen, answered, last, key = "", False, None, "Down"
+    deadline = time.monotonic() + _TRUST_TIMEOUT
+    try:
+        while time.monotonic() < deadline:
+            await asyncio.sleep(1.0)
+            if await asyncio.to_thread(_trusted, cwd):
+                log.info("rc trusted %s", cwd)
+                return
+            words = await _last_words(sock)
+            if words is not None:
+                raise RcError("untrusted", words or _words(seen))
+            screen = await _screen(sock)
+            if screen is None:
+                raise RcError("untrusted", _words(seen))
+            seen = screen
+            if _TRUST_ASK not in screen:
+                if answered:
+                    # Answered and gone, stored under a path not checked
+                    # here: the next screen (MCP servers?) is not ours.
+                    log.info("rc trusted %s (the question is gone)", cwd)
+                    return
+                pid = await _pane_pid(sock)
+                if pid is not None and (_SESSIONS / f"{pid}.json").exists():
+                    log.info("rc %s: the CLI did not ask about trust", cwd)
+                    return
+                continue
+            # One key a tick, then look again: the pointer is read from the
+            # screen, never assumed to start on a given line; a key that did
+            # not move it turns the direction.
+            pointed = next((x for x in screen.splitlines() if "❯" in x), "")
+            if _TRUST_YES in pointed:
+                answered = True
+                await _keys(sock, "Enter")
+                continue
+            if pointed == last:
+                key = "Up" if key == "Down" else "Down"
+            last = pointed
+            await _keys(sock, key)
+        raise RcError("untrusted", _words(seen))
+    finally:
+        with contextlib.suppress(RcError, OSError):
+            await _run(_TMUX, "-L", sock, "kill-server", timeout=5)
+
+
 async def wait_ready(unit: str, timeout: float = _READY_TIMEOUT) -> Live:
-    """Wait for the app link and an idle prompt; RcError("died"/"timeout").
+    """Wait for the app link and an idle prompt; RcError died/mcp_ask/not_ready.
 
     A dialog the CLI opens on its own (a first-run announcement) holds the
-    prompt; Esc closes it. A dialog that Esc answers by quitting (the trust
-    question) ends the CLI, which is reported as "died" with what it printed.
+    prompt; Esc closes it. The trust question comes before the session file
+    and is answered beforehand (`ensure_trusted`). The question which of the
+    folder's `.mcp.json` servers to enable comes before it too and is never
+    answered here: RcError("mcp_ask", the servers) at once. Anything else
+    that holds the CLI is reported with the timeout, words from its screen.
     Once up, the pane goes back to closing with the CLI: the unit's end is
     how the bot learns the session left the app.
     """
@@ -230,7 +362,14 @@ async def wait_ready(unit: str, timeout: float = _READY_TIMEOUT) -> Live:
             await _run("systemctl", "--user", "stop", f"{unit}.service", timeout=30)
             raise RcError("died", words)
         info = await live(unit)
-        if info is not None:
+        if info is None:
+            screen = await _screen(unit) or ""
+            if _MCP_ASK in screen:
+                names = ", ".join(_MCP_ROW.findall(screen))
+                log.warning("rc %s: the CLI asks about the folder's MCP servers: %s",
+                            unit, names)
+                raise RcError("mcp_ask", names)
+        else:
             if info.status == "waiting" and info.waiting_for == "dialog open" \
                     and escapes < 3:
                 escapes += 1
@@ -249,7 +388,9 @@ async def wait_ready(unit: str, timeout: float = _READY_TIMEOUT) -> Live:
                     return info
                 log.warning("rc %s: remain-on-exit not cleared: %s", unit, out[:200])
         await asyncio.sleep(1.0)
-    raise RcError("timeout")
+    # What held it is on its screen (a question nobody answered, an error).
+    screen = await _screen(unit)
+    raise RcError("not_ready", _words(screen or "", 5))
 
 
 async def type_prompt(unit: str, text: str) -> None:
@@ -323,6 +464,7 @@ def _unit_text(cwd: str, worktree: bool) -> str:
 
 async def start_server(cwd: str, worktree: bool) -> float:
     """Write the folder's unit, enable and (re)start it; when the start began."""
+    await ensure_trusted(cwd)
     unit = server_unit(cwd)
     began = time.time()
     _UNITS.mkdir(parents=True, exist_ok=True)

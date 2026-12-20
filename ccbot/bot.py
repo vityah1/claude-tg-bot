@@ -454,6 +454,35 @@ def _in_app_alert(mgd: Managed) -> str:
              ).format(name=mgd.full_label)
 
 
+def _rc_reason(exc: Exception) -> str:
+    """Why a handoff or a folder server did not start, for the chat (plain text)."""
+    code = getattr(exc, "code", "")
+    detail = str(getattr(exc, "detail", ""))[:200]
+    if detail and code == "died":
+        return _("Claude stopped right after the start: {detail}").format(detail=detail)
+    if detail and code == "not_ready":
+        return _("the app did not connect in time; Claude's screen: {detail}").format(
+            detail=detail)
+    if code == "timeout":  # a command of ours hung (systemctl, tmux)
+        return _("a command did not finish in time: {command}").format(
+            command=detail or "?")
+    if code == "mcp_ask":
+        return _("Claude asks which MCP servers of this folder's .mcp.json to "
+                 "enable ({servers}), and the bot does not decide that").format(
+                     servers=detail or "?")
+    if detail and code == "untrusted":
+        return _("Claude did not get to trust the folder; its screen: {detail}").format(
+            detail=detail)
+    return {
+        "not_ready": _("the app did not connect in time"),
+        "untrusted": _("Claude did not get to trust the folder"),
+        "died": _("Claude stopped right after the start (the folder may not be "
+                  "trusted yet, or the login lacks a subscription)"),
+        "no_tmux": _("tmux is not installed"),
+        "no_claude": _("the claude executable was not found"),
+    }.get(code) or str(exc)[:200]
+
+
 def _stale_card(command: str) -> str:
     """Telegram forgets a card after 48 hours; say so instead of failing."""
     return _("This card is too old — send {command} again").format(command=command)
@@ -1939,17 +1968,7 @@ class CCBot:
         one, the transcript would fork. Otherwise the handoff stays recorded
         and «↩️ Back to Telegram» tries again.
         """
-        code = getattr(exc, "code", "")
-        detail = getattr(exc, "detail", "")
-        reason = _("Claude stopped right after the start: {detail}").format(
-            detail=detail[:200]) if code == "died" and detail else None
-        reason = reason or {
-            "timeout": _("the app did not connect in time"),
-            "died": _("Claude stopped right after the start (the folder may not be "
-                      "trusted yet, or the login lacks a subscription)"),
-            "no_tmux": _("tmux is not installed"),
-            "no_claude": _("the claude executable was not found"),
-        }.get(code) or str(exc)[:200]
+        reason = _rc_reason(exc)
         name = html.escape(mgd.full_label)
         chat_id, msg_id = int(hand.get("chat") or self.cfg.owner), hand.get("msg")
         error = ""
@@ -2296,7 +2315,7 @@ class CCBot:
             began = await remote.start_server(cwd, bool(folder.get("worktree")))
             why = await remote.wait_server(cwd, began)
         except (remote.RcError, OSError) as exc:
-            why = str(exc)
+            why = _rc_reason(exc)
         note = (_("✅ Ready: start sessions in this folder from the Claude app.") if why is None
                 else _("⚠️ Not started: <code>{reason}</code>").format(
                     reason=html.escape(why[:300])))
