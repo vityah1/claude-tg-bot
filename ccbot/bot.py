@@ -409,8 +409,8 @@ def _fmt_epoch(epoch: float) -> str:
 
 
 def _sessions_text(managed: list[sess.SessionView],
-                   active: str | None, behind: int = 0,
-                   scheduled: int = 0) -> str:
+                   active: str | None, behind: list[str] | None = None,
+                   disk: str = "", scheduled: int = 0) -> str:
     """The list's caption: a legend for exactly the icons on the screen."""
     if managed:
         waiting = [v for v in managed if v.status == "waiting"]
@@ -429,10 +429,11 @@ def _sessions_text(managed: list[sess.SessionView],
         block += _status_legend(managed, active)
         block += _account_lines(managed)
         if behind:
-            block.append(ngettext(
-                "⬆️ {count} session runs an older Claude Code — /update",
-                "⬆️ {count} sessions run an older Claude Code — /update",
-                behind).format(count=behind))
+            # *behind* holds the version of every row marked ⬆️.
+            old = ", ".join(sorted(set(behind), key=updates.parse))
+            block.append(_("⬆️ — an older Claude Code ({old}), installed is {new}. "
+                           "To update: /update").format(
+                old=html.escape(old), new=html.escape(disk)))
         parts = [head] + (["\n".join(block)] if block else [])
     else:
         parts = [_("📋 <b>Sessions</b>\n\nNo session is running yet — "
@@ -1458,10 +1459,12 @@ class CCBot:
         await account.fill(managed)
         active = self.store.get_active(here.chat.id)
         disk = await updates.installed()
-        behind = sum(1 for m in self.store.all_managed() if self._stale(m, disk))
+        behind = {m.session_id: old for m in self.store.all_managed()
+                  if not m.in_app and (old := self._stale(m, disk))}
         scheduled = sess.scheduled_views(self.store)
-        text = _sessions_text(managed, active, behind, len(scheduled))
-        kb = sessions_kb(managed, active, scheduled)
+        text = _sessions_text(managed, active, list(behind.values()), disk,
+                              len(scheduled))
+        kb = sessions_kb(managed, active, scheduled, set(behind))
         if isinstance(target, CallbackQuery):
             await self._safe_edit(here, text, reply_markup=kb, parse_mode="HTML")
             # It may have been a session's card a moment ago; as the list it

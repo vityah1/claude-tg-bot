@@ -92,13 +92,18 @@ def later_row_text(v: SessionView) -> str:
 
 def sessions_kb(managed: list[SessionView],
                 active: str | None = None,
-                scheduled: list[SessionView] | tuple[SessionView, ...] = ()
+                scheduled: list[SessionView] | tuple[SessionView, ...] = (),
+                outdated: frozenset[str] | set[str] = frozenset(),
                 ) -> InlineKeyboardMarkup:
     kb = InlineKeyboardBuilder()
     for v in managed:
         icon = STATUS_ICON.get(v.status, "•")
         label = _distinct_name(v.name, v.dir_name)
         hint = _("waiting") if v.status == "waiting" else ""
+        # A session a restart would update: in the suffix, so a long name is
+        # cut before the mark is.
+        if v.session_id in outdated:
+            hint = f"{hint} · ⬆️" if hint else "⬆️"
         # 🟢 marks where plain text goes; everything else needs a reply.
         # A tap makes the session active at once (`sp:`): a separate «Open»
         # step drew its button on the list, often far up the chat, and text
