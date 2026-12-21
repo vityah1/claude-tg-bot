@@ -5306,6 +5306,28 @@ class CCBot:
         return await account.email_for(
             mgd.session_id, since=await sess.started_at(mgd.session_id))
 
+    def _build_line(self, mgd, disk: str) -> str:
+        """The card's Claude Code line: the version, and whether a newer one
+        waits for a restart. "" when neither is known."""
+        if self.bridge.state(mgd) == "app":
+            return ""   # another CLI holds it, and no restart from this card
+        behind = self._stale(mgd, disk)
+        if behind:
+            return _("⬆️ <b>Claude Code {old} — {new} is installed</b>\n"
+                     "To switch: «{more}» → «{restart}»").format(
+                old=html.escape(behind), new=html.escape(disk),
+                more=_("🛠 More…"), restart=_("🔁 Restart"))
+        if self.bridge.state(mgd) in ("dormant", "closed"):
+            mine = disk       # nothing runs: it wakes on the build on disk
+        else:
+            mine = updates.running(mgd.session_id)
+        if not mine:
+            return ""
+        if disk and not updates.outdated(mine, disk) and self.bridge.state(mgd) != "offline":
+            return _("📦 Claude Code {version} · ✅ up to date").format(
+                version=html.escape(mine))
+        return _("📦 Claude Code {version}").format(version=html.escape(mine))
+
     async def _session_card(
         self, mgd, note: str = "", chat_id: int | None = None,
     ) -> tuple[str, InlineKeyboardMarkup] | None:
@@ -5341,9 +5363,7 @@ class CCBot:
             bits.append(f"🔐 {_mode_label(mode)}")
         if ctx:
             bits.append(f"ctx {ctx}")
-        behind = self._stale(mgd, await updates.installed())
-        if behind:
-            bits.append(f"⬆️ {behind} → {updates.cached_installed()}")
+        build = self._build_line(mgd, await updates.installed())
         active = self.store.get_active(chat_id or self.cfg.owner) == mgd.session_id
         head = (_("▶️ Active session: <b>{name}</b>") if active
                 else _("▶️ Session: <b>{name}</b>"))
@@ -5353,6 +5373,8 @@ class CCBot:
                     status=sess.status_label(view.status)))
         if bits:
             text += "\n" + " · ".join(bits)
+        if build:
+            text += "\n" + build
         await account.fill([view])
         if view.account:
             text += "\n" + account_line(view.account)

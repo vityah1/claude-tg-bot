@@ -1,0 +1,14 @@
+date = 2026-12-21
+kind = "feature"
+audience = "both"
+social = "no"
+
+[en]
+title = "The Claude Code version on every session card"
+body = "A session's card now shows which Claude Code it runs and whether it is up to date. When a newer one is installed, the card says so and how to switch to it."
+where = "/menu"
+
+[uk]
+title = "Версія Claude Code на картці кожної сесії"
+body = "Картка сесії показує, на якій версії Claude Code вона працює і чи ця версія актуальна. Коли встановлено новішу, картка каже про це і як на неї перейти."
+where = "/menu"

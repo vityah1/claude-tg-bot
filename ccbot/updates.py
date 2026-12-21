@@ -41,6 +41,16 @@ _RELEASE_RE = re.compile(r"^##\s+(\d+(?:\.\d+)+)\s*$")
 
 _installed_at = 0.0
 _installed = ""
+# The file the version was read from: an update swaps it under the same path.
+_installed_from: tuple[str, float] | None = None
+
+
+def _build(exe: str) -> tuple[str, float] | None:
+    try:
+        real = Path(exe).resolve()
+        return str(real), real.stat().st_mtime
+    except OSError:
+        return None
 
 
 def parse(version: str) -> tuple[int, ...]:
@@ -51,11 +61,13 @@ def parse(version: str) -> tuple[int, ...]:
 
 async def installed(force: bool = False) -> str:
     """The version on disk — what the next `claude` start will run."""
-    global _installed, _installed_at
-    if not force and _installed and time.monotonic() - _installed_at < _INSTALLED_TTL:
-        return _installed
+    global _installed, _installed_at, _installed_from
     exe = sess.claude_bin()
     if not exe:
+        return _installed
+    build = _build(exe)
+    if (not force and _installed and build == _installed_from
+            and time.monotonic() - _installed_at < _INSTALLED_TTL):
         return _installed
     try:
         proc = await asyncio.create_subprocess_exec(
@@ -73,6 +85,7 @@ async def installed(force: bool = False) -> str:
     if m.group(0) != _installed:
         log.info("claude on disk: %s (was %s)", m.group(0), _installed or "unknown")
     _installed, _installed_at = m.group(0), time.monotonic()
+    _installed_from = build
     return _installed
 
 
