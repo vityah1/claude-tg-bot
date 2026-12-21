@@ -1672,6 +1672,10 @@ class CCBot:
             if t.asks or t.failed:
                 # Where it stopped: the question, or what it did before the failure.
                 await self._send_recap(chat_id, mgd)
+            elif t.intro:
+                # Registered like the card: a reply to it reaches this session.
+                sent = await msg.answer(html.escape(t.intro), parse_mode="HTML")
+                self.store.remember_message(sent.message_id, mgd.session_id)
 
     def _later_done(self) -> list[str]:
         raw = self.store.meta_get("later_done") or ""

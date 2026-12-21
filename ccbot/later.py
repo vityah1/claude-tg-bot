@@ -59,6 +59,9 @@ class Task:
     finished: float = 0.0
     session_id: str = ""
     kind: str = ""         # ok | ask | limit | auth | timeout | error ('' before 18.12.2026)
+    # What to say when the owner opens the run: set by the program that
+    # registered it (`claude-later register --intro`), plain text.
+    intro: str = ""
 
     @property
     def asks(self) -> bool:
@@ -83,6 +86,7 @@ class Task:
             status=str(d.get("status") or ""), at=_ts(d.get("at")),
             started=_ts(d.get("started")), finished=_ts(d.get("finished")),
             session_id=str(d.get("session_id") or ""), kind=str(d.get("kind") or ""),
+            intro=str(d.get("intro") or ""),
         )
 
 
