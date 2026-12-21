@@ -37,6 +37,7 @@ from . import (
     later,
     logsetup,
     media,
+    models,
     remote,
     rich,
     service,
@@ -191,6 +192,32 @@ class Refused(Exception):
 
 _MODE_LABELS = {"auto": "auto", "manual": "manual", "acceptEdits": "accept edits",
                 "plan": "plan"}
+
+
+def _model_entries(server: dict) -> list[dict]:
+    return [m for m in server.get("models") or [] if isinstance(m, dict)]
+
+
+@dataclass
+class _ModelList:
+    """The models offered to a session, beside the list it read at its start."""
+
+    models: list[dict]
+    own: list[dict]
+    behind: str = ""    # the session's version, when a restart would bring more
+    disk: str = ""
+
+    def resolved(self, value: str) -> str:
+        return next((str(m.get("resolvedModel") or "") for m in self.models
+                     if m.get("value") == value), "")
+
+    def model_id(self, value: str) -> str:
+        """What to ask the session for: an alias its own list resolves to an
+        older release ("opus") is sent as the full id of the offered one."""
+        new = self.resolved(value)
+        old = next((m.get("resolvedModel") for m in self.own
+                    if m.get("value") == value), None)
+        return new if new and new != old else value
 
 
 @dataclass
@@ -2663,6 +2690,24 @@ class CCBot:
         with contextlib.suppress(Exception):
             await note.edit_text(text, parse_mode="HTML")
 
+    async def _model_list(self, mgd) -> _ModelList:
+        """The models to offer *mgd*; HostError when the host is silent.
+
+        The fresh list, not the one the session read at its start — unless the
+        session runs an older Claude Code, which would not know the new ids:
+        then its own list, and the two versions to say so.
+        """
+        server = (await self.bridge.link.call("info", name=mgd.name)).get("server") or {}
+        own = _model_entries(server)
+        fresh = await models.fresh_info(mgd.cwd)
+        if fresh is None:
+            return _ModelList(own, own)
+        mine = str(server.get("claude_code_version") or "")
+        disk = str(fresh.get("claude_code_version") or "")
+        if updates.outdated(mine, disk):
+            return _ModelList(own, own, behind=mine, disk=disk)
+        return _ModelList(_model_entries(fresh) or own, own)
+
     async def _sdk_picker(self, c: CallbackQuery, msg: Message, mgd, kind: str) -> None:
         """Models or effort levels of an SDK session, from Claude Code's own data.
 
@@ -2671,27 +2716,31 @@ class CCBot:
         A pick applies to this session only.
         """
         try:
-            server = (await self.bridge.link.call("info", name=mgd.name)).get("server") or {}
+            listed = await self._model_list(mgd)
         except HostError:
             await c.answer(_picker_failed(), show_alert=True)
             return
-        models = [m for m in server.get("models") or [] if isinstance(m, dict)]
+        offered_models = listed.models
         rt = self.bridge.info(mgd)
         info = rt.info if rt else {}
         current = str(info.get("model") or "")
         if kind == "model":
-            models = latest_models(models)
-            kb = sdk_models_kb(mgd.session_id, models, current)
+            offered_models = latest_models(offered_models)
+            kb = sdk_models_kb(mgd.session_id, offered_models, current)
             title = _("🧠 Model for <b>{name}</b> — this session only").format(
                 name=html.escape(mgd.full_label))
             lines = [title, ""] + [
                 f"<b>{html.escape(str(m.get('displayName') or m.get('value')))}</b> — "
-                f"{html.escape(str(m.get('description') or ''))}" for m in models]
+                f"{html.escape(str(m.get('description') or ''))}" for m in offered_models]
+            if listed.behind:
+                lines += ["", _("⬆️ Newer models show up after a restart: this session "
+                                "runs Claude Code {old}, installed is {new}.").format(
+                    old=html.escape(listed.behind), new=html.escape(listed.disk))]
         else:
             # "claude-opus-5-5[1m]" is the same model as its resolvedModel.
             base = current.partition("[")[0]
-            here = next((m for m in models if m.get("resolvedModel") == base), None) \
-                or (models[0] if models else {})
+            here = next((m for m in offered_models if m.get("resolvedModel") == base), None) \
+                or (offered_models[0] if offered_models else {})
             levels = [str(x) for x in here.get("supportedEffortLevels") or []]
             kb = sdk_effort_kb(mgd.session_id, levels, str(info.get("effort") or ""))
             lines = [_("◉ Reasoning effort for <b>{name}</b> — this session only").format(
@@ -2721,15 +2770,14 @@ class CCBot:
         return str(info.get("model") or ""), str(info.get("effort") or "")
 
     async def _setup_models(self, mgd, setup: _Setup) -> list[dict]:
-        """The newest models, read from the session once; [] if the host is silent."""
+        """The newest models, read once; [] if the host is silent."""
         if not setup.models:
             try:
-                server = (await self.bridge.link.call("info", name=mgd.name)).get("server") or {}
+                listed = await self._model_list(mgd)
             except HostError as exc:
                 log.warning("setup: no model list for %s: %s", mgd.session_id[:8], exc)
                 return []
-            setup.models = latest_models(
-                [m for m in server.get("models") or [] if isinstance(m, dict)])
+            setup.models = latest_models(listed.models)
         return setup.models
 
     @staticmethod
@@ -2867,16 +2915,17 @@ class CCBot:
                 return
             if what == "nsm":
                 try:
-                    await self.bridge.link.call("set_model", name=mgd.name, model=value)
+                    listed = await self._model_list(mgd)
+                    await self.bridge.link.call("set_model", name=mgd.name,
+                                                model=listed.model_id(value))
                 except HostError:
                     await c.answer(_picker_failed(), show_alert=True)
                     return
-                picked = next((m for m in await self._setup_models(mgd, setup)
-                               if m.get("value") == value), None)
+                resolved = listed.resolved(value)
                 rt = self.bridge.info(mgd)
-                if rt is not None and picked and picked.get("resolvedModel"):
-                    rt.info["model"] = picked["resolvedModel"]
-                log.info("setup model -> %s id=%s", value, mgd.session_id[:8])
+                if rt is not None and resolved:
+                    rt.info["model"] = resolved
+                log.info("setup model -> %s id=%s", listed.model_id(value), mgd.session_id[:8])
                 setup.step = "effort"
             else:
                 setup.step = "model"
@@ -2891,9 +2940,12 @@ class CCBot:
 
     async def _sdk_pick(self, c: CallbackQuery, mgd, what: str, value: str) -> None:
         """A model (`smd:`) or an effort level (`sef:`) picked for an SDK session."""
+        listed = None
         try:
             if what == "smd":
-                await self.bridge.link.call("set_model", name=mgd.name, model=value)
+                listed = await self._model_list(mgd)
+                await self.bridge.link.call("set_model", name=mgd.name,
+                                            model=listed.model_id(value))
             else:
                 await self.bridge.link.call("set_effort", name=mgd.name, effort=value)
         except HostError as exc:
@@ -2901,17 +2953,13 @@ class CCBot:
                            if exc.code == "request_open" else _picker_failed(), show_alert=True)
             return
         rt = self.bridge.info(mgd)
-        if rt is not None and what == "smd":
+        resolved = listed.resolved(value) if listed else ""
+        if rt is not None and resolved:
             # The model in force is known from the next reply; until then the
             # card and the effort list follow the pick.
-            with contextlib.suppress(HostError):
-                server = (await self.bridge.link.call("info", name=mgd.name)).get("server") or {}
-                picked = next((m for m in server.get("models") or []
-                               if isinstance(m, dict) and m.get("value") == value), None)
-                if picked and picked.get("resolvedModel"):
-                    rt.info["model"] = picked["resolvedModel"]
-        log.info("sdk %s -> %s id=%s", "model" if what == "smd" else "effort", value,
-                 mgd.session_id[:8])
+            rt.info["model"] = resolved
+        log.info("sdk %s -> %s id=%s", "model" if what == "smd" else "effort",
+                 listed.model_id(value) if listed else value, mgd.session_id[:8])
         await c.answer(_("Model: {value}").format(value=value) if what == "smd"
                        else _("Effort: {value}").format(value=value))
         await self._show_session_card(c, mgd)

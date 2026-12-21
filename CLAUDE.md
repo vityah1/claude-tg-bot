@@ -148,6 +148,12 @@ is restarted after a schema change.
   `_inbox_loop` waits for `_INBOX_QUIET` and every download, `_flush_inbox`
   sends one prompt sorted by `message_id`; `_batch_target` lets the first reply
   win; forwarded items keep their author (`media.build_batch_prompt`).
+- 🔴 **The model list is read from a fresh short-lived CLI** (`models.py`,
+  `_model_list`), never only from the session: a running `claude` keeps the
+  list it read at start, and the catalogue refreshes behind it (2026-12-21: a
+  session restarted that very second offered no 5.6). A session on an older
+  Claude Code keeps its own list plus «show up after a restart»; an alias its
+  list resolves to an older release is sent as the full id.
 - 🔴 **A new session asks for its model and effort first** (2026-12-18,
   `_Setup`, `_ask_setup`): `_create` (not a resume, not claude-later)
   posts 🧠 → ◉ (`nsm:`/`nse:`/`nsb:`/`nsk:` «▶️ Keep …»); until then

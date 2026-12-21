@@ -128,9 +128,12 @@ The session card shows the current values and offers buttons to change them.
 `/menu` opens that card for the session you are talking to — the buttons below
 used to be reachable only by walking through `/sessions` and tapping a row:
 
-* **🧠 Model** and **◉ Effort** list what the session's own
-  `get_server_info()` reports — the models with their descriptions, and the
-  effort levels the current model supports. Nothing is listed in the bot: a
+* **🧠 Model** and **◉ Effort** list what Claude Code's `get_server_info()`
+  reports — the models with their descriptions, and the effort levels the
+  current model supports. It is read from a fresh short-lived CLI (no prompt,
+  no tokens), not from the session, which keeps the list it started with; a
+  session on an older Claude Code shows its own list and says a restart brings
+  more. Nothing is listed in the bot: a
   table in the source went stale the day Fable 5.1 shipped. A pick applies to
   this session only, and the host keeps it across a wake-up and a restart.
   Only the newest release of each family is offered (Claude Code names it

@@ -12,8 +12,8 @@ from .i18n import _, language_name, offered
 from .sessions import DirStat, SessionView, dir_key
 from .status_feed import TZ
 
-# Models and effort levels are NOT listed here. They come from the session's
-# own `get_server_info()` (`CCBot._sdk_picker`, `CCBot._setup_text`), and
+# Models and effort levels are NOT listed here. They come from Claude Code's
+# `get_server_info()` (`CCBot._model_list`, `models.py`), and
 # only the newest of each family (`latest_models`), because a table in the source
 # is a table that goes stale.
 # The permission modes, in the order the picker offers them.
