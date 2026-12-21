@@ -1,0 +1,53 @@
+# claude-tg-bot — machine-readable SEO facts for the owner's periodic SEO review tool.
+# Human part: brief.md next to this file. Nothing here is read by the bot, the page build or the deploy.
+origin = "https://vhworx.com"
+mount = "/claude-tg-bot"
+# The page lives at /claude-tg-bot (English) and /<lang>/claude-tg-bot (53 more languages, see
+# site_build/langs.json), so the language prefix comes BEFORE the mount: the include regex catches them all.
+page_include_regex = "^https://vhworx\\.com/(?:[a-z]{2}/)?claude-tg-bot(?:/|$)"
+gsc_property = "sc-domain:vhworx.com"
+bing_site = "https://vhworx.com/"
+sitemap = "https://vhworx.com/sitemap-claude-tg-bot.xml"
+brand_terms = ["claude-tg-bot", "claude tg bot", "claudetgbot", "vhworx"]
+key_pages = [
+  "/claude-tg-bot", "/uk/claude-tg-bot", "/de/claude-tg-bot", "/es/claude-tg-bot",
+  "/pt/claude-tg-bot", "/ru/claude-tg-bot", "/claude-tg-bot/whats-new",
+]
+
+[[markets]]
+lang = "en"
+country = "US"
+gsc_country = "usa"
+bing = "en-US"
+seeds = ["claude code telegram", "claude code telegram bot", "claude code from phone", "claude code remote control",
+         "claude code mobile", "control claude code from phone"]
+
+[[markets]]
+lang = "de"
+country = "DE"
+gsc_country = "deu"
+seeds = ["claude code handy", "claude code vom handy steuern", "claude code telegram"]
+
+[[markets]]
+lang = "es"
+country = "ES"
+gsc_country = "esp"
+seeds = ["claude code desde movil", "controlar claude code desde movil", "claude code telegram"]
+
+[[markets]]
+lang = "pt"
+country = "BR"
+gsc_country = "bra"
+seeds = ["claude code pelo celular", "claude code celular", "claude code telegram"]
+
+[[markets]]
+lang = "ru"
+country = "KZ"
+gsc_country = "kaz"
+seeds = ["claude code телеграм", "управление claude code с телефона", "claude code с телефона"]
+
+[[markets]]
+lang = "uk"
+country = "UA"
+gsc_country = "ukr"
+seeds = ["claude code телеграм", "claude code телеграм бот"]
