@@ -13,9 +13,15 @@
 set -uo pipefail
 cd "$(dirname "$0")/.." || exit 1
 
-PY=.venv/bin/python
-RUFF=.venv/bin/ruff
-PYRIGHT=.venv/bin/basedpyright
+# A git worktree has no .venv of its own: use the main checkout's.
+VENV=.venv
+if [ ! -x "$VENV/bin/python" ]; then
+    main=$(dirname "$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null)")
+    [ -x "$main/.venv/bin/python" ] && VENV="$main/.venv"
+fi
+PY=$VENV/bin/python
+RUFF=$VENV/bin/ruff
+PYRIGHT=$VENV/bin/basedpyright
 
 if [ ! -x "$PY" ]; then
     echo "❌ no .venv — create one: uv venv && uv pip install -r requirements.txt -r requirements-dev.txt"
@@ -37,7 +43,7 @@ echo "── ruff"
 "$RUFF" check . || fail=1
 
 echo "── basedpyright"
-"$PYRIGHT" --outputjson >/tmp/ccbot-pyright.json 2>/dev/null
+"$PYRIGHT" --pythonpath "$PY" --outputjson >/tmp/ccbot-pyright.json 2>/dev/null
 "$PY" - <<'INNER' || fail=1
 import json, sys
 with open("/tmp/ccbot-pyright.json") as fh:
@@ -72,9 +78,15 @@ for po in locales/*/LC_MESSAGES/bot.po; do
     if [ ! -f "$mo" ]; then
         echo "$name: bot.mo is missing — run: .venv/bin/pybabel compile -d locales -D bot"
         fail=1
-    elif [ "$po" -nt "$mo" ]; then
-        echo "$name: bot.po is newer than bot.mo — run: .venv/bin/pybabel compile -d locales -D bot"
-        fail=1
+    else
+        # by content, not by file time: a fresh clone or worktree writes files in any order
+        fresh=$(mktemp)
+        "$VENV/bin/pybabel" compile -i "$po" -o "$fresh" -D bot >/dev/null 2>&1
+        if ! cmp -s "$fresh" "$mo"; then
+            echo "$name: bot.mo is not compiled from the current bot.po — run: .venv/bin/pybabel compile -d locales -D bot"
+            fail=1
+        fi
+        rm -f "$fresh"
     fi
     if grep -q '^#, fuzzy' "$po"; then
         echo "$name: fuzzy entries left in bot.po — review and drop the flag"
