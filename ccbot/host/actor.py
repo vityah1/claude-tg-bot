@@ -41,9 +41,9 @@ from claude_agent_sdk import (
     ToolUseBlock,
     UserMessage,
 )
-from claude_agent_sdk.types import SystemPromptPreset
 
-from .protocol import SYNTHETIC_MODEL
+from . import task_state
+from .protocol import SYNTHETIC_MODEL, TASK_TOOL, is_local_command
 
 if TYPE_CHECKING:
     from .server import Host
@@ -114,7 +114,6 @@ def _suggestion(s: PermissionUpdate) -> dict[str, Any]:
         return {"type": getattr(s, "type", "?")}
 
 
-CLAUDE_CODE_PROMPT: SystemPromptPreset = {"type": "preset", "preset": "claude_code"}
 # The SDK drops the connection to `claude` when one JSON line passes 1 MB: a
 # tool result or an image in a resumed transcript is enough (2026-11-27: a
 # launch refused with CLIJSONDecodeError; 2026-11-26 a session's reader died).
@@ -241,6 +240,8 @@ class SessionActor:
         self.last_event = time.monotonic()
         self._end_reason = ""
         self.effort: str | None = None
+        # Whether the model has spoken in the turn under way (`_set_task`).
+        self.turn_spoke = False
 
     # -- lifecycle -----------------------------------------------------
     async def start(self, resume: bool, model: str | None = None,
@@ -272,10 +273,9 @@ class SessionActor:
             # it, and it is the key the bot finds a session by. The replay
             # echoes each prompt back at the moment a turn takes it in.
             extra_args={"name": self.name, "replay-user-messages": None},
-            # Claude Code's own system prompt, as the terminal has it. Left
-            # unset, the SDK passes `--system-prompt ""`: every SDK session ran
-            # without it from the move on 2026-11-24 (found the same evening).
-            system_prompt=CLAUDE_CODE_PROMPT,
+            system_prompt=task_state.SYSTEM_PROMPT,
+            mcp_servers=task_state.servers(),
+            allowed_tools=[TASK_TOOL],
             max_buffer_size=MAX_MESSAGE_BYTES,
             model=model,
             effort=self.effort,  # pyright: ignore[reportArgumentType]
@@ -417,6 +417,8 @@ class SessionActor:
         self.prompts.append(prompt)
         self._persist()
         self._update_state()
+        if not is_local_command(text):
+            self._set_task(None)        # new work: "done" is no longer true
         try:
             await self.call(lambda c: c.query(_one(prompt.uuid, text)))
         except Exception:
@@ -437,6 +439,9 @@ class SessionActor:
         if prompt is None or prompt.taken:
             return
         prompt.taken = True
+        if not is_local_command(prompt.text):
+            # Said before the running turn took this in: it was not about it.
+            self._set_task(None)
         self._persist()
         self.host.emit(self.name, "prompt_taken", {"uuid": prompt.uuid}, journal=False)
 
@@ -506,6 +511,7 @@ class SessionActor:
         old, self.sid, self.reset_pending = self.sid, sid, False
         log.info("[%s] session id %s -> %s", self.name, old[:8], sid[:8])
         self.host.store.set_session(self.name, sid=sid)
+        self._set_task(None)
         self.host.emit(self.name, "session_reset", {"old_sid": old, "new_sid": sid})
 
     def _handle(self, msg: Any) -> None:
@@ -549,6 +555,11 @@ class SessionActor:
                 return                  # a subagent's own words stay with it
             if msg.model and msg.model != SYNTHETIC_MODEL:
                 self.info["model"] = msg.model
+                if not self.turn_spoke:
+                    # A turn of any origin (a background task's notice too)
+                    # is work: what the previous one said has to be said again.
+                    self.turn_spoke = True
+                    self._set_task(None)
             for block in msg.content:
                 if isinstance(block, TextBlock) and block.text.strip():
                     self.host.emit(self.name, "text", {"text": _cut(block.text, _TEXT_LIMIT)})
@@ -557,6 +568,9 @@ class SessionActor:
                     # text is the short progress note meant for the user.
                     self.host.emit(self.name, "text", {"text": _cut(block.thinking, _TEXT_LIMIT),
                                                       "thinking": True})
+                elif isinstance(block, ToolUseBlock) and block.name == TASK_TOOL:
+                    if task := task_state.parse(block.input):
+                        self._set_task(task)
                 elif isinstance(block, ToolUseBlock):
                     self.host.emit(self.name, "tool", {"id": block.id, "name": block.name,
                                                       "input": _cut(block.input, 2000)})
@@ -568,6 +582,10 @@ class SessionActor:
         if isinstance(msg, ResultMessage):
             self._follow_sid(msg.session_id, strong=True)
             self._close_prompts(msg)
+            self.turn_spoke = False
+            if msg.is_error or msg.terminal_reason in ("aborted_streaming", "aborted_tools"):
+                self._set_task(None)        # cut off: whatever it said is not so
+            self.info["turn_at"] = time.time()
             self.host.store.set_session(
                 self.name, inflight=encode_inflight(self.prompts), info=self.info)
             if msg.total_cost_usd is not None:
@@ -583,7 +601,7 @@ class SessionActor:
                 "api_error_status": msg.api_error_status, "errors": msg.errors,
                 "cost": msg.total_cost_usd, "duration_ms": msg.duration_ms,
                 "denials": len(msg.permission_denials or []), "context_window": window,
-                "queued": len(self.prompts),
+                "queued": len(self.prompts), "at": self.info["turn_at"],
                 "limit_code": self.limit_code if limited else "",
                 "limit_resets_at": self.limit_resets_at if limited else 0,
                 "limit_type": self.limit_type if limited else ""})
@@ -607,6 +625,21 @@ class SessionActor:
             self.host.emit(self.name, "metrics", {"limits": self.limits,
                                                  "status": msg.rate_limit_info.status},
                            journal=False)
+
+    def _set_task(self, task: dict[str, str] | None) -> None:
+        """Where the session's task stands, as the agent said it; None: unknown.
+
+        A mark lives from the call to the next work: a new message, the first
+        words of any later turn, an error or an interrupt take it off. A local
+        command (/context), in which the model never speaks, leaves it.
+        """
+        if task is None:
+            if self.info.pop("task", None) is None:
+                return
+        else:
+            self.info["task"] = {**task, "at": time.time()}
+        self.host.store.set_session(self.name, info=self.info)
+        self.host.emit(self.name, "task", {"task": self.info.get("task")})
 
     def _save_background(self, tasks: list[dict[str, Any]]) -> None:
         """Keep the running background tasks on disk before telling anyone:

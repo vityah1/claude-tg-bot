@@ -34,12 +34,12 @@ from aiogram.types import CallbackQuery, InlineKeyboardButton, InlineKeyboardMar
 from aiogram.utils.keyboard import InlineKeyboardBuilder
 
 from . import account, rich
-from .host.protocol import SYNTHETIC_MODEL
+from .host.protocol import SYNTHETIC_MODEL, is_local_command
 from .hostlink import HostError, HostLink
 from .i18n import _, ngettext
 from .i18n import use as use_locale
 from .keyboards import done_kb, menu_kb, model_kb
-from .sessions import clean_prompt
+from .sessions import TaskMark, clean_prompt
 from .state import Managed, Store
 from .status_feed import Limit, Usage
 from .transcript import _summarise_tool
@@ -276,7 +276,12 @@ class SdkBridge:
         self._drop_resume(mgd.name)     # somebody is driving it again
         if self.bg_due.pop(mgd.name, None) is not None:
             self._save_bg()
-        self._rt(mgd.name).work_since = self._rt(mgd.name).work_since or time.time()
+        rt = self._rt(mgd.name)
+        rt.work_since = rt.work_since or time.time()
+        if not is_local_command(text):
+            # At once: waking a resting session takes seconds, and until the
+            # host says so it would still read as finished (and be ended).
+            rt.info.pop("task", None)
         return await self.link.call("send", timeout=150, name=mgd.name, text=text,
                                     guard=guard) or {}
 
@@ -368,6 +373,23 @@ class SdkBridge:
         if self.question_open(mgd):
             return "waiting"
         return rt.state if rt else "dormant"
+
+    def task(self, mgd: Managed) -> TaskMark:
+        """What the session list says of a session that is not working.
+
+        "done" is the agent's word (`host/task_state.py`) checked against what
+        the bot sees: nothing running, asked or left in the background.
+        """
+        rt = self.rt.get(mgd.name)
+        if rt is None or self.state(mgd) not in ("idle", "dormant"):
+            return TaskMark()
+        quiet = float(rt.info.get("turn_at") or 0.0)
+        said = rt.info.get("task") or {}
+        state, note = str(said.get("state") or ""), str(said.get("note") or "")
+        if rt.info.get("background"):
+            # Its own background work goes on: never "done".
+            return TaskMark("waiting", note if state == "waiting" else "", quiet)
+        return TaskMark(state, note, quiet)
 
     def info(self, mgd: Managed) -> _Rt | None:
         return self.rt.get(mgd.name)
@@ -668,6 +690,10 @@ class SdkBridge:
             if rt.state in ("idle", "dormant", "closed"):
                 rt.work_since = 0.0
         elif ev == "session_up":
+            # A new process: the old one's background tasks died with it, and
+            # what it knows of the task it says here.
+            rt.info.pop("background", None)
+            rt.info.pop("task", None)
             rt.info.update(d.get("info") or {})
             rt.state = "idle"
         elif ev == "request_open":
@@ -700,6 +726,10 @@ class SdkBridge:
                 await self._check_usage(name, rt)
         elif ev == "background":
             rt.info["background"] = d.get("tasks") or []
+        elif ev == "task":
+            rt.info["task"] = d.get("task")
+            if d.get("task"):
+                self.probe_passed(name)     # a tool call, like any other
         elif ev == "mode":
             rt.info["mode"] = d.get("mode") or rt.info.get("mode")
         elif ev == "effort":
@@ -786,6 +816,7 @@ class SdkBridge:
             # A local command (/cost, /context, /usage…) answers here only.
             self._buffer(rt, result, seq)
         rt.turn_texts = 0
+        rt.info["turn_at"] = d.get("at") or time.time()
         if not d.get("queued"):
             rt.state = "idle"
             rt.work_since = 0.0
@@ -1081,6 +1112,7 @@ class SdkBridge:
             return
         await self._flush(name)
         rt.state = "dormant"
+        rt.info.pop("background", None)     # died with the process
         prompts = d.get("prompts") or []
         lines = [_("⚠️ <b>{name}</b>: the Claude process has ended.").format(
             name=html.escape(mgd.full_label)),

@@ -231,6 +231,14 @@ is restarted after a schema change.
   (`more_kb`) and ask first (`_CONFIRMED` → `_confirm_action`, the yes is
   `<action>.ok`, so old cards' direct buttons ask too); «🚪 End» asks only
   while `_working`. A new dangerous action joins `_CONFIRMED`.
+- 🔴 **🏁 is the agent's word, never a guess** (2026-12-21, README "Finished
+  sessions"): a quiet session may be waiting for a deploy or another session,
+  so no timer and no Stop hook may set it. The host gives each session the
+  `task_state` tool (`host/task_state.py`), read off the session's own
+  messages; `actor._set_task` drops the mark on any new work (a message, a
+  later turn's first words, an interrupt),
+  `bridge.task` never says done over background tasks. `cmd_side` passes the
+  same prompt and tool, or the /btw fork misses the session's cache.
 - 🔴 **A launch ends on the session's own card** (`_create` → `_launch_card`:
   the picked name, «🟢 Text now goes to …», the previous active session named),
   card and settled picker both registered (2026-10-03).

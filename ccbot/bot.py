@@ -85,6 +85,7 @@ from .keyboards import (
     confirm_kb,
     dirs_kb,
     done_kb,
+    finish_kb,
     has_ask,
     held_kb,
     held_wait_kb,
@@ -174,6 +175,9 @@ _ASK_MARKS = "ask_buttons"
 _ASK_MARKS_CAP = 8
 # Taps that leave the card under them as it was: it stays on the list above.
 _CARD_KEEPING = frozenset({"ask", "recap", "screen", "usage"})
+# How many finished sessions one «🧹 End the finished» question lists: with the
+# longest notes the text still fits a Telegram message.
+_FINISH_MAX = 12
 # Session actions that ask first (`CCBot._confirm_action`) — and «🚪 End» when
 # the session is working: each cuts its work short or hands it away.
 _CONFIRMED = frozenset({"esc", "restart", "clear", "compact", "app"})
@@ -259,7 +263,9 @@ def help_text() -> str:
     return _("""🤖 <b>Claude Code session dispatcher</b>
 
 <b>Sessions</b>
-/sessions — the session list, cards and controls
+/sessions — the session list, cards and controls. 🏁 marks a
+   session that finished its task, ⏳ one that waits for something;
+   «🧹 End the finished» closes all the 🏁 ones after asking.
 /menu — the controls of one session, without the list in the
    way: 🧠 model, ◉ effort, 🔐 permission mode, 🔁 restart,
    ✏️ rename, 🚪 end. Without a reply it is the active session;
@@ -343,7 +349,7 @@ When Claude asks a question, buttons with the options arrive.""")
 
 # The order the states are explained in: from the ones that want something
 # from you down to the ones that are merely busy or free.
-_LEGEND_ORDER = ("waiting", "busy", "idle", "starting")
+_LEGEND_ORDER = ("waiting", "done", "parked", "busy", "idle", "starting")
 
 
 def _mode_label(mode: str) -> str:
@@ -356,9 +362,11 @@ def _status_legend(views: list[sess.SessionView],
     """One line per icon actually present in the list, and nothing more.
 
     The active session wears 🟢 instead of its own status icon, so it is not
-    what puts a state into the legend.
+    what puts a state into the legend — unless its row names it at the end
+    (`keyboards._row_hint`).
     """
-    seen = {v.status for v in views if v.session_id != active}
+    seen = {v.mark for v in views
+            if v.session_id != active or v.mark in ("done", "parked")}
     return [f"{STATUS_ICON[s]} {sess.status_label(s)}"
             for s in _LEGEND_ORDER if s in seen and s in STATUS_ICON]
 
@@ -853,6 +861,10 @@ class CCBot:
         # /login: `claude auth login` under a pty.
         self.auth = AuthLogin()
         sess.sdk_state = self.bridge.state
+        sess.sdk_task = self.bridge.task
+        # «🧹 End the finished»: message id -> the sessions its question
+        # lists, each with the end of the turn the question described.
+        self.finishing: dict[int, dict[str, float]] = {}
         status_feed.sdk_usage = self.bridge.usage_for
         # chat_id -> ("dir",) | ("rename", session_id) | ("adddir",)
         #          | ("hfind",) | ("sdktext", rid8, act, session_id)
@@ -4690,6 +4702,14 @@ class CCBot:
             await self._show_sessions(c)
             return
 
+        if data == "fin":
+            await self._ask_finish(c, msg)
+            return
+
+        if data == "fin:ok":
+            await self._finish(c, msg)
+            return
+
         if data == "menufix":
             await self._publish_menu(reset_button=True)
             await c.answer(_("Menu button sent again. Still not there — close "
@@ -5373,7 +5393,9 @@ class CCBot:
         text = (head.format(name=html.escape(view.name)) + note
                 + f"\n<code>{view.short_cwd}</code>\n"
                 + _("Status: {status}").format(
-                    status=sess.status_label(view.status)))
+                    status=sess.status_label(view.mark)))
+        if view.task_note:
+            text += f"\n{STATUS_ICON[view.mark]} {html.escape(view.task_note)}"
         if bits:
             text += "\n" + " · ".join(bits)
         if build:
@@ -5622,6 +5644,91 @@ class CCBot:
             await self._say_ended(c, name)
         else:
             await c.answer(_stale_card("/sessions"), show_alert=True)
+
+    async def _ask_finish(self, c: CallbackQuery, msg: Message) -> None:
+        """«🧹 End the finished»: which sessions, what each one did, and a yes."""
+        views = [v for v in await sess.managed_views(self.store) if v.mark == "done"]
+        if not views:
+            await c.answer(_("No finished sessions right now"), show_alert=True)
+            await self._show_sessions(c)
+            return
+        await c.answer()
+        blocks = []
+        shown = views[:_FINISH_MAX]
+        for v in shown:
+            line = f"🏁 <b>{html.escape(v.dir_name)} · {html.escape(v.name)}</b>"
+            if v.task_note:
+                line += f"\n{html.escape(v.task_note)}"
+            blocks.append(line)
+        text = "\n\n".join([
+            ngettext("<b>🧹 End {count} finished session?</b>",
+                     "<b>🧹 End {count} finished sessions?</b>",
+                     len(shown)).format(count=len(shown)),
+            *blocks,
+            _("The conversations stay — they can be brought back from 🕘 "
+              "in the list.")])
+        self.finishing[msg.message_id] = {v.session_id: v.quiet_since for v in shown}
+        await self._safe_edit(msg, text, parse_mode="HTML", reply_markup=finish_kb())
+        self.store.forget_message(msg.message_id)
+
+    async def _finish(self, c: CallbackQuery, msg: Message) -> None:
+        """End the sessions the question listed — each only if still finished."""
+        ids = self.finishing.get(msg.message_id)
+        if ids == {}:
+            await c.answer(_("Ending it…"))     # a second tap while it runs
+            return
+        if ids is None:
+            # The bot restarted under the question: ask again, from what is true now.
+            await self._ask_finish(c, msg)
+            return
+        self.finishing[msg.message_id] = {}
+        try:
+            await c.answer(_("Ending it…"))
+            ended, kept, failed = await self._end_finished(ids)
+            await self._show_sessions(c)
+        finally:
+            self.finishing.pop(msg.message_id, None)
+        parts = []
+        for head, names in (
+                (_("<b>🧹 Ended: {count}</b>"), ended),
+                (_("<b>⏭ Got new work, not ended: {count}</b>"), kept),
+                (_("<b>❌ Not ended, the session host is not answering: {count}</b>"), failed)):
+            if names:
+                parts.append(head.format(count=len(names)) + "\n\n"
+                             + "\n".join(f"• {html.escape(n)}" for n in names))
+        if parts:
+            await self.bot.send_message(msg.chat.id, "\n\n".join(parts), parse_mode="HTML")
+
+    async def _end_finished(self, ids: dict[str, float]
+                            ) -> tuple[list[str], list[str], list[str]]:
+        """End these sessions if still finished; the names ended, kept, failed."""
+        ended, kept, failed = [], [], []
+        for sid, described in ids.items():
+            mgd = self.store.get(self.store.follow(sid))
+            if mgd is None:
+                continue        # ended from elsewhere meanwhile
+            name = mgd.full_label
+            task = self.bridge.task(mgd)
+            if self.bridge.state(mgd) == "offline":
+                failed.append(name)
+            elif (task.state != "done" or task.quiet_since != described
+                    or mgd.session_id in self._expecting()):
+                kept.append(name)       # not what the question described any more
+            else:
+                (ended if await self._close(mgd.session_id) else failed).append(name)
+        log.info("finished sessions: %d ended, %d kept, %d failed",
+                 len(ended), len(kept), len(failed))
+        return ended, kept, failed
+
+    def _expecting(self) -> set[str]:
+        """Sessions a message of the user's is still on its way to."""
+        sids = {r.session_id for r in self.outgoing.values()} | set(self.held)
+        for chat_id, box in self.inbox.items():
+            for item in box.items.values():
+                reply = item.message.reply_to_message
+                sid = self.store.session_of_message(reply.message_id) if reply else None
+                sids.add(sid or self.store.get_active(chat_id) or "")
+        return {self.store.follow(s) for s in sids if s}
 
     async def _say_ended(self, c: CallbackQuery, name: str) -> None:
         await self.bot.send_message(

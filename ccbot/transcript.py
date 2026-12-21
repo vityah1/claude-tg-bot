@@ -14,6 +14,8 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
 
+from .host.protocol import TASK_TOOL
+
 PROJECTS_DIR = Path.home() / ".claude" / "projects"
 
 # Tool calls are summarised, not dumped: the phone only needs to know what ran.
@@ -144,7 +146,7 @@ def parse_line(raw: str) -> list[Event]:
             txt = (block.get("thinking") or "").strip()
             if txt:
                 events.append(Event("text", txt))
-        elif btype == "tool_use":
+        elif btype == "tool_use" and block.get("name") != TASK_TOOL:
             events.append(Event("tool", _summarise_tool(block)))
     return events
 

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import time
 from datetime import datetime
 from pathlib import Path
 
@@ -34,6 +35,8 @@ STATUS_ICON = {
     "idle": "☑️",
     "waiting": "⏸",
     "starting": "🔄",
+    "done": "🏁",
+    "parked": "⏳",
     "closed": "🕘",
     "app": "📱",
 }
@@ -78,16 +81,42 @@ def _named(v: SessionView) -> str:
 LATER_ICON = {"running": "⚡", "done": "✅", "ask": "❓", "failed": "🔴"}
 
 
+def _clock(at: float) -> str:
+    """When, in the bot's clock (`TZ`): the time, with the date if not today."""
+    if not at:
+        return ""
+    dt = datetime.fromtimestamp(at, TZ)
+    today = datetime.now(TZ).date()
+    return dt.strftime("%H:%M" if dt.date() == today else "%d.%m %H:%M")
+
+
 def later_row_text(v: SessionView) -> str:
     """`⏰ finman · <title> · ✅ 10:52` — the time it finished (started, if
     running); a day other than today adds the date (`✅ 17.12 10:52`)."""
-    when = ""
-    if v.mtime:
-        dt = datetime.fromtimestamp(v.mtime, TZ)
-        today = datetime.now(TZ).date()
-        when = dt.strftime("%H:%M" if dt.date() == today else "%d.%m %H:%M")
     return _fit(f"⏰ {v.dir_name} · {v.name}",
-                f"{LATER_ICON.get(v.status, '•')} {when}".strip())
+                f"{LATER_ICON.get(v.status, '•')} {_clock(v.mtime)}".strip())
+
+
+def _row_hint(v: SessionView, active: bool) -> str:
+    """The end of a session's row: what it waits for, since when it is quiet.
+
+    The active session wears 🟢 instead of its own icon, so what its agent
+    said of the task goes here.
+    """
+    if v.status == "waiting":
+        return _("waiting")
+    icon = f"{STATUS_ICON[v.mark]} " if active and v.mark in ("done", "parked") else ""
+    if v.mark == "done":
+        return (icon + _clock(v.quiet_since)).strip()
+    if v.mark == "parked":
+        return icon + _("waiting")
+    if v.status == "idle" and v.quiet_since:
+        hours = int((time.time() - v.quiet_since) // 3600)
+        if hours >= 48:
+            return _("quiet {days} d").format(days=hours // 24)
+        if hours >= 1:
+            return _("quiet {hours} h").format(hours=hours)
+    return ""
 
 
 def sessions_kb(managed: list[SessionView],
@@ -97,9 +126,9 @@ def sessions_kb(managed: list[SessionView],
                 ) -> InlineKeyboardMarkup:
     kb = InlineKeyboardBuilder()
     for v in managed:
-        icon = STATUS_ICON.get(v.status, "•")
+        icon = STATUS_ICON.get(v.mark, "•")
         label = _distinct_name(v.name, v.dir_name)
-        hint = _("waiting") if v.status == "waiting" else ""
+        hint = _row_hint(v, v.session_id == active)
         # A session a restart would update: in the suffix, so a long name is
         # cut before the mark is.
         if v.session_id in outdated:
@@ -113,6 +142,12 @@ def sessions_kb(managed: list[SessionView],
             text=_fit(f"{mark} {v.dir_name} · {label}", hint),
             callback_data=f"sp:{sid8(v.session_id)}",
         ))
+    finished = sum(v.mark == "done" for v in managed)
+    if finished:
+        # Shows what would end and asks (`CCBot._ask_finish`).
+        kb.row(InlineKeyboardButton(
+            text=_("🧹 End the finished ({count})").format(count=finished),
+            callback_data="fin"))
     # claude-later runs (`later.py`): a tap opens the run's own session.
     for v in scheduled:
         kb.row(InlineKeyboardButton(text=later_row_text(v),
@@ -128,6 +163,14 @@ def sessions_kb(managed: list[SessionView],
         InlineKeyboardButton(text=_("🔧 Restore the menu"), callback_data="menufix"),
     )
     kb.row(InlineKeyboardButton(text=_("📱 Claude app"), callback_data="ap:ls"))
+    return kb.as_markup()
+
+
+def finish_kb() -> InlineKeyboardMarkup:
+    """Yes for ending every finished session listed above it, or the list."""
+    kb = InlineKeyboardBuilder()
+    kb.row(InlineKeyboardButton(text=_("🧹 Yes, end them"), callback_data="fin:ok"))
+    kb.row(InlineKeyboardButton(text=_("⬅️ Back"), callback_data="ls"))
     return kb.as_markup()
 
 

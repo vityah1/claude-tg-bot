@@ -29,9 +29,8 @@ from claude_agent_sdk import (
     TextBlock,
 )
 
-from . import protocol
+from . import protocol, task_state
 from .actor import (
-    CLAUDE_CODE_PROMPT,
     MAX_MESSAGE_BYTES,
     SessionActor,
     StartError,
@@ -205,6 +204,9 @@ class Host:
         chosen = (row.info if row else {}).get("chosen") or {}
         actor = SessionActor(self, name, sid, cwd)
         actor.info["chosen"] = chosen
+        if row is not None and row.state != "closed" and row.sid == sid:
+            # The same conversation on a new process: what it said last holds.
+            actor.info.update({k: row.info[k] for k in ("task", "turn_at") if k in row.info})
         self.actors[name] = actor
         self.store.upsert_session(name, sid, cwd, "live")
         try:
@@ -352,7 +354,8 @@ class Host:
             "default", "acceptEdits", "plan", "auto", "bypassPermissions", "dontAsk") else None
         opts = ClaudeAgentOptions(
             cwd=row.cwd, cli_path=claude_bin(), resume=sid, fork_session=True,
-            system_prompt=CLAUDE_CODE_PROMPT, max_buffer_size=MAX_MESSAGE_BYTES,
+            system_prompt=task_state.SYSTEM_PROMPT, mcp_servers=task_state.servers(),
+            max_buffer_size=MAX_MESSAGE_BYTES,
             model=model, permission_mode=mode,  # pyright: ignore[reportArgumentType]
             hooks={"PreToolUse": [HookMatcher(matcher=None, hooks=[deny_hook])]},  # pyright: ignore[reportArgumentType]
             can_use_tool=no_tools)

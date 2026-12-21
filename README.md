@@ -568,6 +568,24 @@ down, and a tap meant for «📜 Where it stopped» landed on «🔁 Restart» t
 December 2026. A card printed before this layout asks too — its old buttons
 lead to the same question.
 
+### Finished sessions
+
+A session that has stopped talking may be done, or may be waiting for a
+deploy, another session or you; only its agent knows which. So the host gives
+every session a small tool, `task_state`, and a paragraph of the system prompt
+(`ccbot/host/task_state.py`): before the last message of a turn the agent says
+`done` or `waiting`, with one sentence about it. `/sessions` shows the answer:
+
+* 🏁 — the task is finished, and the time it was; the sentence is on the card;
+* ⏳ — not finished, it waits for something (also any session whose background
+  tasks still run, whatever its agent said);
+* ☑️ with «quiet 3 h» — the agent did not say; the hours since its last turn.
+
+A new message takes the mark off, and so does a later turn that does not
+repeat it. «🧹 End the finished (N)» lists the 🏁 sessions with what each did
+and ends them after a yes, skipping any that went back to work meanwhile. The
+bot never ends a session by itself.
+
 A closed session gets a card of its own — full name, path, time of last
 activity, the first prompt (when the name came from an AI title), transcript
 size — and only then "🕘 Resume".

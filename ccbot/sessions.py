@@ -58,6 +58,8 @@ _STATUS_LABELS = {
     "waiting": N_("waiting for you"),
     "app": N_("in the Claude app"),
     "starting": N_("starting"),
+    "done": N_("task finished, can be ended"),
+    "parked": N_("not finished: waits for something"),
     "closed": N_("closed"),
 }
 
@@ -213,6 +215,18 @@ class SessionView:
     last: str = ""        # the prompt it stopped on
     account: str = ""     # the Claude account it runs under (`account.fill`)
     task_id: str = ""     # a claude-later task (kind "later")
+    # An idle session's task (`TaskMark`): done | waiting | "".
+    task: str = ""
+    task_note: str = ""
+    quiet_since: float = 0.0    # when its last turn ended
+
+    @property
+    def mark(self) -> str:
+        """The key of the row's icon and its legend: the status, and for an
+        idle session what its agent said of the task."""
+        if self.status == "idle":
+            return {"done": "done", "waiting": "parked"}.get(self.task, "idle")
+        return self.status
 
     @property
     def when(self) -> str:
@@ -352,14 +366,28 @@ async def live_agents(force: bool = False) -> list[dict]:
 sdk_state: Callable[[Managed], str] | None = None
 
 
+@dataclass
+class TaskMark:
+    """Where the task of a session that is not working stands (`bridge.task`)."""
+    state: str = ""         # done | waiting | "" (the agent did not say)
+    note: str = ""          # its own words: what was done, what it waits for
+    quiet_since: float = 0.0
+
+
+# Set by the bot at start-up, like `sdk_state`.
+sdk_task: Callable[[Managed], TaskMark] | None = None
+
+
 async def managed_views(store: Store) -> list[SessionView]:
     views = []
     for m in store.all_managed():
         state = "app" if m.in_app else sdk_state(m) if sdk_state else "idle"
+        task = sdk_task(m) if sdk_task else TaskMark()
         views.append(SessionView(
             session_id=m.session_id, name=m.label, cwd=m.cwd, kind="managed",
             status=state if state in ("busy", "waiting", "app") else "idle",
-            title=m.title, mtime=m.created_at, started_at=m.created_at))
+            title=m.title, mtime=m.created_at, started_at=m.created_at,
+            task=task.state, task_note=task.note, quiet_since=task.quiet_since))
     return views
 
 

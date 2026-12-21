@@ -1,0 +1,14 @@
+date = 2026-12-21
+kind = "feature"
+audience = "both"
+social = "no"
+
+[en]
+title = "Finished sessions are marked in the list"
+body = "/sessions now shows which sessions have finished their task (🏁) and which wait for something (⏳). One button ends all the finished ones and frees their memory, after showing what each did. The conversations can be resumed."
+where = "/sessions"
+
+[uk]
+title = "У списку видно, які сесії виконали завдання"
+body = "У /sessions тепер видно, які сесії виконали завдання (🏁), а які чогось чекають (⏳). Одна кнопка завершує всі виконані й звільняє пам'ять, яку вони займали; спершу вона показує, що зробила кожна. Розмови лишаються, їх можна відновити."
+where = "/sessions"

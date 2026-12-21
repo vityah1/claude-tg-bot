@@ -52,3 +52,14 @@ def decode(line: bytes) -> dict[str, Any]:
     if not isinstance(obj, dict):
         raise ValueError("frame is not an object")
     return obj
+
+# The tool a session reports its task state with (`task_state.py`): never
+# shown as a step, the session list shows what it said.
+TASK_TOOL = "mcp__ccbot__task_state"
+
+# Commands the CLI answers itself: they look at the session, no work follows.
+_LOCAL = frozenset({"/context", "/cost", "/usage", "/compact", "/model", "/effort"})
+
+
+def is_local_command(text: str) -> bool:
+    return bool(text.strip()) and text.split()[0] in _LOCAL
