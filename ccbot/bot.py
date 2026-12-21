@@ -651,6 +651,10 @@ class _Parked:
     # Set by "new session" and by "recent": whichever session `_create` brings
     # up next is the destination.
     await_new: bool = False
+    # The session whose question this text was an answer to, when the question
+    # closed while it was being typed: the text is not sent anywhere on its
+    # own (it is no longer an answer), the person picks the destination.
+    closed_for: str = ""
 
     @property
     def forwarded(self) -> bool:
@@ -2924,15 +2928,19 @@ class CCBot:
             await self.bridge.redraw(req)
             return
         await c.answer()
+        owner = self.store.by_name(req.name)
+        where = html.escape(owner.full_label) if owner else ""
         prompt = {"pr": _("✏️ Write what to change in the plan — one message."),
                   "r": _("✏️ Write why — one message; Claude gets it with the refusal.")
                   }.get(act, _("✏️ Write your answer — one message."))
-        owner = self.store.by_name(req.name)
+        if where:
+            prompt += "\n\n" + _("For <b>{name}</b>. Take your time: this stays "
+                                  "open until you write.").format(name=where)
         self.pending[chat_id] = ("sdktext", short, act,
                                  owner.session_id if owner else "", time.time())
         self.prompt_cards.pop(chat_id, None)
         self._hold_card(chat_id, msg, "question")
-        ask = await msg.answer(prompt)
+        ask = await msg.answer(prompt, parse_mode="HTML")
         if owner is not None:
             self.store.remember_message(ask.message_id, owner.session_id)
         self._hold_card(chat_id, ask, "prompt")
@@ -4209,7 +4217,18 @@ class CCBot:
             head += " · " + ngettext("{count} file", "{count} files",
                                      files).format(count=files)
         active = self._active_managed(chat_id)
-        if active:
+        owner = self.store.get(self.store.follow(parked.closed_for)) \
+            if parked.closed_for else None
+        if owner is not None:
+            head = _("⌛️ <b>That question is already closed</b>, so your "
+                     "text is not an answer any more. It has not been sent "
+                     "anywhere yet.")
+            text = head + "\n\n" + _("Which session should it go to?")
+            kb = route_kb(
+                active.full_label if active and active.session_id != owner.session_id
+                else "",
+                (owner.full_label, owner.session_id))
+        elif active:
             text = head + "\n\n" + _("Which session should they go to? "
                                      "Anything you send meanwhile joins them.")
             kb = route_kb(active.full_label)
@@ -4484,7 +4503,9 @@ class CCBot:
             return
 
         pend = self.pending.pop(chat_id, None)
-        if pend and time.time() - pend[-1] > _PENDING_TTL:
+        # A typed answer to a card has no time limit: it can take long to
+        # write, and what decides is whether the question is still open.
+        if pend and pend[0] != "sdktext" and time.time() - pend[-1] > _PENDING_TTL:
             await m.answer(_("⌛️ That request has expired — treating this as "
                              "an ordinary message."))
             self.prompt_cards.pop(chat_id, None)
@@ -4523,15 +4544,22 @@ class CCBot:
             for msg_id, role in self.prompt_cards.pop(chat_id, []):
                 if role == "prompt":
                     await self._delete_quietly(chat_id, msg_id)
-            if status == "failed" and mgd is not None:
-                # Not applied, and not lost: it goes to the session the way
-                # any message does — held there, with its own card, while a
-                # question is open.
-                reply = await m.answer(note + "\n" + _(
-                    "Your message goes to the session as an ordinary message."))
-                self.store.remember_message(reply.message_id, mgd.session_id)
-                await self._dispatch(chat_id, [_Item(message=m, text=text,
-                                                     sender=_sender_name(m))], mgd)
+            if status == "failed":
+                # No longer an answer to anything, and it must not slip into
+                # whichever session happens to be active: the person is asked
+                # where it goes (the session of the question is one tap).
+                parked = self.parked.get(chat_id)
+                item = _Item(message=m, text=text, sender=_sender_name(m))
+                if parked is not None:
+                    parked.items.append(item)
+                    parked.at = time.time()
+                else:
+                    parked = self.parked[chat_id] = _Parked(
+                        items=[item], at=time.time(),
+                        closed_for=mgd.session_id if mgd is not None else "")
+                log.info("sdktext not applied (%s): parked chat=%s owner=%s",
+                         note, chat_id, (mgd.session_id[:8] if mgd else "—"))
+                await self._ask_route(chat_id)
                 return
             reply = await m.answer(note)
             if mgd is not None:

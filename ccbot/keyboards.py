@@ -305,7 +305,7 @@ def choice_kb(session_id: str, kind: str, current: str = "") -> InlineKeyboardMa
     return kb.as_markup()
 
 
-def route_kb(active: str = "") -> InlineKeyboardMarkup:
+def route_kb(active: str = "", owner: tuple[str, str] | None = None) -> InlineKeyboardMarkup:
     """Where a forwarded batch should go — asked before it is sent anywhere.
 
     Forwarding a conversation is how a session is *started* on somebody
@@ -315,6 +315,11 @@ def route_kb(active: str = "") -> InlineKeyboardMarkup:
     does not say which project that is.
     """
     kb = InlineKeyboardBuilder()
+    if owner:
+        # (label, session_id): the session whose question the text was for.
+        kb.row(InlineKeyboardButton(
+            text=_fit(_("▶️ To {name}").format(name=owner[0])),
+            callback_data=f"fwd:to:{sid8(owner[1])}"))
     if active:
         kb.row(InlineKeyboardButton(
             text=_fit(_("▶️ Current: {name}").format(name=active)),
