@@ -163,6 +163,11 @@ is restarted after a schema change.
   `_create` delivers it (`_deliver_after_launch`). A batch replying to a
   session is never asked about. With no active session own typing is parked
   too (`_homeless`); only a lone `/command` gets "no active session".
+- 🔴 **A text typed after a card's ✏️ (`pending` «sdktext») never expires and
+  never falls into another session** (2026-12-21): the 180 s `_PENDING_TTL`
+  turned a long answer into an ordinary message for the active session. If the
+  question closed meanwhile, `_on_text` parks the text (`_Parked.closed_for`)
+  and `_ask_route` asks where it goes, the question's session first.
 - 🔴 **Text never goes into a session with an open question**: `_dispatch` →
   `_try_send` checks `bridge.question_open`, then a guarded send the host
   refuses with `request_open` (`bot.Refused`). Blocked text becomes a `_Held`
