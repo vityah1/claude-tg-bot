@@ -156,7 +156,8 @@ is restarted after a schema change.
   list resolves to an older release is sent as the full id.
 - 🔴 **A new session asks for its model and effort first** (2026-12-18,
   `_Setup`, `_ask_setup`): `_create` (not a resume, not claude-later)
-  posts 🧠 → ◉ (`nsm:`/`nse:`/`nsb:`/`nsk:` «▶️ Keep …»); until then
+  posts 🧠 → ◉ (`nsm:`/`nse:`/`nsb:`/`nsk:` «▶️ Keep …» = the model only, the
+  effort is always asked, 2026-12-22); until then
   `_dispatch` keeps every non-command batch for it (the launching forward
   included) and re-asks at the bottom. `_end_setup` sends the batch
   *before* drawing the line, under the setup's lock (a double tap sent it

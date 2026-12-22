@@ -704,9 +704,10 @@ class _Setup:
 
     A forwarded conversation used to start a session that went to work at
     once on the default model, before the chat could say which one it
-    wanted (2026-12-18). Until both are picked, or «▶️ Keep …» is tapped,
-    whatever is meant for the session — the batch that launched it, text
-    typed meanwhile — waits here; then it goes as one batch.
+    wanted (2026-12-18). Until both are picked, whatever is meant for the
+    session — the batch that launched it, text typed meanwhile — waits here;
+    then it goes as one batch. «▶️ Keep …» keeps the model only: the effort
+    is still asked (2026-12-22).
     """
 
     chat_id: int
@@ -716,7 +717,10 @@ class _Setup:
     msg_id: int | None = None
     step: str = "model"
     # Claude Code's own list, read once (`get_server_info()`).
+    # `models` is what is offered; `known` has the older releases too — a
+    # kept model may be one of them, and its effort levels are needed.
     models: list[dict] = field(default_factory=list)
+    known: list[dict] = field(default_factory=list)
     lock: asyncio.Lock = field(default_factory=asyncio.Lock)
 
 
@@ -2796,6 +2800,7 @@ class CCBot:
             except HostError as exc:
                 log.warning("setup: no model list for %s: %s", mgd.session_id[:8], exc)
                 return []
+            setup.known = listed.models
             setup.models = latest_models(listed.models)
         return setup.models
 
@@ -2814,16 +2819,16 @@ class CCBot:
             return None
         model, effort = self._applied(mgd)
         name = html.escape(mgd.full_label)
-        label = self._model_label(models, model)
+        label = self._model_label(setup.known, model)
         if setup.step == "model":
             lines = [_("🧠 <b>Model for {name}</b>").format(name=name), ""] + [
                 f"<b>{html.escape(str(m.get('displayName') or m.get('value')))}</b> — "
                 f"{html.escape(str(m.get('description') or ''))}" for m in models]
-            keep = (_("▶️ Keep {model} · {effort}").format(model=label, effort=effort)
-                    if effort else _("▶️ Keep {model}").format(model=label))
+            keep = _("▶️ Keep {model}").format(model=label)
             kb = setup_models_kb(mgd.session_id, models, model, keep)
         else:
-            here = chosen_model(models, model) or {}
+            # A model the list does not name must not skip the question.
+            here = chosen_model(setup.known, model) or models[0]
             levels = [str(x) for x in here.get("supportedEffortLevels") or []]
             if not levels:
                 return None
@@ -2890,7 +2895,7 @@ class CCBot:
         if live is not None and live.items:
             await self._dispatch(live.chat_id, live.items, mgd)
         name = html.escape(mgd.full_label)
-        label = html.escape(self._model_label(setup.models if setup else [], model))
+        label = html.escape(self._model_label(setup.known if setup else [], model))
         summary = (_("✅ <b>{name}</b>: 🧠 {model} · ◉ {effort}").format(
             name=name, model=label, effort=html.escape(effort)) if effort
             else _("✅ <b>{name}</b>: 🧠 {model}").format(name=name, model=label))
@@ -2908,19 +2913,15 @@ class CCBot:
         """A tap on a new session's setup question.
 
         `nsm:` a model (then the effort step), `nse:` an effort level (done),
-        `nsb:` back to the models, `nsk:` keep what it has (done). One tap at
-        a time (the setup's lock): a second «high» must not send the batch
-        twice. A question left from before a restart still works; nothing
-        waits on it.
+        `nsb:` back to the models, `nsk:` keep the model it has (then the
+        effort step too). One tap at a time (the setup's lock): a second
+        «high» must not send the batch twice. A question left from before a
+        restart still works; nothing waits on it.
         """
         setup = self._setup_of(mgd.session_id) or \
             _Setup(chat_id=msg.chat.id, msg_id=msg.message_id)
         async with setup.lock:
             live = self._setup_of(mgd.session_id) is setup
-            if what == "nsk":
-                await c.answer()
-                await self._end_setup(mgd, msg, setup)
-                return
             if what == "nse":
                 # Always sent: right after a model change the cached level
                 # may be the old one.
@@ -2945,9 +2946,7 @@ class CCBot:
                 if rt is not None and resolved:
                     rt.info["model"] = resolved
                 log.info("setup model -> %s id=%s", listed.model_id(value), mgd.session_id[:8])
-                setup.step = "effort"
-            else:
-                setup.step = "model"
+            setup.step = "model" if what == "nsb" else "effort"
             view = await self._setup_view(mgd, setup)
             await c.answer()
             if view is None:

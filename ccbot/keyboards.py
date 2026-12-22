@@ -479,7 +479,7 @@ def chosen_model(models: list[dict], current: str) -> dict | None:
 def setup_models_kb(session_id: str, models: list[dict], current: str,
                     keep: str) -> InlineKeyboardMarkup:
     """A new session's first question: its model, two to a row, and «▶️ Keep
-    …» to start with what it already has."""
+    …» to leave the one it has; either leads to the effort question."""
     s = sid8(session_id)
     chosen = chosen_model(models, current)
     buttons = []

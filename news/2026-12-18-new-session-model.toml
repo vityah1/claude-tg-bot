@@ -5,8 +5,8 @@ social = "no"
 
 [en]
 title = "Pick the model and effort for a new session first"
-body = "A new session started from the chat asks for its model and reasoning effort before it begins. Messages meant for it wait and go in together once you choose, or tap «▶️ Keep» to start as it is."
+body = "A new session started from the chat asks for its model and reasoning effort before it begins. Messages meant for it wait and go in together once you choose both; «▶️ Keep» leaves the current model."
 
 [uk]
 title = "Модель і рівень роздумів — одразу для нової сесії"
-body = "Нова сесія, запущена з чату, спершу питає модель і рівень роздумів. Повідомлення для неї чекають і йдуть разом після вибору, а «▶️ Лишити» запускає її як є."
+body = "Нова сесія, запущена з чату, спершу питає модель і рівень роздумів. Повідомлення для неї чекають і йдуть разом після вибору обох, а «▶️ Лишити» залишає поточну модель."
