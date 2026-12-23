@@ -266,7 +266,9 @@ is restarted after a schema change.
   and resolved by prefix.
 - 🔴 **Closed sessions**: `sessions.closed_all()` drops a transcript live in
   `claude agents --json`, present in `Store.all_managed()` or hidden (a `/btw`
-  fork). Per exact `cwd`, paged (`HISTORY_PAGE`); a card resolves by
+  fork). Per project, paged (`HISTORY_PAGE`): `split_worktree` counts a git
+  worktree towards its repository, `resume_dir` resumes there once the copy is
+  gone; no one's own folder layout is assumed; a card resolves by
   `closed_view()` (glob on the file name); the directory in `callback_data` is
   a hash (`dir_key`), never a list position.
 - 🔴 **A user-given name outlives the session**: `/rename` writes
