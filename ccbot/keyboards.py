@@ -641,7 +641,8 @@ def cancel_rename_kb(session_id: str) -> InlineKeyboardMarkup:
     return kb.as_markup()
 
 
-def update_kb(session_id: str | None, outdated: int) -> InlineKeyboardMarkup:
+def update_kb(session_id: str | None, outdated: int,
+              release: str = "") -> InlineKeyboardMarkup:
     """Actions on the Claude Code version card.
 
     A restart button appears only for a session that is both behind and idle:
@@ -649,6 +650,10 @@ def update_kb(session_id: str | None, outdated: int) -> InlineKeyboardMarkup:
     refuses to do.
     """
     kb = InlineKeyboardBuilder()
+    if release:
+        kb.row(InlineKeyboardButton(
+            text=_("⬇️ Update to {version}").format(version=release),
+            callback_data="upd:get"))
     if session_id:
         kb.row(InlineKeyboardButton(
             text=_("⬆️ Restart this session"),
@@ -659,15 +664,32 @@ def update_kb(session_id: str | None, outdated: int) -> InlineKeyboardMarkup:
         kb.row(InlineKeyboardButton(
             text=_("⬆️ Restart all idle ({count})").format(count=outdated),
             callback_data="upd:all"))
+    kb.row(InlineKeyboardButton(text=_("🔄 Check for updates"),
+                                callback_data="upd:check"))
     kb.row(
         InlineKeyboardButton(text=_("🆕 What's new"), callback_data="upd:news"),
-        InlineKeyboardButton(text=_("🔄 Check for updates"),
-                             callback_data="upd:check"),
-    )
-    kb.row(
         InlineKeyboardButton(text=_("♻️ Refresh"), callback_data="upd:show"),
-        InlineKeyboardButton(text=_("⬅️ Sessions"), callback_data="ls"),
     )
+    kb.row(InlineKeyboardButton(text=_("⬅️ Sessions"), callback_data="ls"))
+    return kb.as_markup()
+
+
+def release_notice_kb() -> InlineKeyboardMarkup:
+    """The button under "a new release is out"."""
+    kb = InlineKeyboardBuilder()
+    kb.row(InlineKeyboardButton(text=_("⬇️ Update"), callback_data="upd:get"))
+    return kb.as_markup()
+
+
+def updated_kb(idle: int) -> InlineKeyboardMarkup:
+    """What is left to do once the new release is on disk."""
+    kb = InlineKeyboardBuilder()
+    if idle:
+        kb.row(InlineKeyboardButton(
+            text=_("⬆️ Restart all idle ({count})").format(count=idle),
+            callback_data="upd:all"))
+    kb.row(InlineKeyboardButton(text=_("⬆️ Update sessions"),
+                                callback_data="upd:show"))
     return kb.as_markup()
 
 

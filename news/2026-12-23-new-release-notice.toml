@@ -1,0 +1,14 @@
+date = 2026-12-23
+kind = "feature"
+audience = "both"
+social = "no"
+
+[en]
+title = "The bot tells you when a new Claude Code is out"
+body = "Once a new version is released, the bot sends a message with an «Update» button. One tap installs it, and the same message offers to restart the idle sessions. Nothing is installed until you tap."
+where = "/update"
+
+[uk]
+title = "Бот повідомляє про нову версію Claude Code"
+body = "Коли виходить нова версія, бот надсилає повідомлення з кнопкою «Оновити». Одне натискання встановлює її, а в тому ж повідомленні з'являється перезапуск вільних сесій. Без вашого натискання нічого не встановлюється."
+where = "/update"

@@ -29,6 +29,7 @@ _DEFAULTS: dict[str, Any] = {
     # Newest Claude Code build the chat has already been told about, so the
     # same release is not announced on every poll — or again after a restart.
     "notified_version": None,
+    "notified_release": None,
 }
 
 
@@ -121,4 +122,14 @@ class Settings:
     @notified_version.setter
     def notified_version(self, value: str | None) -> None:
         self.data["notified_version"] = value
+        self.save()
+
+    @property
+    def notified_release(self) -> str | None:
+        v = self.data.get("notified_release")
+        return v if isinstance(v, str) else None
+
+    @notified_release.setter
+    def notified_release(self, value: str | None) -> None:
+        self.data["notified_release"] = value
         self.save()

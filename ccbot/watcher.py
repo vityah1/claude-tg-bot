@@ -5,7 +5,8 @@ into messages by `bridge.py`; the pieces of that shared with the rest of the
 bot live here: sending a block of Claude's output (`_emit`), the usage alerts
 (`_check_usage`), the language for messages nobody asked for (`_locale`), and
 the registration every outgoing message needs (`_say*`). The loop itself
-only asks, now and then, whether a newer Claude Code is on disk.
+only asks, now and then, whether a newer Claude Code has been released or is
+already on disk.
 """
 
 from __future__ import annotations
@@ -23,7 +24,7 @@ from . import account, rich, updates
 from . import sessions as sess
 from .i18n import _, ngettext, resolve
 from .i18n import use as use_locale
-from .keyboards import update_notice_kb
+from .keyboards import release_notice_kb, update_notice_kb
 from .settings import Settings
 from .state import Store
 from .util import gauges, split_text, usage_suffix
@@ -41,6 +42,10 @@ _FAIL_REPEAT = 3600.0
 # How often to ask what version of Claude Code is on disk. It only moves when
 # the background updater has been at work, and asking spawns a node process.
 _VERSION_CHECK = 600.0
+# How often to ask which release is the newest, and how long it may stay
+# unanswered before the chat is told.
+_RELEASE_CHECK = 3600.0
+_RELEASE_SILENCE = 86400.0
 _TICK = 60.0
 
 # A session in one of these states runs no CLI: it wakes on the build on disk.
@@ -66,6 +71,10 @@ class Watcher:
         self.failure_told = 0.0
         # Last time the disk was asked which Claude Code is installed.
         self.version_checked = 0.0
+        # The same for the release server, plus its last answer.
+        self.release_checked = 0.0
+        self.release_answered = time.time()
+        self.release_silence_told = False
 
     def start(self) -> None:
         if self._task is None:
@@ -85,6 +94,7 @@ class Watcher:
             # /lang may change the answer while the loop is already running.
             with use_locale(self._locale()):
                 try:
+                    await self._check_release()
                     await self._check_version()
                 except asyncio.CancelledError:
                     raise
@@ -128,6 +138,43 @@ class Watcher:
         self.failure_sig = None
         self.failure_told = 0.0
         await self._say(_("✅ The Claude Code version check works again."))
+
+    async def _check_release(self) -> None:
+        """Say once when a release newer than the one on disk is out.
+
+        Claude Code updates itself from an open terminal; on a machine where
+        only the bot's sessions run, the disk can stay behind for days, so
+        `_check_version` alone would never speak.
+        """
+        now = time.time()
+        if now - self.release_checked < _RELEASE_CHECK:
+            return
+        self.release_checked = now
+        try:
+            latest = await updates.latest_release(force=True)
+        except updates.ReleaseUnknown as exc:
+            # A network blip is expected; a day without an answer is not.
+            if (now - self.release_answered >= _RELEASE_SILENCE
+                    and not self.release_silence_told):
+                self.release_silence_told = bool(await self._say_html(_(
+                    "⚠️ <b>I cannot learn whether a new Claude Code is out</b>\n"
+                    "The release server has not answered for a day:\n"
+                    "<code>{error}</code>\n\n«🔄 Check for updates» in /update "
+                    "still works by hand.").format(error=html.escape(str(exc)[:300]))))
+            return
+        self.release_answered = now
+        self.release_silence_told = False
+        disk = await updates.installed()
+        if (self.settings.notified_release == latest
+                or not updates.outdated(disk, latest)):
+            return
+        log.info("announcing release %s; %s on disk", latest, disk)
+        text = "{head}\n\n{body}".format(
+            head=_("⬆️ <b>Claude Code {version} is out</b>").format(
+                version=html.escape(latest)),
+            body=_("This computer has {version}.").format(version=html.escape(disk)))
+        if await self._say_html(text, reply_markup=release_notice_kb()):
+            self.settings.notified_release = latest
 
     async def _check_version(self) -> None:
         """Say once when a newer Claude Code is waiting on disk.

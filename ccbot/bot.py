@@ -97,6 +97,7 @@ from .keyboards import (
     more_kb,
     project_dirs_kb,
     recap_kb,
+    release_notice_kb,
     reroute_kb,
     restart_confirm_kb,
     route_kb,
@@ -111,6 +112,7 @@ from .keyboards import (
     setup_models_kb,
     sid8,
     update_kb,
+    updated_kb,
     without_ask,
 )
 from .paths import bot_username_file
@@ -900,6 +902,8 @@ class CCBot:
         # Sessions a restart is under way in: a second press must not ask
         # the host for a second one.
         self.restarting: set[str] = set()
+        # `claude update` is running: a second tap must not start another.
+        self.updating = False
         # Notices sent from outside a handler (an expired batch, the question
         # re-asked after a launch): kept only so the task is not
         # garbage-collected while it is still speaking.
@@ -2522,6 +2526,15 @@ class CCBot:
         else:
             lines.append(_("The version on disk could not be read — is the "
                            "<code>claude</code> CLI on the bot's PATH?"))
+        try:
+            latest = await updates.latest_release()
+        except updates.ReleaseUnknown:
+            latest = ""
+            lines.append(_("The newest release could not be read just now."))
+        newer = latest if updates.outdated(disk, latest) else ""
+        if latest:
+            lines.append(_("Newest release: <code>{version}</code>").format(
+                version=html.escape(latest)))
         if rows:
             lines.append("")
             for m, st, old in rows:
@@ -2551,7 +2564,7 @@ class CCBot:
                 "does not: the prompt cache — so the first reply after a "
                 "restart takes a little longer.")]
         return "\n".join(lines), update_kb(
-            one.session_id if one else None, len(idle))
+            one.session_id if one else None, len(idle), newer)
 
     @staticmethod
     def _skip_reason(status: str) -> str:
@@ -2692,26 +2705,60 @@ class CCBot:
         for chunk in split_text(f"{head}\n\n{body}{tail}"):
             await self.bot.send_message(chat_id, chunk)
 
-    async def _check_updates(self, chat_id: int) -> None:
-        """Ask the CLI to fetch a new release, then say what changed."""
-        before = await updates.installed()
-        note = await self.bot.send_message(
-            chat_id, _("🔄 Running <code>claude update</code> — this can take "
-                       "a minute…"), parse_mode="HTML")
-        ok, output = await updates.update_cli()
-        after = await updates.installed(force=True)
+    async def _check_updates(self, chat_id: int, note: Message | None = None) -> None:
+        """Ask the CLI to fetch a new release, then say what came of it.
+
+        *note* is the message the tap came from («⬇️ Update»): it turns into
+        the progress line and the result instead of a new one.
+        """
+        if self.updating:
+            return
+        self.updating = True
+        try:
+            before = await updates.installed()
+            progress = _("🔄 Running <code>claude update</code> — this can take "
+                         "a minute…")
+            if note is None:
+                note = await self.bot.send_message(chat_id, progress, parse_mode="HTML")
+            else:
+                await self._safe_edit(note, progress, parse_mode="HTML")
+            ok, output = await updates.update_cli()
+            after = await updates.installed(force=True)
+            # Also refreshes what the card shows right after this.
+            try:
+                latest = await updates.latest_release(force=True)
+            except updates.ReleaseUnknown:
+                latest = ""
+        finally:
+            self.updating = False
+        kb = None
         if not ok:
             text = _("⚠️ <code>claude update</code> failed:\n<code>{output}"
                      "</code>").format(output=html.escape(output[:500] or "—"))
+            kb = release_notice_kb()
         elif after and before and after != before:
-            text = _("⬆️ Updated: <code>{before}</code> → <code>{after}</code>. "
-                     "Restart the sessions to put it to work — /update.").format(
-                         before=html.escape(before), after=html.escape(after))
+            # Said here, so the disk check has nothing left to announce.
+            self.settings.notified_version = after
+            text = _("⬆️ <b>Updated: {before} → {after}</b>").format(
+                before=html.escape(before), after=html.escape(after))
+            _disk, rows = await self._outdated()
+            behind = [st for _m, st, old in rows if old]
+            if behind:
+                text += "\n\n" + _("Restart the sessions to put it to work.")
+                kb = updated_kb(sum(st in ("idle", "starting") for st in behind))
+        elif updates.outdated(after, latest):
+            # rc=0 and nothing moved: a package-manager install, another
+            # update holding the lock.
+            text = _("⚠️ <b>Claude Code {version} was not installed</b>\n\n"
+                     "This computer still has {disk}. <code>claude update</code> "
+                     "said:\n<code>{output}</code>").format(
+                         version=html.escape(latest), disk=html.escape(after),
+                         output=html.escape(output[-500:] or "—"))
+            kb = release_notice_kb()
         else:
             text = _("✅ Already on the latest release: <code>{version}</code>."
                      ).format(version=html.escape(after or before or "?"))
-        with contextlib.suppress(Exception):
-            await note.edit_text(text, parse_mode="HTML")
+        await self._safe_edit(note, text, reply_markup=kb, parse_mode="HTML")
 
     async def _model_list(self, mgd) -> _ModelList:
         """The models to offer *mgd*; HostError when the host is silent.
@@ -4735,7 +4782,16 @@ class CCBot:
             elif action == "news":
                 await c.answer(_("Reading the release notes…"))
                 await self._show_news(chat_id)
+            elif action == "get":
+                if self.updating:
+                    await c.answer(_("Already updating…"))
+                    return
+                await c.answer(_("Updating…"))
+                await self._check_updates(chat_id, _editable(c))
             elif action == "check":
+                if self.updating:
+                    await c.answer(_("Already updating…"))
+                    return
                 await c.answer(_("Checking…"))
                 await self._check_updates(chat_id)
                 await self._show_update(c)

@@ -463,6 +463,15 @@ other side.
 "check and install if there is anything". It changes what is on disk and
 nothing else: the restart is still yours to press.
 
+**A new release.** Claude Code updates itself from an open terminal; where only
+the bot's sessions run, the disk can stay behind for days. So once an hour the
+bot asks the release server what the newest version of your channel
+(`autoUpdatesChannel`) is — no tokens, a few bytes — and when it is newer than
+the one on disk, says so once with «⬇️ Update». The tap runs `claude update`,
+and the same message then offers the restart. Nothing is installed without it.
+`/update` shows the newest release too. A release server silent for a day is
+reported.
+
 **Being told about it.** When a release lands on disk while running sessions
 are behind, the bot says so once — one message per version, remembered in
 `config.json`, so a bot restart does not turn one release into a second
