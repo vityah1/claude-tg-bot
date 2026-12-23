@@ -603,7 +603,8 @@ every session a small tool, `task_state`, and a paragraph of the system prompt
 A new message takes the mark off, and so does a later turn that does not
 repeat it. «🧹 End the finished (N)» lists the 🏁 sessions with what each did
 and ends them after a yes, skipping any that went back to work meanwhile. The
-bot never ends a session by itself.
+bot never ends a session by itself. «🚪 End» and `/exit` on a session that is
+working or ⏳ first show what is not done yet and ask.
 
 A closed session gets a card of its own — full name, path, time of last
 activity, the first prompt (when the name came from an AI title), transcript

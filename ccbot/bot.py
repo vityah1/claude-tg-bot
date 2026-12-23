@@ -85,6 +85,7 @@ from .keyboards import (
     confirm_kb,
     dirs_kb,
     done_kb,
+    end_anyway_kb,
     finish_kb,
     has_ask,
     held_kb,
@@ -1074,6 +1075,9 @@ class CCBot:
                 return
             mgd, _note = await self._target(m)
             if mgd:
+                if self._unfinished(mgd):
+                    await self._ask_end(m.chat.id, mgd, "close")
+                    return
                 note = await m.answer(
                     _("⏳ Ending {name}…").format(name=mgd.full_label))
                 if not await self._close(mgd.session_id):
@@ -5541,15 +5545,53 @@ class CCBot:
         rt = self.bridge.info(mgd)
         return bool(rt and rt.info.get("background"))
 
+    def _unfinished(self, mgd) -> bool:
+        """Whether ending *mgd* would lose work: it is working, or its agent
+        said the task goes on after something (⏳ in the list). On 2026-12-23
+        a session waiting for one deploy before the next push was ended from
+        its recap, and the approved push never happened."""
+        return self._working(mgd) or self.bridge.task(mgd).state == "waiting"
+
+    def _end_question(self, mgd) -> str:
+        """The question before «🚪 End» on a session that is not finished."""
+        name = html.escape(mgd.full_label)
+        task = self.bridge.task(mgd)
+        if task.note:
+            why = html.escape(task.note)
+        elif task.state == "waiting":
+            why = _("Its background tasks are still running.")
+        else:
+            why = _("What it is doing now will be interrupted.")
+        return _("<b>⚠️ The task is not finished yet</b>\n{name}\n\n{why}"
+                 ).format(name=name, why=why)
+
+    async def _ask_end(self, chat_id: int, mgd, action: str = "quit") -> None:
+        """The same question as a message of its own: under a recap, which
+        stays readable, and for /exit (*action* "close": its yes ends a
+        working session too, «quit» is not for one that went back to work)."""
+        msg = await self.bot.send_message(
+            chat_id, self._end_question(mgd), parse_mode="HTML",
+            reply_markup=end_anyway_kb(mgd.session_id, action,
+                                       f"k:{sid8(mgd.session_id)}:keep"))
+        self.store.remember_message(msg.message_id, mgd.session_id)
+
     async def _confirm_action(self, c: CallbackQuery, mgd, action: str) -> None:
         """Ask before an action that cuts the session's work short, in place.
 
         Whatever the tap came from — «🛠 More…», a card from before it, «🚪
-        End» on a working session — the action waits for its `.ok`.
+        End» on an unfinished session — the action waits for its `.ok`.
         """
         msg = _editable(c)
         if msg is None:
             await c.answer(_stale_card("/sessions"), show_alert=True)
+            return
+        if action == "close":
+            await c.answer()
+            await self._safe_edit(
+                msg, self._end_question(mgd), parse_mode="HTML",
+                reply_markup=end_anyway_kb(mgd.session_id, "close",
+                                           f"sc:{sid8(mgd.session_id)}"))
+            self.store.remember_message(msg.message_id, mgd.session_id)
             return
         name = html.escape(mgd.full_label)
         working = self._working(mgd)
@@ -5572,20 +5614,14 @@ class CCBot:
                      "Claude replaces the conversation with a short summary; "
                      "small details may be lost.").format(name=name)
             label = _("🗜 Yes, compact")
-        elif action == "app":
+        else:   # "app"
             text = _("<b>📱 Move {name} to the Claude app?</b>\n\n"
                      "It cannot be written to here until it is brought back."
                      ).format(name=name)
             label = _("📱 Yes, move it")
-        else:   # "close" on a working session
-            text = _("<b>🚪 End {name}?</b>\n\n"
-                     "The conversation stays — it can be brought back from 🕘 "
-                     "in the list.").format(name=name)
-            label = _("🚪 Yes, end it")
         if cut and action != "esc":
             text += "\n" + cut
-        back = f"sc:{sid8(mgd.session_id)}" if action == "close" \
-            else f"k:{sid8(mgd.session_id)}:more"
+        back = f"k:{sid8(mgd.session_id)}:more"
         await c.answer()
         await self._safe_edit(msg, text, parse_mode="HTML",
                               reply_markup=confirm_kb(mgd.session_id, action, label, back))
@@ -5595,7 +5631,7 @@ class CCBot:
         confirmed = action.endswith(".ok")
         action = action.removesuffix(".ok")
         if not confirmed and (action in _CONFIRMED
-                              or (action == "close" and self._working(mgd))):
+                              or (action == "close" and self._unfinished(mgd))):
             if mgd.in_app and action != "close":
                 await c.answer(_in_app_alert(mgd), show_alert=True)
                 return
@@ -5610,7 +5646,7 @@ class CCBot:
         if action in ("app", "home", "homenow"):
             await self._rc_session_action(c, mgd, action)
             return
-        if mgd.in_app and action not in ("recap", "screen", "usage", "close", "quit"):
+        if mgd.in_app and action not in ("recap", "screen", "usage", "close", "quit", "keep"):
             await c.answer(_in_app_alert(mgd), show_alert=True)
             return
         if action == "more":
@@ -5702,6 +5738,10 @@ class CCBot:
                 await c.answer(_("{name} is working again — it was not ended.").format(
                     name=mgd.full_label), show_alert=True)
                 return
+            if not confirmed and self._unfinished(mgd):
+                await c.answer()
+                await self._ask_end(c.message.chat.id if c.message else self.cfg.owner, mgd)
+                return
             await c.answer(_("Ending it…"))
             name = mgd.full_label
             if not await self._close(mgd.session_id):
@@ -5713,6 +5753,11 @@ class CCBot:
             if here is not None:
                 await self._mark(here, _("🚪 Ended"))
             await self._say_ended(c, name)
+        elif action == "keep":
+            await c.answer()
+            here = _editable(c)
+            if here is not None:
+                await self._mark(here, _("Not ended"))
         else:
             await c.answer(_stale_card("/sessions"), show_alert=True)
 

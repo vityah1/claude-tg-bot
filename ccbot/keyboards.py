@@ -269,6 +269,16 @@ def confirm_kb(session_id: str, action: str, label: str, back: str) -> InlineKey
     return kb.as_markup()
 
 
+def end_anyway_kb(session_id: str, action: str, keep: str) -> InlineKeyboardMarkup:
+    """Under the question before an unfinished session is ended: keep it
+    (*keep*, a callback), or end it all the same (`<action>.ok`)."""
+    kb = InlineKeyboardBuilder()
+    kb.row(InlineKeyboardButton(text=_("Do not end"), callback_data=keep),
+           InlineKeyboardButton(text=_("End anyway"),
+                                callback_data=f"k:{sid8(session_id)}:{action}.ok"))
+    return kb.as_markup()
+
+
 def _home_label(path: str) -> str:
     """A path as a button shows it: the home directory as "~"."""
     home = str(Path.home())

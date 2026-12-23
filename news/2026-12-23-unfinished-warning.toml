@@ -1,0 +1,14 @@
+date = 2026-12-23
+kind = "change"
+audience = "both"
+social = "no"
+
+[en]
+title = "A warning before an unfinished session is ended"
+body = "If you end a session that is still working or waiting for something, such as a deploy, the bot first shows what is not done yet and asks. Finished sessions still end with one tap."
+where = "/sessions → End"
+
+[uk]
+title = "Попередження перед завершенням незакінченої сесії"
+body = "Якщо завершити сесію, яка ще працює або чогось чекає, наприклад деплою, бот спершу покаже, що саме ще не зроблено, і перепитає. Виконані сесії й далі завершуються одним натисканням."
+where = "/sessions → Завершити"

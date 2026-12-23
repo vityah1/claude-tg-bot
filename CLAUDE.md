@@ -231,8 +231,9 @@ is restarted after a schema change.
   a new message moved the card, «📜 Where it stopped» hit «🔁 Restart»). Esc,
   Restart, /clear, /compact and «📱 To the Claude app» live under «🛠 More…»
   (`more_kb`) and ask first (`_CONFIRMED` → `_confirm_action`, the yes is
-  `<action>.ok`, so old cards' direct buttons ask too); «🚪 End» asks only
-  while `_working`. A new dangerous action joins `_CONFIRMED`.
+  `<action>.ok`, so old cards' direct buttons ask too); «🚪 End» and /exit
+  ask while `_unfinished` (working, or the agent said ⏳: a session waiting to
+  make an approved push was ended from its recap, 2026-12-23). A new dangerous action joins `_CONFIRMED`.
 - 🔴 **🏁 is the agent's word, never a guess** (2026-12-21, README "Finished
   sessions"): a quiet session may be waiting for a deploy or another session,
   so no timer and no Stop hook may set it. The host gives each session the
