@@ -1300,7 +1300,7 @@ class CCBot:
 
     async def _service_text(self) -> str:
         """State of the bot's own process — the one thing /sessions cannot show."""
-        started = datetime.fromtimestamp(service.STARTED)
+        started = datetime.fromtimestamp(service.STARTED, status_feed.TZ)
         managed = self.store.all_managed()
         lines = [
             _("🤖 <b>Bot service</b>"), "",
@@ -1580,6 +1580,8 @@ class CCBot:
         stopped without them. Errors still go to *chat_id*.
         """
         cwd = str(Path(cwd).expanduser())
+        if resume:
+            cwd = sess.resume_dir(cwd)
         if not Path(cwd).is_dir():
             log.warning("create rejected: no such directory %r", cwd)
             await self.bot.send_message(
@@ -4953,7 +4955,7 @@ class CCBot:
                 await self._settle(msg, _(
                     "▶️ Resuming <b>{name}</b>\n<code>{path}</code>").format(
                         name=html.escape(v.name[:_CARD_HEAD]),
-                        path=html.escape(v.cwd)), sid)
+                        path=html.escape(sess.resume_dir(v.cwd))), sid)
             return
 
         if data.startswith("lt:"):
@@ -5192,8 +5194,10 @@ class CCBot:
             return next((d.cwd for d in dirs if d.key == key), None)
         active = self.store.get_active(chat_id)
         mgd = self.store.get(active) if active else None
-        if mgd and any(d.cwd == mgd.cwd for d in dirs):
-            return mgd.cwd
+        if mgd:
+            project = sess.split_worktree(mgd.cwd)[0]
+            if any(d.cwd == project for d in dirs):
+                return project
         return None
 
     async def _show_history(self, msg: Message, chat_id: int, key: str = "",
@@ -5216,6 +5220,9 @@ class CCBot:
         body = _("{count} · tap one for details — whether to resume it is "
                  "decided there.\n<i>time · topic · live ones are in "
                  "/sessions</i>").format(count=count)
+        if any(v.copy_name for v in shown):
+            body += "\n" + _("<i>🌿 — ran in a working copy (git worktree) of "
+                             "this project</i>")
         await self._safe_edit(
             msg, f"{head}\n\n{body}", parse_mode="HTML",
             reply_markup=history_kb(shown, key=sess.dir_key(cwd), page=page,
@@ -5362,6 +5369,11 @@ class CCBot:
         head = ("✏️ " if v.saved_name else "") + html.escape(name)
         lines = [f"🕘 <b>{head}</b>", ""]
         lines.append(f"📁 <code>{html.escape(v.cwd)}</code>")
+        back_in = sess.resume_dir(v.cwd)
+        if back_in != v.cwd:
+            lines.append(_("🌿 This working copy has been removed: the session "
+                           "will resume in <code>{path}</code>").format(
+                               path=html.escape(back_in)))
         lines.append(_("🕘 Last active: {when}").format(when=v.when))
         if v.opening and v.opening != name:
             lines.append(_("💬 It started with: {text}").format(

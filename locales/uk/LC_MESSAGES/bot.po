@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: claude-tg-bot 1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/\n"
-"POT-Creation-Date: 2026-12-23 00:26+0000\n"
+"POT-Creation-Date: 2026-12-23 00:37+0000\n"
 "PO-Revision-Date: 2026-08-24 20:08+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: uk\n"
@@ -245,14 +245,14 @@ msgstr ""
 "\n"
 "Коли Claude ставить питання — прилітають кнопки з варіантами."
 
-#: ccbot/bot.py:416 ccbot/sessions.py:240 ccbot/status_feed.py:62
+#: ccbot/bot.py:416 ccbot/sessions.py:285 ccbot/status_feed.py:62
 #: ccbot/status_feed.py:81
 #, python-brace-format
 msgid "today {time}"
 msgstr "сьогодні {time}"
 
 #. TRANSLATORS: strftime format — a date this year, plus the time.
-#: ccbot/bot.py:418 ccbot/sessions.py:245
+#: ccbot/bot.py:418 ccbot/sessions.py:290
 #, python-format
 msgid "%d.%m %H:%M"
 msgstr "%d.%m %H:%M"
@@ -457,8 +457,8 @@ msgstr[0] "🗑 Сесія завершилась — {count} повідомле
 msgstr[1] "🗑 Сесія завершилась — {count} повідомлення не надіслано."
 msgstr[2] "🗑 Сесія завершилась — {count} повідомлень не надіслано."
 
-#: ccbot/bot.py:1044 ccbot/bot.py:3017 ccbot/bot.py:5642 ccbot/bot.py:5656
-#: ccbot/bot.py:5662
+#: ccbot/bot.py:1044 ccbot/bot.py:3019 ccbot/bot.py:5654 ccbot/bot.py:5668
+#: ccbot/bot.py:5674
 msgid "It is waiting for an answer — deal with that first"
 msgstr "Вона чекає на відповідь — спершу розберись із нею"
 
@@ -472,7 +472,7 @@ msgstr "🧹 /clear надіслано в <b>{name}</b>{note}"
 msgid "⏳ Ending {name}…"
 msgstr "⏳ Завершую {name}…"
 
-#: ccbot/bot.py:1083 ccbot/bot.py:5795
+#: ccbot/bot.py:1083 ccbot/bot.py:5807
 #, python-brace-format
 msgid ""
 "<b>❌ Session {name} has ended</b>\n"
@@ -509,7 +509,7 @@ msgstr "Помилка: {error}"
 msgid "No active session — /sessions"
 msgstr "Немає активної сесії — /sessions"
 
-#: ccbot/bot.py:1262 ccbot/bot.py:5504
+#: ccbot/bot.py:1262 ccbot/bot.py:5516
 msgid "That session has already ended — see /sessions"
 msgstr "Та сесія вже завершена — дивись /sessions"
 
@@ -677,7 +677,7 @@ msgstr ""
 msgid "📁 Which directory should the session start in?"
 msgstr "📁 У якому каталозі запустити сесію?"
 
-#: ccbot/bot.py:1587
+#: ccbot/bot.py:1589
 #, python-brace-format
 msgid ""
 "❌ No such directory:\n"
@@ -692,11 +692,11 @@ msgstr ""
 "Якщо це було звичайне повідомлення — я чекав на шлях після {button}. "
 "Натисни /sessions і спробуй ще раз."
 
-#: ccbot/bot.py:1590 ccbot/keyboards.py:735
+#: ccbot/bot.py:1592 ccbot/keyboards.py:735
 msgid "✏️ Another path"
 msgstr "✏️ Інший шлях"
 
-#: ccbot/bot.py:1642
+#: ccbot/bot.py:1644
 #, python-brace-format
 msgid ""
 "⏰ <b>No scheduled task {id}</b>\n"
@@ -707,7 +707,7 @@ msgstr ""
 "\n"
 "Можливо, її видалено."
 
-#: ccbot/bot.py:1649
+#: ccbot/bot.py:1651
 #, python-brace-format
 msgid ""
 "⏰ <b>{title}</b>\n"
@@ -718,7 +718,7 @@ msgstr ""
 "\n"
 "Цю задачу скасовано."
 
-#: ccbot/bot.py:1651
+#: ccbot/bot.py:1653
 #, python-brace-format
 msgid ""
 "⏰ <b>{title}</b>\n"
@@ -729,7 +729,7 @@ msgstr ""
 "\n"
 "Задача ще не запускалась — запланована на {when}."
 
-#: ccbot/bot.py:1657
+#: ccbot/bot.py:1659
 #, python-brace-format
 msgid ""
 "⏳ <b>{title}</b>\n"
@@ -740,7 +740,7 @@ msgstr ""
 "\n"
 "Ще виконується з {when} — відкрити можна після завершення."
 
-#: ccbot/bot.py:1664
+#: ccbot/bot.py:1666
 #, python-brace-format
 msgid ""
 "⏰ <b>{title}</b>\n"
@@ -751,7 +751,7 @@ msgstr ""
 "\n"
 "Після цього запуску не лишилось сесії, яку можна продовжити."
 
-#: ccbot/bot.py:1752
+#: ccbot/bot.py:1754
 #, python-brace-format
 msgid ""
 "⚠️ <b>Scheduled task «{title}» was not continued</b>\n"
@@ -764,7 +764,7 @@ msgstr ""
 "Бот не зміг підхопити її сесію після ліміту. Її можна відкрити вручну зі "
 "/sessions."
 
-#: ccbot/bot.py:1787
+#: ccbot/bot.py:1789
 #, python-brace-format
 msgid ""
 "⚠️ <b>The claude-later watch has crashed</b>\n"
@@ -779,39 +779,39 @@ msgstr ""
 "\n"
 "Заплановані задачі, зупинені лімітом, самі не продовжаться."
 
-#: ccbot/bot.py:1826
+#: ccbot/bot.py:1828
 msgid "resumed"
 msgstr "продовжено"
 
-#: ccbot/bot.py:1826
+#: ccbot/bot.py:1828
 msgid "new"
 msgstr "нова"
 
-#: ccbot/bot.py:1829
+#: ccbot/bot.py:1831
 #, python-brace-format
 msgid "✅ Resumed: <b>{name}</b>"
 msgstr "✅ Продовжено: <b>{name}</b>"
 
-#: ccbot/bot.py:1830
+#: ccbot/bot.py:1832
 #, python-brace-format
 msgid "✅ Created: <b>{name}</b>"
 msgstr "✅ Створено: <b>{name}</b>"
 
-#: ccbot/bot.py:1904
+#: ccbot/bot.py:1906
 msgid "⚠️ The session host is not answering. Try again in a moment."
 msgstr "⚠️ Хост сесій не відповідає. Спробуйте за хвилину."
 
-#: ccbot/bot.py:1906
+#: ccbot/bot.py:1908
 #, python-brace-format
 msgid "⏳ <b>{name}</b> is working. Wait until it finishes, then try again."
 msgstr "⏳ <b>{name}</b> працює. Дочекайтесь, поки закінчить, і спробуйте ще раз."
 
-#: ccbot/bot.py:1909
+#: ccbot/bot.py:1911
 #, python-brace-format
 msgid "❔ <b>{name}</b> is waiting for your answer. Answer it first."
 msgstr "❔ <b>{name}</b> чекає на вашу відповідь. Спершу дайте її."
 
-#: ccbot/bot.py:1913
+#: ccbot/bot.py:1915
 #, python-brace-format
 msgid ""
 "⏳ <b>{name}</b> has background tasks running; moving it would cut them "
@@ -820,7 +820,7 @@ msgstr ""
 "⏳ У <b>{name}</b> працюють фонові задачі, перенесення їх обірве. "
 "Дочекайтесь, поки вони закінчаться."
 
-#: ccbot/bot.py:1917
+#: ccbot/bot.py:1919
 #, python-brace-format
 msgid ""
 "⏳ <b>{name}</b> still has a message of yours on its way. Deal with it "
@@ -829,12 +829,12 @@ msgstr ""
 "⏳ Для <b>{name}</b> ще не доставлене ваше повідомлення. Спершу "
 "розберіться з ним."
 
-#: ccbot/bot.py:1951
+#: ccbot/bot.py:1953
 #, python-brace-format
 msgid "⏳ Moving <b>{name}</b> to the Claude app…"
 msgstr "⏳ Переношу <b>{name}</b> у додаток Claude…"
 
-#: ccbot/bot.py:1967
+#: ccbot/bot.py:1969
 #, python-brace-format
 msgid ""
 "⚠️ <b>{name}</b> was not moved: the session host did not let it go "
@@ -843,7 +843,7 @@ msgstr ""
 "⚠️ <b>{name}</b> не перенесено: хост сесій її не відпустив "
 "(<code>{error}</code>). Вона лишається в Telegram."
 
-#: ccbot/bot.py:2001
+#: ccbot/bot.py:2003
 #, python-brace-format
 msgid ""
 "📱 <b>{name}</b> is in the Claude app\n"
@@ -860,7 +860,7 @@ msgstr ""
 "\n"
 "Повідомлення звідси до неї не дійдуть, доки ви її не повернете."
 
-#: ccbot/bot.py:2013
+#: ccbot/bot.py:2015
 #, python-brace-format
 msgid ""
 "📱 <b>{name}</b> is in the Claude app\n"
@@ -881,7 +881,7 @@ msgstr ""
 "короткий підсумок.\n"
 "Повідомлення звідси до неї не дійдуть, доки ви її не повернете."
 
-#: ccbot/bot.py:2042
+#: ccbot/bot.py:2044
 #, python-brace-format
 msgid ""
 "⚠️ <b>{name}</b> was not moved to the app: {reason}.\n"
@@ -892,7 +892,7 @@ msgstr ""
 "\n"
 "У Telegram вона теж не повернулась: <code>{error}</code>"
 
-#: ccbot/bot.py:2049
+#: ccbot/bot.py:2051
 #, python-brace-format
 msgid ""
 "⚠️ <b>{name}</b> was not moved to the app: {reason}.\n"
@@ -903,7 +903,7 @@ msgstr ""
 "\n"
 "Вона знову в Telegram, нічого не втрачено."
 
-#: ccbot/bot.py:2100
+#: ccbot/bot.py:2102
 #, python-brace-format
 msgid ""
 "⚠️ Could not check whether <b>{name}</b> still runs in the app, so it "
@@ -912,19 +912,19 @@ msgstr ""
 "⚠️ Не вдалося перевірити, чи <b>{name}</b> ще працює в додатку, тож вона "
 "лишається там. Спробуйте за хвилину."
 
-#: ccbot/bot.py:2106
+#: ccbot/bot.py:2108
 #, python-brace-format
 msgid "⏳ Bringing <b>{name}</b> back…"
 msgstr "⏳ Повертаю <b>{name}</b>…"
 
-#: ccbot/bot.py:2110
+#: ccbot/bot.py:2112
 #, python-brace-format
 msgid ""
 "⏳ <b>{name}</b> is still answering in the app. It comes back as soon as "
 "it finishes."
 msgstr "⏳ <b>{name}</b> ще відповідає в додатку. Повернеться, щойно закінчить."
 
-#: ccbot/bot.py:2121
+#: ccbot/bot.py:2123
 #, python-brace-format
 msgid ""
 "⏳ <b>{name}</b> is still working in the app, so it stays there. Try again"
@@ -933,7 +933,7 @@ msgstr ""
 "⏳ <b>{name}</b> досі працює в додатку, тож лишається там. Спробуйте "
 "пізніше."
 
-#: ccbot/bot.py:2138
+#: ccbot/bot.py:2140
 #, python-brace-format
 msgid ""
 "⚠️ <b>{name}</b> could not be stopped in the app (<code>{error}</code>), "
@@ -942,12 +942,12 @@ msgstr ""
 "⚠️ Не вдалося зупинити <b>{name}</b> у додатку (<code>{error}</code>), "
 "тож вона лишається там."
 
-#: ccbot/bot.py:2158
+#: ccbot/bot.py:2160
 #, python-brace-format
 msgid "⚠️ <b>{name}</b> could not be brought back: <code>{error}</code>"
 msgstr "⚠️ Не вдалося повернути <b>{name}</b>: <code>{error}</code>"
 
-#: ccbot/bot.py:2166
+#: ccbot/bot.py:2168
 #, python-brace-format
 msgid ""
 "📱 <b>{name}</b> left the Claude app ({reason})\n"
@@ -958,7 +958,7 @@ msgstr ""
 "\n"
 "Вона знову в Telegram; щоб продовжити, відповідайте на її повідомлення."
 
-#: ccbot/bot.py:2172
+#: ccbot/bot.py:2174
 #, python-brace-format
 msgid ""
 "🟢 <b>{name}</b> is back in Telegram\n"
@@ -969,7 +969,7 @@ msgstr ""
 "\n"
 "Текст знову йде до неї."
 
-#: ccbot/bot.py:2181
+#: ccbot/bot.py:2183
 #, python-brace-format
 msgid ""
 "📱 <b>{name}</b> is in the Claude app\n"
@@ -981,15 +981,15 @@ msgstr ""
 "\n"
 "Повідомлення не надіслано. Щоб продовжити тут, поверніть сесію в Telegram."
 
-#: ccbot/bot.py:2254
+#: ccbot/bot.py:2256
 msgid "the computer restarted"
 msgstr "компʼютер перезавантажився"
 
-#: ccbot/bot.py:2256
+#: ccbot/bot.py:2258
 msgid "it was closed in the app, or it ended"
 msgstr "її закрили в додатку або вона завершилась"
 
-#: ccbot/bot.py:2287
+#: ccbot/bot.py:2289
 #, python-brace-format
 msgid ""
 "<b>📦 Session {name} was archived in the Claude app</b>\n"
@@ -1002,27 +1002,27 @@ msgstr ""
 "Тут її теж завершено. Транскрипт лишився — її можна повернути через 🕘 у "
 "списку."
 
-#: ccbot/bot.py:2296
+#: ccbot/bot.py:2298
 msgid "It is in the Claude app already"
 msgstr "Вона вже в додатку Claude"
 
-#: ccbot/bot.py:2298
+#: ccbot/bot.py:2300
 msgid "Moving it to the Claude app…"
 msgstr "Переношу в додаток Claude…"
 
-#: ccbot/bot.py:2302 ccbot/bot.py:2308
+#: ccbot/bot.py:2304 ccbot/bot.py:2310
 msgid "It is in Telegram already"
 msgstr "Вона вже в Telegram"
 
-#: ccbot/bot.py:2304
+#: ccbot/bot.py:2306
 msgid "Bringing it back…"
 msgstr "Повертаю…"
 
-#: ccbot/bot.py:2311
+#: ccbot/bot.py:2313
 msgid "Stopping it…"
 msgstr "Зупиняю…"
 
-#: ccbot/bot.py:2332
+#: ccbot/bot.py:2334
 msgid ""
 "📱 <b>Claude app</b>\n"
 "\n"
@@ -1034,37 +1034,37 @@ msgstr ""
 "Папки, де додаток Claude може сам починати нові сесії. Для кожної на "
 "цьому компʼютері працює невеликий сервер."
 
-#: ccbot/bot.py:2336
+#: ccbot/bot.py:2338
 msgid "No folders yet."
 msgstr "Папок ще немає."
 
-#: ccbot/bot.py:2352
+#: ccbot/bot.py:2354
 msgid "running"
 msgstr "працює"
 
-#: ccbot/bot.py:2352 ccbot/sessions.py:60
+#: ccbot/bot.py:2354 ccbot/sessions.py:61
 msgid "starting"
 msgstr "стартує"
 
-#: ccbot/bot.py:2353
+#: ccbot/bot.py:2355
 msgid "failed"
 msgstr "збій"
 
-#: ccbot/bot.py:2353
+#: ccbot/bot.py:2355
 msgid "stopped"
 msgstr "зупинено"
 
-#: ccbot/bot.py:2354
+#: ccbot/bot.py:2356
 #, python-brace-format
 msgid "📱 <b>{folder}</b>"
 msgstr "📱 <b>{folder}</b>"
 
-#: ccbot/bot.py:2356 ccbot/bot.py:5454
+#: ccbot/bot.py:2358 ccbot/bot.py:5466
 #, python-brace-format
 msgid "Status: {status}"
 msgstr "Статус: {status}"
 
-#: ccbot/bot.py:2359
+#: ccbot/bot.py:2361
 #, python-brace-format
 msgid "{n} session in the app right now"
 msgid_plural "{n} sessions in the app right now"
@@ -1072,37 +1072,37 @@ msgstr[0] "{n} сесія в додатку зараз"
 msgstr[1] "{n} сесії в додатку зараз"
 msgstr[2] "{n} сесій у додатку зараз"
 
-#: ccbot/bot.py:2377
+#: ccbot/bot.py:2379
 msgid "✅ Ready: start sessions in this folder from the Claude app."
 msgstr "✅ Готово: починайте сесії в цій папці з додатка Claude."
 
-#: ccbot/bot.py:2378
+#: ccbot/bot.py:2380
 #, python-brace-format
 msgid "⚠️ Not started: <code>{reason}</code>"
 msgstr "⚠️ Не запустилось: <code>{reason}</code>"
 
-#: ccbot/bot.py:2390 ccbot/bot.py:4479 ccbot/bot.py:4831 ccbot/bot.py:4836
-#: ccbot/bot.py:4842 ccbot/bot.py:4861
+#: ccbot/bot.py:2392 ccbot/bot.py:4481 ccbot/bot.py:4833 ccbot/bot.py:4838
+#: ccbot/bot.py:4844 ccbot/bot.py:4863
 msgid "Looking…"
 msgstr "Шукаю…"
 
-#: ccbot/bot.py:2395
+#: ccbot/bot.py:2397
 msgid "📁 In which folder should the Claude app be able to start sessions?"
 msgstr "📁 У якій папці додаток Claude зможе починати сесії?"
 
-#: ccbot/bot.py:2405 ccbot/bot.py:2419 ccbot/bot.py:4906
+#: ccbot/bot.py:2407 ccbot/bot.py:2421 ccbot/bot.py:4908
 msgid "Starting…"
 msgstr "Запускаю…"
 
-#: ccbot/bot.py:2422
+#: ccbot/bot.py:2424
 msgid "Stopping…"
 msgstr "Зупиняю…"
 
-#: ccbot/bot.py:2435
+#: ccbot/bot.py:2437
 msgid "Removing…"
 msgstr "Прибираю…"
 
-#: ccbot/bot.py:2464
+#: ccbot/bot.py:2466
 msgid ""
 "🔑 That looks like a sign-in code, and no session is waiting for one, so I"
 " have not sent it anywhere. /login starts a login."
@@ -1110,19 +1110,19 @@ msgstr ""
 "🔑 Це схоже на код входу, але жодна сесія його не чекає, тож я нікуди його"
 " не надсилав. Почати вхід — /login."
 
-#: ccbot/bot.py:2477
+#: ccbot/bot.py:2479
 msgid "a restart of it is already under way"
 msgstr "її перезапуск уже триває"
 
-#: ccbot/bot.py:2484 ccbot/bot.py:2576
+#: ccbot/bot.py:2486 ccbot/bot.py:2578
 msgid "it is working or waiting for an answer"
 msgstr "вона працює або чекає на відповідь"
 
-#: ccbot/bot.py:2521
+#: ccbot/bot.py:2523
 msgid "⬆️ <b>Claude Code</b>"
 msgstr "⬆️ <b>Claude Code</b>"
 
-#: ccbot/bot.py:2523
+#: ccbot/bot.py:2525
 #, python-brace-format
 msgid ""
 "On disk: <code>{version}</code> — what a session gets the moment it is "
@@ -1131,7 +1131,7 @@ msgstr ""
 "На диску: <code>{version}</code> — саме це отримає сесія, щойно її "
 "запустять знову."
 
-#: ccbot/bot.py:2527
+#: ccbot/bot.py:2529
 msgid ""
 "The version on disk could not be read — is the <code>claude</code> CLI on"
 " the bot's PATH?"
@@ -1139,20 +1139,20 @@ msgstr ""
 "Не вдалося прочитати версію на диску — чи є <code>claude</code> у PATH "
 "бота?"
 
-#: ccbot/bot.py:2533
+#: ccbot/bot.py:2535
 msgid "The newest release could not be read just now."
 msgstr "Найновіший випуск зараз дізнатись не вдалося."
 
-#: ccbot/bot.py:2536
+#: ccbot/bot.py:2538
 #, python-brace-format
 msgid "Newest release: <code>{version}</code>"
 msgstr "Найновіший випуск: <code>{version}</code>"
 
-#: ccbot/bot.py:2548
+#: ccbot/bot.py:2550
 msgid "✅ Every session is already running the version that is on disk."
 msgstr "✅ Усі сесії вже працюють на тій версії, що лежить на диску."
 
-#: ccbot/bot.py:2553
+#: ccbot/bot.py:2555
 #, python-brace-format
 msgid "{count} session is behind."
 msgid_plural "{count} sessions are behind."
@@ -1160,11 +1160,11 @@ msgstr[0] "{count} сесія відстала."
 msgstr[1] "{count} сесії відстали."
 msgstr[2] "{count} сесій відстали."
 
-#: ccbot/bot.py:2557
+#: ccbot/bot.py:2559
 msgid "Left alone by «Restart all»:"
 msgstr "«Перезапустити всі» їх не чіпало:"
 
-#: ccbot/bot.py:2562
+#: ccbot/bot.py:2564
 msgid ""
 "A restart resumes the same session on the build on disk: the session id, "
 "the transcript and the context all survive. What does not: the prompt "
@@ -1174,20 +1174,20 @@ msgstr ""
 "сесії, транскрипт і контекст лишаються. Не лишається кеш промту — тому "
 "перша відповідь після перезапуску буде трохи довшою."
 
-#: ccbot/bot.py:2573
+#: ccbot/bot.py:2575
 msgid "it is waiting for an answer"
 msgstr "вона чекає на відповідь"
 
-#: ccbot/bot.py:2575
+#: ccbot/bot.py:2577
 msgid "its state could not be read"
 msgstr "не вдалося прочитати її стан"
 
-#: ccbot/bot.py:2593
+#: ccbot/bot.py:2595
 #, python-brace-format
 msgid "⏳ Restarting <b>{name}</b>…"
 msgstr "⏳ Перезапускаю <b>{name}</b>…"
 
-#: ccbot/bot.py:2604
+#: ccbot/bot.py:2606
 #, python-brace-format
 msgid ""
 "✅ <b>{name}</b> now runs <code>{version}</code> — the context came back "
@@ -1196,23 +1196,23 @@ msgstr ""
 "✅ <b>{name}</b> тепер на <code>{version}</code> — контекст повернувся "
 "разом з нею."
 
-#: ccbot/bot.py:2609
+#: ccbot/bot.py:2611
 #, python-brace-format
 msgid ""
 "✅ <b>{name}</b> has been restarted; it has not said which version it is "
 "yet."
 msgstr "✅ <b>{name}</b> перезапущено; яка саме версія — ще не сказала."
 
-#: ccbot/bot.py:2612
+#: ccbot/bot.py:2614
 #, python-brace-format
 msgid "⚠️ <b>{name}</b> was not restarted — {reason}. Nothing was changed."
 msgstr "⚠️ <b>{name}</b> не перезапущено — {reason}. Нічого не змінено."
 
-#: ccbot/bot.py:2627
+#: ccbot/bot.py:2629
 msgid "Nothing to restart: no idle session is behind."
 msgstr "Нема чого перезапускати: жодна вільна сесія не відстала."
 
-#: ccbot/bot.py:2634
+#: ccbot/bot.py:2636
 #, python-brace-format
 msgid "⏳ Restarting {count} session…"
 msgid_plural "⏳ Restarting {count} sessions…"
@@ -1220,12 +1220,12 @@ msgstr[0] "⏳ Перезапускаю {count} сесію…"
 msgstr[1] "⏳ Перезапускаю {count} сесії…"
 msgstr[2] "⏳ Перезапускаю {count} сесій…"
 
-#: ccbot/bot.py:2640
+#: ccbot/bot.py:2642
 #, python-brace-format
 msgid "⏳ {index}/{total}: <b>{name}</b>…"
 msgstr "⏳ {index}/{total}: <b>{name}</b>…"
 
-#: ccbot/bot.py:2651
+#: ccbot/bot.py:2653
 #, python-brace-format
 msgid "✅ Restarted {count} session:"
 msgid_plural "✅ Restarted {count} sessions:"
@@ -1233,11 +1233,11 @@ msgstr[0] "✅ Перезапущено {count} сесію:"
 msgstr[1] "✅ Перезапущено {count} сесії:"
 msgstr[2] "✅ Перезапущено {count} сесій:"
 
-#: ccbot/bot.py:2657
+#: ccbot/bot.py:2659
 msgid "⚠️ Left as they were:"
 msgstr "⚠️ Лишились як були:"
 
-#: ccbot/bot.py:2672
+#: ccbot/bot.py:2674
 msgid ""
 "I have no local copy of the release notes "
 "(<code>~/.claude/cache/changelog.md</code>). They are at "
@@ -1249,11 +1249,11 @@ msgstr ""
 "code.claude.com/docs/en/changelog, а <code>/release-notes</code> покаже "
 "їх усередині сесії."
 
-#: ccbot/bot.py:2686
+#: ccbot/bot.py:2688
 msgid "Nothing new: every session already runs what is on disk."
 msgstr "Нічого нового: усі сесії вже працюють на тому, що лежить на диску."
 
-#: ccbot/bot.py:2690
+#: ccbot/bot.py:2692
 #, python-brace-format
 msgid "🆕 **Claude Code {since} → {disk}** — {count} release"
 msgid_plural "🆕 **Claude Code {since} → {disk}** — {count} releases"
@@ -1261,12 +1261,12 @@ msgstr[0] "🆕 **Claude Code {since} → {disk}** — {count} реліз"
 msgstr[1] "🆕 **Claude Code {since} → {disk}** — {count} релізи"
 msgstr[2] "🆕 **Claude Code {since} → {disk}** — {count} релізів"
 
-#: ccbot/bot.py:2694
+#: ccbot/bot.py:2696
 #, python-brace-format
 msgid "🆕 **Claude Code {disk}** — the newest release notes"
 msgstr "🆕 **Claude Code {disk}** — нотатки до останнього релізу"
 
-#: ccbot/bot.py:2699
+#: ccbot/bot.py:2701
 #, python-brace-format
 msgid "…and {count} older release, at code.claude.com/docs/en/changelog"
 msgid_plural "…and {count} older releases, at code.claude.com/docs/en/changelog"
@@ -1274,11 +1274,11 @@ msgstr[0] "…і ще {count} старіший реліз — на code.claude.c
 msgstr[1] "…і ще {count} старіші релізи — на code.claude.com/docs/en/changelog"
 msgstr[2] "…і ще {count} старіших релізів — на code.claude.com/docs/en/changelog"
 
-#: ccbot/bot.py:2719
+#: ccbot/bot.py:2721
 msgid "🔄 Running <code>claude update</code> — this can take a minute…"
 msgstr "🔄 Виконую <code>claude update</code> — це може зайняти хвилину…"
 
-#: ccbot/bot.py:2736
+#: ccbot/bot.py:2738
 #, python-brace-format
 msgid ""
 "⚠️ <code>claude update</code> failed:\n"
@@ -1287,16 +1287,16 @@ msgstr ""
 "⚠️ <code>claude update</code> не спрацював:\n"
 "<code>{output}</code>"
 
-#: ccbot/bot.py:2742
+#: ccbot/bot.py:2744
 #, python-brace-format
 msgid "⬆️ <b>Updated: {before} → {after}</b>"
 msgstr "⬆️ <b>Оновлено: {before} → {after}</b>"
 
-#: ccbot/bot.py:2747
+#: ccbot/bot.py:2749
 msgid "Restart the sessions to put it to work."
 msgstr "Щоб нова версія запрацювала, перезапустіть сесії."
 
-#: ccbot/bot.py:2752
+#: ccbot/bot.py:2754
 #, python-brace-format
 msgid ""
 "⚠️ <b>Claude Code {version} was not installed</b>\n"
@@ -1309,17 +1309,17 @@ msgstr ""
 "На ПК досі {disk}. <code>claude update</code> відповів:\n"
 "<code>{output}</code>"
 
-#: ccbot/bot.py:2759
+#: ccbot/bot.py:2761
 #, python-brace-format
 msgid "✅ Already on the latest release: <code>{version}</code>."
 msgstr "✅ Уже найновіша версія: <code>{version}</code>."
 
-#: ccbot/bot.py:2800
+#: ccbot/bot.py:2802
 #, python-brace-format
 msgid "🧠 Model for <b>{name}</b> — this session only"
 msgstr "🧠 Модель для <b>{name}</b> — лише для цієї сесії"
 
-#: ccbot/bot.py:2806
+#: ccbot/bot.py:2808
 #, python-brace-format
 msgid ""
 "⬆️ Newer models show up after a restart: this session runs Claude Code "
@@ -1328,36 +1328,36 @@ msgstr ""
 "⬆️ Новіші моделі з’являться після перезапуску: ця сесія працює на Claude "
 "Code {old}, встановлено {new}."
 
-#: ccbot/bot.py:2816
+#: ccbot/bot.py:2818
 #, python-brace-format
 msgid "◉ Reasoning effort for <b>{name}</b> — this session only"
 msgstr "◉ Рівень роздумів для <b>{name}</b> — лише для цієї сесії"
 
-#: ccbot/bot.py:2819
+#: ccbot/bot.py:2821
 msgid "This model takes no effort level."
 msgstr "Ця модель не має рівнів роздумів."
 
-#: ccbot/bot.py:2871
+#: ccbot/bot.py:2873
 #, python-brace-format
 msgid "🧠 <b>Model for {name}</b>"
 msgstr "🧠 <b>Модель для {name}</b>"
 
-#: ccbot/bot.py:2874
+#: ccbot/bot.py:2876
 #, python-brace-format
 msgid "▶️ Keep {model}"
 msgstr "▶️ Лишити {model}"
 
-#: ccbot/bot.py:2882
+#: ccbot/bot.py:2884
 #, python-brace-format
 msgid "◉ <b>Reasoning effort for {name}</b>"
 msgstr "◉ <b>Рівень роздумів для {name}</b>"
 
-#: ccbot/bot.py:2883
+#: ccbot/bot.py:2885
 #, python-brace-format
 msgid "Model: {model}"
 msgstr "Модель: {model}"
 
-#: ccbot/bot.py:2888
+#: ccbot/bot.py:2890
 #, python-brace-format
 msgid "⏳ {count} message is waiting — it goes once you choose."
 msgid_plural "⏳ {count} messages are waiting — they go once you choose."
@@ -1365,78 +1365,78 @@ msgstr[0] "⏳ {count} повідомлення чекає — піде післ
 msgstr[1] "⏳ {count} повідомлення чекають — підуть після вибору."
 msgstr[2] "⏳ {count} повідомлень чекають — підуть після вибору."
 
-#: ccbot/bot.py:2946
+#: ccbot/bot.py:2948
 #, python-brace-format
 msgid "✅ <b>{name}</b>: 🧠 {model} · ◉ {effort}"
 msgstr "✅ <b>{name}</b>: 🧠 {model} · ◉ {effort}"
 
-#: ccbot/bot.py:2948
+#: ccbot/bot.py:2950
 #, python-brace-format
 msgid "✅ <b>{name}</b>: 🧠 {model}"
 msgstr "✅ <b>{name}</b>: 🧠 {model}"
 
-#: ccbot/bot.py:3028
+#: ccbot/bot.py:3030
 #, python-brace-format
 msgid "Model: {value}"
 msgstr "Модель: {value}"
 
-#: ccbot/bot.py:3029
+#: ccbot/bot.py:3031
 #, python-brace-format
 msgid "Effort: {value}"
 msgstr "Роздуми: {value}"
 
-#: ccbot/bot.py:3037 ccbot/bridge.py:1469
+#: ccbot/bot.py:3039 ccbot/bridge.py:1469
 msgid "This question is no longer open"
 msgstr "Це питання вже закрите"
 
-#: ccbot/bot.py:3040 ccbot/bridge.py:1518
+#: ccbot/bot.py:3042 ccbot/bridge.py:1518
 msgid "The card was out of date — it is shown again"
 msgstr "Картка застаріла — показую її заново"
 
-#: ccbot/bot.py:3046
+#: ccbot/bot.py:3048
 msgid "✏️ Write what to change in the plan — one message."
 msgstr "✏️ Напишіть, що змінити в плані, — одним повідомленням."
 
-#: ccbot/bot.py:3047
+#: ccbot/bot.py:3049
 msgid "✏️ Write why — one message; Claude gets it with the refusal."
 msgstr ""
 "✏️ Напишіть причину одним повідомленням — Claude отримає її разом із "
 "відмовою."
 
-#: ccbot/bot.py:3048
+#: ccbot/bot.py:3050
 msgid "✏️ Write your answer — one message."
 msgstr "✏️ Напишіть свою відповідь одним повідомленням."
 
-#: ccbot/bot.py:3050
+#: ccbot/bot.py:3052
 #, python-brace-format
 msgid "For <b>{name}</b>. Take your time: this stays open until you write."
 msgstr ""
 "Для <b>{name}</b>. Не поспішайте: це лишається відкритим, доки ви не "
 "напишете."
 
-#: ccbot/bot.py:3069
+#: ccbot/bot.py:3071
 msgid "I no longer keep that text — copy it from the card."
 msgstr "Цього тексту в мене вже немає — скопіюйте його з картки."
 
-#: ccbot/bot.py:3076
+#: ccbot/bot.py:3078
 msgid "It has a question open — answer it first."
 msgstr "У сесії відкрите питання — спершу дайте відповідь на нього."
 
-#: ccbot/bot.py:3083
+#: ccbot/bot.py:3085
 msgid "Sent again"
 msgstr "Надіслано знову"
 
-#: ccbot/bot.py:3084
+#: ccbot/bot.py:3086
 #, python-brace-format
 msgid "🔁 Sent again to <b>{name}</b>"
 msgstr "🔁 Знову надіслано в <b>{name}</b>"
 
-#: ccbot/bot.py:3099
+#: ccbot/bot.py:3101
 #, python-brace-format
 msgid "❌ Could not start the login: <code>{detail}</code>"
 msgstr "❌ Не вдалося почати вхід: <code>{detail}</code>"
 
-#: ccbot/bot.py:3105
+#: ccbot/bot.py:3107
 msgid ""
 "🔑 <b>Sign in to Claude</b> — for every session of this machine.\n"
 "\n"
@@ -1453,110 +1453,110 @@ msgstr ""
 "#.\n"
 "3. Надішліть його сюди повідомленням, і я його введу."
 
-#: ccbot/bot.py:3118
+#: ccbot/bot.py:3120
 msgid "⏳ Entering the code…"
 msgstr "⏳ Вводжу код…"
 
-#: ccbot/bot.py:3127
+#: ccbot/bot.py:3129
 #, python-brace-format
 msgid "✅ Logged in as <b>{email}</b>."
 msgstr "✅ Увійшли як <b>{email}</b>."
 
-#: ccbot/bot.py:3128
+#: ccbot/bot.py:3130
 msgid "✅ Logged in."
 msgstr "✅ Вхід виконано."
 
-#: ccbot/bot.py:3132
+#: ccbot/bot.py:3134
 msgid "❌ Claude did not accept the code."
 msgstr "❌ Claude не прийняв код."
 
-#: ccbot/bot.py:3141 ccbot/bot.py:3146
+#: ccbot/bot.py:3143 ccbot/bot.py:3148
 msgid "Login cancelled"
 msgstr "Вхід скасовано"
 
-#: ccbot/bot.py:3143 ccbot/bot.py:3148
+#: ccbot/bot.py:3145 ccbot/bot.py:3150
 msgid "✖️ Login cancelled"
 msgstr "✖️ Вхід скасовано"
 
-#: ccbot/bot.py:3166
+#: ccbot/bot.py:3168
 #, python-brace-format
 msgid "working for {minutes} min"
 msgstr "працює вже {minutes} хв"
 
-#: ccbot/bot.py:3168 ccbot/sessions.py:56
+#: ccbot/bot.py:3170 ccbot/sessions.py:57
 msgid "working"
 msgstr "працює"
 
-#: ccbot/bot.py:3168
+#: ccbot/bot.py:3170
 msgid "waiting for your answer"
 msgstr "чекає на вашу відповідь"
 
-#: ccbot/bot.py:3169
+#: ccbot/bot.py:3171
 msgid "free"
 msgstr "вільна"
 
-#: ccbot/bot.py:3169
+#: ccbot/bot.py:3171
 msgid "resting — your next message wakes it"
 msgstr "спить — ваше наступне повідомлення її розбудить"
 
-#: ccbot/bot.py:3170
+#: ccbot/bot.py:3172
 msgid "the session host is not answering"
 msgstr "хост сесій не відповідає"
 
-#: ccbot/bot.py:3171 ccbot/sessions.py:59
+#: ccbot/bot.py:3173 ccbot/sessions.py:60
 msgid "in the Claude app"
 msgstr "у додатку Claude"
 
-#: ccbot/bot.py:3172
+#: ccbot/bot.py:3174
 #, python-brace-format
 msgid "**📜 {name}: where it stopped**"
 msgstr "**📜 {name}: на чому зупинилась**"
 
-#: ccbot/bot.py:3173
+#: ccbot/bot.py:3175
 #, python-brace-format
 msgid "📊 State: {state}"
 msgstr "📊 Стан: {state}"
 
-#: ccbot/bot.py:3176
+#: ccbot/bot.py:3178
 msgid "**✍️ Your last task:**"
 msgstr "**✍️ Ваше останнє завдання:**"
 
-#: ccbot/bot.py:3179
+#: ccbot/bot.py:3181
 msgid "**🔧 Last steps:**"
 msgstr "**🔧 Останні кроки:**"
 
-#: ccbot/bot.py:3183
+#: ccbot/bot.py:3185
 #, python-brace-format
 msgid "**💬 Last answer · {when}:**"
 msgstr "**💬 Остання відповідь · {when}:**"
 
-#: ccbot/bot.py:3184
+#: ccbot/bot.py:3186
 msgid "**💬 Last answer:**"
 msgstr "**💬 Остання відповідь:**"
 
-#: ccbot/bot.py:3187
+#: ccbot/bot.py:3189
 msgid "The transcript has nothing yet."
 msgstr "У транскрипті ще нічого немає."
 
-#: ccbot/bot.py:3209
+#: ccbot/bot.py:3211
 #, python-brace-format
 msgid "⏸ Interrupted <b>{name}</b>{note}"
 msgstr "⏸ Перервано <b>{name}</b>{note}"
 
-#: ccbot/bot.py:3214
+#: ccbot/bot.py:3216
 #, python-brace-format
 msgid "💤 <b>{name}</b> is resting — there is nothing to interrupt."
 msgstr "💤 <b>{name}</b> спить — переривати нічого."
 
-#: ccbot/bot.py:3280
+#: ccbot/bot.py:3282
 msgid "/btw needs the question after it, in the same message."
 msgstr "Після /btw потрібне саме питання, у тому самому повідомленні."
 
-#: ccbot/bot.py:3338 ccbot/bot.py:3608 ccbot/bot.py:3750 ccbot/bot.py:4245
+#: ccbot/bot.py:3340 ccbot/bot.py:3610 ccbot/bot.py:3752 ccbot/bot.py:4247
 msgid "❌ Could not pass that on"
 msgstr "❌ Не змогло дійти"
 
-#: ccbot/bot.py:3356
+#: ccbot/bot.py:3358
 #, python-brace-format
 msgid "📎 Saved {count} file. Write something and I will send them together."
 msgid_plural "📎 Saved {count} files. Write something and I will send them together."
@@ -1564,7 +1564,7 @@ msgstr[0] "📎 Збережено {count} файл. Напиши текст —
 msgstr[1] "📎 Збережено {count} файли. Напиши текст — надішлю разом із ними."
 msgstr[2] "📎 Збережено {count} файлів. Напиши текст — надішлю разом із ними."
 
-#: ccbot/bot.py:3437
+#: ccbot/bot.py:3439
 #, python-brace-format
 msgid "{count} message"
 msgid_plural "{count} messages"
@@ -1572,7 +1572,7 @@ msgstr[0] "{count} повідомлення"
 msgstr[1] "{count} повідомлення"
 msgstr[2] "{count} повідомлень"
 
-#: ccbot/bot.py:3440
+#: ccbot/bot.py:3442
 #, python-brace-format
 msgid "{count} attachment"
 msgid_plural "{count} attachments"
@@ -1580,17 +1580,17 @@ msgstr[0] "{count} вкладення"
 msgstr[1] "{count} вкладення"
 msgstr[2] "{count} вкладень"
 
-#: ccbot/bot.py:3442
+#: ccbot/bot.py:3444
 #, python-brace-format
 msgid "➡️ Sent to <b>{name}</b>{extra}{note}"
 msgstr "➡️ Надіслано в <b>{name}</b>{extra}{note}"
 
-#: ccbot/bot.py:3518
+#: ccbot/bot.py:3520
 #, python-brace-format
 msgid "⏳ <b>{name}</b> — sending in {seconds} s: the session is busy."
 msgstr "⏳ <b>{name}</b> — надішлю через {seconds} с: сесія зайнята."
 
-#: ccbot/bot.py:3520
+#: ccbot/bot.py:3522
 #, python-brace-format
 msgid ""
 "⏳ <b>{name}</b> — sending your {count} message in {seconds} s: the "
@@ -1608,16 +1608,16 @@ msgstr[2] ""
 "⏳ <b>{name}</b> — надішлю ваші {count} повідомлень через {seconds} с: "
 "сесія зайнята."
 
-#: ccbot/bot.py:3632 ccbot/bot.py:3660 ccbot/bot.py:3686
+#: ccbot/bot.py:3634 ccbot/bot.py:3662 ccbot/bot.py:3688
 msgid "This message can no longer be cancelled."
 msgstr "Це повідомлення вже не можна скасувати."
 
-#: ccbot/bot.py:3639
+#: ccbot/bot.py:3641
 #, python-brace-format
 msgid "↩️ Cancelled — <b>{name}</b> did not get it."
 msgstr "↩️ Скасовано — <b>{name}</b> його не отримала."
 
-#: ccbot/bot.py:3640
+#: ccbot/bot.py:3642
 #, python-brace-format
 msgid "↩️ Cancelled — <b>{name}</b> did not get your {count} message."
 msgid_plural "↩️ Cancelled — <b>{name}</b> did not get your {count} messages."
@@ -1625,24 +1625,24 @@ msgstr[0] "↩️ Скасовано — <b>{name}</b> не отримала в�
 msgstr[1] "↩️ Скасовано — <b>{name}</b> не отримала ваші {count} повідомлення."
 msgstr[2] "↩️ Скасовано — <b>{name}</b> не отримала ваших {count} повідомлень."
 
-#: ccbot/bot.py:3655
+#: ccbot/bot.py:3657
 msgid "It is being sent right now — tap again in a moment."
 msgstr "Саме зараз надсилається — натисніть ще раз за мить."
 
-#: ccbot/bot.py:3671
+#: ccbot/bot.py:3673
 msgid "Could not cancel it — try again."
 msgstr "Не вдалося скасувати — спробуйте ще раз."
 
-#: ccbot/bot.py:3684
+#: ccbot/bot.py:3686
 #, python-brace-format
 msgid "Too late — {name} has already taken it in."
 msgstr "Запізно — {name} уже взяла його в роботу."
 
-#: ccbot/bot.py:3719
+#: ccbot/bot.py:3721
 msgid "I no longer keep that text — send it again."
 msgstr "Цей текст уже не збережено — надішліть його ще раз."
 
-#: ccbot/bot.py:3732 ccbot/bot.py:4326
+#: ccbot/bot.py:3734 ccbot/bot.py:4328
 #, python-brace-format
 msgid "📥 <b>{count} message</b> is waiting"
 msgid_plural "📥 <b>{count} messages</b> are waiting"
@@ -1650,7 +1650,7 @@ msgstr[0] "📥 <b>{count} повідомлення</b> чекає"
 msgstr[1] "📥 <b>{count} повідомлення</b> чекають"
 msgstr[2] "📥 <b>{count} повідомлень</b> чекають"
 
-#: ccbot/bot.py:3770
+#: ccbot/bot.py:3772
 #, python-brace-format
 msgid ""
 "<b>⚠️ Not sent to {name}</b>\n"
@@ -1661,7 +1661,7 @@ msgstr ""
 "\n"
 "Бот перезапустився раніше, ніж ваше повідомлення туди пішло."
 
-#: ccbot/bot.py:3773
+#: ccbot/bot.py:3775
 #, python-brace-format
 msgid ""
 "<b>⚠️ Not sent to {name}</b>\n"
@@ -1684,7 +1684,7 @@ msgstr[2] ""
 "\n"
 "Бот перезапустився раніше, ніж ваші {count} повідомлень туди пішли."
 
-#: ccbot/bot.py:3935
+#: ccbot/bot.py:3937
 #, python-brace-format
 msgid "⏳ Your message goes to <b>{name}</b> once its question is answered."
 msgid_plural "⏳ Your {count} messages go to <b>{name}</b> once its question is answered."
@@ -1696,7 +1696,7 @@ msgstr[2] ""
 "⏳ Ваші {count} повідомлень підуть у <b>{name}</b>, щойно ви відповісте на"
 " питання."
 
-#: ccbot/bot.py:3963
+#: ccbot/bot.py:3965
 #, python-brace-format
 msgid ""
 "<b>❓ {name} has an open question</b>\n"
@@ -1709,7 +1709,7 @@ msgstr ""
 "Воно вище — ви могли його не побачити. Ваше повідомлення поки не "
 "надіслано, щоб не вибрати варіант замість вас."
 
-#: ccbot/bot.py:3967
+#: ccbot/bot.py:3969
 #, python-brace-format
 msgid ""
 "<b>❓ {name} has an open question</b>\n"
@@ -1737,7 +1737,7 @@ msgstr[2] ""
 "Воно вище — ви могли його не побачити. Ваші {count} повідомлень поки не "
 "надіслано, щоб не вибрати варіант замість вас."
 
-#: ccbot/bot.py:4011
+#: ccbot/bot.py:4013
 msgid ""
 "⚠️ Telegram sent something this version of the bot cannot read at all, "
 "and it was skipped. If it was a message, send it again in another form."
@@ -1746,7 +1746,7 @@ msgstr ""
 "тож це пропущено. Якщо це було повідомлення, надішліть його ще раз в "
 "іншому вигляді."
 
-#: ccbot/bot.py:4015
+#: ccbot/bot.py:4017
 #, python-brace-format
 msgid ""
 "⚠️ Part of this message could not be read by this version of the bot and "
@@ -1757,7 +1757,7 @@ msgstr ""
 "пропущено: {parts}. Решту отримано. Якщо ця частина важлива, надішліть її"
 " ще раз в іншому вигляді."
 
-#: ccbot/bot.py:4031
+#: ccbot/bot.py:4033
 #, python-brace-format
 msgid ""
 "⌛️ The message that was waiting for an answered question has expired — it"
@@ -1775,17 +1775,17 @@ msgstr[2] ""
 "⌛️ {count} повідомлень, що чекали відповіді на питання, протерміновані — "
 "вони нікуди не пішли. Надішліть їх знову, якщо вони ще потрібні."
 
-#: ccbot/bot.py:4053 ccbot/bot.py:4419
+#: ccbot/bot.py:4055 ccbot/bot.py:4421
 msgid "Those messages are no longer waiting"
 msgstr "Ті повідомлення вже не чекають"
 
-#: ccbot/bot.py:4067 ccbot/bot.py:4462 ccbot/bot.py:4689 ccbot/bot.py:4973
-#: ccbot/bot.py:4985 ccbot/bot.py:4995 ccbot/bot.py:5022 ccbot/bot.py:5031
-#: ccbot/bot.py:5040 ccbot/bot.py:5076 ccbot/bot.py:5115
+#: ccbot/bot.py:4069 ccbot/bot.py:4464 ccbot/bot.py:4691 ccbot/bot.py:4975
+#: ccbot/bot.py:4987 ccbot/bot.py:4997 ccbot/bot.py:5024 ccbot/bot.py:5033
+#: ccbot/bot.py:5042 ccbot/bot.py:5078 ccbot/bot.py:5117
 msgid "That session is gone"
 msgstr "Сесія зникла"
 
-#: ccbot/bot.py:4069 ccbot/bot.py:4078
+#: ccbot/bot.py:4071 ccbot/bot.py:4080
 #, python-brace-format
 msgid "🗑 Not sent"
 msgid_plural "🗑 {count} messages not sent"
@@ -1793,36 +1793,36 @@ msgstr[0] "🗑 Не надіслано"
 msgstr[1] "🗑 {count} повідомлення не надіслано"
 msgstr[2] "🗑 {count} повідомлень не надіслано"
 
-#: ccbot/bot.py:4093
+#: ccbot/bot.py:4095
 msgid "Closing the question…"
 msgstr "Закриваю питання…"
 
-#: ccbot/bot.py:4100
+#: ccbot/bot.py:4102
 msgid "Esc did not close the question — the message is still waiting."
 msgstr "Esc не закрив питання — повідомлення досі чекає."
 
-#: ccbot/bot.py:4109
+#: ccbot/bot.py:4111
 #, python-brace-format
 msgid "💬 Question in <b>{name}</b> closed, message sent"
 msgstr "💬 Питання в <b>{name}</b> закрито, повідомлення надіслано"
 
-#: ccbot/bot.py:4118
+#: ccbot/bot.py:4120
 #, python-brace-format
 msgid "➡️ The question had closed — sent to <b>{name}</b> as an ordinary message"
 msgstr ""
 "➡️ Питання вже закрилось — надіслано в <b>{name}</b> як звичайне "
 "повідомлення"
 
-#: ccbot/bot.py:4125
+#: ccbot/bot.py:4127
 msgid "The question has changed — it is above"
 msgstr "Питання змінилось — воно вище"
 
-#: ccbot/bot.py:4226
+#: ccbot/bot.py:4228
 #, python-brace-format
 msgid "✅ The question in <b>{name}</b> was answered — message sent"
 msgstr "✅ На питання в <b>{name}</b> відповіли — повідомлення надіслано"
 
-#: ccbot/bot.py:4296
+#: ccbot/bot.py:4298
 #, python-brace-format
 msgid ""
 "⌛️ The forwarded message that was waiting for a session has expired — it "
@@ -1840,7 +1840,7 @@ msgstr[2] ""
 "⌛️ {count} пересланих повідомлень, які чекали на сесію, прострочились — "
 "вони нікуди не пішли. Перешли ще раз, якщо вони досі потрібні."
 
-#: ccbot/bot.py:4303
+#: ccbot/bot.py:4305
 #, python-brace-format
 msgid ""
 "⌛️ The message that was waiting for a session has expired — it went "
@@ -1858,7 +1858,7 @@ msgstr[2] ""
 "⌛️ {count} повідомлень, які чекали на сесію, прострочились — вони нікуди "
 "не пішли. Надішли ще раз, якщо вони досі потрібні."
 
-#: ccbot/bot.py:4323
+#: ccbot/bot.py:4325
 #, python-brace-format
 msgid "📥 <b>{count} forwarded message</b> is waiting"
 msgid_plural "📥 <b>{count} forwarded messages</b> are waiting"
@@ -1866,7 +1866,7 @@ msgstr[0] "📥 <b>{count} переслане повідомлення</b> че�
 msgstr[1] "📥 <b>{count} переслані повідомлення</b> чекають"
 msgstr[2] "📥 <b>{count} пересланих повідомлень</b> чекають"
 
-#: ccbot/bot.py:4330
+#: ccbot/bot.py:4332
 #, python-brace-format
 msgid "{count} file"
 msgid_plural "{count} files"
@@ -1874,7 +1874,7 @@ msgstr[0] "{count} файл"
 msgstr[1] "{count} файли"
 msgstr[2] "{count} файлів"
 
-#: ccbot/bot.py:4336
+#: ccbot/bot.py:4338
 msgid ""
 "⌛️ <b>That question is already closed</b>, so your text is not an answer "
 "any more. It has not been sent anywhere yet."
@@ -1882,15 +1882,15 @@ msgstr ""
 "⌛️ <b>Це питання вже закрите</b>, тож ваш текст більше не є відповіддю. "
 "Нікуди його ще не надіслано."
 
-#: ccbot/bot.py:4339
+#: ccbot/bot.py:4341
 msgid "Which session should it go to?"
 msgstr "У яку сесію його надіслати?"
 
-#: ccbot/bot.py:4345
+#: ccbot/bot.py:4347
 msgid "Which session should they go to? Anything you send meanwhile joins them."
 msgstr "У яку сесію їх відправити? Усе, що надішлеш поки що, долучиться до них."
 
-#: ccbot/bot.py:4354
+#: ccbot/bot.py:4356
 msgid ""
 "No session is active, so there is nowhere to send them yet. Start a new "
 "one, bring a closed one back or pick one from the list — they go there as"
@@ -1900,15 +1900,15 @@ msgstr ""
 " закриту або вибери зі списку — вони підуть туди, щойно сесія встане. "
 "Усе, що надішлеш поки що, долучиться до них."
 
-#: ccbot/bot.py:4385
+#: ccbot/bot.py:4387
 msgid "now active"
 msgstr "тепер активна"
 
-#: ccbot/bot.py:4426
+#: ccbot/bot.py:4428
 msgid "Discarded"
 msgstr "Відкинуто"
 
-#: ccbot/bot.py:4428
+#: ccbot/bot.py:4430
 #, python-brace-format
 msgid "🗑 The forwarded message was discarded — it went to no session."
 msgid_plural "🗑 The {count} forwarded messages were discarded — they went to no session."
@@ -1916,7 +1916,7 @@ msgstr[0] "🗑 {count} переслане повідомлення відкин
 msgstr[1] "🗑 {count} переслані повідомлення відкинуто — вони не пішли в жодну сесію."
 msgstr[2] "🗑 {count} пересланих повідомлень відкинуто — вони не пішли в жодну сесію."
 
-#: ccbot/bot.py:4433
+#: ccbot/bot.py:4435
 #, python-brace-format
 msgid "🗑 The message was discarded — it went to no session."
 msgid_plural "🗑 The {count} messages were discarded — they went to no session."
@@ -1924,27 +1924,27 @@ msgstr[0] "🗑 {count} повідомлення відкинуто — воно
 msgstr[1] "🗑 {count} повідомлення відкинуто — вони не пішли в жодну сесію."
 msgstr[2] "🗑 {count} повідомлень відкинуто — вони не пішли в жодну сесію."
 
-#: ccbot/bot.py:4441
+#: ccbot/bot.py:4443
 msgid "No active session — pick one below"
 msgstr "Немає активної сесії — вибери нижче"
 
-#: ccbot/bot.py:4445 ccbot/bot.py:4465
+#: ccbot/bot.py:4447 ccbot/bot.py:4467
 msgid "Sending…"
 msgstr "Надсилаю…"
 
-#: ccbot/bot.py:4480
+#: ccbot/bot.py:4482
 msgid "🕘 Looking through the transcripts…"
 msgstr "🕘 Шукаю по транскриптах…"
 
-#: ccbot/bot.py:4488
+#: ccbot/bot.py:4490
 msgid "📋 <b>Where should the forwarded messages go?</b>"
 msgstr "📋 <b>Куди відправити переслані повідомлення?</b>"
 
-#: ccbot/bot.py:4490
+#: ccbot/bot.py:4492
 msgid "📋 <b>Where should the messages go?</b>"
 msgstr "📋 <b>Куди відправити повідомлення?</b>"
 
-#: ccbot/bot.py:4492
+#: ccbot/bot.py:4494
 msgid ""
 "A running session takes them straight away. ➕ starts a new one in a "
 "directory you pick, 🕘 brings a closed one back — either way they are sent"
@@ -1954,7 +1954,7 @@ msgstr ""
 "підіймає закриту — у будь-якому разі повідомлення підуть, щойно сесія "
 "встане."
 
-#: ccbot/bot.py:4552
+#: ccbot/bot.py:4554
 #, python-brace-format
 msgid ""
 "⚠️ I cannot read this kind of message (<code>{kind}</code>), so it went "
@@ -1963,7 +1963,7 @@ msgstr ""
 "⚠️ Такий тип повідомлення (<code>{kind}</code>) я прочитати не можу, тож "
 "нікуди його не передав. Надішліть текстом, фото або файлом."
 
-#: ccbot/bot.py:4580
+#: ccbot/bot.py:4582
 #, python-brace-format
 msgid ""
 "That file is too big ({size} MB). Telegram lets a bot download 20 MB at "
@@ -1972,29 +1972,29 @@ msgstr ""
 "Файл завеликий ({size} МБ). Telegram дає боту качати щонайбільше 20 МБ — "
 "поклади його десь на диск і надішли мені шлях."
 
-#: ccbot/bot.py:4595
+#: ccbot/bot.py:4597
 msgid "❌ Could not download the file"
 msgstr "❌ Не вдалося завантажити файл"
 
-#: ccbot/bot.py:4622
+#: ccbot/bot.py:4624
 msgid "⌛️ That request has expired — treating this as an ordinary message."
 msgstr "⌛️ Той запит уже застарів — обробляю як звичайне повідомлення."
 
-#: ccbot/bot.py:4631
+#: ccbot/bot.py:4633
 #, python-brace-format
 msgid "❌ No such directory: <code>{path}</code>"
 msgstr "❌ Немає такого каталогу: <code>{path}</code>"
 
-#: ccbot/bot.py:4637
+#: ccbot/bot.py:4639
 #, python-brace-format
 msgid "✅ Added: <code>{path}</code>"
 msgstr "✅ Додано: <code>{path}</code>"
 
-#: ccbot/bot.py:4641
+#: ccbot/bot.py:4643
 msgid "That directory is already on the list"
 msgstr "Цей каталог уже в списку"
 
-#: ccbot/bot.py:4698
+#: ccbot/bot.py:4700
 msgid ""
 "That does not look like a path (one starts with / or ~), so I am sending "
 "it to the session."
@@ -2002,11 +2002,11 @@ msgstr ""
 "Це не схоже на шлях (він має починатися з / або ~), тож надсилаю це в "
 "сесію."
 
-#: ccbot/bot.py:4746
+#: ccbot/bot.py:4748
 msgid "Already answered — the button only shows what was chosen"
 msgstr "Вже відповіли — кнопка лише показує, що вибрано"
 
-#: ccbot/bot.py:4765
+#: ccbot/bot.py:4767
 msgid ""
 "Menu button sent again. Still not there — close the chat and open it "
 "again."
@@ -2014,27 +2014,27 @@ msgstr ""
 "Кнопку меню надіслано знову. Якщо її досі немає, закрийте чат і відкрийте"
 " його знову."
 
-#: ccbot/bot.py:4783
+#: ccbot/bot.py:4785
 msgid "Reading the release notes…"
 msgstr "Читаю нотатки до релізів…"
 
-#: ccbot/bot.py:4787 ccbot/bot.py:4793
+#: ccbot/bot.py:4789 ccbot/bot.py:4795
 msgid "Already updating…"
 msgstr "Уже оновлюю…"
 
-#: ccbot/bot.py:4789
+#: ccbot/bot.py:4791
 msgid "Updating…"
 msgstr "Оновлюю…"
 
-#: ccbot/bot.py:4795
+#: ccbot/bot.py:4797
 msgid "Checking…"
 msgstr "Перевіряю…"
 
-#: ccbot/bot.py:4799 ccbot/bot.py:4807 ccbot/bot.py:5067 ccbot/bot.py:5649
+#: ccbot/bot.py:4801 ccbot/bot.py:4809 ccbot/bot.py:5069 ccbot/bot.py:5661
 msgid "Restarting…"
 msgstr "Перезапускаю…"
 
-#: ccbot/bot.py:4850
+#: ccbot/bot.py:4852
 msgid ""
 "🔍 Send a word to look for — it is matched against the session's name, its"
 " first prompt and its last one, in every directory."
@@ -2042,23 +2042,23 @@ msgstr ""
 "🔍 Надішли слово для пошуку — шукаю в назві сесії, її першому та "
 "останньому промпті, по всіх каталогах."
 
-#: ccbot/bot.py:4858
+#: ccbot/bot.py:4860
 msgid "That search is gone — press 🔍 again"
 msgstr "Цей пошук уже забувся — натисни 🔍 ще раз"
 
-#: ccbot/bot.py:4868
+#: ccbot/bot.py:4870
 msgid "Send the absolute path of the project directory:"
 msgstr "Надішли абсолютний шлях до каталогу проєкту:"
 
-#: ccbot/bot.py:4878
+#: ccbot/bot.py:4880
 msgid "Removed"
 msgstr "Прибрано"
 
-#: ccbot/bot.py:4887
+#: ccbot/bot.py:4889
 msgid "Reset"
 msgstr "Скинуто"
 
-#: ccbot/bot.py:4898
+#: ccbot/bot.py:4900
 msgid ""
 "Send the absolute path of a directory (it starts with / or ~).\n"
 "Or just press any button to cancel."
@@ -2066,11 +2066,11 @@ msgstr ""
 "Надішли абсолютний шлях до каталогу (починається з / або ~).\n"
 "Або просто натисни будь-яку кнопку, щоб скасувати."
 
-#: ccbot/bot.py:4942
+#: ccbot/bot.py:4944
 msgid "Bringing it up…"
 msgstr "Піднімаю…"
 
-#: ccbot/bot.py:4954
+#: ccbot/bot.py:4956
 #, python-brace-format
 msgid ""
 "▶️ Resuming <b>{name}</b>\n"
@@ -2079,16 +2079,16 @@ msgstr ""
 "▶️ Відновлюю <b>{name}</b>\n"
 "<code>{path}</code>"
 
-#: ccbot/bot.py:4961
+#: ccbot/bot.py:4963
 msgid "Opening…"
 msgstr "Відкриваю…"
 
-#: ccbot/bot.py:4976
+#: ccbot/bot.py:4978
 #, python-brace-format
 msgid "Active: {name}"
 msgstr "Активна: {name}"
 
-#: ccbot/bot.py:5008
+#: ccbot/bot.py:5010
 #, python-brace-format
 msgid ""
 "{title} for <b>{name}</b>\n"
@@ -2097,23 +2097,23 @@ msgstr ""
 "{title} для <b>{name}</b>\n"
 "Зараз: <code>{value}</code>"
 
-#: ccbot/bot.py:5009
+#: ccbot/bot.py:5011
 msgid "🔐 Permission mode"
 msgstr "🔐 Режим дозволів"
 
-#: ccbot/bot.py:5046
+#: ccbot/bot.py:5048
 msgid "Done"
 msgstr "Готово"
 
-#: ccbot/bot.py:5046
+#: ccbot/bot.py:5048
 msgid "Could not switch that"
 msgstr "Не вдалося перемкнути"
 
-#: ccbot/bot.py:5060
+#: ccbot/bot.py:5062
 msgid "The bot was started by hand"
 msgstr "Бот запущений вручну"
 
-#: ccbot/bot.py:5128
+#: ccbot/bot.py:5130
 #, python-brace-format
 msgid ""
 "🌐 <b>Interface language</b>\n"
@@ -2124,28 +2124,28 @@ msgstr ""
 "\n"
 "Говорю: <b>{name}</b>"
 
-#: ccbot/bot.py:5131
+#: ccbot/bot.py:5133
 msgid "following your Telegram profile"
 msgstr "як у твоєму профілі Telegram"
 
-#: ccbot/bot.py:5155
+#: ccbot/bot.py:5157
 msgid "I do not know that language"
 msgstr "Я не знаю такої мови"
 
-#: ccbot/bot.py:5160
+#: ccbot/bot.py:5162
 #, python-brace-format
 msgid "Language: {name}"
 msgstr "Мова: {name}"
 
-#: ccbot/bot.py:5179
+#: ccbot/bot.py:5181
 msgid "That session is running again — open it in /sessions."
 msgstr "Ця сесія вже працює — відкрий її в /sessions."
 
-#: ccbot/bot.py:5180
+#: ccbot/bot.py:5182
 msgid "Session not found"
 msgstr "Сесію не знайдено"
 
-#: ccbot/bot.py:5211
+#: ccbot/bot.py:5215
 #, python-brace-format
 msgid ""
 "🕘 <b>Closed sessions</b> — resuming brings the context back.\n"
@@ -2154,7 +2154,7 @@ msgstr ""
 "🕘 <b>Завершені сесії</b> — відновлення повертає контекст.\n"
 "📁 <code>{path}</code>"
 
-#: ccbot/bot.py:5214 ccbot/bot.py:5253
+#: ccbot/bot.py:5218 ccbot/bot.py:5260
 #, python-brace-format
 msgid "{n} session"
 msgid_plural "{n} sessions"
@@ -2162,7 +2162,7 @@ msgstr[0] "{n} сесія"
 msgstr[1] "{n} сесії"
 msgstr[2] "{n} сесій"
 
-#: ccbot/bot.py:5216
+#: ccbot/bot.py:5220
 #, python-brace-format
 msgid ""
 "{count} · tap one for details — whether to resume it is decided there.\n"
@@ -2171,16 +2171,20 @@ msgstr ""
 "{count} · тап покаже деталі — продовжувати чи ні, вирішиш там.\n"
 "<i>час · тема · живі сесії — в /sessions</i>"
 
-#: ccbot/bot.py:5229
+#: ccbot/bot.py:5224
+msgid "<i>🌿 — ran in a working copy (git worktree) of this project</i>"
+msgstr "<i>🌿 — сесія працювала в робочій копії (git worktree) цього проєкту</i>"
+
+#: ccbot/bot.py:5236
 msgid "Too short to search for — send at least two characters."
 msgstr "Закоротко для пошуку — надішли хоча б два символи."
 
-#: ccbot/bot.py:5233
+#: ccbot/bot.py:5240
 #, python-brace-format
 msgid "🔍 Looking for «{query}»…"
 msgstr "🔍 Шукаю «{query}»…"
 
-#: ccbot/bot.py:5243
+#: ccbot/bot.py:5250
 #, python-brace-format
 msgid ""
 "🔍 Nothing matches «{query}».\n"
@@ -2191,7 +2195,7 @@ msgstr ""
 "<i>Пошук іде по назвах, першому й останньому промпту завершених сесій — "
 "не по всій розмові.</i>"
 
-#: ccbot/bot.py:5257
+#: ccbot/bot.py:5264
 #, python-brace-format
 msgid ""
 "🔍 «{query}» — {count}.\n"
@@ -2200,11 +2204,11 @@ msgstr ""
 "🔍 «{query}» — {count}.\n"
 "<i>час · каталог · тема</i>"
 
-#: ccbot/bot.py:5267
+#: ccbot/bot.py:5274
 msgid "🕘 No closed sessions found in the project directories."
 msgstr "🕘 Завершених сесій у робочих каталогах не знайдено."
 
-#: ccbot/bot.py:5274
+#: ccbot/bot.py:5281
 #, python-brace-format
 msgid ""
 "🕘 <b>Closed sessions</b> — {total} in all, by directory.\n"
@@ -2213,32 +2217,41 @@ msgstr ""
 "🕘 <b>Завершені сесії</b> — усього {total}, по каталогах.\n"
 "Обери проєкт, щоб побачити його список."
 
-#: ccbot/bot.py:5365
+#: ccbot/bot.py:5374
+#, python-brace-format
+msgid ""
+"🌿 This working copy has been removed: the session will resume in "
+"<code>{path}</code>"
+msgstr ""
+"🌿 Цю робочу копію вже видалено: сесія відновиться в "
+"<code>{path}</code>"
+
+#: ccbot/bot.py:5377
 #, python-brace-format
 msgid "🕘 Last active: {when}"
 msgstr "🕘 Остання активність: {when}"
 
-#: ccbot/bot.py:5367
+#: ccbot/bot.py:5379
 #, python-brace-format
 msgid "💬 It started with: {text}"
 msgstr "💬 Починалась з: {text}"
 
-#: ccbot/bot.py:5371
+#: ccbot/bot.py:5383
 #, python-brace-format
 msgid "⏹ It stopped on: {text}"
 msgstr "⏹ Зупинилась на: {text}"
 
-#: ccbot/bot.py:5375
+#: ccbot/bot.py:5387
 #, python-brace-format
 msgid "📦 Transcript: {size} MB"
 msgstr "📦 Транскрипт: {size} МБ"
 
-#: ccbot/bot.py:5378
+#: ccbot/bot.py:5390
 #, python-brace-format
 msgid "📦 Transcript: {size} KB"
 msgstr "📦 Транскрипт: {size} КБ"
 
-#: ccbot/bot.py:5381
+#: ccbot/bot.py:5393
 #, python-brace-format
 msgid ""
 "{button} brings the session back through the session host — it picks up "
@@ -2247,11 +2260,11 @@ msgstr ""
 "{button} повертає сесію через хост сесій — вона підхоплює весь свій "
 "контекст."
 
-#: ccbot/bot.py:5383 ccbot/keyboards.py:181
+#: ccbot/bot.py:5395 ccbot/keyboards.py:181
 msgid "▶️ Resume"
 msgstr "▶️ Продовжити"
 
-#: ccbot/bot.py:5398
+#: ccbot/bot.py:5410
 #, python-brace-format
 msgid ""
 "⬆️ <b>Claude Code {old} — {new} is installed</b>\n"
@@ -2260,39 +2273,39 @@ msgstr ""
 "⬆️ <b>Claude Code {old} — встановлено новішу {new}</b>\n"
 "Щоб перейти: «{more}» → «{restart}»"
 
-#: ccbot/bot.py:5401 ccbot/keyboards.py:230
+#: ccbot/bot.py:5413 ccbot/keyboards.py:230
 msgid "🛠 More…"
 msgstr "🛠 Ще…"
 
-#: ccbot/bot.py:5401 ccbot/keyboards.py:249
+#: ccbot/bot.py:5413 ccbot/keyboards.py:249
 msgid "🔁 Restart"
 msgstr "🔁 Перезапустити"
 
-#: ccbot/bot.py:5409
+#: ccbot/bot.py:5421
 #, python-brace-format
 msgid "📦 Claude Code {version} · ✅ up to date"
 msgstr "📦 Claude Code {version} · ✅ актуальна"
 
-#: ccbot/bot.py:5411
+#: ccbot/bot.py:5423
 #, python-brace-format
 msgid "📦 Claude Code {version}"
 msgstr "📦 Claude Code {version}"
 
-#: ccbot/bot.py:5450
+#: ccbot/bot.py:5462
 #, python-brace-format
 msgid "▶️ Active session: <b>{name}</b>"
 msgstr "▶️ Активна сесія: <b>{name}</b>"
 
-#: ccbot/bot.py:5451
+#: ccbot/bot.py:5463
 #, python-brace-format
 msgid "▶️ Session: <b>{name}</b>"
 msgstr "▶️ Сесія: <b>{name}</b>"
 
-#: ccbot/bot.py:5544
+#: ccbot/bot.py:5556
 msgid "What it is doing now will be interrupted."
 msgstr "Те, що вона робить зараз, буде перервано."
 
-#: ccbot/bot.py:5546
+#: ccbot/bot.py:5558
 #, python-brace-format
 msgid ""
 "<b>⏸ Interrupt {name}?</b>\n"
@@ -2303,11 +2316,11 @@ msgstr ""
 "\n"
 "Claude зупинить те, що робить зараз."
 
-#: ccbot/bot.py:5548
+#: ccbot/bot.py:5560
 msgid "⏸ Yes, interrupt"
 msgstr "⏸ Так, перервати"
 
-#: ccbot/bot.py:5550
+#: ccbot/bot.py:5562
 #, python-brace-format
 msgid ""
 "<b>🔁 Restart {name}?</b>\n"
@@ -2318,11 +2331,11 @@ msgstr ""
 "\n"
 "Сесія запуститься заново з тією самою розмовою."
 
-#: ccbot/bot.py:5552
+#: ccbot/bot.py:5564
 msgid "🔁 Yes, restart"
 msgstr "🔁 Так, перезапустити"
 
-#: ccbot/bot.py:5554
+#: ccbot/bot.py:5566
 #, python-brace-format
 msgid ""
 "<b>🧹 Clear the context of {name}?</b>\n"
@@ -2333,11 +2346,11 @@ msgstr ""
 "\n"
 "Claude забуде цю розмову і почне з чистого аркуша."
 
-#: ccbot/bot.py:5557
+#: ccbot/bot.py:5569
 msgid "🧹 Yes, clear"
 msgstr "🧹 Так, очистити"
 
-#: ccbot/bot.py:5559
+#: ccbot/bot.py:5571
 #, python-brace-format
 msgid ""
 "<b>🗜 Compact the context of {name}?</b>\n"
@@ -2350,11 +2363,11 @@ msgstr ""
 "Claude замінить розмову коротким підсумком; дрібні деталі можуть "
 "загубитись."
 
-#: ccbot/bot.py:5562
+#: ccbot/bot.py:5574
 msgid "🗜 Yes, compact"
 msgstr "🗜 Так, стиснути"
 
-#: ccbot/bot.py:5564
+#: ccbot/bot.py:5576
 #, python-brace-format
 msgid ""
 "<b>📱 Move {name} to the Claude app?</b>\n"
@@ -2365,11 +2378,11 @@ msgstr ""
 "\n"
 "Писати їй тут не можна буде, доки не повернете її в Telegram."
 
-#: ccbot/bot.py:5567
+#: ccbot/bot.py:5579
 msgid "📱 Yes, move it"
 msgstr "📱 Так, передати"
 
-#: ccbot/bot.py:5569
+#: ccbot/bot.py:5581
 #, python-brace-format
 msgid ""
 "<b>🚪 End {name}?</b>\n"
@@ -2380,56 +2393,56 @@ msgstr ""
 "\n"
 "Розмова лишиться — її можна повернути через 🕘 у списку."
 
-#: ccbot/bot.py:5572
+#: ccbot/bot.py:5584
 msgid "🚪 Yes, end it"
 msgstr "🚪 Так, завершити"
 
-#: ccbot/bot.py:5597
+#: ccbot/bot.py:5609
 msgid "✅ Confirmed"
 msgstr "✅ Підтверджено"
 
-#: ccbot/bot.py:5613
+#: ccbot/bot.py:5625
 msgid "Interrupting…"
 msgstr "Перериваю…"
 
-#: ccbot/bot.py:5617
+#: ccbot/bot.py:5629
 msgid "It is not asking anything right now"
 msgstr "Сесія зараз нічого не питає"
 
-#: ccbot/bot.py:5627
+#: ccbot/bot.py:5639
 msgid "The question is below"
 msgstr "Питання — внизу чату"
 
-#: ccbot/bot.py:5645
+#: ccbot/bot.py:5657
 msgid "/context sent — the breakdown comes in a moment"
 msgstr "/context надіслано — розкладка зараз прийде"
 
-#: ccbot/bot.py:5659
+#: ccbot/bot.py:5671
 msgid "/compact sent — the chat is told when it is done"
 msgstr "/compact надіслано — коли завершиться, прийде повідомлення"
 
-#: ccbot/bot.py:5665
+#: ccbot/bot.py:5677
 msgid "/clear sent"
 msgstr "/clear надіслано"
 
-#: ccbot/bot.py:5676 ccbot/bot.py:5693 ccbot/bot.py:5737 ccbot/bot.py:5745
+#: ccbot/bot.py:5688 ccbot/bot.py:5705 ccbot/bot.py:5749 ccbot/bot.py:5757
 msgid "Ending it…"
 msgstr "Завершую…"
 
-#: ccbot/bot.py:5690
+#: ccbot/bot.py:5702
 #, python-brace-format
 msgid "{name} is working again — it was not ended."
 msgstr "{name} знову працює — сесію не завершено."
 
-#: ccbot/bot.py:5702
+#: ccbot/bot.py:5714
 msgid "🚪 Ended"
 msgstr "🚪 Завершено"
 
-#: ccbot/bot.py:5711
+#: ccbot/bot.py:5723
 msgid "No finished sessions right now"
 msgstr "Зараз немає сесій, що виконали завдання"
 
-#: ccbot/bot.py:5723
+#: ccbot/bot.py:5735
 #, python-brace-format
 msgid "<b>🧹 End {count} finished session?</b>"
 msgid_plural "<b>🧹 End {count} finished sessions?</b>"
@@ -2437,78 +2450,78 @@ msgstr[0] "<b>🧹 Завершити {count} виконану сесію?</b>"
 msgstr[1] "<b>🧹 Завершити {count} виконані сесії?</b>"
 msgstr[2] "<b>🧹 Завершити {count} виконаних сесій?</b>"
 
-#: ccbot/bot.py:5727
+#: ccbot/bot.py:5739
 msgid "The conversations stay — they can be brought back from 🕘 in the list."
 msgstr "Розмови лишаться — їх можна повернути через 🕘 у списку."
 
-#: ccbot/bot.py:5752
+#: ccbot/bot.py:5764
 #, python-brace-format
 msgid "<b>🧹 Ended: {count}</b>"
 msgstr "<b>🧹 Завершено сесій: {count}</b>"
 
-#: ccbot/bot.py:5753
+#: ccbot/bot.py:5765
 #, python-brace-format
 msgid "<b>⏭ Got new work, not ended: {count}</b>"
 msgstr "<b>⏭ Отримали нову роботу, не завершено: {count}</b>"
 
-#: ccbot/bot.py:5754
+#: ccbot/bot.py:5766
 #, python-brace-format
 msgid "<b>❌ Not ended, the session host is not answering: {count}</b>"
 msgstr "<b>❌ Не завершено, хост сесій не відповідає: {count}</b>"
 
-#: ccbot/bot.py:5806
+#: ccbot/bot.py:5818
 msgid "Session list and controls"
 msgstr "Список сесій і керування"
 
-#: ccbot/bot.py:5807
+#: ccbot/bot.py:5819
 msgid "Controls of the session you are talking to"
 msgstr "Керування сесією, з якою ти говориш"
 
-#: ccbot/bot.py:5808
+#: ccbot/bot.py:5820
 msgid "Interrupt what Claude is doing"
 msgstr "Перервати те, що Claude зараз робить"
 
-#: ccbot/bot.py:5809
+#: ccbot/bot.py:5821
 msgid "Log Claude in to another account"
 msgstr "Увійти в Claude іншим акаунтом"
 
-#: ccbot/bot.py:5810
+#: ccbot/bot.py:5822
 msgid "Quota and context, without asking Claude"
 msgstr "Витрата лімітів і контекст, не питаючи Claude"
 
-#: ccbot/bot.py:5811
+#: ccbot/bot.py:5823
 msgid "Where the session stopped"
 msgstr "На чому зупинилась сесія"
 
-#: ccbot/bot.py:5812
+#: ccbot/bot.py:5824
 msgid "End the active session cleanly"
 msgstr "Завершити активну сесію коректно"
 
-#: ccbot/bot.py:5813
+#: ccbot/bot.py:5825
 msgid "Project directories for new sessions"
 msgstr "Робочі каталоги для нових сесій"
 
-#: ccbot/bot.py:5814
+#: ccbot/bot.py:5826
 msgid "Claude app: folders it can start sessions in"
 msgstr "Додаток Claude: папки для нових сесій"
 
-#: ccbot/bot.py:5815
+#: ccbot/bot.py:5827
 msgid "Interface language"
 msgstr "Мова інтерфейсу"
 
-#: ccbot/bot.py:5816
+#: ccbot/bot.py:5828
 msgid "Claude Code version and session restarts"
 msgstr "Версія Claude Code і перезапуск сесій"
 
-#: ccbot/bot.py:5817
+#: ccbot/bot.py:5829
 msgid "Bot state: uptime, version, restart"
 msgstr "Стан бота: аптайм, версія, перезапуск"
 
-#: ccbot/bot.py:5818
+#: ccbot/bot.py:5830
 msgid "Help"
 msgstr "Довідка"
 
-#: ccbot/bot.py:5914
+#: ccbot/bot.py:5926
 #, python-brace-format
 msgid ""
 "<b>✅ The bot is back — the restart took {duration}.</b>\n"
@@ -2519,7 +2532,7 @@ msgstr ""
 "\n"
 "Код: <code>{version}</code>"
 
-#: ccbot/bot.py:5924
+#: ccbot/bot.py:5936
 msgid ""
 "<b>⚠️ I could not find the claude executable</b>\n"
 "\n"
@@ -3014,8 +3027,8 @@ msgstr "🚪 Завершити"
 
 #: ccbot/keyboards.py:216 ccbot/keyboards.py:231 ccbot/keyboards.py:309
 #: ccbot/keyboards.py:446 ccbot/keyboards.py:673 ccbot/keyboards.py:725
-#: ccbot/keyboards.py:759 ccbot/keyboards.py:801 ccbot/keyboards.py:828
-#: ccbot/keyboards.py:841
+#: ccbot/keyboards.py:759 ccbot/keyboards.py:805 ccbot/keyboards.py:832
+#: ccbot/keyboards.py:845
 msgid "⬅️ Sessions"
 msgstr "⬅️ До списку"
 
@@ -3207,28 +3220,28 @@ msgstr "🔄 Скинути до автовизначення"
 msgid "🌐 Same as Telegram"
 msgstr "🌐 Як у Telegram"
 
-#: ccbot/keyboards.py:790 ccbot/keyboards.py:819
+#: ccbot/keyboards.py:794 ccbot/keyboards.py:823
 #, python-brace-format
 msgid "page {page} of {pages}"
 msgstr "стор. {page} з {pages}"
 
-#: ccbot/keyboards.py:797 ccbot/keyboards.py:840
+#: ccbot/keyboards.py:801 ccbot/keyboards.py:844
 msgid "🔍 Find"
 msgstr "🔍 Знайти"
 
-#: ccbot/keyboards.py:798
+#: ccbot/keyboards.py:802
 msgid "📁 Another directory"
 msgstr "📁 Інший каталог"
 
-#: ccbot/keyboards.py:825
+#: ccbot/keyboards.py:829
 msgid "🔍 Search again"
 msgstr "🔍 Шукати ще"
 
-#: ccbot/keyboards.py:826
+#: ccbot/keyboards.py:830
 msgid "📁 Directories"
 msgstr "📁 Каталоги"
 
-#: ccbot/keyboards.py:848
+#: ccbot/keyboards.py:852
 msgid "🔄 Check again"
 msgstr "🔄 Перевірити ще раз"
 
@@ -3316,50 +3329,50 @@ msgstr "не git-репозиторій"
 msgid "{commit} + uncommitted changes"
 msgstr "{commit} + незакомічені зміни"
 
-#: ccbot/sessions.py:57
+#: ccbot/sessions.py:58
 msgid "idle"
 msgstr "вільна"
 
-#: ccbot/sessions.py:58
+#: ccbot/sessions.py:59
 msgid "waiting for you"
 msgstr "чекає на тебе"
 
-#: ccbot/sessions.py:61
+#: ccbot/sessions.py:62
 msgid "task finished, can be ended"
 msgstr "завдання виконано, можна завершити"
 
-#: ccbot/sessions.py:62
+#: ccbot/sessions.py:63
 msgid "not finished: waits for something"
 msgstr "не завершено, чогось чекає"
 
-#: ccbot/sessions.py:63
+#: ccbot/sessions.py:64
 msgid "closed"
 msgstr "завершена"
 
 #. TRANSLATORS: "yesterday" abbreviated to fit a button caption.
-#: ccbot/sessions.py:82
+#: ccbot/sessions.py:83
 #, python-brace-format
 msgid "yst {time}"
 msgstr "вч {time}"
 
 #. TRANSLATORS: strftime format — day and month, on a button.
-#: ccbot/sessions.py:84
+#: ccbot/sessions.py:85
 #, python-format
 msgid "%d.%m"
 msgstr "%d.%m"
 
-#: ccbot/sessions.py:242 ccbot/status_feed.py:83
+#: ccbot/sessions.py:287 ccbot/status_feed.py:83
 #, python-brace-format
 msgid "yesterday {time}"
 msgstr "вчора {time}"
 
 #. TRANSLATORS: strftime format — a date in an earlier year.
-#: ccbot/sessions.py:247
+#: ccbot/sessions.py:292
 #, python-format
 msgid "%d.%m.%y"
 msgstr "%d.%m.%y"
 
-#: ccbot/sessions.py:573
+#: ccbot/sessions.py:625
 msgid "untitled"
 msgstr "без назви"
 

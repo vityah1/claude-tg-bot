@@ -1,0 +1,14 @@
+date = 2026-12-23
+kind = "change"
+audience = "both"
+social = "no"
+
+[en]
+title = "Closed sessions are grouped by project"
+body = "Sessions that ran in a git worktree are now listed inside their repository, marked 🌿 with the name of the copy, instead of a row for every copy. If the copy has been removed, the session resumes in the repository's main folder."
+where = "/sessions → Recent"
+
+[uk]
+title = "Завершені сесії згруповано за проєктами"
+body = "Сесії з робочих копій (git worktree) тепер видно всередині свого репозиторію з позначкою 🌿 і назвою копії, а не окремим рядком на кожну. Якщо копію вже видалено, сесія відновиться в основній теці репозиторію."
+where = "/sessions → Останні"

@@ -29,6 +29,7 @@ from pathlib import Path
 from . import later, transcript
 from .i18n import N_, _
 from .state import Managed, Store
+from .status_feed import TZ
 
 log = logging.getLogger("ccbot.sessions")
 
@@ -73,8 +74,8 @@ def short_when(mtime: float) -> str:
     """Timestamp trimmed for a button, where every character counts."""
     if not mtime:
         return "—"
-    ts = datetime.fromtimestamp(mtime)
-    delta = (datetime.now().date() - ts.date()).days
+    ts = datetime.fromtimestamp(mtime, TZ)
+    delta = (datetime.now(TZ).date() - ts.date()).days
     if delta == 0:
         return f"{ts:%H:%M}"
     if delta == 1:
@@ -172,6 +173,51 @@ def dir_key(path: str) -> str:
     return hashlib.sha1(path.rstrip("/").encode()).hexdigest()[:8]
 
 
+_CLAUDE_WORKTREES = "/.claude/worktrees/"
+
+
+def split_worktree(path: str) -> tuple[str, str]:
+    """(project directory, name of the working copy) for a session's directory.
+
+    A linked git worktree is a helper's checkout, not a project: it holds a
+    session or two and is then removed. Claude Code makes its own in
+    `<repo>/.claude/worktrees/<task>`, so there the path alone tells, which
+    also works once the copy is gone. One made with `git worktree add`
+    anywhere else is known by its `.git`, a file pointing into the main
+    repository's `.git/worktrees/` (a submodule's points into
+    `.git/modules/`). Any other directory, under git or not, is a project of
+    its own: (path, "").
+    """
+    path = path.rstrip("/") or "/"
+    project, found, rest = path.partition(_CLAUDE_WORKTREES)
+    if found and project:
+        # The repository may be a linked copy itself: one project for both.
+        return split_worktree(project)[0], rest.split("/")[0]
+    try:
+        head = (Path(path) / ".git").read_text(errors="replace")[:4096]
+    except OSError:
+        return path, ""
+    target = head.removeprefix("gitdir:").partition("\n")[0].strip()
+    if not head.startswith("gitdir:") or not target:
+        return path, ""
+    # Git can write the pointer relative to the copy (`--relative-paths`).
+    gitdir = os.path.normpath(os.path.join(path, target))
+    project, found, _rest = gitdir.partition("/.git/worktrees/")
+    if found and project:
+        return project, Path(path).name
+    # A copy of a bare repository has no main checkout to belong to.
+    return path, Path(path).name if "/worktrees/" in gitdir else ""
+
+
+def resume_dir(cwd: str) -> str:
+    """Where a session is resumed: its own directory, or the project's once
+    the working copy it ran in has been removed."""
+    if Path(cwd).is_dir():
+        return cwd
+    project = split_worktree(cwd)[0]
+    return project if Path(project).is_dir() else cwd
+
+
 def under_roots(path: str | None, roots: tuple[str, ...]) -> bool:
     """True if *path* is one of *roots* or nested inside one of them.
 
@@ -233,8 +279,8 @@ class SessionView:
         """Last activity, phrased for a glance rather than for precision."""
         if not self.mtime:
             return "—"
-        ts = datetime.fromtimestamp(self.mtime)
-        today = datetime.now().date()
+        ts = datetime.fromtimestamp(self.mtime, TZ)
+        today = datetime.now(TZ).date()
         delta = (today - ts.date()).days
         if delta == 0:
             return _("today {time}").format(time=f"{ts:%H:%M}")
@@ -254,7 +300,14 @@ class SessionView:
     def dir_name(self) -> str:
         # The launch directory, not the current one: it decides which CLAUDE.md
         # and permissions the session got, so it is what identifies it in a list.
-        return short_dir(self.cwd)
+        project, copy = split_worktree(self.cwd)
+        # A copy's name alone does not say which repository it belongs to.
+        return f"{Path(project).name} 🌿 {copy}" if copy else short_dir(self.cwd)
+
+    @property
+    def copy_name(self) -> str:
+        """The working copy (git worktree) it ran in, or ""."""
+        return split_worktree(self.cwd)[1]
 
     @property
     def short_cwd(self) -> str:
@@ -267,7 +320,7 @@ class SessionView:
 
 @dataclass
 class DirStat:
-    """A directory as a row in the history list."""
+    """A project as a row in the history list, its working copies included."""
     cwd: str
     count: int
     mtime: float
@@ -627,7 +680,8 @@ def _prompted_after(path: Path, mtime: float, since: float) -> bool:
 async def closed_all(store: Store, roots: tuple[str, ...] = (),
                      cwd: str | None = None,
                      query: str = "") -> list[SessionView]:
-    """Every resumable transcript, newest first.
+    """Every resumable transcript, newest first; with *cwd*, one project's,
+    its working copies included.
 
     The whole list, not a page of it: the caller needs the total to page
     through it, and a directory with eighty sessions in it is the normal case.
@@ -648,7 +702,9 @@ async def closed_all(store: Store, roots: tuple[str, ...] = (),
     # Someone wrote in it after it finished: one of the user's sessions.
     quiet = later.quiet_sessions()
     saved_names = store.saved_names()
-    want = cwd.rstrip("/") if cwd else None
+    want = split_worktree(cwd)[0] if cwd else None
+    # Hundreds of transcripts share a few directories: look at each once.
+    projects: dict[str, str] = {}
     needle = query.strip().casefold()
     files = []
     for p in PROJECTS_DIR.glob("*/*.jsonl"):
@@ -670,8 +726,11 @@ async def closed_all(store: Store, roots: tuple[str, ...] = (),
             continue
         if not under_roots(scan.cwd, roots):
             continue
-        if want is not None and scan.cwd.rstrip("/") != want:
-            continue
+        if want is not None:
+            if scan.cwd not in projects:
+                projects[scan.cwd] = split_worktree(scan.cwd)[0]
+            if projects[scan.cwd] != want:
+                continue
         # Judge by content, not size: a session that only ran /exit still
         # weighs hundreds of KB because of its file-history snapshot.
         if not (scan.title or scan.opening or scan.last):
@@ -711,16 +770,23 @@ async def closed_views(store: Store, limit: int = _HISTORY_LIMIT,
 
 async def closed_dirs(store: Store,
                       roots: tuple[str, ...] = ()) -> list[DirStat]:
-    """Directories that have resumable sessions, busiest activity first.
+    """Projects that have resumable sessions, busiest activity first.
+
+    A repository's working copies count towards the repository: with a row
+    each, 44 of 61 rows were copies holding one session (2026-12-23).
 
     Sorted by recency rather than by count: the project worked on an hour ago
     is the one being looked for, however few sessions it holds.
     """
     stats: dict[str, DirStat] = {}
+    projects: dict[str, str] = {}
     for v in await closed_all(store, roots):
-        st = stats.get(v.cwd)
+        if v.cwd not in projects:
+            projects[v.cwd] = split_worktree(v.cwd)[0]
+        cwd = projects[v.cwd]
+        st = stats.get(cwd)
         if st is None:
-            stats[v.cwd] = DirStat(cwd=v.cwd, count=1, mtime=v.mtime)
+            stats[cwd] = DirStat(cwd=cwd, count=1, mtime=v.mtime)
         else:
             st.count += 1
             st.mtime = max(st.mtime, v.mtime)
@@ -770,24 +836,6 @@ async def closed_view(store: Store, short: str,
                         store.saved_name(scan.session_id) or "")
 
 
-def is_worktree(path: str) -> bool:
-    """True for a linked git worktree — a helper's checkout, not a project.
-
-    Agents start their sessions in `.claude/worktrees/<task>` (or a sibling
-    checkout made with `git worktree add`); each holds one session and then
-    lies around. A linked worktree's `.git` is a file pointing into the main
-    repository's `.git/worktrees/`, which tells it apart from a submodule
-    (`.git/modules/`).
-    """
-    if "/.claude/worktrees/" in path.rstrip("/") + "/":
-        return True
-    try:
-        head = (Path(path) / ".git").read_text(errors="replace")[:4096]
-    except OSError:
-        return False
-    return head.startswith("gitdir:") and "/worktrees/" in head
-
-
 async def recent_dirs(store: Store, limit: int = 12,
                       roots: tuple[str, ...] = ()) -> list[str]:
     """Directories worth offering when starting a session.
@@ -799,7 +847,7 @@ async def recent_dirs(store: Store, limit: int = 12,
     in months while the busiest project fell past the cap (2026-12-19:
     backend/pay4say, 164 sessions a month, missing). A directory idle for
     the whole window drops out; "✏️ Another path" still reaches it.
-    Worktrees are never offered (`is_worktree`).
+    Worktrees are never offered (`split_worktree`).
     """
     since = time.time() - _ACTIVE_DAYS * 86400
     stats: dict[str, DirStat] = {}
@@ -831,7 +879,7 @@ async def recent_dirs(store: Store, limit: int = 12,
                     reverse=True)
     picked: list[str] = []
     for st in ranked:
-        if not under_roots(st.cwd, roots) or is_worktree(st.cwd):
+        if not under_roots(st.cwd, roots) or split_worktree(st.cwd)[1]:
             continue
         if Path(st.cwd).is_dir():
             picked.append(st.cwd)

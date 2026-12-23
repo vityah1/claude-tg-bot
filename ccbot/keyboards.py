@@ -767,7 +767,7 @@ HISTORY_PAGE = 8
 
 def history_kb(views: list[SessionView], key: str = "", page: int = 0,
                pages: int = 1) -> InlineKeyboardMarkup:
-    """One page of one directory's closed sessions.
+    """One page of one project's closed sessions.
 
     Without *key* the caption carries the directory, because the list then
     spans several of them.
@@ -776,7 +776,9 @@ def history_kb(views: list[SessionView], key: str = "", page: int = 0,
     for v in views:
         # Inside one directory the path is the same on every row: spending a
         # third of the caption on it would cost the part that tells them apart.
-        where = "" if key else f" · {v.dir_name}"
+        # A working copy is named: agents' sessions often share one title.
+        place = (v.copy_name and f"🌿 {v.copy_name}") if key else v.dir_name
+        where = f" · {place}" if place else ""
         kb.row(InlineKeyboardButton(
             text=_fit(f"{v.when_short}{where} · {_named(v)}"),
             callback_data=f"res:{sid8(v.session_id)}:{key}:{page}",

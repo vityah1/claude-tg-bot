@@ -182,6 +182,16 @@ list it is `path · how many · last activity`. Inside one directory the path is
 left off the rows — it is the same on all of them, and the caption is better
 spent on what tells them apart.
 
+A git worktree is not a project of its own: its sessions count towards the
+repository it was made from and are listed there as `time · 🌿 copy · topic`
+(on 2026-12-23, 44 of 61 rows were agents' copies with one session each). A copy
+is recognised by git's own pointer file or by Claude Code's
+`.claude/worktrees/`, never by a naming habit; every other directory, under git
+or not, keeps its own row. A session whose copy has been removed resumes in the
+repository's main directory, and its card says so beforehand. One limit: a copy
+made outside `.claude/worktrees/` and since removed leaves no trace of its
+repository, so it keeps a row of its own.
+
 The name itself comes from the first of these that exists:
 
 1. **what you called it** — `/rename` keeps the name in a table of its own, so
@@ -620,10 +630,10 @@ remembering to ask, and thresholds alone never answer "how much right now?".
    only once context is ≥ 50 % or a limit is ≥ 75 %. While there is plenty of
    room, there is no noise at all.
 
-Reset times ("resets tomorrow 09:00") are quoted on the host's own clock. WSL
-images often sit on `Etc/UTC` even though you do not, and a bot on a rented
-server is in the same position, so set `CCBOT_TZ=Europe/Kyiv` in `.env` when the
-host clock is not yours.
+Reset times ("resets tomorrow 09:00") and the times in every list are quoted on
+the host's own clock. WSL images often sit on `Etc/UTC` even though you do not,
+and a bot on a rented server is in the same position, so set
+`CCBOT_TZ=Europe/Kyiv` in `.env` when the host clock is not yours.
 
 ## Questions, permissions and plans
 

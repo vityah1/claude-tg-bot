@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-23 00:26+0000\n"
+"POT-Creation-Date: 2026-12-23 00:37+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -138,14 +138,14 @@ msgid ""
 "When Claude asks a question, buttons with the options arrive."
 msgstr ""
 
-#: ccbot/bot.py:416 ccbot/sessions.py:240 ccbot/status_feed.py:62
+#: ccbot/bot.py:416 ccbot/sessions.py:285 ccbot/status_feed.py:62
 #: ccbot/status_feed.py:81
 #, python-brace-format
 msgid "today {time}"
 msgstr ""
 
 #. TRANSLATORS: strftime format — a date this year, plus the time.
-#: ccbot/bot.py:418 ccbot/sessions.py:245
+#: ccbot/bot.py:418 ccbot/sessions.py:290
 #, python-format
 msgid "%d.%m %H:%M"
 msgstr ""
@@ -322,8 +322,8 @@ msgid_plural "🗑 The session has ended — {count} messages were not sent."
 msgstr[0] ""
 msgstr[1] ""
 
-#: ccbot/bot.py:1044 ccbot/bot.py:3017 ccbot/bot.py:5642 ccbot/bot.py:5656
-#: ccbot/bot.py:5662
+#: ccbot/bot.py:1044 ccbot/bot.py:3019 ccbot/bot.py:5654 ccbot/bot.py:5668
+#: ccbot/bot.py:5674
 msgid "It is waiting for an answer — deal with that first"
 msgstr ""
 
@@ -337,7 +337,7 @@ msgstr ""
 msgid "⏳ Ending {name}…"
 msgstr ""
 
-#: ccbot/bot.py:1083 ccbot/bot.py:5795
+#: ccbot/bot.py:1083 ccbot/bot.py:5807
 #, python-brace-format
 msgid ""
 "<b>❌ Session {name} has ended</b>\n"
@@ -367,7 +367,7 @@ msgstr ""
 msgid "No active session — /sessions"
 msgstr ""
 
-#: ccbot/bot.py:1262 ccbot/bot.py:5504
+#: ccbot/bot.py:1262 ccbot/bot.py:5516
 msgid "That session has already ended — see /sessions"
 msgstr ""
 
@@ -510,7 +510,7 @@ msgstr ""
 msgid "📁 Which directory should the session start in?"
 msgstr ""
 
-#: ccbot/bot.py:1587
+#: ccbot/bot.py:1589
 #, python-brace-format
 msgid ""
 "❌ No such directory:\n"
@@ -520,11 +520,11 @@ msgid ""
 "{button}. Press /sessions and try again."
 msgstr ""
 
-#: ccbot/bot.py:1590 ccbot/keyboards.py:735
+#: ccbot/bot.py:1592 ccbot/keyboards.py:735
 msgid "✏️ Another path"
 msgstr ""
 
-#: ccbot/bot.py:1642
+#: ccbot/bot.py:1644
 #, python-brace-format
 msgid ""
 "⏰ <b>No scheduled task {id}</b>\n"
@@ -532,7 +532,7 @@ msgid ""
 "It may have been removed."
 msgstr ""
 
-#: ccbot/bot.py:1649
+#: ccbot/bot.py:1651
 #, python-brace-format
 msgid ""
 "⏰ <b>{title}</b>\n"
@@ -540,7 +540,7 @@ msgid ""
 "This task was cancelled."
 msgstr ""
 
-#: ccbot/bot.py:1651
+#: ccbot/bot.py:1653
 #, python-brace-format
 msgid ""
 "⏰ <b>{title}</b>\n"
@@ -548,7 +548,7 @@ msgid ""
 "It has not run yet — planned for {when}."
 msgstr ""
 
-#: ccbot/bot.py:1657
+#: ccbot/bot.py:1659
 #, python-brace-format
 msgid ""
 "⏳ <b>{title}</b>\n"
@@ -556,7 +556,7 @@ msgid ""
 "Still running since {when} — it can be opened once it has finished."
 msgstr ""
 
-#: ccbot/bot.py:1664
+#: ccbot/bot.py:1666
 #, python-brace-format
 msgid ""
 "⏰ <b>{title}</b>\n"
@@ -564,7 +564,7 @@ msgid ""
 "This run left no session to continue."
 msgstr ""
 
-#: ccbot/bot.py:1752
+#: ccbot/bot.py:1754
 #, python-brace-format
 msgid ""
 "⚠️ <b>Scheduled task «{title}» was not continued</b>\n"
@@ -573,7 +573,7 @@ msgid ""
 " by hand from /sessions."
 msgstr ""
 
-#: ccbot/bot.py:1787
+#: ccbot/bot.py:1789
 #, python-brace-format
 msgid ""
 "⚠️ <b>The claude-later watch has crashed</b>\n"
@@ -583,65 +583,65 @@ msgid ""
 "Scheduled runs stopped by the limit are not continued by themselves."
 msgstr ""
 
-#: ccbot/bot.py:1826
+#: ccbot/bot.py:1828
 msgid "resumed"
 msgstr ""
 
-#: ccbot/bot.py:1826
+#: ccbot/bot.py:1828
 msgid "new"
 msgstr ""
 
-#: ccbot/bot.py:1829
+#: ccbot/bot.py:1831
 #, python-brace-format
 msgid "✅ Resumed: <b>{name}</b>"
 msgstr ""
 
-#: ccbot/bot.py:1830
+#: ccbot/bot.py:1832
 #, python-brace-format
 msgid "✅ Created: <b>{name}</b>"
 msgstr ""
 
-#: ccbot/bot.py:1904
+#: ccbot/bot.py:1906
 msgid "⚠️ The session host is not answering. Try again in a moment."
 msgstr ""
 
-#: ccbot/bot.py:1906
+#: ccbot/bot.py:1908
 #, python-brace-format
 msgid "⏳ <b>{name}</b> is working. Wait until it finishes, then try again."
 msgstr ""
 
-#: ccbot/bot.py:1909
+#: ccbot/bot.py:1911
 #, python-brace-format
 msgid "❔ <b>{name}</b> is waiting for your answer. Answer it first."
 msgstr ""
 
-#: ccbot/bot.py:1913
+#: ccbot/bot.py:1915
 #, python-brace-format
 msgid ""
 "⏳ <b>{name}</b> has background tasks running; moving it would cut them "
 "off. Wait until they finish."
 msgstr ""
 
-#: ccbot/bot.py:1917
+#: ccbot/bot.py:1919
 #, python-brace-format
 msgid ""
 "⏳ <b>{name}</b> still has a message of yours on its way. Deal with it "
 "first."
 msgstr ""
 
-#: ccbot/bot.py:1951
+#: ccbot/bot.py:1953
 #, python-brace-format
 msgid "⏳ Moving <b>{name}</b> to the Claude app…"
 msgstr ""
 
-#: ccbot/bot.py:1967
+#: ccbot/bot.py:1969
 #, python-brace-format
 msgid ""
 "⚠️ <b>{name}</b> was not moved: the session host did not let it go "
 "(<code>{error}</code>). It stays in Telegram."
 msgstr ""
 
-#: ccbot/bot.py:2001
+#: ccbot/bot.py:2003
 #, python-brace-format
 msgid ""
 "📱 <b>{name}</b> is in the Claude app\n"
@@ -652,7 +652,7 @@ msgid ""
 "Messages sent here do not reach it until you bring it back."
 msgstr ""
 
-#: ccbot/bot.py:2013
+#: ccbot/bot.py:2015
 #, python-brace-format
 msgid ""
 "📱 <b>{name}</b> is in the Claude app\n"
@@ -665,7 +665,7 @@ msgid ""
 "Messages sent here do not reach it until you bring it back."
 msgstr ""
 
-#: ccbot/bot.py:2042
+#: ccbot/bot.py:2044
 #, python-brace-format
 msgid ""
 "⚠️ <b>{name}</b> was not moved to the app: {reason}.\n"
@@ -673,7 +673,7 @@ msgid ""
 "It did not come back to Telegram either: <code>{error}</code>"
 msgstr ""
 
-#: ccbot/bot.py:2049
+#: ccbot/bot.py:2051
 #, python-brace-format
 msgid ""
 "⚠️ <b>{name}</b> was not moved to the app: {reason}.\n"
@@ -681,45 +681,45 @@ msgid ""
 "It is back in Telegram, nothing is lost."
 msgstr ""
 
-#: ccbot/bot.py:2100
+#: ccbot/bot.py:2102
 #, python-brace-format
 msgid ""
 "⚠️ Could not check whether <b>{name}</b> still runs in the app, so it "
 "stays there. Try again in a moment."
 msgstr ""
 
-#: ccbot/bot.py:2106
+#: ccbot/bot.py:2108
 #, python-brace-format
 msgid "⏳ Bringing <b>{name}</b> back…"
 msgstr ""
 
-#: ccbot/bot.py:2110
+#: ccbot/bot.py:2112
 #, python-brace-format
 msgid ""
 "⏳ <b>{name}</b> is still answering in the app. It comes back as soon as "
 "it finishes."
 msgstr ""
 
-#: ccbot/bot.py:2121
+#: ccbot/bot.py:2123
 #, python-brace-format
 msgid ""
 "⏳ <b>{name}</b> is still working in the app, so it stays there. Try again"
 " later."
 msgstr ""
 
-#: ccbot/bot.py:2138
+#: ccbot/bot.py:2140
 #, python-brace-format
 msgid ""
 "⚠️ <b>{name}</b> could not be stopped in the app (<code>{error}</code>), "
 "so it stays there."
 msgstr ""
 
-#: ccbot/bot.py:2158
+#: ccbot/bot.py:2160
 #, python-brace-format
 msgid "⚠️ <b>{name}</b> could not be brought back: <code>{error}</code>"
 msgstr ""
 
-#: ccbot/bot.py:2166
+#: ccbot/bot.py:2168
 #, python-brace-format
 msgid ""
 "📱 <b>{name}</b> left the Claude app ({reason})\n"
@@ -727,7 +727,7 @@ msgid ""
 "It is back in Telegram; reply to its messages to continue."
 msgstr ""
 
-#: ccbot/bot.py:2172
+#: ccbot/bot.py:2174
 #, python-brace-format
 msgid ""
 "🟢 <b>{name}</b> is back in Telegram\n"
@@ -735,7 +735,7 @@ msgid ""
 "Text goes to it again."
 msgstr ""
 
-#: ccbot/bot.py:2181
+#: ccbot/bot.py:2183
 #, python-brace-format
 msgid ""
 "📱 <b>{name}</b> is in the Claude app\n"
@@ -744,15 +744,15 @@ msgid ""
 "here."
 msgstr ""
 
-#: ccbot/bot.py:2254
+#: ccbot/bot.py:2256
 msgid "the computer restarted"
 msgstr ""
 
-#: ccbot/bot.py:2256
+#: ccbot/bot.py:2258
 msgid "it was closed in the app, or it ended"
 msgstr ""
 
-#: ccbot/bot.py:2287
+#: ccbot/bot.py:2289
 #, python-brace-format
 msgid ""
 "<b>📦 Session {name} was archived in the Claude app</b>\n"
@@ -761,27 +761,27 @@ msgid ""
 " 🕘 in the list."
 msgstr ""
 
-#: ccbot/bot.py:2296
+#: ccbot/bot.py:2298
 msgid "It is in the Claude app already"
 msgstr ""
 
-#: ccbot/bot.py:2298
+#: ccbot/bot.py:2300
 msgid "Moving it to the Claude app…"
 msgstr ""
 
-#: ccbot/bot.py:2302 ccbot/bot.py:2308
+#: ccbot/bot.py:2304 ccbot/bot.py:2310
 msgid "It is in Telegram already"
 msgstr ""
 
-#: ccbot/bot.py:2304
+#: ccbot/bot.py:2306
 msgid "Bringing it back…"
 msgstr ""
 
-#: ccbot/bot.py:2311
+#: ccbot/bot.py:2313
 msgid "Stopping it…"
 msgstr ""
 
-#: ccbot/bot.py:2332
+#: ccbot/bot.py:2334
 msgid ""
 "📱 <b>Claude app</b>\n"
 "\n"
@@ -789,195 +789,195 @@ msgid ""
 "a small server on this computer."
 msgstr ""
 
-#: ccbot/bot.py:2336
+#: ccbot/bot.py:2338
 msgid "No folders yet."
 msgstr ""
 
-#: ccbot/bot.py:2352
+#: ccbot/bot.py:2354
 msgid "running"
 msgstr ""
 
-#: ccbot/bot.py:2352 ccbot/sessions.py:60
+#: ccbot/bot.py:2354 ccbot/sessions.py:61
 msgid "starting"
 msgstr ""
 
-#: ccbot/bot.py:2353
+#: ccbot/bot.py:2355
 msgid "failed"
 msgstr ""
 
-#: ccbot/bot.py:2353
+#: ccbot/bot.py:2355
 msgid "stopped"
 msgstr ""
 
-#: ccbot/bot.py:2354
+#: ccbot/bot.py:2356
 #, python-brace-format
 msgid "📱 <b>{folder}</b>"
 msgstr ""
 
-#: ccbot/bot.py:2356 ccbot/bot.py:5454
+#: ccbot/bot.py:2358 ccbot/bot.py:5466
 #, python-brace-format
 msgid "Status: {status}"
 msgstr ""
 
-#: ccbot/bot.py:2359
+#: ccbot/bot.py:2361
 #, python-brace-format
 msgid "{n} session in the app right now"
 msgid_plural "{n} sessions in the app right now"
 msgstr[0] ""
 msgstr[1] ""
 
-#: ccbot/bot.py:2377
+#: ccbot/bot.py:2379
 msgid "✅ Ready: start sessions in this folder from the Claude app."
 msgstr ""
 
-#: ccbot/bot.py:2378
+#: ccbot/bot.py:2380
 #, python-brace-format
 msgid "⚠️ Not started: <code>{reason}</code>"
 msgstr ""
 
-#: ccbot/bot.py:2390 ccbot/bot.py:4479 ccbot/bot.py:4831 ccbot/bot.py:4836
-#: ccbot/bot.py:4842 ccbot/bot.py:4861
+#: ccbot/bot.py:2392 ccbot/bot.py:4481 ccbot/bot.py:4833 ccbot/bot.py:4838
+#: ccbot/bot.py:4844 ccbot/bot.py:4863
 msgid "Looking…"
 msgstr ""
 
-#: ccbot/bot.py:2395
+#: ccbot/bot.py:2397
 msgid "📁 In which folder should the Claude app be able to start sessions?"
 msgstr ""
 
-#: ccbot/bot.py:2405 ccbot/bot.py:2419 ccbot/bot.py:4906
+#: ccbot/bot.py:2407 ccbot/bot.py:2421 ccbot/bot.py:4908
 msgid "Starting…"
 msgstr ""
 
-#: ccbot/bot.py:2422
+#: ccbot/bot.py:2424
 msgid "Stopping…"
 msgstr ""
 
-#: ccbot/bot.py:2435
+#: ccbot/bot.py:2437
 msgid "Removing…"
 msgstr ""
 
-#: ccbot/bot.py:2464
+#: ccbot/bot.py:2466
 msgid ""
 "🔑 That looks like a sign-in code, and no session is waiting for one, so I"
 " have not sent it anywhere. /login starts a login."
 msgstr ""
 
-#: ccbot/bot.py:2477
+#: ccbot/bot.py:2479
 msgid "a restart of it is already under way"
 msgstr ""
 
-#: ccbot/bot.py:2484 ccbot/bot.py:2576
+#: ccbot/bot.py:2486 ccbot/bot.py:2578
 msgid "it is working or waiting for an answer"
 msgstr ""
 
-#: ccbot/bot.py:2521
+#: ccbot/bot.py:2523
 msgid "⬆️ <b>Claude Code</b>"
 msgstr ""
 
-#: ccbot/bot.py:2523
+#: ccbot/bot.py:2525
 #, python-brace-format
 msgid ""
 "On disk: <code>{version}</code> — what a session gets the moment it is "
 "started again."
 msgstr ""
 
-#: ccbot/bot.py:2527
+#: ccbot/bot.py:2529
 msgid ""
 "The version on disk could not be read — is the <code>claude</code> CLI on"
 " the bot's PATH?"
 msgstr ""
 
-#: ccbot/bot.py:2533
+#: ccbot/bot.py:2535
 msgid "The newest release could not be read just now."
 msgstr ""
 
-#: ccbot/bot.py:2536
+#: ccbot/bot.py:2538
 #, python-brace-format
 msgid "Newest release: <code>{version}</code>"
 msgstr ""
 
-#: ccbot/bot.py:2548
+#: ccbot/bot.py:2550
 msgid "✅ Every session is already running the version that is on disk."
 msgstr ""
 
-#: ccbot/bot.py:2553
+#: ccbot/bot.py:2555
 #, python-brace-format
 msgid "{count} session is behind."
 msgid_plural "{count} sessions are behind."
 msgstr[0] ""
 msgstr[1] ""
 
-#: ccbot/bot.py:2557
+#: ccbot/bot.py:2559
 msgid "Left alone by «Restart all»:"
 msgstr ""
 
-#: ccbot/bot.py:2562
+#: ccbot/bot.py:2564
 msgid ""
 "A restart resumes the same session on the build on disk: the session id, "
 "the transcript and the context all survive. What does not: the prompt "
 "cache — so the first reply after a restart takes a little longer."
 msgstr ""
 
-#: ccbot/bot.py:2573
+#: ccbot/bot.py:2575
 msgid "it is waiting for an answer"
 msgstr ""
 
-#: ccbot/bot.py:2575
+#: ccbot/bot.py:2577
 msgid "its state could not be read"
 msgstr ""
 
-#: ccbot/bot.py:2593
+#: ccbot/bot.py:2595
 #, python-brace-format
 msgid "⏳ Restarting <b>{name}</b>…"
 msgstr ""
 
-#: ccbot/bot.py:2604
+#: ccbot/bot.py:2606
 #, python-brace-format
 msgid ""
 "✅ <b>{name}</b> now runs <code>{version}</code> — the context came back "
 "with it."
 msgstr ""
 
-#: ccbot/bot.py:2609
+#: ccbot/bot.py:2611
 #, python-brace-format
 msgid ""
 "✅ <b>{name}</b> has been restarted; it has not said which version it is "
 "yet."
 msgstr ""
 
-#: ccbot/bot.py:2612
+#: ccbot/bot.py:2614
 #, python-brace-format
 msgid "⚠️ <b>{name}</b> was not restarted — {reason}. Nothing was changed."
 msgstr ""
 
-#: ccbot/bot.py:2627
+#: ccbot/bot.py:2629
 msgid "Nothing to restart: no idle session is behind."
 msgstr ""
 
-#: ccbot/bot.py:2634
+#: ccbot/bot.py:2636
 #, python-brace-format
 msgid "⏳ Restarting {count} session…"
 msgid_plural "⏳ Restarting {count} sessions…"
 msgstr[0] ""
 msgstr[1] ""
 
-#: ccbot/bot.py:2640
+#: ccbot/bot.py:2642
 #, python-brace-format
 msgid "⏳ {index}/{total}: <b>{name}</b>…"
 msgstr ""
 
-#: ccbot/bot.py:2651
+#: ccbot/bot.py:2653
 #, python-brace-format
 msgid "✅ Restarted {count} session:"
 msgid_plural "✅ Restarted {count} sessions:"
 msgstr[0] ""
 msgstr[1] ""
 
-#: ccbot/bot.py:2657
+#: ccbot/bot.py:2659
 msgid "⚠️ Left as they were:"
 msgstr ""
 
-#: ccbot/bot.py:2672
+#: ccbot/bot.py:2674
 msgid ""
 "I have no local copy of the release notes "
 "(<code>~/.claude/cache/changelog.md</code>). They are at "
@@ -985,50 +985,50 @@ msgid ""
 "them inside a session."
 msgstr ""
 
-#: ccbot/bot.py:2686
+#: ccbot/bot.py:2688
 msgid "Nothing new: every session already runs what is on disk."
 msgstr ""
 
-#: ccbot/bot.py:2690
+#: ccbot/bot.py:2692
 #, python-brace-format
 msgid "🆕 **Claude Code {since} → {disk}** — {count} release"
 msgid_plural "🆕 **Claude Code {since} → {disk}** — {count} releases"
 msgstr[0] ""
 msgstr[1] ""
 
-#: ccbot/bot.py:2694
+#: ccbot/bot.py:2696
 #, python-brace-format
 msgid "🆕 **Claude Code {disk}** — the newest release notes"
 msgstr ""
 
-#: ccbot/bot.py:2699
+#: ccbot/bot.py:2701
 #, python-brace-format
 msgid "…and {count} older release, at code.claude.com/docs/en/changelog"
 msgid_plural "…and {count} older releases, at code.claude.com/docs/en/changelog"
 msgstr[0] ""
 msgstr[1] ""
 
-#: ccbot/bot.py:2719
+#: ccbot/bot.py:2721
 msgid "🔄 Running <code>claude update</code> — this can take a minute…"
 msgstr ""
 
-#: ccbot/bot.py:2736
+#: ccbot/bot.py:2738
 #, python-brace-format
 msgid ""
 "⚠️ <code>claude update</code> failed:\n"
 "<code>{output}</code>"
 msgstr ""
 
-#: ccbot/bot.py:2742
+#: ccbot/bot.py:2744
 #, python-brace-format
 msgid "⬆️ <b>Updated: {before} → {after}</b>"
 msgstr ""
 
-#: ccbot/bot.py:2747
+#: ccbot/bot.py:2749
 msgid "Restart the sessions to put it to work."
 msgstr ""
 
-#: ccbot/bot.py:2752
+#: ccbot/bot.py:2754
 #, python-brace-format
 msgid ""
 "⚠️ <b>Claude Code {version} was not installed</b>\n"
@@ -1037,127 +1037,127 @@ msgid ""
 "<code>{output}</code>"
 msgstr ""
 
-#: ccbot/bot.py:2759
+#: ccbot/bot.py:2761
 #, python-brace-format
 msgid "✅ Already on the latest release: <code>{version}</code>."
 msgstr ""
 
-#: ccbot/bot.py:2800
+#: ccbot/bot.py:2802
 #, python-brace-format
 msgid "🧠 Model for <b>{name}</b> — this session only"
 msgstr ""
 
-#: ccbot/bot.py:2806
+#: ccbot/bot.py:2808
 #, python-brace-format
 msgid ""
 "⬆️ Newer models show up after a restart: this session runs Claude Code "
 "{old}, installed is {new}."
 msgstr ""
 
-#: ccbot/bot.py:2816
+#: ccbot/bot.py:2818
 #, python-brace-format
 msgid "◉ Reasoning effort for <b>{name}</b> — this session only"
 msgstr ""
 
-#: ccbot/bot.py:2819
+#: ccbot/bot.py:2821
 msgid "This model takes no effort level."
 msgstr ""
 
-#: ccbot/bot.py:2871
+#: ccbot/bot.py:2873
 #, python-brace-format
 msgid "🧠 <b>Model for {name}</b>"
 msgstr ""
 
-#: ccbot/bot.py:2874
+#: ccbot/bot.py:2876
 #, python-brace-format
 msgid "▶️ Keep {model}"
 msgstr ""
 
-#: ccbot/bot.py:2882
+#: ccbot/bot.py:2884
 #, python-brace-format
 msgid "◉ <b>Reasoning effort for {name}</b>"
 msgstr ""
 
-#: ccbot/bot.py:2883
+#: ccbot/bot.py:2885
 #, python-brace-format
 msgid "Model: {model}"
 msgstr ""
 
-#: ccbot/bot.py:2888
+#: ccbot/bot.py:2890
 #, python-brace-format
 msgid "⏳ {count} message is waiting — it goes once you choose."
 msgid_plural "⏳ {count} messages are waiting — they go once you choose."
 msgstr[0] ""
 msgstr[1] ""
 
-#: ccbot/bot.py:2946
+#: ccbot/bot.py:2948
 #, python-brace-format
 msgid "✅ <b>{name}</b>: 🧠 {model} · ◉ {effort}"
 msgstr ""
 
-#: ccbot/bot.py:2948
+#: ccbot/bot.py:2950
 #, python-brace-format
 msgid "✅ <b>{name}</b>: 🧠 {model}"
 msgstr ""
 
-#: ccbot/bot.py:3028
+#: ccbot/bot.py:3030
 #, python-brace-format
 msgid "Model: {value}"
 msgstr ""
 
-#: ccbot/bot.py:3029
+#: ccbot/bot.py:3031
 #, python-brace-format
 msgid "Effort: {value}"
 msgstr ""
 
-#: ccbot/bot.py:3037 ccbot/bridge.py:1469
+#: ccbot/bot.py:3039 ccbot/bridge.py:1469
 msgid "This question is no longer open"
 msgstr ""
 
-#: ccbot/bot.py:3040 ccbot/bridge.py:1518
+#: ccbot/bot.py:3042 ccbot/bridge.py:1518
 msgid "The card was out of date — it is shown again"
 msgstr ""
 
-#: ccbot/bot.py:3046
+#: ccbot/bot.py:3048
 msgid "✏️ Write what to change in the plan — one message."
 msgstr ""
 
-#: ccbot/bot.py:3047
+#: ccbot/bot.py:3049
 msgid "✏️ Write why — one message; Claude gets it with the refusal."
 msgstr ""
 
-#: ccbot/bot.py:3048
+#: ccbot/bot.py:3050
 msgid "✏️ Write your answer — one message."
 msgstr ""
 
-#: ccbot/bot.py:3050
+#: ccbot/bot.py:3052
 #, python-brace-format
 msgid "For <b>{name}</b>. Take your time: this stays open until you write."
 msgstr ""
 
-#: ccbot/bot.py:3069
+#: ccbot/bot.py:3071
 msgid "I no longer keep that text — copy it from the card."
 msgstr ""
 
-#: ccbot/bot.py:3076
+#: ccbot/bot.py:3078
 msgid "It has a question open — answer it first."
 msgstr ""
 
-#: ccbot/bot.py:3083
+#: ccbot/bot.py:3085
 msgid "Sent again"
 msgstr ""
 
-#: ccbot/bot.py:3084
+#: ccbot/bot.py:3086
 #, python-brace-format
 msgid "🔁 Sent again to <b>{name}</b>"
 msgstr ""
 
-#: ccbot/bot.py:3099
+#: ccbot/bot.py:3101
 #, python-brace-format
 msgid "❌ Could not start the login: <code>{detail}</code>"
 msgstr ""
 
-#: ccbot/bot.py:3105
+#: ccbot/bot.py:3107
 msgid ""
 "🔑 <b>Sign in to Claude</b> — for every session of this machine.\n"
 "\n"
@@ -1167,141 +1167,141 @@ msgid ""
 "3. Send it here as a message, and I will enter it."
 msgstr ""
 
-#: ccbot/bot.py:3118
+#: ccbot/bot.py:3120
 msgid "⏳ Entering the code…"
 msgstr ""
 
-#: ccbot/bot.py:3127
+#: ccbot/bot.py:3129
 #, python-brace-format
 msgid "✅ Logged in as <b>{email}</b>."
 msgstr ""
 
-#: ccbot/bot.py:3128
+#: ccbot/bot.py:3130
 msgid "✅ Logged in."
 msgstr ""
 
-#: ccbot/bot.py:3132
+#: ccbot/bot.py:3134
 msgid "❌ Claude did not accept the code."
 msgstr ""
 
-#: ccbot/bot.py:3141 ccbot/bot.py:3146
+#: ccbot/bot.py:3143 ccbot/bot.py:3148
 msgid "Login cancelled"
 msgstr ""
 
-#: ccbot/bot.py:3143 ccbot/bot.py:3148
+#: ccbot/bot.py:3145 ccbot/bot.py:3150
 msgid "✖️ Login cancelled"
 msgstr ""
 
-#: ccbot/bot.py:3166
+#: ccbot/bot.py:3168
 #, python-brace-format
 msgid "working for {minutes} min"
 msgstr ""
 
-#: ccbot/bot.py:3168 ccbot/sessions.py:56
+#: ccbot/bot.py:3170 ccbot/sessions.py:57
 msgid "working"
 msgstr ""
 
-#: ccbot/bot.py:3168
+#: ccbot/bot.py:3170
 msgid "waiting for your answer"
 msgstr ""
 
-#: ccbot/bot.py:3169
+#: ccbot/bot.py:3171
 msgid "free"
 msgstr ""
 
-#: ccbot/bot.py:3169
+#: ccbot/bot.py:3171
 msgid "resting — your next message wakes it"
 msgstr ""
 
-#: ccbot/bot.py:3170
+#: ccbot/bot.py:3172
 msgid "the session host is not answering"
 msgstr ""
 
-#: ccbot/bot.py:3171 ccbot/sessions.py:59
+#: ccbot/bot.py:3173 ccbot/sessions.py:60
 msgid "in the Claude app"
 msgstr ""
 
-#: ccbot/bot.py:3172
+#: ccbot/bot.py:3174
 #, python-brace-format
 msgid "**📜 {name}: where it stopped**"
 msgstr ""
 
-#: ccbot/bot.py:3173
+#: ccbot/bot.py:3175
 #, python-brace-format
 msgid "📊 State: {state}"
 msgstr ""
 
-#: ccbot/bot.py:3176
+#: ccbot/bot.py:3178
 msgid "**✍️ Your last task:**"
 msgstr ""
 
-#: ccbot/bot.py:3179
+#: ccbot/bot.py:3181
 msgid "**🔧 Last steps:**"
 msgstr ""
 
-#: ccbot/bot.py:3183
+#: ccbot/bot.py:3185
 #, python-brace-format
 msgid "**💬 Last answer · {when}:**"
 msgstr ""
 
-#: ccbot/bot.py:3184
+#: ccbot/bot.py:3186
 msgid "**💬 Last answer:**"
 msgstr ""
 
-#: ccbot/bot.py:3187
+#: ccbot/bot.py:3189
 msgid "The transcript has nothing yet."
 msgstr ""
 
-#: ccbot/bot.py:3209
+#: ccbot/bot.py:3211
 #, python-brace-format
 msgid "⏸ Interrupted <b>{name}</b>{note}"
 msgstr ""
 
-#: ccbot/bot.py:3214
+#: ccbot/bot.py:3216
 #, python-brace-format
 msgid "💤 <b>{name}</b> is resting — there is nothing to interrupt."
 msgstr ""
 
-#: ccbot/bot.py:3280
+#: ccbot/bot.py:3282
 msgid "/btw needs the question after it, in the same message."
 msgstr ""
 
-#: ccbot/bot.py:3338 ccbot/bot.py:3608 ccbot/bot.py:3750 ccbot/bot.py:4245
+#: ccbot/bot.py:3340 ccbot/bot.py:3610 ccbot/bot.py:3752 ccbot/bot.py:4247
 msgid "❌ Could not pass that on"
 msgstr ""
 
-#: ccbot/bot.py:3356
+#: ccbot/bot.py:3358
 #, python-brace-format
 msgid "📎 Saved {count} file. Write something and I will send them together."
 msgid_plural "📎 Saved {count} files. Write something and I will send them together."
 msgstr[0] ""
 msgstr[1] ""
 
-#: ccbot/bot.py:3437
+#: ccbot/bot.py:3439
 #, python-brace-format
 msgid "{count} message"
 msgid_plural "{count} messages"
 msgstr[0] ""
 msgstr[1] ""
 
-#: ccbot/bot.py:3440
+#: ccbot/bot.py:3442
 #, python-brace-format
 msgid "{count} attachment"
 msgid_plural "{count} attachments"
 msgstr[0] ""
 msgstr[1] ""
 
-#: ccbot/bot.py:3442
+#: ccbot/bot.py:3444
 #, python-brace-format
 msgid "➡️ Sent to <b>{name}</b>{extra}{note}"
 msgstr ""
 
-#: ccbot/bot.py:3518
+#: ccbot/bot.py:3520
 #, python-brace-format
 msgid "⏳ <b>{name}</b> — sending in {seconds} s: the session is busy."
 msgstr ""
 
-#: ccbot/bot.py:3520
+#: ccbot/bot.py:3522
 #, python-brace-format
 msgid ""
 "⏳ <b>{name}</b> — sending your {count} message in {seconds} s: the "
@@ -1312,47 +1312,47 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: ccbot/bot.py:3632 ccbot/bot.py:3660 ccbot/bot.py:3686
+#: ccbot/bot.py:3634 ccbot/bot.py:3662 ccbot/bot.py:3688
 msgid "This message can no longer be cancelled."
 msgstr ""
 
-#: ccbot/bot.py:3639
+#: ccbot/bot.py:3641
 #, python-brace-format
 msgid "↩️ Cancelled — <b>{name}</b> did not get it."
 msgstr ""
 
-#: ccbot/bot.py:3640
+#: ccbot/bot.py:3642
 #, python-brace-format
 msgid "↩️ Cancelled — <b>{name}</b> did not get your {count} message."
 msgid_plural "↩️ Cancelled — <b>{name}</b> did not get your {count} messages."
 msgstr[0] ""
 msgstr[1] ""
 
-#: ccbot/bot.py:3655
+#: ccbot/bot.py:3657
 msgid "It is being sent right now — tap again in a moment."
 msgstr ""
 
-#: ccbot/bot.py:3671
+#: ccbot/bot.py:3673
 msgid "Could not cancel it — try again."
 msgstr ""
 
-#: ccbot/bot.py:3684
+#: ccbot/bot.py:3686
 #, python-brace-format
 msgid "Too late — {name} has already taken it in."
 msgstr ""
 
-#: ccbot/bot.py:3719
+#: ccbot/bot.py:3721
 msgid "I no longer keep that text — send it again."
 msgstr ""
 
-#: ccbot/bot.py:3732 ccbot/bot.py:4326
+#: ccbot/bot.py:3734 ccbot/bot.py:4328
 #, python-brace-format
 msgid "📥 <b>{count} message</b> is waiting"
 msgid_plural "📥 <b>{count} messages</b> are waiting"
 msgstr[0] ""
 msgstr[1] ""
 
-#: ccbot/bot.py:3770
+#: ccbot/bot.py:3772
 #, python-brace-format
 msgid ""
 "<b>⚠️ Not sent to {name}</b>\n"
@@ -1360,7 +1360,7 @@ msgid ""
 "The bot restarted before your message went there."
 msgstr ""
 
-#: ccbot/bot.py:3773
+#: ccbot/bot.py:3775
 #, python-brace-format
 msgid ""
 "<b>⚠️ Not sent to {name}</b>\n"
@@ -1373,14 +1373,14 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: ccbot/bot.py:3935
+#: ccbot/bot.py:3937
 #, python-brace-format
 msgid "⏳ Your message goes to <b>{name}</b> once its question is answered."
 msgid_plural "⏳ Your {count} messages go to <b>{name}</b> once its question is answered."
 msgstr[0] ""
 msgstr[1] ""
 
-#: ccbot/bot.py:3963
+#: ccbot/bot.py:3965
 #, python-brace-format
 msgid ""
 "<b>❓ {name} has an open question</b>\n"
@@ -1389,7 +1389,7 @@ msgid ""
 " so that it does not pick an option for you."
 msgstr ""
 
-#: ccbot/bot.py:3967
+#: ccbot/bot.py:3969
 #, python-brace-format
 msgid ""
 "<b>❓ {name} has an open question</b>\n"
@@ -1404,13 +1404,13 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: ccbot/bot.py:4011
+#: ccbot/bot.py:4013
 msgid ""
 "⚠️ Telegram sent something this version of the bot cannot read at all, "
 "and it was skipped. If it was a message, send it again in another form."
 msgstr ""
 
-#: ccbot/bot.py:4015
+#: ccbot/bot.py:4017
 #, python-brace-format
 msgid ""
 "⚠️ Part of this message could not be read by this version of the bot and "
@@ -1418,7 +1418,7 @@ msgid ""
 "another form if it matters."
 msgstr ""
 
-#: ccbot/bot.py:4031
+#: ccbot/bot.py:4033
 #, python-brace-format
 msgid ""
 "⌛️ The message that was waiting for an answered question has expired — it"
@@ -1429,51 +1429,51 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: ccbot/bot.py:4053 ccbot/bot.py:4419
+#: ccbot/bot.py:4055 ccbot/bot.py:4421
 msgid "Those messages are no longer waiting"
 msgstr ""
 
-#: ccbot/bot.py:4067 ccbot/bot.py:4462 ccbot/bot.py:4689 ccbot/bot.py:4973
-#: ccbot/bot.py:4985 ccbot/bot.py:4995 ccbot/bot.py:5022 ccbot/bot.py:5031
-#: ccbot/bot.py:5040 ccbot/bot.py:5076 ccbot/bot.py:5115
+#: ccbot/bot.py:4069 ccbot/bot.py:4464 ccbot/bot.py:4691 ccbot/bot.py:4975
+#: ccbot/bot.py:4987 ccbot/bot.py:4997 ccbot/bot.py:5024 ccbot/bot.py:5033
+#: ccbot/bot.py:5042 ccbot/bot.py:5078 ccbot/bot.py:5117
 msgid "That session is gone"
 msgstr ""
 
-#: ccbot/bot.py:4069 ccbot/bot.py:4078
+#: ccbot/bot.py:4071 ccbot/bot.py:4080
 #, python-brace-format
 msgid "🗑 Not sent"
 msgid_plural "🗑 {count} messages not sent"
 msgstr[0] ""
 msgstr[1] ""
 
-#: ccbot/bot.py:4093
+#: ccbot/bot.py:4095
 msgid "Closing the question…"
 msgstr ""
 
-#: ccbot/bot.py:4100
+#: ccbot/bot.py:4102
 msgid "Esc did not close the question — the message is still waiting."
 msgstr ""
 
-#: ccbot/bot.py:4109
+#: ccbot/bot.py:4111
 #, python-brace-format
 msgid "💬 Question in <b>{name}</b> closed, message sent"
 msgstr ""
 
-#: ccbot/bot.py:4118
+#: ccbot/bot.py:4120
 #, python-brace-format
 msgid "➡️ The question had closed — sent to <b>{name}</b> as an ordinary message"
 msgstr ""
 
-#: ccbot/bot.py:4125
+#: ccbot/bot.py:4127
 msgid "The question has changed — it is above"
 msgstr ""
 
-#: ccbot/bot.py:4226
+#: ccbot/bot.py:4228
 #, python-brace-format
 msgid "✅ The question in <b>{name}</b> was answered — message sent"
 msgstr ""
 
-#: ccbot/bot.py:4296
+#: ccbot/bot.py:4298
 #, python-brace-format
 msgid ""
 "⌛️ The forwarded message that was waiting for a session has expired — it "
@@ -1484,7 +1484,7 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: ccbot/bot.py:4303
+#: ccbot/bot.py:4305
 #, python-brace-format
 msgid ""
 "⌛️ The message that was waiting for a session has expired — it went "
@@ -1495,234 +1495,234 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: ccbot/bot.py:4323
+#: ccbot/bot.py:4325
 #, python-brace-format
 msgid "📥 <b>{count} forwarded message</b> is waiting"
 msgid_plural "📥 <b>{count} forwarded messages</b> are waiting"
 msgstr[0] ""
 msgstr[1] ""
 
-#: ccbot/bot.py:4330
+#: ccbot/bot.py:4332
 #, python-brace-format
 msgid "{count} file"
 msgid_plural "{count} files"
 msgstr[0] ""
 msgstr[1] ""
 
-#: ccbot/bot.py:4336
+#: ccbot/bot.py:4338
 msgid ""
 "⌛️ <b>That question is already closed</b>, so your text is not an answer "
 "any more. It has not been sent anywhere yet."
 msgstr ""
 
-#: ccbot/bot.py:4339
+#: ccbot/bot.py:4341
 msgid "Which session should it go to?"
 msgstr ""
 
-#: ccbot/bot.py:4345
+#: ccbot/bot.py:4347
 msgid "Which session should they go to? Anything you send meanwhile joins them."
 msgstr ""
 
-#: ccbot/bot.py:4354
+#: ccbot/bot.py:4356
 msgid ""
 "No session is active, so there is nowhere to send them yet. Start a new "
 "one, bring a closed one back or pick one from the list — they go there as"
 " soon as it is up. Anything you send meanwhile joins them."
 msgstr ""
 
-#: ccbot/bot.py:4385
+#: ccbot/bot.py:4387
 msgid "now active"
 msgstr ""
 
-#: ccbot/bot.py:4426
+#: ccbot/bot.py:4428
 msgid "Discarded"
 msgstr ""
 
-#: ccbot/bot.py:4428
+#: ccbot/bot.py:4430
 #, python-brace-format
 msgid "🗑 The forwarded message was discarded — it went to no session."
 msgid_plural "🗑 The {count} forwarded messages were discarded — they went to no session."
 msgstr[0] ""
 msgstr[1] ""
 
-#: ccbot/bot.py:4433
+#: ccbot/bot.py:4435
 #, python-brace-format
 msgid "🗑 The message was discarded — it went to no session."
 msgid_plural "🗑 The {count} messages were discarded — they went to no session."
 msgstr[0] ""
 msgstr[1] ""
 
-#: ccbot/bot.py:4441
+#: ccbot/bot.py:4443
 msgid "No active session — pick one below"
 msgstr ""
 
-#: ccbot/bot.py:4445 ccbot/bot.py:4465
+#: ccbot/bot.py:4447 ccbot/bot.py:4467
 msgid "Sending…"
 msgstr ""
 
-#: ccbot/bot.py:4480
+#: ccbot/bot.py:4482
 msgid "🕘 Looking through the transcripts…"
 msgstr ""
 
-#: ccbot/bot.py:4488
+#: ccbot/bot.py:4490
 msgid "📋 <b>Where should the forwarded messages go?</b>"
 msgstr ""
 
-#: ccbot/bot.py:4490
+#: ccbot/bot.py:4492
 msgid "📋 <b>Where should the messages go?</b>"
 msgstr ""
 
-#: ccbot/bot.py:4492
+#: ccbot/bot.py:4494
 msgid ""
 "A running session takes them straight away. ➕ starts a new one in a "
 "directory you pick, 🕘 brings a closed one back — either way they are sent"
 " as soon as it is up."
 msgstr ""
 
-#: ccbot/bot.py:4552
+#: ccbot/bot.py:4554
 #, python-brace-format
 msgid ""
 "⚠️ I cannot read this kind of message (<code>{kind}</code>), so it went "
 "nowhere. Send it as text, a photo or a file."
 msgstr ""
 
-#: ccbot/bot.py:4580
+#: ccbot/bot.py:4582
 #, python-brace-format
 msgid ""
 "That file is too big ({size} MB). Telegram lets a bot download 20 MB at "
 "most — put it somewhere on disk and send me the path instead."
 msgstr ""
 
-#: ccbot/bot.py:4595
+#: ccbot/bot.py:4597
 msgid "❌ Could not download the file"
 msgstr ""
 
-#: ccbot/bot.py:4622
+#: ccbot/bot.py:4624
 msgid "⌛️ That request has expired — treating this as an ordinary message."
 msgstr ""
 
-#: ccbot/bot.py:4631
+#: ccbot/bot.py:4633
 #, python-brace-format
 msgid "❌ No such directory: <code>{path}</code>"
 msgstr ""
 
-#: ccbot/bot.py:4637
+#: ccbot/bot.py:4639
 #, python-brace-format
 msgid "✅ Added: <code>{path}</code>"
 msgstr ""
 
-#: ccbot/bot.py:4641
+#: ccbot/bot.py:4643
 msgid "That directory is already on the list"
 msgstr ""
 
-#: ccbot/bot.py:4698
+#: ccbot/bot.py:4700
 msgid ""
 "That does not look like a path (one starts with / or ~), so I am sending "
 "it to the session."
 msgstr ""
 
-#: ccbot/bot.py:4746
+#: ccbot/bot.py:4748
 msgid "Already answered — the button only shows what was chosen"
 msgstr ""
 
-#: ccbot/bot.py:4765
+#: ccbot/bot.py:4767
 msgid ""
 "Menu button sent again. Still not there — close the chat and open it "
 "again."
 msgstr ""
 
-#: ccbot/bot.py:4783
+#: ccbot/bot.py:4785
 msgid "Reading the release notes…"
 msgstr ""
 
-#: ccbot/bot.py:4787 ccbot/bot.py:4793
+#: ccbot/bot.py:4789 ccbot/bot.py:4795
 msgid "Already updating…"
 msgstr ""
 
-#: ccbot/bot.py:4789
+#: ccbot/bot.py:4791
 msgid "Updating…"
 msgstr ""
 
-#: ccbot/bot.py:4795
+#: ccbot/bot.py:4797
 msgid "Checking…"
 msgstr ""
 
-#: ccbot/bot.py:4799 ccbot/bot.py:4807 ccbot/bot.py:5067 ccbot/bot.py:5649
+#: ccbot/bot.py:4801 ccbot/bot.py:4809 ccbot/bot.py:5069 ccbot/bot.py:5661
 msgid "Restarting…"
 msgstr ""
 
-#: ccbot/bot.py:4850
+#: ccbot/bot.py:4852
 msgid ""
 "🔍 Send a word to look for — it is matched against the session's name, its"
 " first prompt and its last one, in every directory."
 msgstr ""
 
-#: ccbot/bot.py:4858
+#: ccbot/bot.py:4860
 msgid "That search is gone — press 🔍 again"
 msgstr ""
 
-#: ccbot/bot.py:4868
+#: ccbot/bot.py:4870
 msgid "Send the absolute path of the project directory:"
 msgstr ""
 
-#: ccbot/bot.py:4878
+#: ccbot/bot.py:4880
 msgid "Removed"
 msgstr ""
 
-#: ccbot/bot.py:4887
+#: ccbot/bot.py:4889
 msgid "Reset"
 msgstr ""
 
-#: ccbot/bot.py:4898
+#: ccbot/bot.py:4900
 msgid ""
 "Send the absolute path of a directory (it starts with / or ~).\n"
 "Or just press any button to cancel."
 msgstr ""
 
-#: ccbot/bot.py:4942
+#: ccbot/bot.py:4944
 msgid "Bringing it up…"
 msgstr ""
 
-#: ccbot/bot.py:4954
+#: ccbot/bot.py:4956
 #, python-brace-format
 msgid ""
 "▶️ Resuming <b>{name}</b>\n"
 "<code>{path}</code>"
 msgstr ""
 
-#: ccbot/bot.py:4961
+#: ccbot/bot.py:4963
 msgid "Opening…"
 msgstr ""
 
-#: ccbot/bot.py:4976
+#: ccbot/bot.py:4978
 #, python-brace-format
 msgid "Active: {name}"
 msgstr ""
 
-#: ccbot/bot.py:5008
+#: ccbot/bot.py:5010
 #, python-brace-format
 msgid ""
 "{title} for <b>{name}</b>\n"
 "Currently: <code>{value}</code>"
 msgstr ""
 
-#: ccbot/bot.py:5009
+#: ccbot/bot.py:5011
 msgid "🔐 Permission mode"
 msgstr ""
 
-#: ccbot/bot.py:5046
+#: ccbot/bot.py:5048
 msgid "Done"
 msgstr ""
 
-#: ccbot/bot.py:5046
+#: ccbot/bot.py:5048
 msgid "Could not switch that"
 msgstr ""
 
-#: ccbot/bot.py:5060
+#: ccbot/bot.py:5062
 msgid "The bot was started by hand"
 msgstr ""
 
-#: ccbot/bot.py:5128
+#: ccbot/bot.py:5130
 #, python-brace-format
 msgid ""
 "🌐 <b>Interface language</b>\n"
@@ -1730,58 +1730,62 @@ msgid ""
 "Speaking: <b>{name}</b>"
 msgstr ""
 
-#: ccbot/bot.py:5131
+#: ccbot/bot.py:5133
 msgid "following your Telegram profile"
 msgstr ""
 
-#: ccbot/bot.py:5155
+#: ccbot/bot.py:5157
 msgid "I do not know that language"
 msgstr ""
 
-#: ccbot/bot.py:5160
+#: ccbot/bot.py:5162
 #, python-brace-format
 msgid "Language: {name}"
 msgstr ""
 
-#: ccbot/bot.py:5179
+#: ccbot/bot.py:5181
 msgid "That session is running again — open it in /sessions."
 msgstr ""
 
-#: ccbot/bot.py:5180
+#: ccbot/bot.py:5182
 msgid "Session not found"
 msgstr ""
 
-#: ccbot/bot.py:5211
+#: ccbot/bot.py:5215
 #, python-brace-format
 msgid ""
 "🕘 <b>Closed sessions</b> — resuming brings the context back.\n"
 "📁 <code>{path}</code>"
 msgstr ""
 
-#: ccbot/bot.py:5214 ccbot/bot.py:5253
+#: ccbot/bot.py:5218 ccbot/bot.py:5260
 #, python-brace-format
 msgid "{n} session"
 msgid_plural "{n} sessions"
 msgstr[0] ""
 msgstr[1] ""
 
-#: ccbot/bot.py:5216
+#: ccbot/bot.py:5220
 #, python-brace-format
 msgid ""
 "{count} · tap one for details — whether to resume it is decided there.\n"
 "<i>time · topic · live ones are in /sessions</i>"
 msgstr ""
 
-#: ccbot/bot.py:5229
+#: ccbot/bot.py:5224
+msgid "<i>🌿 — ran in a working copy (git worktree) of this project</i>"
+msgstr ""
+
+#: ccbot/bot.py:5236
 msgid "Too short to search for — send at least two characters."
 msgstr ""
 
-#: ccbot/bot.py:5233
+#: ccbot/bot.py:5240
 #, python-brace-format
 msgid "🔍 Looking for «{query}»…"
 msgstr ""
 
-#: ccbot/bot.py:5243
+#: ccbot/bot.py:5250
 #, python-brace-format
 msgid ""
 "🔍 Nothing matches «{query}».\n"
@@ -1789,100 +1793,107 @@ msgid ""
 "session — not the whole conversation.</i>"
 msgstr ""
 
-#: ccbot/bot.py:5257
+#: ccbot/bot.py:5264
 #, python-brace-format
 msgid ""
 "🔍 «{query}» — {count}.\n"
 "<i>time · directory · topic</i>"
 msgstr ""
 
-#: ccbot/bot.py:5267
+#: ccbot/bot.py:5274
 msgid "🕘 No closed sessions found in the project directories."
 msgstr ""
 
-#: ccbot/bot.py:5274
+#: ccbot/bot.py:5281
 #, python-brace-format
 msgid ""
 "🕘 <b>Closed sessions</b> — {total} in all, by directory.\n"
 "Pick a project to see its own list."
 msgstr ""
 
-#: ccbot/bot.py:5365
+#: ccbot/bot.py:5374
+#, python-brace-format
+msgid ""
+"🌿 This working copy has been removed: the session will resume in "
+"<code>{path}</code>"
+msgstr ""
+
+#: ccbot/bot.py:5377
 #, python-brace-format
 msgid "🕘 Last active: {when}"
 msgstr ""
 
-#: ccbot/bot.py:5367
+#: ccbot/bot.py:5379
 #, python-brace-format
 msgid "💬 It started with: {text}"
 msgstr ""
 
-#: ccbot/bot.py:5371
+#: ccbot/bot.py:5383
 #, python-brace-format
 msgid "⏹ It stopped on: {text}"
 msgstr ""
 
-#: ccbot/bot.py:5375
+#: ccbot/bot.py:5387
 #, python-brace-format
 msgid "📦 Transcript: {size} MB"
 msgstr ""
 
-#: ccbot/bot.py:5378
+#: ccbot/bot.py:5390
 #, python-brace-format
 msgid "📦 Transcript: {size} KB"
 msgstr ""
 
-#: ccbot/bot.py:5381
+#: ccbot/bot.py:5393
 #, python-brace-format
 msgid ""
 "{button} brings the session back through the session host — it picks up "
 "all of its context."
 msgstr ""
 
-#: ccbot/bot.py:5383 ccbot/keyboards.py:181
+#: ccbot/bot.py:5395 ccbot/keyboards.py:181
 msgid "▶️ Resume"
 msgstr ""
 
-#: ccbot/bot.py:5398
+#: ccbot/bot.py:5410
 #, python-brace-format
 msgid ""
 "⬆️ <b>Claude Code {old} — {new} is installed</b>\n"
 "To switch: «{more}» → «{restart}»"
 msgstr ""
 
-#: ccbot/bot.py:5401 ccbot/keyboards.py:230
+#: ccbot/bot.py:5413 ccbot/keyboards.py:230
 msgid "🛠 More…"
 msgstr ""
 
-#: ccbot/bot.py:5401 ccbot/keyboards.py:249
+#: ccbot/bot.py:5413 ccbot/keyboards.py:249
 msgid "🔁 Restart"
 msgstr ""
 
-#: ccbot/bot.py:5409
+#: ccbot/bot.py:5421
 #, python-brace-format
 msgid "📦 Claude Code {version} · ✅ up to date"
 msgstr ""
 
-#: ccbot/bot.py:5411
+#: ccbot/bot.py:5423
 #, python-brace-format
 msgid "📦 Claude Code {version}"
 msgstr ""
 
-#: ccbot/bot.py:5450
+#: ccbot/bot.py:5462
 #, python-brace-format
 msgid "▶️ Active session: <b>{name}</b>"
 msgstr ""
 
-#: ccbot/bot.py:5451
+#: ccbot/bot.py:5463
 #, python-brace-format
 msgid "▶️ Session: <b>{name}</b>"
 msgstr ""
 
-#: ccbot/bot.py:5544
+#: ccbot/bot.py:5556
 msgid "What it is doing now will be interrupted."
 msgstr ""
 
-#: ccbot/bot.py:5546
+#: ccbot/bot.py:5558
 #, python-brace-format
 msgid ""
 "<b>⏸ Interrupt {name}?</b>\n"
@@ -1890,11 +1901,11 @@ msgid ""
 "Claude stops what it is doing now."
 msgstr ""
 
-#: ccbot/bot.py:5548
+#: ccbot/bot.py:5560
 msgid "⏸ Yes, interrupt"
 msgstr ""
 
-#: ccbot/bot.py:5550
+#: ccbot/bot.py:5562
 #, python-brace-format
 msgid ""
 "<b>🔁 Restart {name}?</b>\n"
@@ -1902,11 +1913,11 @@ msgid ""
 "It starts again with the same conversation."
 msgstr ""
 
-#: ccbot/bot.py:5552
+#: ccbot/bot.py:5564
 msgid "🔁 Yes, restart"
 msgstr ""
 
-#: ccbot/bot.py:5554
+#: ccbot/bot.py:5566
 #, python-brace-format
 msgid ""
 "<b>🧹 Clear the context of {name}?</b>\n"
@@ -1914,11 +1925,11 @@ msgid ""
 "Claude forgets this conversation and starts from scratch."
 msgstr ""
 
-#: ccbot/bot.py:5557
+#: ccbot/bot.py:5569
 msgid "🧹 Yes, clear"
 msgstr ""
 
-#: ccbot/bot.py:5559
+#: ccbot/bot.py:5571
 #, python-brace-format
 msgid ""
 "<b>🗜 Compact the context of {name}?</b>\n"
@@ -1927,11 +1938,11 @@ msgid ""
 "be lost."
 msgstr ""
 
-#: ccbot/bot.py:5562
+#: ccbot/bot.py:5574
 msgid "🗜 Yes, compact"
 msgstr ""
 
-#: ccbot/bot.py:5564
+#: ccbot/bot.py:5576
 #, python-brace-format
 msgid ""
 "<b>📱 Move {name} to the Claude app?</b>\n"
@@ -1939,11 +1950,11 @@ msgid ""
 "It cannot be written to here until it is brought back."
 msgstr ""
 
-#: ccbot/bot.py:5567
+#: ccbot/bot.py:5579
 msgid "📱 Yes, move it"
 msgstr ""
 
-#: ccbot/bot.py:5569
+#: ccbot/bot.py:5581
 #, python-brace-format
 msgid ""
 "<b>🚪 End {name}?</b>\n"
@@ -1951,134 +1962,134 @@ msgid ""
 "The conversation stays — it can be brought back from 🕘 in the list."
 msgstr ""
 
-#: ccbot/bot.py:5572
+#: ccbot/bot.py:5584
 msgid "🚪 Yes, end it"
 msgstr ""
 
-#: ccbot/bot.py:5597
+#: ccbot/bot.py:5609
 msgid "✅ Confirmed"
 msgstr ""
 
-#: ccbot/bot.py:5613
+#: ccbot/bot.py:5625
 msgid "Interrupting…"
 msgstr ""
 
-#: ccbot/bot.py:5617
+#: ccbot/bot.py:5629
 msgid "It is not asking anything right now"
 msgstr ""
 
-#: ccbot/bot.py:5627
+#: ccbot/bot.py:5639
 msgid "The question is below"
 msgstr ""
 
-#: ccbot/bot.py:5645
+#: ccbot/bot.py:5657
 msgid "/context sent — the breakdown comes in a moment"
 msgstr ""
 
-#: ccbot/bot.py:5659
+#: ccbot/bot.py:5671
 msgid "/compact sent — the chat is told when it is done"
 msgstr ""
 
-#: ccbot/bot.py:5665
+#: ccbot/bot.py:5677
 msgid "/clear sent"
 msgstr ""
 
-#: ccbot/bot.py:5676 ccbot/bot.py:5693 ccbot/bot.py:5737 ccbot/bot.py:5745
+#: ccbot/bot.py:5688 ccbot/bot.py:5705 ccbot/bot.py:5749 ccbot/bot.py:5757
 msgid "Ending it…"
 msgstr ""
 
-#: ccbot/bot.py:5690
+#: ccbot/bot.py:5702
 #, python-brace-format
 msgid "{name} is working again — it was not ended."
 msgstr ""
 
-#: ccbot/bot.py:5702
+#: ccbot/bot.py:5714
 msgid "🚪 Ended"
 msgstr ""
 
-#: ccbot/bot.py:5711
+#: ccbot/bot.py:5723
 msgid "No finished sessions right now"
 msgstr ""
 
-#: ccbot/bot.py:5723
+#: ccbot/bot.py:5735
 #, python-brace-format
 msgid "<b>🧹 End {count} finished session?</b>"
 msgid_plural "<b>🧹 End {count} finished sessions?</b>"
 msgstr[0] ""
 msgstr[1] ""
 
-#: ccbot/bot.py:5727
+#: ccbot/bot.py:5739
 msgid "The conversations stay — they can be brought back from 🕘 in the list."
 msgstr ""
 
-#: ccbot/bot.py:5752
+#: ccbot/bot.py:5764
 #, python-brace-format
 msgid "<b>🧹 Ended: {count}</b>"
 msgstr ""
 
-#: ccbot/bot.py:5753
+#: ccbot/bot.py:5765
 #, python-brace-format
 msgid "<b>⏭ Got new work, not ended: {count}</b>"
 msgstr ""
 
-#: ccbot/bot.py:5754
+#: ccbot/bot.py:5766
 #, python-brace-format
 msgid "<b>❌ Not ended, the session host is not answering: {count}</b>"
 msgstr ""
 
-#: ccbot/bot.py:5806
+#: ccbot/bot.py:5818
 msgid "Session list and controls"
 msgstr ""
 
-#: ccbot/bot.py:5807
+#: ccbot/bot.py:5819
 msgid "Controls of the session you are talking to"
 msgstr ""
 
-#: ccbot/bot.py:5808
+#: ccbot/bot.py:5820
 msgid "Interrupt what Claude is doing"
 msgstr ""
 
-#: ccbot/bot.py:5809
+#: ccbot/bot.py:5821
 msgid "Log Claude in to another account"
 msgstr ""
 
-#: ccbot/bot.py:5810
+#: ccbot/bot.py:5822
 msgid "Quota and context, without asking Claude"
 msgstr ""
 
-#: ccbot/bot.py:5811
+#: ccbot/bot.py:5823
 msgid "Where the session stopped"
 msgstr ""
 
-#: ccbot/bot.py:5812
+#: ccbot/bot.py:5824
 msgid "End the active session cleanly"
 msgstr ""
 
-#: ccbot/bot.py:5813
+#: ccbot/bot.py:5825
 msgid "Project directories for new sessions"
 msgstr ""
 
-#: ccbot/bot.py:5814
+#: ccbot/bot.py:5826
 msgid "Claude app: folders it can start sessions in"
 msgstr ""
 
-#: ccbot/bot.py:5815
+#: ccbot/bot.py:5827
 msgid "Interface language"
 msgstr ""
 
-#: ccbot/bot.py:5816
+#: ccbot/bot.py:5828
 msgid "Claude Code version and session restarts"
 msgstr ""
 
-#: ccbot/bot.py:5817
+#: ccbot/bot.py:5829
 msgid "Bot state: uptime, version, restart"
 msgstr ""
 
-#: ccbot/bot.py:5818
+#: ccbot/bot.py:5830
 msgid "Help"
 msgstr ""
 
-#: ccbot/bot.py:5914
+#: ccbot/bot.py:5926
 #, python-brace-format
 msgid ""
 "<b>✅ The bot is back — the restart took {duration}.</b>\n"
@@ -2086,7 +2097,7 @@ msgid ""
 "Code: <code>{version}</code>"
 msgstr ""
 
-#: ccbot/bot.py:5924
+#: ccbot/bot.py:5936
 msgid ""
 "<b>⚠️ I could not find the claude executable</b>\n"
 "\n"
@@ -2539,8 +2550,8 @@ msgstr ""
 
 #: ccbot/keyboards.py:216 ccbot/keyboards.py:231 ccbot/keyboards.py:309
 #: ccbot/keyboards.py:446 ccbot/keyboards.py:673 ccbot/keyboards.py:725
-#: ccbot/keyboards.py:759 ccbot/keyboards.py:801 ccbot/keyboards.py:828
-#: ccbot/keyboards.py:841
+#: ccbot/keyboards.py:759 ccbot/keyboards.py:805 ccbot/keyboards.py:832
+#: ccbot/keyboards.py:845
 msgid "⬅️ Sessions"
 msgstr ""
 
@@ -2732,28 +2743,28 @@ msgstr ""
 msgid "🌐 Same as Telegram"
 msgstr ""
 
-#: ccbot/keyboards.py:790 ccbot/keyboards.py:819
+#: ccbot/keyboards.py:794 ccbot/keyboards.py:823
 #, python-brace-format
 msgid "page {page} of {pages}"
 msgstr ""
 
-#: ccbot/keyboards.py:797 ccbot/keyboards.py:840
+#: ccbot/keyboards.py:801 ccbot/keyboards.py:844
 msgid "🔍 Find"
 msgstr ""
 
-#: ccbot/keyboards.py:798
+#: ccbot/keyboards.py:802
 msgid "📁 Another directory"
 msgstr ""
 
-#: ccbot/keyboards.py:825
+#: ccbot/keyboards.py:829
 msgid "🔍 Search again"
 msgstr ""
 
-#: ccbot/keyboards.py:826
+#: ccbot/keyboards.py:830
 msgid "📁 Directories"
 msgstr ""
 
-#: ccbot/keyboards.py:848
+#: ccbot/keyboards.py:852
 msgid "🔄 Check again"
 msgstr ""
 
@@ -2836,50 +2847,50 @@ msgstr ""
 msgid "{commit} + uncommitted changes"
 msgstr ""
 
-#: ccbot/sessions.py:57
+#: ccbot/sessions.py:58
 msgid "idle"
 msgstr ""
 
-#: ccbot/sessions.py:58
+#: ccbot/sessions.py:59
 msgid "waiting for you"
 msgstr ""
 
-#: ccbot/sessions.py:61
+#: ccbot/sessions.py:62
 msgid "task finished, can be ended"
 msgstr ""
 
-#: ccbot/sessions.py:62
+#: ccbot/sessions.py:63
 msgid "not finished: waits for something"
 msgstr ""
 
-#: ccbot/sessions.py:63
+#: ccbot/sessions.py:64
 msgid "closed"
 msgstr ""
 
 #. TRANSLATORS: "yesterday" abbreviated to fit a button caption.
-#: ccbot/sessions.py:82
+#: ccbot/sessions.py:83
 #, python-brace-format
 msgid "yst {time}"
 msgstr ""
 
 #. TRANSLATORS: strftime format — day and month, on a button.
-#: ccbot/sessions.py:84
+#: ccbot/sessions.py:85
 #, python-format
 msgid "%d.%m"
 msgstr ""
 
-#: ccbot/sessions.py:242 ccbot/status_feed.py:83
+#: ccbot/sessions.py:287 ccbot/status_feed.py:83
 #, python-brace-format
 msgid "yesterday {time}"
 msgstr ""
 
 #. TRANSLATORS: strftime format — a date in an earlier year.
-#: ccbot/sessions.py:247
+#: ccbot/sessions.py:292
 #, python-format
 msgid "%d.%m.%y"
 msgstr ""
 
-#: ccbot/sessions.py:573
+#: ccbot/sessions.py:625
 msgid "untitled"
 msgstr ""
 
