@@ -139,7 +139,7 @@ used to be reachable only by walking through `/sessions` and tapping a row:
   Only the newest release of each family is offered (Claude Code names it
   by its alias — `opus`, `sonnet` — and older ones by their full ids).
 * **A new session asks first.** Started from the chat (not resumed), it posts
-  🧠 the model («▶️ Keep …» leaves the current one), then always ◉ the effort.
+  🧠 the model (the ticked one leaves it as it is), then always ◉ the effort.
   Until then whatever is meant for it — the forwarded messages that launched it,
   text typed meanwhile — waits, and goes in as one batch once it is chosen.
 * **🔐 Mode** — auto, plan, accept edits or manual, switched on the running

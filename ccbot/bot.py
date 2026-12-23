@@ -708,7 +708,7 @@ class _Setup:
     once on the default model, before the chat could say which one it
     wanted (2026-12-18). Until both are picked, whatever is meant for the
     session — the batch that launched it, text typed meanwhile — waits here;
-    then it goes as one batch. «▶️ Keep …» keeps the model only: the effort
+    then it goes as one batch. Keeping the model keeps it only: the effort
     is still asked (2026-12-22).
     """
 

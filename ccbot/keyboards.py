@@ -478,22 +478,32 @@ def chosen_model(models: list[dict], current: str) -> dict | None:
 
 def setup_models_kb(session_id: str, models: list[dict], current: str,
                     keep: str) -> InlineKeyboardMarkup:
-    """A new session's first question: its model, two to a row, and «▶️ Keep
-    …» to leave the one it has; either leads to the effort question."""
+    """A new session's first question: its model, two to a row; a tap leads
+    to the effort question. The ticked button keeps the model the session has
+    (`nsk:` — nothing is set, a "[1m]" stays). «▶️ Keep …» gets a row of its
+    own only when no button stands for that model: a second button for the
+    ticked one was noise (2026-12-23)."""
     s = sid8(session_id)
     chosen = chosen_model(models, current)
     buttons = []
+    kept = False
     for m in models:
         value = str(m.get("value") or "")
-        if value and len(f"nsm:{s}:{value}".encode()) <= 64:
-            mark = "✅ " if m is chosen else ""
-            buttons.append(InlineKeyboardButton(
-                text=f"{mark}{m.get('displayName') or value}"[:30],
-                callback_data=f"nsm:{s}:{value}"))
+        if not value or len(f"nsm:{s}:{value}".encode()) > 64:
+            continue
+        label = str(m.get("displayName") or value)
+        if m is chosen:
+            kept = True
+            buttons.append(InlineKeyboardButton(text=f"✅ {label}"[:30],
+                                                callback_data=f"nsk:{s}"))
+        else:
+            buttons.append(InlineKeyboardButton(text=label[:30],
+                                                callback_data=f"nsm:{s}:{value}"))
     kb = InlineKeyboardBuilder()
     for i in range(0, len(buttons), 2):
         kb.row(*buttons[i:i + 2])
-    kb.row(InlineKeyboardButton(text=keep[:60], callback_data=f"nsk:{s}"))
+    if not kept:
+        kb.row(InlineKeyboardButton(text=keep[:60], callback_data=f"nsk:{s}"))
     return kb.as_markup()
 
 
