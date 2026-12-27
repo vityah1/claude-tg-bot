@@ -125,10 +125,19 @@ class _Req:
     # A send of its card is under way: no second path may start another
     # (the tick's retry raced the event's own send — two cards, 2026-11-24).
     sending: bool = False
-    # AskUserQuestion: the part on show, what has been answered, the ticks.
+    # AskUserQuestion: the part on show, what has been answered, the ticks of
+    # every part (they survive moving between parts).
     index: int = 0
     answers: dict[str, Any] = field(default_factory=dict)
-    ticks: set[int] = field(default_factory=set)
+    drafts: dict[int, set[int]] = field(default_factory=dict)
+
+    @property
+    def ticks(self) -> set[int]:
+        return self.drafts.setdefault(self.index, set())
+
+    def unanswered(self) -> list[int]:
+        return [i for i, q in enumerate(self.questions)
+                if str(q.get("question")) not in self.answers]
 
     @property
     def kind(self) -> str:
@@ -1407,26 +1416,39 @@ class SdkBridge:
         lines = [head, "", str(q.get("question") or "")]
         opts = q.get("options") or []
         lines.append("")
+        answer = req.answers.get(str(q.get("question")))
+        picked = answer if isinstance(answer, list) else [answer]
+        # Any other part still waiting: confirming this one does not send yet.
+        more = any(i != req.index for i in req.unanswered())
+        confirm = _("✅ Next") if more else _("✅ Send")
         for i, o in enumerate(opts):
             desc = o.get("description")
             lines.append(f"{i + 1}. **{rich.md_escape(str(o.get('label')))}**"
                          + (f" — {desc}" if desc else ""))
+        if answer is not None:
+            given = ", ".join(str(a) for a in picked) or "—"
+            lines += ["", _("✅ Your answer: {answer}").format(answer=rich.md_escape(given))]
         if multi:
             lines += ["", _("_Several can be ticked; then press {button}._").format(
-                button=_("✅ Next") if req.index < len(qs) - 1 else _("✅ Send"))]
+                button=confirm)]
         for i, o in enumerate(opts):
             label = str(o.get("label") or i + 1)
-            mark = ("☑️ " if i in req.ticks else "☐ ") if multi else f"{i + 1}. "
+            if multi:
+                mark = "☑️ " if i in req.ticks else "☐ "
+            else:
+                mark = f"✅ {i + 1}. " if o.get("label") in picked else f"{i + 1}. "
             kb.row(InlineKeyboardButton(text=(mark + label)[:60],
                                         callback_data=f"rq:{r8}:o{req.index}.{i}"))
+        if multi:
+            kb.row(InlineKeyboardButton(text=confirm,
+                                        callback_data=f"rq:{r8}:n{req.index}"))
         nav = []
         if req.index > 0:
             nav.append(InlineKeyboardButton(text=_("⬅️ Back"),
                                             callback_data=f"rq:{r8}:b{req.index}"))
-        if multi:
-            nav.append(InlineKeyboardButton(
-                text=_("✅ Next") if req.index < len(qs) - 1 else _("✅ Send"),
-                callback_data=f"rq:{r8}:n{req.index}"))
+        if req.index < len(qs) - 1:
+            nav.append(InlineKeyboardButton(text=_("➡️ Forward"),
+                                            callback_data=f"rq:{r8}:f{req.index}"))
         if nav:
             kb.row(*nav)
         kb.row(InlineKeyboardButton(text=_("✏️ Own answer"),
@@ -1473,7 +1495,7 @@ class SdkBridge:
                         _("⏹ Question closed")))
             return None
         mgd = self.store.by_name(req.name)
-        if req.kind == "question" and act[:1] in ("o", "n", "b"):
+        if req.kind == "question" and act[:1] in ("o", "n", "b", "f"):
             return await self._question_step(c, req, act, mgd)
         answer: dict[str, Any]
         if act == "a" or act == "pa":
@@ -1522,9 +1544,9 @@ class SdkBridge:
         q = qs[req.index]
         opts = q.get("options") or []
         multi = bool(q.get("multiSelect"))
-        if act == "b":
-            req.index = max(0, req.index - 1)
-            req.ticks = set()
+        if act in ("b", "f"):
+            step = -1 if act == "b" else 1
+            req.index = min(max(0, req.index + step), len(qs) - 1)
             await c.answer()
             await self._redraw(req)
             return None
@@ -1534,12 +1556,16 @@ class SdkBridge:
                 await c.answer()
                 return None
             if multi:
-                req.ticks ^= {i}
+                req.ticks.symmetric_difference_update({i})
+                # Changed ticks are not an answer until confirmed again.
+                req.answers.pop(str(q.get("question")), None)
                 await c.answer()
                 await self._redraw(req)
                 return None
             req.answers[str(q.get("question"))] = opts[i].get("label")
-        elif act == "n":
+        elif act == "n" and str(q.get("question")) not in req.answers:
+            # An answer already in place (confirmed, or typed by hand) stays:
+            # touching a tick drops it first.
             req.answers[str(q.get("question"))] = [opts[i].get("label")
                                                   for i in sorted(req.ticks)]
         done, ok = await self._advance(req)
@@ -1551,19 +1577,20 @@ class SdkBridge:
         return mgd if ok else None
 
     async def _advance(self, req: _Req) -> tuple[bool, bool]:
-        """After a part is answered: the next part, or the whole answer sent.
+        """After a part is answered: an unanswered part, or the whole answer sent.
 
-        (finished, delivered) — finished False means the card now shows the
-        next part.
+        The next unanswered part after this one, else the first one left behind.
+        (finished, delivered) — finished False means the card now shows that
+        part.
         """
         qs = req.questions
-        req.ticks = set()
-        if req.index < len(qs) - 1:
-            req.index += 1
+        left = req.unanswered()
+        if left:
+            req.index = next((i for i in left if i > req.index), left[0])
             await self._redraw(req)
             return False, False
-        summary = "; ".join(v if isinstance(v, str) else ", ".join(v)
-                            for v in req.answers.values())
+        answered = (req.answers[str(q.get("question"))] for q in qs)
+        summary = "; ".join(v if isinstance(v, str) else ", ".join(v) for v in answered)
         ok = await self._answer(req, {"behavior": "allow", "updated_input": {
             "questions": qs, "answers": req.answers}}, "✅ " + summary)
         return True, ok
@@ -1604,6 +1631,7 @@ class SdkBridge:
                 return "failed", mgd, _("The question has moved on — its card is shown again.")
             q = req.questions[req.index]
             req.answers[str(q.get("question"))] = text
+            req.drafts.pop(req.index, None)
             done, ok = await self._advance(req)
             if not done:
                 return "next", mgd, _("✏️ Answer taken — the next part is on the card.")

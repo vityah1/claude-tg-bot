@@ -641,9 +641,11 @@ and a bot on a rented server is in the same position, so set
 Every card is built from the request's data, never from a screen:
 
 * **A question** (`AskUserQuestion`) is one card paged part by part — answer a
-  part and the card shows the next, with «⬅️ Back» to the previous one. Options
-  are buttons; a multi-select part ticks ☑ / ☐ and sends the set with «✅ Next»
-  or «✅ Send». «✏️ Own answer» takes your next message as the answer to the
+  part and the card shows the next unanswered one. «⬅️ Back» and «➡️ Forward»
+  move between all parts at any time; an answered part shows the answer given,
+  and it can be changed. The whole answer goes once every part has one. Options
+  are buttons; a multi-select part ticks ☑ / ☐ and confirms the set with
+  «✅ Next» or «✅ Send». «✏️ Own answer» takes your next message as the answer to the
   part on the card; «🚫 Don't answer» declines.
 * **«💬 Discuss» answers nothing.** It declines the question with an
   instruction to ask what you would like to clarify first, so Claude asks, and
