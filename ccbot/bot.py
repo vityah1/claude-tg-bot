@@ -365,8 +365,8 @@ def _status_legend(views: list[sess.SessionView],
     """One line per icon actually present in the list, and nothing more.
 
     The active session wears 🟢 instead of its own status icon, so it is not
-    what puts a state into the legend — unless its row names it at the end
-    (`keyboards._row_hint`).
+    what puts a state into the legend — unless its row shows it too
+    (`keyboards._row_mark`).
     """
     seen = {v.mark for v in views
             if v.session_id != active or v.mark in ("done", "parked")}

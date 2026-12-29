@@ -91,25 +91,31 @@ def _clock(at: float) -> str:
 
 
 def later_row_text(v: SessionView) -> str:
-    """`⏰ finman · <title> · ✅ 10:52` — the time it finished (started, if
-    running); a day other than today adds the date (`✅ 17.12 10:52`)."""
-    return _fit(f"⏰ {v.dir_name} · {v.name}",
-                f"{LATER_ICON.get(v.status, '•')} {_clock(v.mtime)}".strip())
+    """`✅ ⏰ finman · <title> · 10:52` — the time it finished (started, if
+    running); a day other than today adds the date (`17.12 10:52`)."""
+    return _fit(f"{LATER_ICON.get(v.status, '•')} ⏰ {v.dir_name} · {v.name}",
+                _clock(v.mtime))
 
 
-def _row_hint(v: SessionView, active: bool) -> str:
-    """The end of a session's row: what it waits for, since when it is quiet.
-
-    The active session wears 🟢 instead of its own icon, so what its agent
-    said of the task goes here.
+def _row_mark(v: SessionView, active: bool) -> str:
+    """The start of a session's row. State icons always stand on the left, in
+    one column (2026-12-29): the active session wears 🟢 instead of its own
+    icon, but what its agent said of the task (🏁, ⏳) stays, before the 🟢.
     """
+    icon = STATUS_ICON.get(v.mark, "•")
+    if not active:
+        return icon
+    return f"{icon} {ACTIVE_ICON}" if v.mark in ("done", "parked") else ACTIVE_ICON
+
+
+def _row_hint(v: SessionView) -> str:
+    """The end of a session's row: what it waits for, since when it is quiet."""
     if v.status == "waiting":
         return _("waiting")
-    icon = f"{STATUS_ICON[v.mark]} " if active and v.mark in ("done", "parked") else ""
     if v.mark == "done":
-        return (icon + _clock(v.quiet_since)).strip()
+        return _clock(v.quiet_since)
     if v.mark == "parked":
-        return icon + _("waiting")
+        return _("waiting")
     if v.status == "idle" and v.quiet_since:
         hours = int((time.time() - v.quiet_since) // 3600)
         if hours >= 48:
@@ -126,9 +132,8 @@ def sessions_kb(managed: list[SessionView],
                 ) -> InlineKeyboardMarkup:
     kb = InlineKeyboardBuilder()
     for v in managed:
-        icon = STATUS_ICON.get(v.mark, "•")
         label = _distinct_name(v.name, v.dir_name)
-        hint = _row_hint(v, v.session_id == active)
+        hint = _row_hint(v)
         # A session a restart would update: in the suffix, so a long name is
         # cut before the mark is.
         if v.session_id in outdated:
@@ -137,7 +142,7 @@ def sessions_kb(managed: list[SessionView],
         # A tap makes the session active at once (`sp:`): a separate «Open»
         # step drew its button on the list, often far up the chat, and text
         # typed next went to the old session (2026-11-25).
-        mark = ACTIVE_ICON if v.session_id == active else icon
+        mark = _row_mark(v, v.session_id == active)
         kb.row(InlineKeyboardButton(
             text=_fit(f"{mark} {v.dir_name} · {label}", hint),
             callback_data=f"sp:{sid8(v.session_id)}",

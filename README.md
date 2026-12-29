@@ -1011,7 +1011,7 @@ never talks to the runner:
   `running` task older than 70 min was left by a dead runner and is hidden)
   and those finished in the last 48 hours that wait for a decision or failed,
   left a transcript and the bot has not taken over yet:
-  `⏰ <project> · <title> · ❓ 10:52` (a day other than today adds the date;
+  `❓ ⏰ <project> · <title> · 10:52` (a day other than today adds the date;
   ❓ waits for a decision, 🔴 failed, ⚡ still running). `callback_data` is
   `lt:<task id>`. Once a run is opened (tap, deep link or the limit watch) its
   id goes to `meta.later_opened` and the ⏰ row is gone for good: after /exit
