@@ -15,7 +15,7 @@ This repository is public: no personal data, no private URLs, English only.
 - Someone who tried SSH or a terminal app on the phone and gave up on answering interactive dialogs there.
 
 ## User jobs → the answering page
-There is one product page in 54 languages (`/claude-tg-bot`, `/<lang>/claude-tg-bot`) plus the what's-new page
+There is one product page in English, Ukrainian and Russian (`/claude-tg-bot`, `/uk/…`, `/ru/…`) plus the what's-new page
 (en, uk). Every job is answered by the product page; sections named for orientation.
 
 | Job | How people search (examples) | Page · section |
@@ -27,16 +27,16 @@ There is one product page in 54 languages (`/claude-tg-bot`, `/<lang>/claude-tg-
 | Run several sessions in parallel projects | claude code multiple sessions · claude code parallel sessions | `/claude-tg-bot` · «What it is for» |
 
 ## Markets and languages
-- The page exists in all 54 languages of `site_build/langs.json`; English is the main market (searches for Claude
+- The page exists in English, Ukrainian and Russian (`site_build/langs.json`); English is the main market (searches for Claude
   Code are mostly English, even in non-English countries — autocomplete in de/es/pt/ru/uk often returns English
-  phrases). Watched markets: en-US, de-DE, es-ES, pt-BR, ru (KZ), uk-UA.
+  phrases). Watched markets: en-US, ru (KZ), uk-UA.
 - Bing reports monthly volume only above a threshold: in Nov 2026 «claude code remote control» 33, «claude code
   remote» 10, the Telegram and phone phrases 0. Demand is visible mainly in Google autocomplete — judge by Search
   Console impressions, not by Bing volume.
 - Search phrases of each language are taken from that language's autocomplete, never translated from English.
 
 ## Decisions not to revisit
-- Languages are never reduced: all 54 stay, each at its own address, English without a prefix (CLAUDE.md).
+- Three languages only: English, Ukrainian, Russian (owner, 30.12.2026; CLAUDE.md). Do not propose others.
 - Texts other than en/uk are made only by the shared translator (`site_build/sitetr.py`), en and uk by hand.
 - The page describes the product as it is now: when a capability changes, the texts change in the same commit.
 - A news entry (`news/`) is only a new or changed capability a user notices — never SEO or page edits.

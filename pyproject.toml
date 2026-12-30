@@ -16,6 +16,8 @@ select = [
     "RUF",      # ruff's own checks
 ]
 ignore = [
+    # line length never stops a commit (Viktor 30.12.2026): agents read the code
+    "E501",
     # A network-facing poller must not die because Telegram returned something
     # unexpected; every broad except here logs and carries on deliberately.
     "BLE001",

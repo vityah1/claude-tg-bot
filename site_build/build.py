@@ -60,7 +60,7 @@ class BuildError(Exception):
 
 
 def languages() -> list[tuple[str, str]]:
-    """(code, name in its own language), the order of FinMan's "world" list (never reduced)."""
+    """(code, name in its own language), English, Ukrainian and Russian only (owner, 30.12.2026)."""
     raw = json.loads((HERE / "langs.json").read_text(encoding="utf-8"))
     return [(x["code"], x["name"]) for x in raw]
 

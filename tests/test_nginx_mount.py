@@ -124,10 +124,13 @@ def test_every_language_page_is_served(nginx, code):
         ("/uk/claude-tg-bot/news.rss", 200, "application/rss+xml", ""),
         ("/sitemap-claude-tg-bot.xml", 200, "", ""),
         ("/claude-tg-bot/", 301, "", "/claude-tg-bot"),
-        ("/de/claude-tg-bot/", 301, "", "/de/claude-tg-bot"),
+        ("/ru/claude-tg-bot/", 301, "", "/ru/claude-tg-bot"),
         ("/en/claude-tg-bot", 301, "", "/claude-tg-bot"),
         ("/en/claude-tg-bot/whats-new", 301, "", "/claude-tg-bot/whats-new"),
-        ("/de/claude-tg-bot/whats-new", 404, "", ""),  # the news page exists in en/uk only
+        ("/ru/claude-tg-bot/whats-new", 404, "", ""),  # the news page exists in en/uk only
+        # Languages the page no longer has.
+        ("/de/claude-tg-bot", 301, "", "/claude-tg-bot"),
+        ("/ar/claude-tg-bot/", 301, "", "/claude-tg-bot"),
         # Not ours: left to the hub.
         ("/claude-tg-botx", 418, "", ""),
         ("/xx/claude-tg-bot", 418, "", ""),
@@ -146,7 +149,7 @@ def test_security_headers_reach_every_kind_of_file(nginx):
     _, base = nginx
     for path in (
         "/claude-tg-bot",
-        "/de/claude-tg-bot",
+        "/ru/claude-tg-bot",
         "/claude-tg-bot/news.rss",
         "/sitemap-claude-tg-bot.xml",
     ):

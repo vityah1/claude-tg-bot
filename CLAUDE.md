@@ -55,20 +55,22 @@ messages and cards. The long "why" lives in `README.md` — don't duplicate it.
 ## Product page, card and news (vhworx.com/claude-tg-bot)
 
 Everything public about the product lives here, not in FinMan or the hub
-(2026-12-19): `site_build/` builds the static page in every language, the card
+(2026-12-19): `site_build/` builds the static page in three languages, the card
 `product.json` the vhworx.com index shows, `news.json` / `news.rss` and the
 what's-new pages from `news/`, the sitemap, and ships this site's own nginx
 rules (`deploy/nginx/vhworx-mount.conf`). `.github/workflows/site.yml` builds,
 tests and sends it to `deploy/receive.sh` on the server (setup: `deploy/SERVER.md`).
 
-- 🔴 **Languages are never reduced**: all 54 of `site_build/langs.json`
-  (FinMan's "world" list), each at its own address (English without a prefix).
+- 🔴 **Three languages only: English, Ukrainian, Russian** (owner, 2026-12-30:
+  this product does not follow FinMan's list), `site_build/langs.json`, each at
+  its own address (English without a prefix); the addresses of the 51 languages
+  the page had before redirect to English.
   A text missing in any language fails the build; the nginx language regex
   must list the same codes (a test checks).
 - **Texts**: `site_build/i18n/` in the shared translator's format (global skill
   `site-translate`, module `site_build/sitetr.py` — a verbatim copy): `_keys.json`
   (key → context for the translator, `draft`), `en.json` and `uk.json` by hand,
-  every other language `{key: {"t", "h"}}` made only by
+  Russian `{key: {"t", "h"}}` made only by
   `.venv/bin/python -m site_build.sitetr site_build/i18n` (Claude Haiku through
   the subscription) in the same commit; `bin/check.sh` runs `--check`. `WN_*` (the
   what's-new page) are required only in the news languages, en/uk.

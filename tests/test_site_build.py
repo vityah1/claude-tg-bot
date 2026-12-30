@@ -30,13 +30,8 @@ def _links(html: str, rel: str) -> list[tuple[str, str]]:
     return re.findall(rf'<link rel="{rel}" hreflang="([^"]+)" href="([^"]+)">', html)
 
 
-def test_language_list_is_finmans_world_list_unreduced():
-    finman = ROOT.parent / "finman" / "backend" / "config" / "langs.json"
-    assert len(CODES) == 54 and len(set(CODES)) == 54
-    assert "en" in CODES and "uk" in CODES
-    if finman.exists():  # the source of the copy, present on the owner's machine only
-        world = [w["code"] for w in json.loads(finman.read_text(encoding="utf-8"))["world"]]
-        assert world == CODES
+def test_the_page_has_three_languages():
+    assert CODES == ["en", "uk", "ru"]  # the owner's decision of 30.12.2026
 
 
 def test_every_language_builds_its_own_page(files):
@@ -54,8 +49,7 @@ def test_every_language_builds_its_own_page(files):
         assert html.count("<h1>") == 1
         if code != "en":
             assert title(html) != english  # translated, not English under another lang attribute
-    assert '<html lang="ar" dir="rtl">' in _page(files, "ar")
-    assert '<html lang="de">' in _page(files, "de")
+    assert '<html lang="ru">' in _page(files, "ru")
 
 
 def test_hreflang_lists_every_language_and_x_default(files):
@@ -80,9 +74,9 @@ def test_only_english_carries_the_browser_language_redirect(files):
 
 
 def test_header_and_footer_point_at_the_hub_in_the_same_language(files):
-    de = _page(files, "de")
-    assert 'href="https://vhworx.com/de/" class="logo"' in de
-    assert 'href="https://vhworx.com/de/privacy"' in de
+    ru = _page(files, "ru")
+    assert 'href="https://vhworx.com/ru/" class="logo"' in ru
+    assert 'href="https://vhworx.com/ru/privacy"' in ru
     en = _page(files, "en")
     assert 'href="https://vhworx.com/" class="logo"' in en
     assert 'href="https://vhworx.com/terms"' in en
@@ -108,17 +102,17 @@ def _copy_i18n(tmp_path: Path, monkeypatch) -> Path:
 
 def test_a_missing_text_fails_the_build(tmp_path, monkeypatch):
     i18n = _copy_i18n(tmp_path, monkeypatch)
-    de = json.loads((i18n / "de.json").read_text(encoding="utf-8"))
-    del de["PAGE_HERO_TITLE"]
-    de["PAGE_REQ_1"]["t"] = "  "  # {key: {"t", "h"}} of the shared translator
-    (i18n / "de.json").write_text(json.dumps(de), encoding="utf-8")
+    ru = json.loads((i18n / "ru.json").read_text(encoding="utf-8"))
+    del ru["PAGE_HERO_TITLE"]
+    ru["PAGE_REQ_1"]["t"] = "  "  # {key: {"t", "h"}} of the shared translator
+    (i18n / "ru.json").write_text(json.dumps(ru), encoding="utf-8")
     with pytest.raises(build.BuildError) as exc:
         build.build_files()
-    assert "de: PAGE_HERO_TITLE" in str(exc.value) and "de: PAGE_REQ_1" in str(exc.value)
+    assert "ru: PAGE_HERO_TITLE" in str(exc.value) and "ru: PAGE_REQ_1" in str(exc.value)
     # --allow-missing falls back to English.
     files = build.build_files(allow_missing=True)
     en = json.loads((build.I18N / "en.json").read_text(encoding="utf-8"))
-    assert en["PAGE_HERO_TITLE"] in _page(files, "de")
+    assert en["PAGE_HERO_TITLE"] in _page(files, "ru")
 
 
 def test_news_only_texts_are_required_in_news_languages_only(tmp_path, monkeypatch):
@@ -130,17 +124,17 @@ def test_news_only_texts_are_required_in_news_languages_only(tmp_path, monkeypat
         build.build_files()
     uk["WN_LEAD"] = "Нові можливості й зміни, спершу найновіші."
     (i18n / "uk.json").write_text(json.dumps(uk), encoding="utf-8")
-    de = json.loads((i18n / "de.json").read_text(encoding="utf-8"))
-    del de["WN_LEAD"]  # German has no what's-new page: its WN_ texts are not required
-    (i18n / "de.json").write_text(json.dumps(de), encoding="utf-8")
+    ru = json.loads((i18n / "ru.json").read_text(encoding="utf-8"))
+    del ru["WN_LEAD"]  # Russian has no what's-new page: its WN_ texts are not required
+    (i18n / "ru.json").write_text(json.dumps(ru), encoding="utf-8")
     build.build_files()
 
 
 def test_main_reports_a_missing_text_with_exit_code(tmp_path, monkeypatch, capsys):
     i18n = _copy_i18n(tmp_path, monkeypatch)
-    (i18n / "fr.json").write_text("{}", encoding="utf-8")
+    (i18n / "ru.json").write_text("{}", encoding="utf-8")
     assert build.main(["--out", str(tmp_path / "out")]) == 1
-    assert "fr: PAGE_META_TITLE" in capsys.readouterr().err
+    assert "ru: PAGE_META_TITLE" in capsys.readouterr().err
     assert not (tmp_path / "out").exists()
 
 
@@ -180,7 +174,7 @@ def test_news_feed_and_pages(files):
         for e in site:
             assert f'id="{e.id}"' in page and e.title(code).replace("'", "&#39;") in page
     # Languages without a news page link to the default one.
-    assert f'href="{build.whats_new_url("en")}"' in _page(files, "de")
+    assert f'href="{build.whats_new_url("en")}"' in _page(files, "ru")
     assert f'href="{build.whats_new_url("uk")}"' in _page(files, "uk")
 
 
@@ -240,18 +234,18 @@ def test_every_top_level_name_is_one_the_receiver_accepts(files):
 
 def test_nginx_mount_lists_exactly_the_prefixed_languages():
     conf = build.NGINX_MOUNT.read_text(encoding="utf-8")
-    m = re.search(r"\^/\(([a-z|]+)\)/claude-tg-bot", conf)
-    assert m, "language location missing"
-    assert m.group(1).split("|") == [c for c in CODES if c != "en"]
+    gone, kept = re.findall(r"\^/\(([a-z|]+)\)/claude-tg-bot", conf)
+    assert kept.split("|") == [c for c in CODES if c != "en"]
+    assert len(gone.split("|")) == 51 and not set(gone.split("|")) & set(CODES)  # redirected
     assert "root /var/www/sites/claude-tg-bot/current;" in conf
 
 
 def test_a_missing_language_file_fails_the_build(tmp_path, monkeypatch):
     i18n = _copy_i18n(tmp_path, monkeypatch)
-    (i18n / "ka.json").unlink()
-    with pytest.raises(build.BuildError, match="ka: PAGE_META_TITLE"):
+    (i18n / "ru.json").unlink()
+    with pytest.raises(build.BuildError, match="ru: PAGE_META_TITLE"):
         build.build_files()
-    assert '<html lang="ka">' in _page(build.build_files(allow_missing=True), "ka")
+    assert '<html lang="ru">' in _page(build.build_files(allow_missing=True), "ru")
 
 
 def test_texts_are_translated_from_the_current_english():
