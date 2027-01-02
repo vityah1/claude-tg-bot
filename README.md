@@ -801,8 +801,9 @@ The roots bound the list; they are not pinned on top of it. "➕ New session"
 offers the directories inside them where sessions ran in the last 30 days,
 ranked by how many, then by the latest. A directory idle for the whole window
 drops out, and git worktrees (an agent's `.claude/worktrees/<task>`, any
-linked `git worktree`) are never offered: each holds one helper session. With
-nothing worked in lately the roots themselves are shown. Anything else stays
+linked `git worktree`) are never offered: each holds one helper session. A
+listed root with nothing worked in lately (one just added) follows the ranked
+ones. The list is paged, eight to a page. Anything else stays
 reachable through "✏️ Other path".
 
 The home directory is a fourth root, an implicit one, and only as an exact

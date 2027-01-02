@@ -836,7 +836,7 @@ async def closed_view(store: Store, short: str,
                         store.saved_name(scan.session_id) or "")
 
 
-async def recent_dirs(store: Store, limit: int = 12,
+async def recent_dirs(store: Store,
                       roots: tuple[str, ...] = ()) -> list[str]:
     """Directories worth offering when starting a session.
 
@@ -846,7 +846,9 @@ async def recent_dirs(store: Store, limit: int = 12,
     bound the list — pinning them on top kept directories nobody had opened
     in months while the busiest project fell past the cap (2026-12-19:
     backend/pay4say, 164 sessions a month, missing). A directory idle for
-    the whole window drops out; "✏️ Another path" still reaches it.
+    the whole window drops out; "✏️ Another path" still reaches it. A listed
+    root none of those lies in comes after them all: a folder just added has
+    no session yet and must still be there to tap (2027-01-02).
     Worktrees are never offered (`split_worktree`).
     """
     since = time.time() - _ACTIVE_DAYS * 86400
@@ -883,10 +885,9 @@ async def recent_dirs(store: Store, limit: int = 12,
             continue
         if Path(st.cwd).is_dir():
             picked.append(st.cwd)
-            if len(picked) >= limit:
-                break
-    if not picked:
-        # Nothing worked in lately (a fresh install with a shortlist): the
-        # roots are still the place to start.
-        picked = [r for r in roots if Path(r).is_dir()][:limit]
+    # The listed folders nothing above stands for, in the list's own order.
+    picked += [r for r in roots
+               if Path(r).is_dir()
+               # Not `under_roots`: it lets `~` pass for every root.
+               and not any(f"{p}/".startswith(f"{r.rstrip('/')}/") for p in picked)]
     return picked

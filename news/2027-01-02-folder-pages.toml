@@ -1,0 +1,14 @@
+date = 2027-01-02
+kind = "change"
+audience = "both"
+social = "no"
+
+[en]
+title = "The folder list is split into pages"
+body = "When you start a session, the folders are shown eight to a page. A folder you have just added to the list is there too, after the ones you work in, even before its first session."
+where = "New session"
+
+[uk]
+title = "Список папок поділено на сторінки"
+body = "Коли починаєте сесію, папки показуються по вісім на сторінці. Щойно додана в список папка теж там є, після тих, у яких ви працюєте, ще до першої сесії в ній."
+where = "Нова сесія"

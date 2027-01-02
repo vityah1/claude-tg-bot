@@ -325,13 +325,15 @@ def apps_kb(folders: list[tuple[str, str]]) -> InlineKeyboardMarkup:
     return kb.as_markup()
 
 
-def app_add_kb(dirs: list[str]) -> InlineKeyboardMarkup:
-    """Folders that can be added to /app."""
+def app_add_kb(dirs: list[str], page: int = 0) -> InlineKeyboardMarkup:
+    """One page of the folders that can be added to /app."""
     kb = InlineKeyboardBuilder()
-    for d in dirs:
+    page, pages, shown = _page_of(dirs, page)
+    for _i, d in shown:
         label = _home_label(d)
         kb.row(InlineKeyboardButton(text=_fit(f"📁 {label}"),
                                     callback_data=f"ap:a:{dir_key(d)}"))
+    _pager(kb, page, pages, "ap:add:")
     kb.row(InlineKeyboardButton(text=_("⬅️ Back"), callback_data="ap:ls"))
     return kb.as_markup()
 
@@ -751,12 +753,41 @@ def project_dirs_kb(dirs: list[str], discovered: bool) -> InlineKeyboardMarkup:
     return kb.as_markup()
 
 
-def dirs_kb(dirs: list[str]) -> InlineKeyboardMarkup:
-    """The folders a new session can start in."""
+# How many folders one page of a folder picker holds.
+DIR_PAGE = 8
+
+
+def _page_of(dirs: list[str], page: int) -> tuple[int, int, list[tuple[int, str]]]:
+    """*page* kept within range, the number of pages, its numbered folders."""
+    pages = max(1, -(-len(dirs) // DIR_PAGE))
+    page = max(0, min(page, pages - 1))
+    first = page * DIR_PAGE
+    return page, pages, list(enumerate(dirs))[first:first + DIR_PAGE]
+
+
+def _pager(kb: InlineKeyboardBuilder, page: int, pages: int, prefix: str) -> None:
+    """The ◀️ page N of M ▶️ row; a tap sends *prefix* and the page number."""
+    if pages < 2:
+        return
+    row = []
+    if page > 0:
+        row.append(InlineKeyboardButton(text="◀️", callback_data=f"{prefix}{page - 1}"))
+    row.append(InlineKeyboardButton(
+        text=_("page {page} of {pages}").format(page=page + 1, pages=pages),
+        callback_data=f"{prefix}{page}"))
+    if page + 1 < pages:
+        row.append(InlineKeyboardButton(text="▶️", callback_data=f"{prefix}{page + 1}"))
+    kb.row(*row)
+
+
+def dirs_kb(dirs: list[str], page: int = 0) -> InlineKeyboardMarkup:
+    """One page of the folders a new session can start in."""
     kb = InlineKeyboardBuilder()
-    for i, d in enumerate(dirs):
+    page, pages, shown = _page_of(dirs, page)
+    for i, d in shown:
         label = _home_label(d)
         kb.row(InlineKeyboardButton(text=f"📁 {label}", callback_data=f"nd:{i}"))
+    _pager(kb, page, pages, "ndp:")
     kb.row(InlineKeyboardButton(text=_("✏️ Another path"), callback_data="nd:manual"))
     kb.row(InlineKeyboardButton(text=_("⬅️ Cancel"), callback_data="ls"))
     return kb.as_markup()

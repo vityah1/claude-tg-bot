@@ -148,9 +148,6 @@ _NEWS_LIMIT = 24000
 # How much of a name a card's heading may take before it is trimmed; the rest
 # of it still reaches the reader, on the "it started with" line.
 _CARD_HEAD = 80
-# How many directories the "new session" list may offer, busiest first
-# (`sess.recent_dirs`).
-_DIR_CHOICES = 14
 # How often the handoffs to the Claude app are checked for a process that
 # ended on its own, and how long the way back waits for the app's reply.
 _RC_TICK = 10.0
@@ -1505,7 +1502,8 @@ class CCBot:
             # keyboard can never drift apart in a translation.
             head = _("📁 <b>Project directories</b>\n\n{button} offers the "
                      "folders inside these where you worked in the last 30 "
-                     "days, the busiest first.").format(
+                     "days, the busiest first, and after them the listed ones "
+                     "with no work in that time.").format(
                          button=_("➕ New session"))
             if fixed:
                 head += "\n\n" + _(
@@ -1531,7 +1529,7 @@ class CCBot:
             await here.answer(head, reply_markup=kb, parse_mode="HTML")
 
     async def _ask_dir(self, target: Message | CallbackQuery) -> None:
-        self.dir_choices = await sess.recent_dirs(self.store, _DIR_CHOICES, roots=self.roots)
+        self.dir_choices = await sess.recent_dirs(self.store, roots=self.roots)
         text = _("📁 Which directory should the session start in?")
         kb = dirs_kb(self.dir_choices)
         here = _editable(target)
@@ -2395,15 +2393,14 @@ class CCBot:
         if action == "add":
             await c.answer(_("Looking…"))
             have = {d["cwd"] for d in self._app_folders()}
-            dirs = [d for d in await sess.recent_dirs(self.store, _DIR_CHOICES,
-                                                      roots=self.roots) if d not in have]
+            dirs = [d for d in await sess.recent_dirs(self.store, roots=self.roots)
+                    if d not in have]
             await self._show_or_edit(
                 c, _("📁 In which folder should the Claude app be able to start "
-                     "sessions?"), app_add_kb(dirs))
+                     "sessions?"), app_add_kb(dirs, int(key or 0)))
             return
         if action == "a":
-            cwd = next((d for d in await sess.recent_dirs(self.store, _DIR_CHOICES,
-                                                          roots=self.roots)
+            cwd = next((d for d in await sess.recent_dirs(self.store, roots=self.roots)
                         if sess.dir_key(d) == key), None)
             if cwd is None:
                 await c.answer(_stale_card("/app"), show_alert=True)
@@ -4892,6 +4889,16 @@ class CCBot:
                 log.info("dirs reset to autodiscovery")
             await c.answer(_("Reset"))
             await self._show_dirs(c)
+            return
+
+        if data.startswith("ndp:"):
+            # The list is kept so a page turn cannot reshuffle it; a bot
+            # restart forgets it.
+            if not self.dir_choices:
+                self.dir_choices = await sess.recent_dirs(self.store, roots=self.roots)
+            await c.answer()
+            await self._safe_edit(msg, _("📁 Which directory should the session start in?"),
+                                  reply_markup=dirs_kb(self.dir_choices, int(data[4:])))
             return
 
         if data.startswith("nd:"):
