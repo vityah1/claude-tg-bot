@@ -303,7 +303,9 @@ is restarted after a schema change.
 - 🔴 **Only a connect is retried** (`make_request`: a `ClientConnectorError`
   before a byte left, 0.5/1.5/3 s; `getUpdates`/`getFile`/`getMe` also after a
   reset) — never a timeout (a repeated `sendMessage` duplicates). "➡️ Sent to"
-  never raises (`_ack_later`); `_ack` does (it carries refusals).
+  never raises (`_ack_later`); `_ack` does (it carries refusals). A silent
+  `getUpdates` is given up `_POLL_MARGIN` past its poll time, and the polling
+  loop asks again (a VPN switched off left the bot deaf for 70 s, 2027-01-01).
 - 🔴 **Rich messages are the normal path** (`rich.py`; Claude's text as
   `markdown=`, cards as blocks, `rich.ascii_frame()` for terminal-ish text);
   every rich send keeps its plain-text fallback (`rich.send` → None).

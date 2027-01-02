@@ -55,6 +55,21 @@ _CONNECT_RETRIES = (0.5, 1.5, 3.0)
 # reset after the request left may be repeated too.
 _READ_ONLY = (GetUpdates, GetFile, GetMe)
 
+# How long past its own long-poll time a ``getUpdates`` may stay silent.
+# Telegram answers an empty poll on time, so more silence means the connection
+# died without a word: a VPN switched off on the host left the bot deaf for the
+# 70 s aiogram allows by default (2027-01-01). A poll given up on loses
+# nothing, its updates come again with the next one.
+_POLL_MARGIN = 10
+
+
+def _time_limit(method: TelegramMethod[Any], timeout: int | None) -> int | None:
+    """The caller's *timeout*, cut down for a poll; see ``_POLL_MARGIN``."""
+    if not isinstance(method, GetUpdates):
+        return timeout
+    limit = (method.timeout or 0) + _POLL_MARGIN
+    return limit if timeout is None else min(timeout, limit)
+
 
 def _retryable(exc: BaseException, read_only: bool) -> bool:
     """Whether a failed request may be sent again without doing anything twice.
@@ -186,6 +201,7 @@ class TolerantSession(AiohttpSession):
     async def make_request(self, bot: Bot, method: TelegramMethod[TelegramType],
                            timeout: int | None = None) -> TelegramType:
         """Send *method*, repeating it while the connection cannot be opened."""
+        timeout = _time_limit(method, timeout)
         for delay in (*_CONNECT_RETRIES, None):
             try:
                 return await super().make_request(bot, method, timeout)
